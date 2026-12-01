@@ -4,6 +4,9 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta name="tpw-revision" content="2026-12-01-margins-tables" />
   <title>The Paperback Writer · Tue, Dec 01, 2026 · US Politics Weekly Edition</title>
   <style>
 /* The Paperback Writer — newspaper design. Phone-first, print-friendly. */
@@ -55,7 +58,7 @@ html, body {
   font-size: 16px; line-height: 1.4;
   -webkit-font-smoothing: antialiased;
 }
-body, body.tpw, .tpw-root, .paper {
+body, body.tpw, .tpw-root, div.paper {
   max-width: none;
   width: 100%;
   margin: 0;
@@ -66,8 +69,9 @@ body, body.tpw, .tpw-root, .paper {
   min-height: 100dvh;
 }
 /* Stacking context so paper-fill can sit behind in-flow type (masthead, body)
-   while still covering the viewport / host chrome / overscroll. */
-.tpw-root, .paper {
+   while still covering the viewport / host chrome / overscroll.
+   Use div.paper so table.paper (agate tables) does not inherit min-height: 100dvh. */
+.tpw-root, div.paper {
   position: relative;
   z-index: 0;
 }
@@ -334,20 +338,55 @@ blockquote.quote cite {
 .teaser p { margin: 0; font-size: 13.5px; }
 .teaser a { color: inherit; text-decoration: none; }
 
-table.indexes, table.paper {
-  width: 100%; border-collapse: collapse; font-size: 12.5px; margin: 0 0 8px;
+/* Agate tables. Never use a bare .paper class on a table: that selector
+   is the edition root and used to impose min-height: 100dvh, stretching rows. */
+table.indexes, table.paper, table.agate {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  min-height: 0 !important;
+  margin: 0 0 8px;
+  border-collapse: collapse;
+  border-spacing: 0;
+  font-size: 12.5px;
+  line-height: 1.25;
+  table-layout: auto;
+  position: static;
 }
-table.indexes th, table.indexes td, table.paper th, table.paper td {
-  text-align: left; padding: 4px 2px; border-bottom: 0.5px solid #c4b9a8; vertical-align: baseline;
+table.indexes th, table.indexes td,
+table.paper th, table.paper td,
+table.agate th, table.agate td {
+  text-align: left;
+  padding: 3px 8px 3px 0;
+  border-bottom: 0.5px solid #c4b9a8;
+  vertical-align: top;
+  height: auto;
+  min-height: 0;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
-table.indexes th, table.paper th {
+table.indexes th, table.paper th, table.agate th {
   font-family: "Source Serif Pro", serif; font-size: 9px; font-weight: 600;
   letter-spacing: 0.1em; text-transform: uppercase; color: var(--ear);
+  padding-bottom: 4px;
 }
-table.indexes td:nth-child(n+2), table.indexes th:nth-child(n+2) {
-  text-align: right; font-variant-numeric: tabular-nums;
+table.indexes td.num, table.indexes th.num,
+table.paper td.num, table.paper th.num,
+table.agate td.num, table.agate th.num,
+table.indexes .num, table.paper .num, table.agate .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  padding-left: 10px;
+  padding-right: 0;
+  overflow-wrap: normal;
+  word-break: normal;
 }
-table.indexes .name, table.paper .name { font-weight: 600; }
+table.indexes .name, table.paper .name, table.agate .name { font-weight: 600; }
+table.indexes thead:not(:has(th:not(:empty))) { display: none; }
+
+table.indexes tr, table.paper tr, table.agate tr { height: auto; }
 
 .earlier {
   font-family: "Source Serif Pro", serif; font-size: 10px; font-weight: 600;
@@ -879,7 +918,7 @@ footer.colophon-bar .colophon {
   }
   @page { size: letter; margin: 0; }
   .press { display: block !important; }
-  .paper { padding: 0 !important; margin: 0 !important; max-width: none !important; width: auto; }
+  div.paper { padding: 0 !important; margin: 0 !important; max-width: none !important; width: auto; }
   .front-glance { display: none; }
   .press-sheet .front-glance, .press-sheet.is-front .front-glance {
     display: grid !important;
@@ -1965,10 +2004,17 @@ footer.colophon-bar .colophon {
   transform-origin: 50% 0;
 }
 
-/* Screen edition only: inset the reading column, not the page.
+/* Screen edition only: inset every tab panel (and the screen footer), not
+   the page. Padding lives on the panel so a curl enter/leave sheet that is
+   position:absolute still keeps the gutter, and Front is not a special case.
    Print sheets keep their own padding and must stay unchanged. */
 @media screen {
   .sheet.screen-edition {
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .sheet.screen-edition .panel,
+  .sheet.screen-edition > footer.colophon-bar {
     padding-left: calc(var(--page-inset) + env(safe-area-inset-left, 0px));
     padding-right: calc(var(--page-inset) + env(safe-area-inset-right, 0px));
     box-sizing: border-box;
@@ -2120,7 +2166,7 @@ footer.colophon-bar .colophon {
   }
 }
 
-html, body, body.tpw, .tpw-root, .paper {
+html, body, body.tpw, .tpw-root, div.paper {
   background: var(--paper);
   background-color: var(--paper);
   color: var(--ink);
@@ -2187,7 +2233,7 @@ figure.story-toon img, figure.story-photo img {
 
 @media print {
   .control-bar, .pick-banner, .tab-radio, .chrome-radio-sr, .edition-chrome, .chrome-panel, .chrome-backdrop, .ra-now { display: none !important; }
-  :root, .paper, body, body.tpw {
+  :root, div.paper, body, body.tpw {
     --paper: #f4eede;
     --paper-back: #e9e1cc;
     --ink: #14120f;
@@ -2378,7 +2424,7 @@ figure.story-toon img, figure.story-photo img {
 <article class="story" id="weather">
 <h2>Weather: partly sunny, high near 48</h2>
 <p class="caption"><a href="https://forecast.weather.gov/MapClick.php?lat=41.8847&amp;lon=-87.6354" target="_blank" rel="noopener">National Weather Service</a> forecast for downtown Chicago, issued early Tuesday. Sunrise and sunset from <a href="https://www.timeanddate.com/sun/usa/chicago" target="_blank" rel="noopener">timeanddate.com</a>.</p>
-<table class="paper indexes">
+<table class="indexes">
 <thead><tr><th>Period</th><th>Forecast</th></tr></thead>
 <tbody>
 <tr><td class="name">Today</td><td>Partly sunny, high near 48. South wind 5 to 10 mph, gusts to 15.</td></tr>
@@ -2473,7 +2519,7 @@ figure.story-toon img, figure.story-photo img {
 <article class="story" id="liturgy">
 <h2>Today&#x27;s liturgy: Tuesday of the First Week of Advent</h2>
 <p class="caption">Readings from the <a href="https://bible.usccb.org/bible/readings/120126.cfm" target="_blank" rel="noopener">USCCB</a>. Prayer intention from the <a href="https://www.popesprayer.va/wp-content/uploads/2025/06/ING-PRAYER-INTENTIONS-OF-THE-HOLY-FATHER-2026-1.pdf" target="_blank" rel="noopener">Pope&amp;#x27;s Worldwide Prayer Network</a>.</p>
-<table class="paper indexes">
+<table class="indexes">
 <thead><tr><th></th><th></th></tr></thead>
 <tbody>
 <tr><td class="name">Day</td><td>Tuesday of the First Week of Advent (Lectionary 176)</td></tr>
@@ -2481,7 +2527,7 @@ figure.story-toon img, figure.story-photo img {
 <tr><td class="name">First reading</td><td>Isaiah 11:1-10</td></tr>
 <tr><td class="name">Psalm</td><td>Psalm 72:1-2, 7-8, 12-13, 17</td></tr>
 <tr><td class="name">Gospel</td><td>Luke 10:21-24</td></tr>
-<tr><td class="name">Pope&#x27;s intention, December</td><td>For single-parent families</td></tr>
+<tr><td class="name">Pope's intention, December</td><td>For single-parent families</td></tr>
 </tbody></table>
 <blockquote class="quote">A shoot shall sprout from the stump of Jesse, and from his roots a bud shall blossom.<cite>— Isaiah 11:1, from today&#x27;s first reading (USCCB)</cite></blockquote>
 <blockquote class="quote">Let us pray for families experiencing the absence of a mother or father, that they may find support and accompaniment in the Church, and help and strength in the Faith during difficult times.<cite>— Pope Leo XIV, prayer intention for December 2026</cite></blockquote>
@@ -2564,14 +2610,14 @@ figure.story-toon img, figure.story-photo img {
 <article class="story" id="premarket">
 <h2>Before the bell: futures edge up; Huang on Capitol Hill, Marvell after the close</h2>
 <p class="caption">Futures as of 3:11 a.m. ET (2:11 a.m. CT), per <a href="https://www.investing.com/news/economy-news/huang-to-meet-with-us-lawmakers-marvell-to-report--whats-moving-markets-5057727" target="_blank" rel="noopener">Investing.com</a>. Oil as of 0915 GMT (3:15 a.m. CT), per <a href="https://www.investing.com/news/commodities-news/oil-edges-higher-as-mideast-disruptions-counter-supply-glut-concern-5057254" target="_blank" rel="noopener">Reuters</a>. These are pre-market readings, not closes.</p>
-<table class="paper indexes">
-<thead><tr><th>Measure</th><th>Level</th><th>Change</th></tr></thead>
+<table class="indexes">
+<thead><tr><th>Measure</th><th class="num">Level</th><th class="num">Change</th></tr></thead>
 <tbody>
-<tr><td class="name">S&amp;P 500 futures</td><td>—</td><td>+22 pts (+0.3%)</td></tr>
-<tr><td class="name">Dow futures</td><td>—</td><td>+138 pts (+0.3%)</td></tr>
-<tr><td class="name">Nasdaq 100 futures</td><td>—</td><td>+35 pts (+0.1%)</td></tr>
-<tr><td class="name">Brent crude</td><td>$91.07</td><td>+$0.63 (+0.7%)</td></tr>
-<tr><td class="name">WTI crude</td><td>$83.06</td><td>+$0.66 (+0.8%)</td></tr>
+<tr><td class="name">S&amp;P 500 futures</td><td class="num">—</td><td class="num">+22 pts (+0.3%)</td></tr>
+<tr><td class="name">Dow futures</td><td class="num">—</td><td class="num">+138 pts (+0.3%)</td></tr>
+<tr><td class="name">Nasdaq 100 futures</td><td class="num">—</td><td class="num">+35 pts (+0.1%)</td></tr>
+<tr><td class="name">Brent crude</td><td class="num">$91.07</td><td class="num">+$0.63 (+0.7%)</td></tr>
+<tr><td class="name">WTI crude</td><td class="num">$83.06</td><td class="num">+$0.66 (+0.8%)</td></tr>
 </tbody></table>
 <p>U.S. stock futures pointed modestly higher early Tuesday and Treasury yields rose, Investing.com reported. Nvidia chief executive Jensen Huang is due to begin meetings with lawmakers on Capitol Hill today, where the outlet said he is likely to face questions about whether advanced chips reached China in breach of export controls. Marvell Technology reports quarterly results after the close.</p>
 <p>On the calendar: the ISM manufacturing index for November, which economists expect to ease to 55.3 from 55.5, followed by ISM services on Thursday and the November jobs report later in the week. Investing.com noted that strong data could give the Federal Reserve more room to raise rates at its meeting this month.</p>
@@ -2595,16 +2641,16 @@ figure.story-toon img, figure.story-photo img {
 <h2>Stocks rise on an AI rebound, but November still ends lower</h2>
 <p class="caption">Index closes are from <a href="https://www.investing.com/news/stock-market-news/wall-st-futures-rise-as-ai-trade-steadies-after-volatile-run-5055288" target="_blank" rel="noopener">Reuters</a>, November 30, 2026. Treasury yields are from the <a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&amp;field_tdr_date_value=2026" target="_blank" rel="noopener">U.S. Treasury daily par yield curve</a> for the same date. The federal funds figures are from the <a href="https://www.federalreserve.gov/releases/h15/" target="_blank" rel="noopener">Federal Reserve&amp;#x27;s H.15</a> release dated November 30, which reports through Friday, November 27. Oil and gold are omitted; no single primary close was confirmed for this edition.</p>
 <p>Wall Street closed higher on Monday, the final session of November, as shares of companies tied to artificial intelligence extended a recovery from a recent selloff, Reuters reported. It was the second straight gain for the S&amp;P 500. Even so, Reuters said volatility in those stocks left the index with a monthly loss of 3.1 percent, its largest since March, and the Nasdaq Composite with a November loss of 3.8 percent.</p>
-<table class="paper indexes">
-<thead><tr><th>Measure</th><th>Close</th><th>Change</th></tr></thead>
+<table class="indexes">
+<thead><tr><th>Measure</th><th class="num">Close</th><th class="num">Change</th></tr></thead>
 <tbody>
-<tr><td class="name">S&amp;P 500</td><td>7,344.73</td><td>+0.65%</td></tr>
-<tr><td class="name">Dow Jones Industrial Average</td><td>50,823.73</td><td>+0.10%</td></tr>
-<tr><td class="name">Nasdaq Composite</td><td>24,479.21</td><td>+1.45%</td></tr>
-<tr><td class="name">10-year Treasury yield</td><td>4.93%</td><td>-0.01 pt vs Friday</td></tr>
-<tr><td class="name">2-year Treasury yield</td><td>4.74%</td><td>+0.05 pt vs Friday</td></tr>
-<tr><td class="name">30-year Treasury yield</td><td>5.31%</td><td>-0.02 pt vs Friday</td></tr>
-<tr><td class="name">Effective federal funds (Nov. 27)</td><td>3.88%</td><td>Target 3.75–4.00%</td></tr>
+<tr><td class="name">S&amp;P 500</td><td class="num">7,344.73</td><td class="num">+0.65%</td></tr>
+<tr><td class="name">Dow Jones Industrial Average</td><td class="num">50,823.73</td><td class="num">+0.10%</td></tr>
+<tr><td class="name">Nasdaq Composite</td><td class="num">24,479.21</td><td class="num">+1.45%</td></tr>
+<tr><td class="name">10-year Treasury yield</td><td class="num">4.93%</td><td class="num">-0.01 pt vs Friday</td></tr>
+<tr><td class="name">2-year Treasury yield</td><td class="num">4.74%</td><td class="num">+0.05 pt vs Friday</td></tr>
+<tr><td class="name">30-year Treasury yield</td><td class="num">5.31%</td><td class="num">-0.02 pt vs Friday</td></tr>
+<tr><td class="name">Effective federal funds (Nov. 27)</td><td class="num">3.88%</td><td class="num">Target 3.75–4.00%</td></tr>
 </tbody></table>
 <p>Gains were uneven. Reuters reported that six of the 11 S&amp;P 500 sector indexes fell, led by consumer staples, down 1.58 percent, and that declining stocks outnumbered rising ones in the S&amp;P 500 by a ratio of 1.6 to one. Volume was heavy, at 22.3 billion shares, compared with a 20-session average of 19.9 billion.</p>
 <p class="source">Source: <a href="https://www.investing.com/news/stock-market-news/wall-st-futures-rise-as-ai-trade-steadies-after-volatile-run-5055288" target="_blank" rel="noopener">Wall Street ends up, led by rebounding Alphabet, other AI stocks — Reuters, via Investing.com (November 30, 2026)</a></p>
@@ -2945,16 +2991,16 @@ figure.story-toon img, figure.story-photo img {
 <article class="story" id="gym">
 <h2>Gym Day: Tuesday is Pull</h2>
 <p class="caption">A standard pull-day template. Your college sheet was not on hand at press time, so this is not yet personalized to it; adjust loads to your own numbers.</p>
-<table class="paper indexes">
-<thead><tr><th>Block</th><th>Exercise</th><th>Sets x reps</th><th>Rest</th><th>Read between sets</th></tr></thead>
+<table class="indexes">
+<thead><tr><th>Block</th><th>Exercise</th><th class="num">Sets x reps</th><th class="num">Rest</th><th>Read between sets</th></tr></thead>
 <tbody>
-<tr><td class="name">1. Strength</td><td>Barbell row</td><td>4 x 6</td><td>2-3 min</td><td><a href="#print-1" data-go="front">Front page</a></td></tr>
-<tr><td class="name">2. Vertical pull</td><td>Pull-ups or lat pulldown</td><td>4 x 8</td><td>2 min</td><td><a href="#print-4" data-go="chicago">Chicago</a></td></tr>
-<tr><td class="name">3. Horizontal pull</td><td>Seated cable row</td><td>3 x 10</td><td>90 sec</td><td><a href="#print-6" data-go="markets">Markets</a></td></tr>
-<tr><td class="name">4. Rear delts</td><td>Face pulls</td><td>3 x 15</td><td>60 sec</td><td><a href="#print-7" data-go="world">Nation &amp; World</a></td></tr>
-<tr><td class="name">5. Biceps</td><td>Incline dumbbell curl</td><td>3 x 10</td><td>60 sec</td><td><a href="#print-8" data-go="sports">Sports</a></td></tr>
-<tr><td class="name">6. Biceps</td><td>Hammer curl</td><td>3 x 12</td><td>60 sec</td><td><a href="#print-9" data-go="tech">Technology</a></td></tr>
-<tr><td class="name">Optional cardio</td><td>LISS, 20 min</td><td>-</td><td>-</td><td><a href="#print-5" data-go="church">The Church</a></td></tr>
+<tr><td class="name">1. Strength</td><td>Barbell row</td><td class="num">4 x 6</td><td class="num">2-3 min</td><td><a data-go="front" href="#print-1">Front page</a></td></tr>
+<tr><td class="name">2. Vertical pull</td><td>Pull-ups or lat pulldown</td><td class="num">4 x 8</td><td class="num">2 min</td><td><a data-go="chicago" href="#print-4">Chicago</a></td></tr>
+<tr><td class="name">3. Horizontal pull</td><td>Seated cable row</td><td class="num">3 x 10</td><td class="num">90 sec</td><td><a data-go="markets" href="#print-6">Markets</a></td></tr>
+<tr><td class="name">4. Rear delts</td><td>Face pulls</td><td class="num">3 x 15</td><td class="num">60 sec</td><td><a data-go="world" href="#print-7">Nation &amp; World</a></td></tr>
+<tr><td class="name">5. Biceps</td><td>Incline dumbbell curl</td><td class="num">3 x 10</td><td class="num">60 sec</td><td><a data-go="sports" href="#print-8">Sports</a></td></tr>
+<tr><td class="name">6. Biceps</td><td>Hammer curl</td><td class="num">3 x 12</td><td class="num">60 sec</td><td><a data-go="tech" href="#print-9">Technology</a></td></tr>
+<tr><td class="name">Optional cardio</td><td>LISS, 20 min</td><td class="num">-</td><td class="num">-</td><td><a data-go="church" href="#print-5">The Church</a></td></tr>
 </tbody></table>
 
 </article>
@@ -3280,7 +3326,7 @@ figure.story-toon img, figure.story-photo img {
 <article class="story" id="weather">
 <h2>Weather: partly sunny, high near 48</h2>
 <p class="caption"><a href="https://forecast.weather.gov/MapClick.php?lat=41.8847&amp;lon=-87.6354" target="_blank" rel="noopener">National Weather Service</a> forecast for downtown Chicago, issued early Tuesday. Sunrise and sunset from <a href="https://www.timeanddate.com/sun/usa/chicago" target="_blank" rel="noopener">timeanddate.com</a>.</p>
-<table class="paper indexes">
+<table class="indexes">
 <thead><tr><th>Period</th><th>Forecast</th></tr></thead>
 <tbody>
 <tr><td class="name">Today</td><td>Partly sunny, high near 48. South wind 5 to 10 mph, gusts to 15.</td></tr>
@@ -3349,7 +3395,7 @@ figure.story-toon img, figure.story-photo img {
 <article class="story" id="liturgy">
 <h2>Today&#x27;s liturgy: Tuesday of the First Week of Advent</h2>
 <p class="caption">Readings from the <a href="https://bible.usccb.org/bible/readings/120126.cfm" target="_blank" rel="noopener">USCCB</a>. Prayer intention from the <a href="https://www.popesprayer.va/wp-content/uploads/2025/06/ING-PRAYER-INTENTIONS-OF-THE-HOLY-FATHER-2026-1.pdf" target="_blank" rel="noopener">Pope&amp;#x27;s Worldwide Prayer Network</a>.</p>
-<table class="paper indexes">
+<table class="indexes">
 <thead><tr><th></th><th></th></tr></thead>
 <tbody>
 <tr><td class="name">Day</td><td>Tuesday of the First Week of Advent (Lectionary 176)</td></tr>
@@ -3357,7 +3403,7 @@ figure.story-toon img, figure.story-photo img {
 <tr><td class="name">First reading</td><td>Isaiah 11:1-10</td></tr>
 <tr><td class="name">Psalm</td><td>Psalm 72:1-2, 7-8, 12-13, 17</td></tr>
 <tr><td class="name">Gospel</td><td>Luke 10:21-24</td></tr>
-<tr><td class="name">Pope&#x27;s intention, December</td><td>For single-parent families</td></tr>
+<tr><td class="name">Pope's intention, December</td><td>For single-parent families</td></tr>
 </tbody></table>
 <blockquote class="quote">A shoot shall sprout from the stump of Jesse, and from his roots a bud shall blossom.<cite>— Isaiah 11:1, from today&#x27;s first reading (USCCB)</cite></blockquote>
 <blockquote class="quote">Let us pray for families experiencing the absence of a mother or father, that they may find support and accompaniment in the Church, and help and strength in the Faith during difficult times.<cite>— Pope Leo XIV, prayer intention for December 2026</cite></blockquote>
@@ -3410,14 +3456,14 @@ figure.story-toon img, figure.story-photo img {
 <article class="story" id="premarket">
 <h2>Before the bell: futures edge up; Huang on Capitol Hill, Marvell after the close</h2>
 <p class="caption">Futures as of 3:11 a.m. ET (2:11 a.m. CT), per <a href="https://www.investing.com/news/economy-news/huang-to-meet-with-us-lawmakers-marvell-to-report--whats-moving-markets-5057727" target="_blank" rel="noopener">Investing.com</a>. Oil as of 0915 GMT (3:15 a.m. CT), per <a href="https://www.investing.com/news/commodities-news/oil-edges-higher-as-mideast-disruptions-counter-supply-glut-concern-5057254" target="_blank" rel="noopener">Reuters</a>. These are pre-market readings, not closes.</p>
-<table class="paper indexes">
-<thead><tr><th>Measure</th><th>Level</th><th>Change</th></tr></thead>
+<table class="indexes">
+<thead><tr><th>Measure</th><th class="num">Level</th><th class="num">Change</th></tr></thead>
 <tbody>
-<tr><td class="name">S&amp;P 500 futures</td><td>—</td><td>+22 pts (+0.3%)</td></tr>
-<tr><td class="name">Dow futures</td><td>—</td><td>+138 pts (+0.3%)</td></tr>
-<tr><td class="name">Nasdaq 100 futures</td><td>—</td><td>+35 pts (+0.1%)</td></tr>
-<tr><td class="name">Brent crude</td><td>$91.07</td><td>+$0.63 (+0.7%)</td></tr>
-<tr><td class="name">WTI crude</td><td>$83.06</td><td>+$0.66 (+0.8%)</td></tr>
+<tr><td class="name">S&amp;P 500 futures</td><td class="num">—</td><td class="num">+22 pts (+0.3%)</td></tr>
+<tr><td class="name">Dow futures</td><td class="num">—</td><td class="num">+138 pts (+0.3%)</td></tr>
+<tr><td class="name">Nasdaq 100 futures</td><td class="num">—</td><td class="num">+35 pts (+0.1%)</td></tr>
+<tr><td class="name">Brent crude</td><td class="num">$91.07</td><td class="num">+$0.63 (+0.7%)</td></tr>
+<tr><td class="name">WTI crude</td><td class="num">$83.06</td><td class="num">+$0.66 (+0.8%)</td></tr>
 </tbody></table>
 <p>U.S. stock futures pointed modestly higher early Tuesday and Treasury yields rose, Investing.com reported. Nvidia chief executive Jensen Huang is due to begin meetings with lawmakers on Capitol Hill today, where the outlet said he is likely to face questions about whether advanced chips reached China in breach of export controls. Marvell Technology reports quarterly results after the close.</p>
 <p>On the calendar: the ISM manufacturing index for November, which economists expect to ease to 55.3 from 55.5, followed by ISM services on Thursday and the November jobs report later in the week. Investing.com noted that strong data could give the Federal Reserve more room to raise rates at its meeting this month.</p>
@@ -3435,16 +3481,16 @@ figure.story-toon img, figure.story-photo img {
 <h2>Stocks rise on an AI rebound, but November still ends lower</h2>
 <p class="caption">Index closes are from <a href="https://www.investing.com/news/stock-market-news/wall-st-futures-rise-as-ai-trade-steadies-after-volatile-run-5055288" target="_blank" rel="noopener">Reuters</a>, November 30, 2026. Treasury yields are from the <a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&amp;field_tdr_date_value=2026" target="_blank" rel="noopener">U.S. Treasury daily par yield curve</a> for the same date. The federal funds figures are from the <a href="https://www.federalreserve.gov/releases/h15/" target="_blank" rel="noopener">Federal Reserve&amp;#x27;s H.15</a> release dated November 30, which reports through Friday, November 27. Oil and gold are omitted; no single primary close was confirmed for this edition.</p>
 <p>Wall Street closed higher on Monday, the final session of November, as shares of companies tied to artificial intelligence extended a recovery from a recent selloff, Reuters reported. It was the second straight gain for the S&amp;P 500. Even so, Reuters said volatility in those stocks left the index with a monthly loss of 3.1 percent, its largest since March, and the Nasdaq Composite with a November loss of 3.8 percent.</p>
-<table class="paper indexes">
-<thead><tr><th>Measure</th><th>Close</th><th>Change</th></tr></thead>
+<table class="indexes">
+<thead><tr><th>Measure</th><th class="num">Close</th><th class="num">Change</th></tr></thead>
 <tbody>
-<tr><td class="name">S&amp;P 500</td><td>7,344.73</td><td>+0.65%</td></tr>
-<tr><td class="name">Dow Jones Industrial Average</td><td>50,823.73</td><td>+0.10%</td></tr>
-<tr><td class="name">Nasdaq Composite</td><td>24,479.21</td><td>+1.45%</td></tr>
-<tr><td class="name">10-year Treasury yield</td><td>4.93%</td><td>-0.01 pt vs Friday</td></tr>
-<tr><td class="name">2-year Treasury yield</td><td>4.74%</td><td>+0.05 pt vs Friday</td></tr>
-<tr><td class="name">30-year Treasury yield</td><td>5.31%</td><td>-0.02 pt vs Friday</td></tr>
-<tr><td class="name">Effective federal funds (Nov. 27)</td><td>3.88%</td><td>Target 3.75–4.00%</td></tr>
+<tr><td class="name">S&amp;P 500</td><td class="num">7,344.73</td><td class="num">+0.65%</td></tr>
+<tr><td class="name">Dow Jones Industrial Average</td><td class="num">50,823.73</td><td class="num">+0.10%</td></tr>
+<tr><td class="name">Nasdaq Composite</td><td class="num">24,479.21</td><td class="num">+1.45%</td></tr>
+<tr><td class="name">10-year Treasury yield</td><td class="num">4.93%</td><td class="num">-0.01 pt vs Friday</td></tr>
+<tr><td class="name">2-year Treasury yield</td><td class="num">4.74%</td><td class="num">+0.05 pt vs Friday</td></tr>
+<tr><td class="name">30-year Treasury yield</td><td class="num">5.31%</td><td class="num">-0.02 pt vs Friday</td></tr>
+<tr><td class="name">Effective federal funds (Nov. 27)</td><td class="num">3.88%</td><td class="num">Target 3.75–4.00%</td></tr>
 </tbody></table>
 <p>Gains were uneven. Reuters reported that six of the 11 S&amp;P 500 sector indexes fell, led by consumer staples, down 1.58 percent, and that declining stocks outnumbered rising ones in the S&amp;P 500 by a ratio of 1.6 to one. Volume was heavy, at 22.3 billion shares, compared with a 20-session average of 19.9 billion.</p>
 <p class="source">Source: <a href="https://www.investing.com/news/stock-market-news/wall-st-futures-rise-as-ai-trade-steadies-after-volatile-run-5055288" target="_blank" rel="noopener">Wall Street ends up, led by rebounding Alphabet, other AI stocks — Reuters, via Investing.com (November 30, 2026)</a></p>
@@ -3670,16 +3716,16 @@ figure.story-toon img, figure.story-photo img {
 <article class="story" id="gym">
 <h2>Gym Day: Tuesday is Pull</h2>
 <p class="caption">A standard pull-day template. Your college sheet was not on hand at press time, so this is not yet personalized to it; adjust loads to your own numbers.</p>
-<table class="paper indexes">
-<thead><tr><th>Block</th><th>Exercise</th><th>Sets x reps</th><th>Rest</th><th>Read between sets</th></tr></thead>
+<table class="indexes">
+<thead><tr><th>Block</th><th>Exercise</th><th class="num">Sets x reps</th><th class="num">Rest</th><th>Read between sets</th></tr></thead>
 <tbody>
-<tr><td class="name">1. Strength</td><td>Barbell row</td><td>4 x 6</td><td>2-3 min</td><td><a href="#print-1" data-go="front">Front page</a></td></tr>
-<tr><td class="name">2. Vertical pull</td><td>Pull-ups or lat pulldown</td><td>4 x 8</td><td>2 min</td><td><a href="#print-4" data-go="chicago">Chicago</a></td></tr>
-<tr><td class="name">3. Horizontal pull</td><td>Seated cable row</td><td>3 x 10</td><td>90 sec</td><td><a href="#print-6" data-go="markets">Markets</a></td></tr>
-<tr><td class="name">4. Rear delts</td><td>Face pulls</td><td>3 x 15</td><td>60 sec</td><td><a href="#print-7" data-go="world">Nation &amp; World</a></td></tr>
-<tr><td class="name">5. Biceps</td><td>Incline dumbbell curl</td><td>3 x 10</td><td>60 sec</td><td><a href="#print-8" data-go="sports">Sports</a></td></tr>
-<tr><td class="name">6. Biceps</td><td>Hammer curl</td><td>3 x 12</td><td>60 sec</td><td><a href="#print-9" data-go="tech">Technology</a></td></tr>
-<tr><td class="name">Optional cardio</td><td>LISS, 20 min</td><td>-</td><td>-</td><td><a href="#print-5" data-go="church">The Church</a></td></tr>
+<tr><td class="name">1. Strength</td><td>Barbell row</td><td class="num">4 x 6</td><td class="num">2-3 min</td><td><a data-go="front" href="#print-1">Front page</a></td></tr>
+<tr><td class="name">2. Vertical pull</td><td>Pull-ups or lat pulldown</td><td class="num">4 x 8</td><td class="num">2 min</td><td><a data-go="chicago" href="#print-4">Chicago</a></td></tr>
+<tr><td class="name">3. Horizontal pull</td><td>Seated cable row</td><td class="num">3 x 10</td><td class="num">90 sec</td><td><a data-go="markets" href="#print-6">Markets</a></td></tr>
+<tr><td class="name">4. Rear delts</td><td>Face pulls</td><td class="num">3 x 15</td><td class="num">60 sec</td><td><a data-go="world" href="#print-7">Nation &amp; World</a></td></tr>
+<tr><td class="name">5. Biceps</td><td>Incline dumbbell curl</td><td class="num">3 x 10</td><td class="num">60 sec</td><td><a data-go="sports" href="#print-8">Sports</a></td></tr>
+<tr><td class="name">6. Biceps</td><td>Hammer curl</td><td class="num">3 x 12</td><td class="num">60 sec</td><td><a data-go="tech" href="#print-9">Technology</a></td></tr>
+<tr><td class="name">Optional cardio</td><td>LISS, 20 min</td><td class="num">-</td><td class="num">-</td><td><a data-go="church" href="#print-5">The Church</a></td></tr>
 </tbody></table>
 
 </article><div class="desk-lower">
