@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex, nofollow, noarchive" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
-  <meta name="tpw-revision" content="peel-2" />
+  <meta name="tpw-revision" content="peel-3" />
   <title>The Paperback Writer · Tue, Dec 01, 2026 · Town Hall Tuesday Edition</title>
   <style>
 /* The Paperback Writer — newspaper design. Phone-first, print-friendly. */
@@ -2825,15 +2825,17 @@ figure.story-toon img, figure.story-photo img {
 .rr-or { margin: 10px 0 0; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ear); }
 @media print { .rr { display: none !important; } }
 
-/* Section motto (The Pew): small italic line under the section heading, online and print. */
+/* Section motto: Latin in italic, then a bullet, then the English, under the heading. */
 .motto {
   margin: 3px 0 0;
-  font-style: italic;
+  font-style: normal;
   font-size: 13px;
   letter-spacing: 0.04em;
   color: var(--ink-soft);
   text-align: center;
+  line-height: 1.25;
 }
+.motto i, .motto em { font-style: italic; }
 .page-flag + .motto { margin-top: 4px; margin-bottom: 8px; }
 @media print {
   .motto { font-size: 8.5pt; margin: 1pt 0 4pt; }
@@ -2973,9 +2975,39 @@ table.workout-table {
 }
 .workout-table tbody tr:last-child td { border-bottom: 0; }
 .workout-table .wk-n { width: 20px; }
-.workout-table .wk-sr { width: 46px; text-align: right; padding-right: 8px; }
-.workout-table .wk-rest { width: 46px; text-align: right; padding-right: 8px; }
-.workout-table .wk-rd { width: 38px; text-align: right; }
+.workout-table .wk-sr { width: 42px; text-align: right; padding-right: 6px; }
+.workout-table .wk-rest { width: 42px; text-align: right; padding-right: 6px; }
+.workout-table .wk-rd { width: 56px; text-align: right; }
+.wk-acts {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+  white-space: nowrap;
+}
+button.wk-play {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  width: 18px;
+  height: 18px;
+  border: 0;
+  background: transparent;
+  color: var(--joyce-maroon);
+  cursor: pointer;
+  line-height: 0;
+  vertical-align: middle;
+}
+button.wk-play[hidden] { display: none !important; }
+button.wk-play .wk-ic-pause { display: none; }
+button.wk-play.is-playing .wk-ic-play { display: none; }
+button.wk-play.is-playing .wk-ic-pause { display: block; }
+button.wk-play:focus-visible { outline: 1px solid var(--joyce-maroon); outline-offset: 1px; }
+article.workout p.wk-cardio .wk-acts { margin-left: 4px; }
+@media print { button.wk-play { display: none !important; } }
 .workout-table td.wk-n {
   color: var(--joyce-maroon);
   font-weight: 700;
@@ -3239,6 +3271,7 @@ article.workout p.wk-note {
 </div><!-- /front-leaf --></div>
 <div class="panel" data-view="chicago"><div class="flow">
 <div class="page-flag break-out">Chicago</div>
+<p class="motto"><i>Urbs in horto</i> • City in a garden</p>
 <article class="story" id="weather">
 <h2>Weather: partly sunny, high near 48 <button type="button" class="ra-speak" data-ra-id="weather" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 <p class="caption"><a href="https://forecast.weather.gov/MapClick.php?lat=41.8847&amp;lon=-87.6354" target="_blank" rel="noopener">National Weather Service</a> forecast for downtown Chicago, issued early Tuesday. Sunrise and sunset from <a href="https://www.timeanddate.com/sun/usa/chicago" target="_blank" rel="noopener">timeanddate.com</a>.</p>
@@ -3334,7 +3367,7 @@ article.workout p.wk-note {
 </div>
 <div class="panel" data-view="church"><div class="flow">
 <div class="page-flag break-out">The Pew</div>
-<p class="motto">Ora et Labora</p>
+<p class="motto"><i>Ora et labora</i> • Pray and work</p>
 <article class="story" id="liturgy">
 <h2>Today&#x27;s liturgy: Tuesday of the First Week of Advent <button type="button" class="ra-speak" data-ra-id="liturgy" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 <p class="caption">Readings from the <a href="https://bible.usccb.org/bible/readings/120126.cfm" target="_blank" rel="noopener">USCCB</a>. Prayer intention from the <a href="https://www.popesprayer.va/wp-content/uploads/2025/06/ING-PRAYER-INTENTIONS-OF-THE-HOLY-FATHER-2026-1.pdf" target="_blank" rel="noopener">Pope&amp;#x27;s Worldwide Prayer Network</a>.</p>
@@ -3426,6 +3459,7 @@ article.workout p.wk-note {
 </div>
 <div class="panel" data-view="markets"><div class="flow">
 <div class="page-flag break-out">Markets</div>
+<p class="motto"><i>Mercari est sperare</i> • To trade is to hope</p>
 <article class="story" id="premarket">
 <h2>Before the bell: futures edge up; Huang on Capitol Hill, Marvell after the close <button type="button" class="ra-speak" data-ra-id="premarket" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 <p class="caption">Futures as of 3:11 a.m. ET (2:11 a.m. CT), per <a href="https://www.investing.com/news/economy-news/huang-to-meet-with-us-lawmakers-marvell-to-report--whats-moving-markets-5057727" target="_blank" rel="noopener">Investing.com</a>. Oil as of 0915 GMT (3:15 a.m. CT), per <a href="https://www.investing.com/news/commodities-news/oil-edges-higher-as-mideast-disruptions-counter-supply-glut-concern-5057254" target="_blank" rel="noopener">Reuters</a>. These are pre-market readings, not closes.</p>
@@ -3506,6 +3540,7 @@ article.workout p.wk-note {
 </div>
 <div class="panel" data-view="world"><div class="flow">
 <div class="page-flag break-out">World</div>
+<p class="motto"><i>Orbis terrarum</i> • The whole world</p>
 <article class="story" id="kim">
 <h2>Kim Jong Un arrives in Beijing for the first North Korean state visit since 1982 <button type="button" class="ra-speak" data-ra-id="kim" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
@@ -3583,6 +3618,7 @@ article.workout p.wk-note {
 </div>
 <div class="panel" data-view="politics"><div class="flow">
 <div class="page-flag break-out">US Politics Weekly</div>
+<p class="motto"><i>Salus populi suprema lex</i> • The welfare of the people is the supreme law</p>
 
 <article class="story" id="leader">
 <h2>Schumer is re-elected Senate Democratic leader, 38 to 12 <button type="button" class="ra-speak" data-ra-id="leader" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
@@ -3677,6 +3713,7 @@ article.workout p.wk-note {
 </div>
 <div class="panel" data-view="sports"><div class="flow">
 <div class="page-flag break-out">Sports</div>
+<p class="motto"><i>Citius, altius, fortius</i> • Faster, higher, stronger</p>
 <article class="story" id="bulls">
 <h2>Bulls host the Knicks tonight; Giddey probable, Powell out <button type="button" class="ra-speak" data-ra-id="bulls" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
@@ -3735,6 +3772,7 @@ article.workout p.wk-note {
 </div>
 <div class="panel" data-view="tech"><div class="flow">
 <div class="page-flag break-out">AI &amp; Computing</div>
+<p class="motto"><i>Scientia potentia est</i> • Knowledge is power</p>
 <article class="story" id="lattice">
 <h2>Anthropic says an unreleased model found theoretical weaknesses in post-quantum encryption <button type="button" class="ra-speak" data-ra-id="lattice" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
@@ -3806,10 +3844,11 @@ article.workout p.wk-note {
 </div>
 <div class="panel" data-view="desk"><div class="flow">
 <div class="page-flag break-out">Iron &amp; Ink</div>
+<p class="motto"><i>Corpus et verbum</i> • Body and word</p>
 <article class="story workout break-out" id="gym">
 <div class="kicker">Gym Day</div><h2>Tuesday · Pull <button type="button" class="ra-speak" data-ra-id="gym" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
-<table class="workout-table"><thead><tr><th class="wk-n">No.</th><th class="wk-ex">Exercise</th><th class="wk-sr">Sets×reps</th><th class="wk-rest">Rest</th><th class="wk-rd">Read</th></tr></thead><tbody><tr><td class="wk-n">1</td><td class="wk-ex"><b>Barbell row</b><small>Strength</small></td><td class="wk-sr">4×6</td><td class="wk-rest">2–3 min</td><td class="wk-rd"><a href="#print-1" data-go="front" aria-label="Read Front page between sets" title="Front page">read</a></td></tr><tr><td class="wk-n">2</td><td class="wk-ex"><b>Pull-ups or lat pulldown</b><small>Vertical pull</small></td><td class="wk-sr">4×8</td><td class="wk-rest">2 min</td><td class="wk-rd"><a href="#print-2" data-go="chicago" aria-label="Read Chicago between sets" title="Chicago">read</a></td></tr><tr><td class="wk-n">3</td><td class="wk-ex"><b>Seated cable row</b><small>Horizontal pull</small></td><td class="wk-sr">3×10</td><td class="wk-rest">90 sec</td><td class="wk-rd"><a href="#print-4" data-go="markets" aria-label="Read Markets between sets" title="Markets">read</a></td></tr><tr><td class="wk-n">4</td><td class="wk-ex"><b>Face pulls</b><small>Rear delts</small></td><td class="wk-sr">3×15</td><td class="wk-rest">60 sec</td><td class="wk-rd"><a href="#print-5" data-go="world" aria-label="Read Nation &amp; World between sets" title="Nation &amp; World">read</a></td></tr><tr><td class="wk-n">5</td><td class="wk-ex"><b>Incline dumbbell curl</b><small>Biceps</small></td><td class="wk-sr">3×10</td><td class="wk-rest">60 sec</td><td class="wk-rd"><a href="#print-8" data-go="sports" aria-label="Read Sports between sets" title="Sports">read</a></td></tr><tr><td class="wk-n">6</td><td class="wk-ex"><b>Hammer curl</b><small>Biceps</small></td><td class="wk-sr">3×12</td><td class="wk-rest">60 sec</td><td class="wk-rd"><a href="#tech" data-go="tech" aria-label="Read Technology between sets" title="Technology">read</a></td></tr></tbody></table>
-<p class="wk-cardio"><span>Optional cardio</span> LISS, 20 min · <a href="#church" data-go="church" aria-label="Read The Church between sets" title="The Church">read</a></p><p class="wk-note">A standard template, not your college sheet. Adjust loads to your own numbers.</p>
+<table class="workout-table"><thead><tr><th class="wk-n">No.</th><th class="wk-ex">Exercise</th><th class="wk-sr">Sets×reps</th><th class="wk-rest">Rest</th><th class="wk-rd">Read</th></tr></thead><tbody><tr><td class="wk-n">1</td><td class="wk-ex"><b>Barbell row</b><small>Strength</small></td><td class="wk-sr">4×6</td><td class="wk-rest">2–3 min</td><td class="wk-rd"><span class="wk-acts"><button type="button" class="wk-play" data-chapter="front" data-label="Front page" aria-label="Listen to Front page" title="Listen to Front page"><svg class="wk-ic-play" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg><svg class="wk-ic-pause" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button><a href="#print-1" data-go="front" aria-label="Read Front page between sets" title="Front page">read</a></span></td></tr><tr><td class="wk-n">2</td><td class="wk-ex"><b>Pull-ups or lat pulldown</b><small>Vertical pull</small></td><td class="wk-sr">4×8</td><td class="wk-rest">2 min</td><td class="wk-rd"><span class="wk-acts"><button type="button" class="wk-play" data-chapter="chicago" data-label="Chicago" aria-label="Listen to Chicago" title="Listen to Chicago"><svg class="wk-ic-play" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg><svg class="wk-ic-pause" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button><a href="#print-2" data-go="chicago" aria-label="Read Chicago between sets" title="Chicago">read</a></span></td></tr><tr><td class="wk-n">3</td><td class="wk-ex"><b>Seated cable row</b><small>Horizontal pull</small></td><td class="wk-sr">3×10</td><td class="wk-rest">90 sec</td><td class="wk-rd"><span class="wk-acts"><button type="button" class="wk-play" data-chapter="markets" data-label="Markets" aria-label="Listen to Markets" title="Listen to Markets"><svg class="wk-ic-play" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg><svg class="wk-ic-pause" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button><a href="#print-4" data-go="markets" aria-label="Read Markets between sets" title="Markets">read</a></span></td></tr><tr><td class="wk-n">4</td><td class="wk-ex"><b>Face pulls</b><small>Rear delts</small></td><td class="wk-sr">3×15</td><td class="wk-rest">60 sec</td><td class="wk-rd"><span class="wk-acts"><button type="button" class="wk-play" data-chapter="world" data-label="Nation &amp; World" aria-label="Listen to Nation &amp; World" title="Listen to Nation &amp; World"><svg class="wk-ic-play" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg><svg class="wk-ic-pause" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button><a href="#print-5" data-go="world" aria-label="Read Nation &amp; World between sets" title="Nation &amp; World">read</a></span></td></tr><tr><td class="wk-n">5</td><td class="wk-ex"><b>Incline dumbbell curl</b><small>Biceps</small></td><td class="wk-sr">3×10</td><td class="wk-rest">60 sec</td><td class="wk-rd"><span class="wk-acts"><button type="button" class="wk-play" data-chapter="sports" data-label="Sports" aria-label="Listen to Sports" title="Listen to Sports"><svg class="wk-ic-play" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg><svg class="wk-ic-pause" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button><a href="#print-8" data-go="sports" aria-label="Read Sports between sets" title="Sports">read</a></span></td></tr><tr><td class="wk-n">6</td><td class="wk-ex"><b>Hammer curl</b><small>Biceps</small></td><td class="wk-sr">3×12</td><td class="wk-rest">60 sec</td><td class="wk-rd"><span class="wk-acts"><button type="button" class="wk-play" data-chapter="tech" data-label="Technology" aria-label="Listen to Technology" title="Listen to Technology"><svg class="wk-ic-play" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg><svg class="wk-ic-pause" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button><a href="#tech" data-go="tech" aria-label="Read Technology between sets" title="Technology">read</a></span></td></tr></tbody></table>
+<p class="wk-cardio"><span>Optional cardio</span> LISS, 20 min <span class="wk-acts"><button type="button" class="wk-play" data-chapter="church" data-label="The Church" aria-label="Listen to The Church" title="Listen to The Church"><svg class="wk-ic-play" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg><svg class="wk-ic-pause" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button><a href="#church" data-go="church" aria-label="Read The Church between sets" title="The Church">read</a></span></p><p class="wk-note">A standard template, not your college sheet. Adjust loads to your own numbers.</p>
 </article>
 
 <aside class="desk-box" id="between-sets">
@@ -3872,6 +3911,7 @@ article.workout p.wk-note {
 </div>
 <div class="panel" data-view="funnies"><div class="flow">
 <div class="page-flag break-out">Comics</div>
+<p class="motto"><i>Ridentem dicere verum</i> • To tell the truth while laughing</p>
 
 <div class="comic break-out">
   <h3 class="kicker">Peanuts</h3>
@@ -4009,6 +4049,7 @@ article.workout p.wk-note {
         <nav class="section-runner" aria-label="Sections in this edition"><span>Front</span><span>Chicago</span><span>The Pew</span><span>Markets</span><span>World</span><span class="is-here">Politics</span><span>Sports</span><span>AI & Computing</span><span>Iron & Ink</span><span>Comics</span></nav>
       </header>        <div class="page-body">
           <div class="page-flow">
+<p class="motto"><i>Salus populi suprema lex</i> • The welfare of the people is the supreme law</p>
 
 <article class="story" id="leader">
 <h2>Schumer is re-elected Senate Democratic leader, 38 to 12 <button type="button" class="ra-speak" data-ra-id="leader" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
@@ -4127,6 +4168,7 @@ article.workout p.wk-note {
         <nav class="section-runner" aria-label="Sections in this edition"><span>Front</span><span class="is-here">Chicago</span><span>The Pew</span><span>Markets</span><span>World</span><span>Politics</span><span>Sports</span><span>AI & Computing</span><span>Iron & Ink</span><span>Comics</span></nav>
       </header>        <div class="page-body">
           <div class="page-flow">
+<p class="motto"><i>Urbs in horto</i> • City in a garden</p>
 <article class="story" id="weather">
 <h2>Weather: partly sunny, high near 48 <button type="button" class="ra-speak" data-ra-id="weather" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 <p class="caption"><a href="https://forecast.weather.gov/MapClick.php?lat=41.8847&amp;lon=-87.6354" target="_blank" rel="noopener">National Weather Service</a> forecast for downtown Chicago, issued early Tuesday. Sunrise and sunset from <a href="https://www.timeanddate.com/sun/usa/chicago" target="_blank" rel="noopener">timeanddate.com</a>.</p>
@@ -4196,6 +4238,7 @@ article.workout p.wk-note {
         <nav class="section-runner" aria-label="Sections in this edition"><span>Front</span><span>Chicago</span><span>The Pew</span><span>Markets</span><span>World</span><span>Politics</span><span>Sports</span><span>AI & Computing</span><span>Iron & Ink</span><span>Comics</span></nav>
       </header>        <div class="page-body">
           <div class="page-flow">
+<p class="motto"><i>Ora et labora</i> • Pray and work</p>
 <article class="story" id="liturgy">
 <h2>Today&#x27;s liturgy: Tuesday of the First Week of Advent <button type="button" class="ra-speak" data-ra-id="liturgy" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 <p class="caption">Readings from the <a href="https://bible.usccb.org/bible/readings/120126.cfm" target="_blank" rel="noopener">USCCB</a>. Prayer intention from the <a href="https://www.popesprayer.va/wp-content/uploads/2025/06/ING-PRAYER-INTENTIONS-OF-THE-HOLY-FATHER-2026-1.pdf" target="_blank" rel="noopener">Pope&amp;#x27;s Worldwide Prayer Network</a>.</p>
@@ -4257,6 +4300,7 @@ article.workout p.wk-note {
         <nav class="section-runner" aria-label="Sections in this edition"><span>Front</span><span>Chicago</span><span>The Pew</span><span class="is-here">Markets</span><span>World</span><span>Politics</span><span>Sports</span><span>AI & Computing</span><span>Iron & Ink</span><span>Comics</span></nav>
       </header>        <div class="page-body">
           <div class="page-flow">
+<p class="motto"><i>Mercari est sperare</i> • To trade is to hope</p>
 <article class="story" id="premarket">
 <h2>Before the bell: futures edge up; Huang on Capitol Hill, Marvell after the close <button type="button" class="ra-speak" data-ra-id="premarket" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 <p class="caption">Futures as of 3:11 a.m. ET (2:11 a.m. CT), per <a href="https://www.investing.com/news/economy-news/huang-to-meet-with-us-lawmakers-marvell-to-report--whats-moving-markets-5057727" target="_blank" rel="noopener">Investing.com</a>. Oil as of 0915 GMT (3:15 a.m. CT), per <a href="https://www.investing.com/news/commodities-news/oil-edges-higher-as-mideast-disruptions-counter-supply-glut-concern-5057254" target="_blank" rel="noopener">Reuters</a>. These are pre-market readings, not closes.</p>
@@ -4330,6 +4374,7 @@ article.workout p.wk-note {
         <nav class="section-runner" aria-label="Sections in this edition"><span>Front</span><span>Chicago</span><span>The Pew</span><span>Markets</span><span class="is-here">World</span><span>Politics</span><span>Sports</span><span>AI & Computing</span><span>Iron & Ink</span><span>Comics</span></nav>
       </header>        <div class="page-body">
           <div class="page-flow">
+<p class="motto"><i>Orbis terrarum</i> • The whole world</p>
 <article class="story" id="kim">
 <h2>Kim Jong Un arrives in Beijing for the first North Korean state visit since 1982 <button type="button" class="ra-speak" data-ra-id="kim" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
@@ -4393,6 +4438,7 @@ article.workout p.wk-note {
         <nav class="section-runner" aria-label="Sections in this edition"><span>Front</span><span>Chicago</span><span>The Pew</span><span>Markets</span><span>World</span><span>Politics</span><span class="is-here">Sports</span><span>AI & Computing</span><span>Iron & Ink</span><span>Comics</span></nav>
       </header>        <div class="page-body">
           <div class="page-flow">
+<p class="motto"><i>Citius, altius, fortius</i> • Faster, higher, stronger</p>
 <article class="story" id="bulls">
 <h2>Bulls host the Knicks tonight; Giddey probable, Powell out <button type="button" class="ra-speak" data-ra-id="bulls" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
@@ -4460,6 +4506,7 @@ article.workout p.wk-note {
         <nav class="section-runner" aria-label="Sections in this edition"><span>Front</span><span>Chicago</span><span>The Pew</span><span>Markets</span><span>World</span><span>Politics</span><span>Sports</span><span>AI & Computing</span><span>Iron & Ink</span><span>Comics</span></nav>
       </header>        <div class="page-body">
           <div class="page-flow">
+<p class="motto"><i>Scientia potentia est</i> • Knowledge is power</p>
 <article class="story" id="lattice">
 <h2>Anthropic says an unreleased model found theoretical weaknesses in post-quantum encryption <button type="button" class="ra-speak" data-ra-id="lattice" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
@@ -4517,10 +4564,11 @@ article.workout p.wk-note {
         <nav class="section-runner" aria-label="Sections in this edition"><span>Front</span><span>Chicago</span><span>The Pew</span><span>Markets</span><span>World</span><span>Politics</span><span>Sports</span><span>AI & Computing</span><span>Iron & Ink</span><span>Comics</span></nav>
       </header>        <div class="page-body">
           <div class="page-flow">
+<p class="motto"><i>Corpus et verbum</i> • Body and word</p>
 <article class="story workout break-out" id="gym">
 <div class="kicker">Gym Day</div><h2>Tuesday · Pull <button type="button" class="ra-speak" data-ra-id="gym" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
-<table class="workout-table"><thead><tr><th class="wk-n">No.</th><th class="wk-ex">Exercise</th><th class="wk-sr">Sets×reps</th><th class="wk-rest">Rest</th><th class="wk-rd">Read</th></tr></thead><tbody><tr><td class="wk-n">1</td><td class="wk-ex"><b>Barbell row</b><small>Strength</small></td><td class="wk-sr">4×6</td><td class="wk-rest">2–3 min</td><td class="wk-rd"><a href="#print-1" data-go="front" aria-label="Read Front page between sets" title="Front page">read</a></td></tr><tr><td class="wk-n">2</td><td class="wk-ex"><b>Pull-ups or lat pulldown</b><small>Vertical pull</small></td><td class="wk-sr">4×8</td><td class="wk-rest">2 min</td><td class="wk-rd"><a href="#print-2" data-go="chicago" aria-label="Read Chicago between sets" title="Chicago">read</a></td></tr><tr><td class="wk-n">3</td><td class="wk-ex"><b>Seated cable row</b><small>Horizontal pull</small></td><td class="wk-sr">3×10</td><td class="wk-rest">90 sec</td><td class="wk-rd"><a href="#print-4" data-go="markets" aria-label="Read Markets between sets" title="Markets">read</a></td></tr><tr><td class="wk-n">4</td><td class="wk-ex"><b>Face pulls</b><small>Rear delts</small></td><td class="wk-sr">3×15</td><td class="wk-rest">60 sec</td><td class="wk-rd"><a href="#print-5" data-go="world" aria-label="Read Nation &amp; World between sets" title="Nation &amp; World">read</a></td></tr><tr><td class="wk-n">5</td><td class="wk-ex"><b>Incline dumbbell curl</b><small>Biceps</small></td><td class="wk-sr">3×10</td><td class="wk-rest">60 sec</td><td class="wk-rd"><a href="#print-8" data-go="sports" aria-label="Read Sports between sets" title="Sports">read</a></td></tr><tr><td class="wk-n">6</td><td class="wk-ex"><b>Hammer curl</b><small>Biceps</small></td><td class="wk-sr">3×12</td><td class="wk-rest">60 sec</td><td class="wk-rd"><a href="#tech" data-go="tech" aria-label="Read Technology between sets" title="Technology">read</a></td></tr></tbody></table>
-<p class="wk-cardio"><span>Optional cardio</span> LISS, 20 min · <a href="#church" data-go="church" aria-label="Read The Church between sets" title="The Church">read</a></p><p class="wk-note">A standard template, not your college sheet. Adjust loads to your own numbers.</p>
+<table class="workout-table"><thead><tr><th class="wk-n">No.</th><th class="wk-ex">Exercise</th><th class="wk-sr">Sets×reps</th><th class="wk-rest">Rest</th><th class="wk-rd">Read</th></tr></thead><tbody><tr><td class="wk-n">1</td><td class="wk-ex"><b>Barbell row</b><small>Strength</small></td><td class="wk-sr">4×6</td><td class="wk-rest">2–3 min</td><td class="wk-rd"><span class="wk-acts"><button type="button" class="wk-play" data-chapter="front" data-label="Front page" aria-label="Listen to Front page" title="Listen to Front page"><svg class="wk-ic-play" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg><svg class="wk-ic-pause" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button><a href="#print-1" data-go="front" aria-label="Read Front page between sets" title="Front page">read</a></span></td></tr><tr><td class="wk-n">2</td><td class="wk-ex"><b>Pull-ups or lat pulldown</b><small>Vertical pull</small></td><td class="wk-sr">4×8</td><td class="wk-rest">2 min</td><td class="wk-rd"><span class="wk-acts"><button type="button" class="wk-play" data-chapter="chicago" data-label="Chicago" aria-label="Listen to Chicago" title="Listen to Chicago"><svg class="wk-ic-play" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg><svg class="wk-ic-pause" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button><a href="#print-2" data-go="chicago" aria-label="Read Chicago between sets" title="Chicago">read</a></span></td></tr><tr><td class="wk-n">3</td><td class="wk-ex"><b>Seated cable row</b><small>Horizontal pull</small></td><td class="wk-sr">3×10</td><td class="wk-rest">90 sec</td><td class="wk-rd"><span class="wk-acts"><button type="button" class="wk-play" data-chapter="markets" data-label="Markets" aria-label="Listen to Markets" title="Listen to Markets"><svg class="wk-ic-play" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg><svg class="wk-ic-pause" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button><a href="#print-4" data-go="markets" aria-label="Read Markets between sets" title="Markets">read</a></span></td></tr><tr><td class="wk-n">4</td><td class="wk-ex"><b>Face pulls</b><small>Rear delts</small></td><td class="wk-sr">3×15</td><td class="wk-rest">60 sec</td><td class="wk-rd"><span class="wk-acts"><button type="button" class="wk-play" data-chapter="world" data-label="Nation &amp; World" aria-label="Listen to Nation &amp; World" title="Listen to Nation &amp; World"><svg class="wk-ic-play" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg><svg class="wk-ic-pause" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button><a href="#print-5" data-go="world" aria-label="Read Nation &amp; World between sets" title="Nation &amp; World">read</a></span></td></tr><tr><td class="wk-n">5</td><td class="wk-ex"><b>Incline dumbbell curl</b><small>Biceps</small></td><td class="wk-sr">3×10</td><td class="wk-rest">60 sec</td><td class="wk-rd"><span class="wk-acts"><button type="button" class="wk-play" data-chapter="sports" data-label="Sports" aria-label="Listen to Sports" title="Listen to Sports"><svg class="wk-ic-play" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg><svg class="wk-ic-pause" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button><a href="#print-8" data-go="sports" aria-label="Read Sports between sets" title="Sports">read</a></span></td></tr><tr><td class="wk-n">6</td><td class="wk-ex"><b>Hammer curl</b><small>Biceps</small></td><td class="wk-sr">3×12</td><td class="wk-rest">60 sec</td><td class="wk-rd"><span class="wk-acts"><button type="button" class="wk-play" data-chapter="tech" data-label="Technology" aria-label="Listen to Technology" title="Listen to Technology"><svg class="wk-ic-play" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg><svg class="wk-ic-pause" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button><a href="#tech" data-go="tech" aria-label="Read Technology between sets" title="Technology">read</a></span></td></tr></tbody></table>
+<p class="wk-cardio"><span>Optional cardio</span> LISS, 20 min <span class="wk-acts"><button type="button" class="wk-play" data-chapter="church" data-label="The Church" aria-label="Listen to The Church" title="Listen to The Church"><svg class="wk-ic-play" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg><svg class="wk-ic-pause" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button><a href="#church" data-go="church" aria-label="Read The Church between sets" title="The Church">read</a></span></p><p class="wk-note">A standard template, not your college sheet. Adjust loads to your own numbers.</p>
 </article><div class="desk-lower">
 <aside class="desk-box" id="between-sets">
 <h3>Between sets: reading guide</h3>
@@ -4583,7 +4631,7 @@ article.workout p.wk-note {
 </div>
 </div>
   </div>
-<script type="application/json" id="rr-data">{"voice_label":"Liam (recorded voice)","date_label":"Tuesday, December 1, 2026","chapters":[{"id":"front","title":"Front page","file":"01-front.mp3","start":0.0,"duration":95.66},{"id":"chicago","title":"Chicago","file":"02-chicago.mp3","start":95.66,"duration":147.43},{"id":"church","title":"The Church","file":"03-church.mp3","start":243.1,"duration":136.1},{"id":"markets","title":"Markets","file":"04-markets.mp3","start":379.2,"duration":169.92},{"id":"world","title":"Nation and World","file":"05-world.mp3","start":549.12,"duration":118.2},{"id":"politics","title":"US Politics Weekly","file":"06-politics.mp3","start":667.32,"duration":156.02},{"id":"sports","title":"Sports","file":"07-sports.mp3","start":823.34,"duration":94.37},{"id":"tech","title":"Technology","file":"08-tech.mp3","start":917.71,"duration":119.74},{"id":"desk","title":"Gym and Words","file":"09-desk.mp3","start":1037.45,"duration":95.71},{"id":"funnies","title":"Funny Pages","file":"10-funnies.mp3","start":1133.16,"duration":12.55},{"id":"signoff","title":"Sign-off","file":"11-signoff.mp3","start":1145.71,"duration":11.02}]}</script>
+<script type="application/json" id="rr-data">{"voice_label":"Liam (recorded voice)","date_label":"Tuesday, December 1, 2026","rev":"2026-12-01","chapters":[{"id":"front","title":"Front page","file":"01-front.mp3","start":0.0,"duration":95.66},{"id":"chicago","title":"Chicago","file":"02-chicago.mp3","start":95.66,"duration":147.43},{"id":"church","title":"The Church","file":"03-church.mp3","start":243.1,"duration":136.1},{"id":"markets","title":"Markets","file":"04-markets.mp3","start":379.2,"duration":169.92},{"id":"world","title":"Nation and World","file":"05-world.mp3","start":549.12,"duration":118.2},{"id":"politics","title":"US Politics Weekly","file":"06-politics.mp3","start":667.32,"duration":156.02},{"id":"sports","title":"Sports","file":"07-sports.mp3","start":823.34,"duration":94.37},{"id":"tech","title":"Technology","file":"08-tech.mp3","start":917.71,"duration":119.74},{"id":"desk","title":"Gym and Words","file":"09-desk.mp3","start":1037.45,"duration":95.71},{"id":"funnies","title":"Funny Pages","file":"10-funnies.mp3","start":1133.16,"duration":12.55},{"id":"signoff","title":"Sign-off","file":"11-signoff.mp3","start":1145.71,"duration":11.02}]}</script>
 <script>
 (function () {
   "use strict";
@@ -5868,6 +5916,10 @@ function tpwCreatePeel(cfg) {
     }
     return "audio/articles/";
   }
+  function audioRevQuery() {
+    var rev = (rr && rr.rev) || "";
+    return rev ? ("?rev=" + encodeURIComponent(rev)) : "";
+  }
   function stopRecAudio() {
     recGen += 1;
     if (recAudio) {
@@ -5927,8 +5979,7 @@ function tpwCreatePeel(cfg) {
     var rate = 1;
     if (rateEl) rate = parseFloat(rateEl.value) || 1;
     recAudio.playbackRate = Math.min(1.6, Math.max(0.7, rate));
-    var url = articleBase() + id + ".mp3";
-    url += (url.indexOf("?") >= 0 ? "&" : "?") + "rev=liam-1";
+    var url = articleBase() + id + ".mp3" + audioRevQuery();
     recAudio.src = url;
     clearHL();
     article.classList.add("ra-hl");
@@ -6072,7 +6123,7 @@ function tpwCreatePeel(cfg) {
 
 
   /* ---------------- Recorded radio report ("Listen to the whole paper") ---------------- */
-  var rr = { active: false, ready: false, chapters: [], total: 0, idx: 0, audio: null, gen: 0, rate: 1, base: "", triedB64: {}, blobUrl: "", scrubbing: false, wantPlay: false };
+  var rr = { active: false, ready: false, chapters: [], total: 0, idx: 0, audio: null, gen: 0, rate: 1, base: "", triedB64: {}, blobUrl: "", scrubbing: false, wantPlay: false, oneShot: false };
   var rrEl = document.getElementById("rr");
   var rrPlay = document.getElementById("rr-play");
   var rrBack = document.getElementById("rr-back");
@@ -6117,6 +6168,7 @@ function tpwCreatePeel(cfg) {
         if (i === rr.idx && rr.active) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current");
       });
     }
+    paintGymListen();
   }
   function rrRevoke() {
     if (rr.blobUrl) { try { URL.revokeObjectURL(rr.blobUrl); } catch (e) {} rr.blobUrl = ""; }
@@ -6129,7 +6181,7 @@ function tpwCreatePeel(cfg) {
     rrRevoke();
     var a = rr.audio;
     try { a.pause(); } catch (e) {}
-    a.src = rr.base + c.file;
+    a.src = rr.base + c.file + audioRevQuery();
     a.defaultPlaybackRate = rr.rate;
     a.playbackRate = rr.rate;
     var seekTo = offset || 0;
@@ -6165,6 +6217,7 @@ function tpwCreatePeel(cfg) {
     rr.gen += 1;
     rr.active = false;
     rr.wantPlay = false;
+    rr.oneShot = false;
     if (rr.audio) {
       try { rr.audio.pause(); } catch (e) {}
       rr.audio.removeAttribute("src");
@@ -6220,7 +6273,7 @@ function tpwCreatePeel(cfg) {
     a.addEventListener("error", rrOnError);
     a.addEventListener("ended", function () {
       if (!rr.active) return;
-      if (rr.idx + 1 < rr.chapters.length) rrLoad(rr.idx + 1, 0, true);
+      if (!rr.oneShot && rr.idx + 1 < rr.chapters.length) rrLoad(rr.idx + 1, 0, true);
       else rrStop("Finished.");
     });
     if ("mediaSession" in navigator) {
@@ -6236,11 +6289,12 @@ function tpwCreatePeel(cfg) {
       } catch (e) {}
     }
   }
-  function rrStart(fromPos) {
+  function rrStart(fromPos, opts) {
     if (!rr.ready) return;
     stopRead("");
     exitPick();
     rrEnsureAudio();
+    rr.oneShot = !!(opts && opts.oneShot);
     rr.active = true;
     setReading(true);
     if (rrEl) rrEl.setAttribute("data-on", "true");
@@ -6270,6 +6324,7 @@ function tpwCreatePeel(cfg) {
     rr.chapters = cfg.chapters;
     rr.base = rrEl.getAttribute("data-base") || "";
     rr.dateLabel = cfg.date_label || "";
+    rr.rev = cfg.rev || "";
     var last = cfg.chapters[cfg.chapters.length - 1];
     rr.total = Math.round(last.start + last.duration);
     if (rrSeek) { rrSeek.min = "0"; rrSeek.max = String(rr.total); rrSeek.step = "1"; rrSeek.value = "0"; }
@@ -6312,6 +6367,54 @@ function tpwCreatePeel(cfg) {
     rrPaint();
   }
   rrInit();
+
+  function rrFindChapter(id) {
+    if (!id || !rr.chapters || !rr.chapters.length) return -1;
+    var i, alt;
+    for (i = 0; i < rr.chapters.length; i++) if (rr.chapters[i].id === id) return i;
+    var aliases = {
+      pew: "church", church: "pew", business: "markets", markets: "business",
+      ai: "tech", scitech: "tech", tech: "ai", iron: "desk", desk: "iron",
+      comics: "funnies", funnies: "comics"
+    };
+    alt = aliases[id];
+    if (alt) {
+      for (i = 0; i < rr.chapters.length; i++) if (rr.chapters[i].id === alt) return i;
+    }
+    return -1;
+  }
+  function paintGymListen() {
+    var playing = !!(rr.active && rr.audio && !rr.audio.paused);
+    var cur = ((rr.chapters[rr.idx] || {}).id) || "";
+    paper.querySelectorAll(".wk-play").forEach(function (b) {
+      var i = rrFindChapter(b.getAttribute("data-chapter"));
+      var on = !!(rr.active && i >= 0 && rr.chapters[i].id === cur);
+      var go = on && playing;
+      b.classList.toggle("is-on", on);
+      b.classList.toggle("is-playing", go);
+      b.setAttribute("aria-pressed", go ? "true" : "false");
+      var label = b.getAttribute("data-label") || "this section";
+      b.setAttribute("aria-label", go ? ("Pause " + label) : ("Listen to " + label));
+    });
+  }
+  function bindGymListen() {
+    paper.querySelectorAll(".wk-play").forEach(function (b) {
+      var i = rrFindChapter(b.getAttribute("data-chapter"));
+      if (i < 0 || !rr.ready) { b.hidden = true; return; }
+      b.setAttribute("data-chapter", rr.chapters[i].id);
+      b.hidden = false;
+      b.addEventListener("click", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var idx = rrFindChapter(b.getAttribute("data-chapter"));
+        if (idx < 0) return;
+        if (rr.active && rr.idx === idx) { rrToggle(); return; }
+        rrStart(rr.chapters[idx].start, { oneShot: true });
+      });
+    });
+  }
+  bindGymListen();
+
 
   function enterPick() {
     picking = true;
