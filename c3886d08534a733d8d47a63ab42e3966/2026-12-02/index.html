@@ -6161,7 +6161,7 @@ function tpwCreatePeel(cfg) {
       try { rr.audio.load(); } catch (e) {}
     }
     rrRevoke();
-    if (!(units && units.length)) setReading(false);
+    setReading(false);
     if (msg !== undefined) rrMsg(msg);
     rrPaint();
     if ("mediaSession" in navigator) { try { navigator.mediaSession.playbackState = "none"; } catch (e) {} }
