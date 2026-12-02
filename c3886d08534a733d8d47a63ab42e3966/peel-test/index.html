@@ -23,7 +23,7 @@
   --stamp: #8a3b2c;
   /* Dominant ink in img/logo_maroon.png (most frequent non-transparent pixel). */
   --joyce-maroon: #5e1a2b;
-  /* Text/glyph colour on a solid accent fill (maroon pill, primary buttons). */
+  /* Text/glyph colour on a solid accent fill (active tab, primary buttons). */
   --on-accent: #f7efe6;
   --link: var(--ink);
   --paper-back: #e9e1cc;
@@ -1603,7 +1603,6 @@ footer.colophon-bar .colophon {
   color: var(--on-accent);
   background: var(--joyce-maroon);
   border-color: var(--joyce-maroon);
-  border-radius: 999px;
 }
 .paper:has(#view-front:checked) .tabs label[for="view-front"]:nth-child(n+6),
 .paper:has(#view-markets:checked) .tabs label[for="view-markets"]:nth-child(n+6),
@@ -2563,7 +2562,6 @@ html:has(.peel-root[data-state="open"]) body { overflow: hidden; }
   color: var(--on-accent);
   background: var(--joyce-maroon);
   border-color: var(--joyce-maroon);
-  border-radius: 999px;
 }
 .paper:has(#view-front:checked) .tabs label[for="view-front"]:nth-child(n+6),
 .paper:has(#view-markets:checked) .tabs label[for="view-markets"]:nth-child(n+6),
@@ -2860,52 +2858,26 @@ figure.story-toon img, figure.story-photo img {
 .peel-content .ra-status { font-size: 13px; }
 .peel-content .rr-head { font-size: 15px; }
 
-/* ---------- Active tab: a solid pill that slides between tabs ----------
-   Day: maroon pill, cream type. Night: mint pill, dark ink type. Inactive tabs keep the
-   folder-tab box. With JS, .tab-pill is one element that springs to the new tab (same
-   spring as the page-turn); without JS the checked tab draws its own pill (lineup:active). */
-.edition-chrome-inner { position: relative; }
-.edition-chrome .tabs { position: relative; z-index: 1; }
-.tab-pill {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 0;
-  height: 0;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  white-space: nowrap;
-  border-radius: 999px;
-  background: var(--joyce-maroon);
-  color: var(--on-accent);
-  font-family: "Source Serif Pro", serif;
-  font-weight: 700;
-  line-height: 1;
-  font-kerning: normal;
-  font-variant-ligatures: none;
-  text-rendering: geometricPrecision;
-  pointer-events: none;
-  user-select: none;
-  opacity: 0;
-  will-change: transform;
+/* ---------- Active tab: solid fill, same folder-tab shape ----------
+   Day: maroon fill, cream type. Night: mint fill, dark ink type. The box, corners and
+   ears are the inactive tab's own; only the colours change, with a quick cross-fade.
+   Fills for the checked/aria-current tab come from the lineup:active block; during a
+   page-turn JS lights the target tab (.is-lit) and the rest step back (.tab-pending). */
+.edition-chrome .tabs .tab {
+  transition: background-color 0.16s cubic-bezier(0.22, 0.61, 0.36, 1), color 0.16s cubic-bezier(0.22, 0.61, 0.36, 1), border-color 0.16s cubic-bezier(0.22, 0.61, 0.36, 1);
 }
-.paper.has-pill .tab-pill { opacity: 1; }
-/* With the pill on top carrying the label, the lit tab's own box and text step aside. */
-.paper.has-pill .edition-chrome .tabs .tab.is-lit,
-.paper.has-pill:has(input[name="tpw-view"]:checked) .edition-chrome .tabs label.tab.is-lit {
-  color: transparent !important;
-  background: transparent !important;
-  border-color: transparent !important;
+.paper .edition-chrome .tabs .tab.is-lit {
+  color: var(--on-accent) !important;
+  background: var(--joyce-maroon) !important;
+  border-color: var(--joyce-maroon) !important;
 }
-.paper.has-pill .edition-chrome .tabs .tab:not(.is-lit),
-.paper.has-pill:has(input[name="tpw-view"]:checked) .edition-chrome .tabs label.tab:not(.is-lit) {
+.paper.tab-pending .edition-chrome .tabs .tab:not(.is-lit) {
   color: var(--ink) !important;
   background: var(--paper-back) !important;
   border-color: var(--rule) !important;
-  border-radius: 2px 2px 0 0 !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .edition-chrome .tabs .tab { transition: none; }
 }
 .edition-chrome .tabs .tab:focus-visible { outline: 2px solid var(--joyce-maroon); outline-offset: 1px; position: relative; z-index: 2; }
 
@@ -2942,6 +2914,128 @@ figure.story-toon img, figure.story-photo img {
   .ra-speak { display: none !important; }
 }
 
+/* ---------- Gym Day: one compact newspaper box (Iron & Ink) ----------
+   Heading line ("Tuesday · Pull"), a tight agate table (number in the accent, bold exercise,
+   sets×reps, rest, a small "read" link), a cardio line and a one-line note. Fits one phone
+   screen; same ink, rules and typefaces as the rest of the paper, so Night follows the tokens. */
+article.workout {
+  position: relative;
+  margin: 0 0 12px;
+  padding: 7px 9px 6px;
+  border: 1px solid var(--rule);
+  border-top: 3px double var(--rule);
+  break-inside: avoid;
+  column-span: all;
+}
+article.workout .kicker { font-size: 8px; letter-spacing: 0.18em; color: var(--ear); }
+article.workout h2 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 1px 0 5px;
+  padding: 0 0 4px;
+  border-bottom: 1px solid var(--rule);
+  font-family: "Source Serif Pro", serif;
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1.05;
+  letter-spacing: 0.02em;
+}
+table.workout-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  margin: 0;
+  font-family: "Source Serif Pro", serif;
+  font-size: 12px;
+  line-height: 1.15;
+  letter-spacing: 0;
+  word-spacing: 0;
+  font-kerning: normal;
+  font-variant-ligatures: none;
+  text-rendering: geometricPrecision;
+}
+.workout-table th {
+  padding: 0 0 4px;
+  font-size: 6.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ear);
+  text-align: left;
+  border-bottom: 0.5px solid var(--rule);
+  white-space: nowrap;
+}
+.workout-table td {
+  padding: 7px 0 7px;
+  vertical-align: middle;
+  border-bottom: 0.5px solid color-mix(in srgb, var(--rule) 40%, transparent);
+}
+.workout-table tbody tr:last-child td { border-bottom: 0; }
+.workout-table .wk-n { width: 20px; }
+.workout-table .wk-sr { width: 46px; text-align: right; padding-right: 8px; }
+.workout-table .wk-rest { width: 46px; text-align: right; padding-right: 8px; }
+.workout-table .wk-rd { width: 38px; text-align: right; }
+.workout-table td.wk-n {
+  color: var(--joyce-maroon);
+  font-weight: 700;
+  font-size: 14px;
+  font-variant-numeric: lining-nums;
+}
+.workout-table td.wk-ex b { display: block; font-weight: 700; font-size: 14px; line-height: 1.12; overflow-wrap: normal; word-break: normal; }
+.workout-table td.wk-ex small {
+  display: block;
+  margin-top: 1px;
+  font-size: 7px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ear);
+}
+.workout-table td.wk-sr, .workout-table td.wk-rest { font-variant-numeric: tabular-nums lining-nums; white-space: nowrap; overflow-wrap: normal; word-break: normal; }
+.workout-table td.wk-sr { font-weight: 700; font-size: 14px; }
+.workout-table td.wk-rest { font-size: 11px; color: var(--ink-soft); }
+.workout-table td.wk-rd a {
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--joyce-maroon);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 0.5px;
+}
+.workout-table td.wk-rd a::after { content: " \2192"; }
+article.workout p.wk-cardio {
+  margin: 0;
+  padding: 5px 0 4px;
+  border-top: 0.5px solid var(--rule);
+  font-size: 11.5px;
+  line-height: 1.2;
+}
+article.workout p.wk-cardio span {
+  margin-right: 4px;
+  font-size: 7px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ear);
+}
+article.workout p.wk-cardio a { font-size: 8px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--joyce-maroon); }
+article.workout p.wk-note {
+  margin: 0;
+  padding-top: 3px;
+  border-top: 0.5px solid color-mix(in srgb, var(--rule) 40%, transparent);
+  font-style: italic;
+  font-size: 9.5px;
+  line-height: 1.2;
+  color: var(--ink-soft);
+}
+@media (max-width: 340px) {
+  .workout-table .wk-rd { width: 32px; }
+  .workout-table td.wk-ex b { font-size: 12px; }
+}
+
 </style>
 <noscript><style>@supports not selector(:has(*)){.panel{display:none!important}.panel[data-view=front],.panel.is-on{display:block!important}}</style></noscript>
 </head>
@@ -2973,7 +3067,6 @@ figure.story-toon img, figure.story-photo img {
       <label class="tab" for="view-desk" data-view="desk">Iron &amp; Ink</label>
       <label class="tab" for="view-funnies" data-view="funnies">Comics</label>
       </nav>
-      <span class="tab-pill" id="tab-pill" aria-hidden="true"></span>
       <div class="chrome-tools">
         <div class="ra-now" id="ra-now">
           <button type="button" id="ra-pause">Pause</button>
@@ -3713,21 +3806,10 @@ figure.story-toon img, figure.story-photo img {
 </div>
 <div class="panel" data-view="desk"><div class="flow">
 <div class="page-flag break-out">Iron &amp; Ink</div>
-<article class="story" id="gym">
-<h2>Gym Day: Tuesday is Pull <button type="button" class="ra-speak" data-ra-id="gym" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
-<p class="caption">A standard pull-day template. Your college sheet was not on hand at press time, so this is not yet personalized to it; adjust loads to your own numbers.</p>
-<table class="indexes is-wide">
-<thead><tr><th data-label="Block">Block</th><th data-label="Exercise">Exercise</th><th class="num" data-label="Sets x reps">Sets x reps</th><th class="num" data-label="Rest">Rest</th><th data-label="Read between sets">Read between sets</th></tr></thead>
-<tbody>
-<tr><td class="name" data-label="Block">1. Strength</td><td data-label="Exercise">Barbell row</td><td class="num" data-label="Sets x reps">4 x 6</td><td class="num" data-label="Rest">2-3 min</td><td data-label="Read between sets"><a href="#print-1" data-go="front">Front page</a></td></tr>
-<tr><td class="name" data-label="Block">2. Vertical pull</td><td data-label="Exercise">Pull-ups or lat pulldown</td><td class="num" data-label="Sets x reps">4 x 8</td><td class="num" data-label="Rest">2 min</td><td data-label="Read between sets"><a href="#print-2" data-go="chicago">Chicago</a></td></tr>
-<tr><td class="name" data-label="Block">3. Horizontal pull</td><td data-label="Exercise">Seated cable row</td><td class="num" data-label="Sets x reps">3 x 10</td><td class="num" data-label="Rest">90 sec</td><td data-label="Read between sets"><a href="#">Markets</a></td></tr>
-<tr><td class="name" data-label="Block">4. Rear delts</td><td data-label="Exercise">Face pulls</td><td class="num" data-label="Sets x reps">3 x 15</td><td class="num" data-label="Rest">60 sec</td><td data-label="Read between sets"><a href="#print-5" data-go="world">Nation &amp; World</a></td></tr>
-<tr><td class="name" data-label="Block">5. Biceps</td><td data-label="Exercise">Incline dumbbell curl</td><td class="num" data-label="Sets x reps">3 x 10</td><td class="num" data-label="Rest">60 sec</td><td data-label="Read between sets"><a href="#print-8" data-go="sports">Sports</a></td></tr>
-<tr><td class="name" data-label="Block">6. Biceps</td><td data-label="Exercise">Hammer curl</td><td class="num" data-label="Sets x reps">3 x 12</td><td class="num" data-label="Rest">60 sec</td><td data-label="Read between sets"><a href="#">Technology</a></td></tr>
-<tr><td class="name" data-label="Block">Optional cardio</td><td data-label="Exercise">LISS, 20 min</td><td class="num" data-label="Sets x reps">-</td><td class="num" data-label="Rest">-</td><td data-label="Read between sets"><a href="#">The Church</a></td></tr>
-</tbody></table>
-
+<article class="story workout break-out" id="gym">
+<div class="kicker">Gym Day</div><h2>Tuesday · Pull <button type="button" class="ra-speak" data-ra-id="gym" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
+<table class="workout-table"><thead><tr><th class="wk-n">No.</th><th class="wk-ex">Exercise</th><th class="wk-sr">Sets×reps</th><th class="wk-rest">Rest</th><th class="wk-rd">Read</th></tr></thead><tbody><tr><td class="wk-n">1</td><td class="wk-ex"><b>Barbell row</b><small>Strength</small></td><td class="wk-sr">4×6</td><td class="wk-rest">2–3 min</td><td class="wk-rd"><a href="#print-1" data-go="front" aria-label="Read Front page between sets" title="Front page">read</a></td></tr><tr><td class="wk-n">2</td><td class="wk-ex"><b>Pull-ups or lat pulldown</b><small>Vertical pull</small></td><td class="wk-sr">4×8</td><td class="wk-rest">2 min</td><td class="wk-rd"><a href="#print-2" data-go="chicago" aria-label="Read Chicago between sets" title="Chicago">read</a></td></tr><tr><td class="wk-n">3</td><td class="wk-ex"><b>Seated cable row</b><small>Horizontal pull</small></td><td class="wk-sr">3×10</td><td class="wk-rest">90 sec</td><td class="wk-rd"><a href="#print-4" data-go="markets" aria-label="Read Markets between sets" title="Markets">read</a></td></tr><tr><td class="wk-n">4</td><td class="wk-ex"><b>Face pulls</b><small>Rear delts</small></td><td class="wk-sr">3×15</td><td class="wk-rest">60 sec</td><td class="wk-rd"><a href="#print-5" data-go="world" aria-label="Read Nation &amp; World between sets" title="Nation &amp; World">read</a></td></tr><tr><td class="wk-n">5</td><td class="wk-ex"><b>Incline dumbbell curl</b><small>Biceps</small></td><td class="wk-sr">3×10</td><td class="wk-rest">60 sec</td><td class="wk-rd"><a href="#print-8" data-go="sports" aria-label="Read Sports between sets" title="Sports">read</a></td></tr><tr><td class="wk-n">6</td><td class="wk-ex"><b>Hammer curl</b><small>Biceps</small></td><td class="wk-sr">3×12</td><td class="wk-rest">60 sec</td><td class="wk-rd"><a href="#tech" data-go="tech" aria-label="Read Technology between sets" title="Technology">read</a></td></tr></tbody></table>
+<p class="wk-cardio"><span>Optional cardio</span> LISS, 20 min · <a href="#church" data-go="church" aria-label="Read The Church between sets" title="The Church">read</a></p><p class="wk-note">A standard template, not your college sheet. Adjust loads to your own numbers.</p>
 </article>
 
 <aside class="desk-box" id="between-sets">
@@ -4435,21 +4517,10 @@ figure.story-toon img, figure.story-photo img {
         <nav class="section-runner" aria-label="Sections in this edition"><span>Front</span><span>Chicago</span><span>The Pew</span><span>Markets</span><span>World</span><span>Politics</span><span>Sports</span><span>AI & Computing</span><span>Iron & Ink</span><span>Comics</span></nav>
       </header>        <div class="page-body">
           <div class="page-flow">
-<article class="story" id="gym">
-<h2>Gym Day: Tuesday is Pull <button type="button" class="ra-speak" data-ra-id="gym" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
-<p class="caption">A standard pull-day template. Your college sheet was not on hand at press time, so this is not yet personalized to it; adjust loads to your own numbers.</p>
-<table class="indexes is-wide">
-<thead><tr><th data-label="Block">Block</th><th data-label="Exercise">Exercise</th><th class="num" data-label="Sets x reps">Sets x reps</th><th class="num" data-label="Rest">Rest</th><th data-label="Read between sets">Read between sets</th></tr></thead>
-<tbody>
-<tr><td class="name" data-label="Block">1. Strength</td><td data-label="Exercise">Barbell row</td><td class="num" data-label="Sets x reps">4 x 6</td><td class="num" data-label="Rest">2-3 min</td><td data-label="Read between sets"><a href="#print-1" data-go="front">Front page</a></td></tr>
-<tr><td class="name" data-label="Block">2. Vertical pull</td><td data-label="Exercise">Pull-ups or lat pulldown</td><td class="num" data-label="Sets x reps">4 x 8</td><td class="num" data-label="Rest">2 min</td><td data-label="Read between sets"><a href="#print-2" data-go="chicago">Chicago</a></td></tr>
-<tr><td class="name" data-label="Block">3. Horizontal pull</td><td data-label="Exercise">Seated cable row</td><td class="num" data-label="Sets x reps">3 x 10</td><td class="num" data-label="Rest">90 sec</td><td data-label="Read between sets"><a href="#">Markets</a></td></tr>
-<tr><td class="name" data-label="Block">4. Rear delts</td><td data-label="Exercise">Face pulls</td><td class="num" data-label="Sets x reps">3 x 15</td><td class="num" data-label="Rest">60 sec</td><td data-label="Read between sets"><a href="#print-5" data-go="world">Nation &amp; World</a></td></tr>
-<tr><td class="name" data-label="Block">5. Biceps</td><td data-label="Exercise">Incline dumbbell curl</td><td class="num" data-label="Sets x reps">3 x 10</td><td class="num" data-label="Rest">60 sec</td><td data-label="Read between sets"><a href="#print-8" data-go="sports">Sports</a></td></tr>
-<tr><td class="name" data-label="Block">6. Biceps</td><td data-label="Exercise">Hammer curl</td><td class="num" data-label="Sets x reps">3 x 12</td><td class="num" data-label="Rest">60 sec</td><td data-label="Read between sets"><a href="#">Technology</a></td></tr>
-<tr><td class="name" data-label="Block">Optional cardio</td><td data-label="Exercise">LISS, 20 min</td><td class="num" data-label="Sets x reps">-</td><td class="num" data-label="Rest">-</td><td data-label="Read between sets"><a href="#">The Church</a></td></tr>
-</tbody></table>
-
+<article class="story workout break-out" id="gym">
+<div class="kicker">Gym Day</div><h2>Tuesday · Pull <button type="button" class="ra-speak" data-ra-id="gym" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
+<table class="workout-table"><thead><tr><th class="wk-n">No.</th><th class="wk-ex">Exercise</th><th class="wk-sr">Sets×reps</th><th class="wk-rest">Rest</th><th class="wk-rd">Read</th></tr></thead><tbody><tr><td class="wk-n">1</td><td class="wk-ex"><b>Barbell row</b><small>Strength</small></td><td class="wk-sr">4×6</td><td class="wk-rest">2–3 min</td><td class="wk-rd"><a href="#print-1" data-go="front" aria-label="Read Front page between sets" title="Front page">read</a></td></tr><tr><td class="wk-n">2</td><td class="wk-ex"><b>Pull-ups or lat pulldown</b><small>Vertical pull</small></td><td class="wk-sr">4×8</td><td class="wk-rest">2 min</td><td class="wk-rd"><a href="#print-2" data-go="chicago" aria-label="Read Chicago between sets" title="Chicago">read</a></td></tr><tr><td class="wk-n">3</td><td class="wk-ex"><b>Seated cable row</b><small>Horizontal pull</small></td><td class="wk-sr">3×10</td><td class="wk-rest">90 sec</td><td class="wk-rd"><a href="#print-4" data-go="markets" aria-label="Read Markets between sets" title="Markets">read</a></td></tr><tr><td class="wk-n">4</td><td class="wk-ex"><b>Face pulls</b><small>Rear delts</small></td><td class="wk-sr">3×15</td><td class="wk-rest">60 sec</td><td class="wk-rd"><a href="#print-5" data-go="world" aria-label="Read Nation &amp; World between sets" title="Nation &amp; World">read</a></td></tr><tr><td class="wk-n">5</td><td class="wk-ex"><b>Incline dumbbell curl</b><small>Biceps</small></td><td class="wk-sr">3×10</td><td class="wk-rest">60 sec</td><td class="wk-rd"><a href="#print-8" data-go="sports" aria-label="Read Sports between sets" title="Sports">read</a></td></tr><tr><td class="wk-n">6</td><td class="wk-ex"><b>Hammer curl</b><small>Biceps</small></td><td class="wk-sr">3×12</td><td class="wk-rest">60 sec</td><td class="wk-rd"><a href="#tech" data-go="tech" aria-label="Read Technology between sets" title="Technology">read</a></td></tr></tbody></table>
+<p class="wk-cardio"><span>Optional cardio</span> LISS, 20 min · <a href="#church" data-go="church" aria-label="Read The Church between sets" title="The Church">read</a></p><p class="wk-note">A standard template, not your college sheet. Adjust loads to your own numbers.</p>
 </article><div class="desk-lower">
 <aside class="desk-box" id="between-sets">
 <h3>Between sets: reading guide</h3>
@@ -4705,13 +4776,13 @@ figure.story-toon img, figure.story-photo img {
   /* The Paperback Writer: shared page-fold kit.
    One set of geometry, springs, palette hooks and layer painting used by
    (1) the settings peel (tpwCreatePeel), (2) the tab page-turn (tpwCreateTurn)
-   and (3) the sliding tab pill (tpwCreatePill), so all three move and look alike.
+   and (3) the active-tab fill (tpwLightTab), so they share one easing and palette.
    Plain DOM, rAF, no deps. Inlined verbatim by reader.js and canvas_app.tsx. */
 var tpwPeelKit = (function () {
   var DEG = Math.PI / 180;
   var NONE = "polygon(0 0, 0 0, 0 0)";
   var SPRING = { k: 165, c: 19 };   /* the peel / page-turn spring (slight overshoot) */
-  var QUICK = { k: 300, c: 28 };    /* same shape, shorter: tab taps and the pill */
+  var QUICK = { k: 300, c: 28 };    /* same shape, shorter: tab taps */
   function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
   function reduced() {
     try { return window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; }
@@ -4890,83 +4961,21 @@ var tpwPeelKit = (function () {
   };
 })();
 
-/* The Paperback Writer: sliding tab pill.
-   A solid pill (maroon by day, mint by night) sits behind the active tab and slides to the
-   new one on the same spring as the page-turn. Without JS the active tab draws its own pill. */
-function tpwCreatePill(cfg) {
-  var K = tpwPeelKit;
-  var nav = cfg.nav, inner = cfg.inner, pill = cfg.pill, paper = cfg.paper;
-  if (!nav || !inner || !pill) return null;
-  var cur = null;
-  var cancel = null;
-  var tgt = "";
-  var offs = [];
-  var ro = null;
-  function on(t, ev, fn) { t.addEventListener(ev, fn); offs.push(function () { t.removeEventListener(ev, fn); }); }
-  function tabs() { return Array.prototype.slice.call(nav.querySelectorAll(".tab")); }
-  function idOf(t) { return t.getAttribute("data-view") || (t.getAttribute("for") || "").replace(/^view-/, ""); }
-  function find(view) {
-    var all = tabs();
-    for (var i = 0; i < all.length; i++) if (idOf(all[i]) === view) return all[i];
-    return null;
+/* The Paperback Writer: active-tab fill.
+   The active tab keeps its folder-tab shape; only its fill changes (maroon / cream by day,
+   mint / dark ink by night). When a page-turn commits, the target tab is lit at once so the fill
+   cross-fades (CSS transition) while the page turns; markTabs()/the view effect clears it. */
+function tpwLightTab(paper, view) {
+  if (!paper) return;
+  var tabs = paper.querySelectorAll(".edition-chrome .tabs .tab");
+  for (var i = 0; i < tabs.length; i++) {
+    var t = tabs[i];
+    var id = t.getAttribute("data-view") || (t.getAttribute("for") || "").replace(/^view-/, "");
+    t.classList.toggle("is-lit", !!view && id === view);
   }
-  function rectOf(t) {
-    var a = t.getBoundingClientRect(), b = inner.getBoundingClientRect(), inset = 0;
-    return { x: a.left - b.left + inset, y: a.top - b.top + inset, w: Math.max(0, a.width - 2 * inset), h: Math.max(0, a.height - 2 * inset) };
-  }
-  /* the pill carries its own label (copied type), so it can slide over the other tabs and stay legible */
-  function face(t) {
-    var cs = getComputedStyle(t);
-    pill.textContent = t.textContent;
-    pill.style.fontSize = cs.fontSize;
-    pill.style.fontFamily = cs.fontFamily;
-    pill.style.letterSpacing = cs.letterSpacing;
-    pill.style.wordSpacing = "0.08em";   /* a little tighter than the tab so "The Lord's Day" keeps air at 360px */
-    pill.style.textTransform = cs.textTransform;
-  }
-  function put(r) {
-    pill.style.width = r.w.toFixed(2) + "px";
-    pill.style.height = r.h.toFixed(2) + "px";
-    pill.style.transform = "translate3d(" + r.x.toFixed(2) + "px," + r.y.toFixed(2) + "px,0)";
-    cur = r;
-  }
-  function light(view) {
-    tabs().forEach(function (t) { t.classList.toggle("is-lit", idOf(t) === view); });
-  }
-  function stop() { if (cancel) { cancel(); cancel = null; } }
-  /* mode: false = jump, "turn" = page-turn spring, "quick" = tap spring */
-  function to(view, mode) {
-    var t = find(view);
-    if (!t) { pill.style.opacity = "0"; return; }
-    if (tgt === view && cancel) return;
-    var r = rectOf(t);
-    face(t);
-    tgt = view;
-    paper.classList.add("has-pill");
-    if (!cur || !mode || K.reduced()) { stop(); light(view); put(r); pill.style.opacity = ""; return; }
-    stop();
-    light("");   /* while it travels every tab shows its folder box; the target's steps aside on arrival */
-    var from = { x: cur.x, y: cur.y, w: cur.w, h: cur.h };
-    cancel = K.spring(0, function (u) {
-      put({ x: from.x + (r.x - from.x) * u, y: from.y + (r.y - from.y) * u, w: from.w + (r.w - from.w) * u, h: from.h + (r.h - from.h) * u });
-    }, function () { cancel = null; put(r); light(view); }, mode === "quick" ? K.QUICK : K.SPRING);
-  }
-  function current() {
-    var all = tabs();
-    for (var i = 0; i < all.length; i++) if (all[i].getAttribute("aria-current") === "page") return idOf(all[i]);
-    return tgt;
-  }
-  function relayout() { if (cancel) return; var v = tgt || current(); if (v) to(v, false); }
-  on(window, "resize", relayout);
-  try { if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayout); } catch (e) {}
-  try { ro = new ResizeObserver(relayout); ro.observe(nav); } catch (e2) { ro = null; }
-  setTimeout(relayout, 0);
-  relayout();
-  return {
-    to: to,
-    sync: function () { var v = current(); if (v && v !== tgt) to(v, false); else relayout(); },
-    destroy: function () { stop(); offs.forEach(function (f) { f(); }); offs = []; if (ro) ro.disconnect(); paper.classList.remove("has-pill"); }
-  };
+  paper.classList.toggle("tab-pending", !!view);
+  if (paper.__tpwLit) { clearTimeout(paper.__tpwLit); paper.__tpwLit = 0; }
+  if (view) paper.__tpwLit = setTimeout(function () { tpwLightTab(paper, ""); }, 2500);
 }
 
 /* The Paperback Writer: tab page-turn.
@@ -5627,19 +5636,6 @@ function tpwCreatePeel(cfg) {
 
   /* ---------------- views + page-turn ---------------- */
   var turn = null;
-  var pill = null;
-  (function () {
-    var nav = paper.querySelector(".edition-chrome .tabs");
-    var inner = paper.querySelector(".edition-chrome-inner");
-    if (!nav || !inner) return;
-    var el = document.getElementById("tab-pill");
-    if (!el) {
-      el = document.createElement("span");
-      el.id = "tab-pill"; el.className = "tab-pill"; el.setAttribute("aria-hidden", "true");
-      nav.parentNode.insertBefore(el, nav.nextSibling);
-    }
-    try { pill = tpwCreatePill({ paper: paper, nav: nav, inner: inner, pill: el }); } catch (err) { pill = null; }
-  })();
 
   function markTabs(view) {
     paper.querySelectorAll(".tabs .tab").forEach(function (t) {
@@ -5647,7 +5643,7 @@ function tpwCreatePeel(cfg) {
       if (id === view) t.setAttribute("aria-current", "page");
       else t.removeAttribute("aria-current");
     });
-    if (pill) pill.sync();
+    tpwLightTab(paper, "");
   }
   function setViewState(view, id, scroll) {
     var radio = document.getElementById("view-" + view);
@@ -5776,7 +5772,7 @@ function tpwCreatePeel(cfg) {
         panel: panelFor,
         canStart: function () { return !picking && !drawerOpen(); },
         commit: function (view, scroll) { setViewState(view, "", scroll); warmupNeighbors(); },
-        onTarget: function (view, quick) { if (pill) pill.to(view, quick ? "quick" : "turn"); }
+        onTarget: function (view) { tpwLightTab(paper, view); }
       });
     } catch (err) { turn = null; }
   }
