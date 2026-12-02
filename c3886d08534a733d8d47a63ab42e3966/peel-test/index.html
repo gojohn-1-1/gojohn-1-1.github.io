@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex, nofollow, noarchive" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
-  <meta name="tpw-revision" content="peel-5" />
+  <meta name="tpw-revision" content="peel-6" />
   <title>The Paperback Writer · Tue, Dec 01, 2026 · Town Hall Tuesday Edition</title>
   <style>
 /* The Paperback Writer — newspaper design. Phone-first, print-friendly. */
@@ -311,8 +311,18 @@ blockquote.quote cite {
   font-size: 13px; letter-spacing: 0.22em;
   padding-bottom: 6px; border-bottom: 1px solid var(--rule); margin-top: 0;
 }
-.section-flag span::before, .section-flag span::after {
-  content: "◆"; font-size: 7px; margin: 0 7px; vertical-align: 1px; color: var(--ink);
+.section-flag .flag-cross {
+  display: inline-block;
+  width: 1cap;
+  height: 1cap;
+  margin: 0 0.64em;
+  vertical-align: baseline;
+  overflow: visible;
+  color: inherit;
+  flex: 0 0 auto;
+}
+@supports not (width: 1cap) {
+  .section-flag .flag-cross { width: 0.7em; height: 0.7em; }
 }
 
 .whats { margin: 14px 0 12px; padding-top: 8px; border-top: 2px solid var(--rule); counter-reset: wn; }
@@ -754,8 +764,7 @@ footer.colophon-bar .colophon {
     column-span: all;
   }
   .page-flag { font-size: 9pt; padding-bottom: 3pt; margin-top: 0; }
-  .section-flag span::before,
-  .section-flag span::after { font-size: 5.5pt; margin: 0 5pt; }
+  .section-flag .flag-cross { width: 1cap; height: 1cap; margin: 0 5pt; }
 
   .whats { margin: 3pt 0 2pt; padding-top: 2pt; }
   .whats li { font-size: 8.5pt; line-height: 1.22; padding: 2.5pt 0 2.5pt 14pt; }
@@ -874,7 +883,7 @@ footer.colophon-bar .colophon {
   }
   /* Columns live only on .whats-body, never on the heading. A prior
      `.whats > div` rule also matched `.section-flag` and set it to two
-     columns, so ◆ What's News ◆ sat in the left column only. */
+     columns, so the What's News heading sat in the left column only. */
   .panel[data-view="front"] .teasers {
     column-count: 2;
     column-gap: 0.22in;
@@ -3254,7 +3263,7 @@ article.workout p.wk-note {
 <blockquote class="quote">The visit is less about striking a deal on a specific issue than cementing strategic trust between the neighbours at the highest level, said Lim Eul-chul, a professor at the Institute for Far Eastern Studies at South Korea&#x27;s Kyungnam University.<cite>— Reuters, December 1, 2026</cite></blockquote>
 <p class="source"><a href="#print-7" data-go="world" data-id="kim">Continue in Nation &amp; World →</a></p>
 </article>
-<section class="whats"><div class="section-flag"><span>What’s News</span></div><div class="whats-body">
+<section class="whats"><div class="section-flag"><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="-0.5 -0.5 17 17" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 0 8 4 13 0 10 6.4 16 3 12 8 16 13 10 9.6 13 16 8 12 3 16 6 9.6 0 13 4 8 0 3 6 6.4Z"/></svg><span>What’s News</span><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="-0.5 -0.5 17 17" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 0 8 4 13 0 10 6.4 16 3 12 8 16 13 10 9.6 13 16 8 12 3 16 6 9.6 0 13 4 8 0 3 6 6.4Z"/></svg></div><div class="whats-body">
 <ol class="whats-col">
 <li><a href="#print-9" data-id="lattice"><strong>Post-quantum encryption.</strong> Anthropic says an unreleased model found theoretical weaknesses in ML-KEM and ML-DSA, the lattice-based encryption standards meant to withstand quantum computers.</a></li>
 <li><a href="#print-2" data-go="politics" data-id="funding"><strong>The funding fight.</strong> Congress has until December 11 to fund the government. Senate Democrats on Tuesday re-elected Chuck Schumer as their leader, 38 to 12.</a></li>
@@ -3264,12 +3273,12 @@ article.workout p.wk-note {
 <li><a href="#print-6" data-go="markets" data-id="premarket"><strong>Before the bell.</strong> Stock futures are modestly higher. Jensen Huang begins meetings on Capitol Hill, Marvell reports after the close, and oil is up on new Hormuz mine reports.</a></li>
 </ol>
 </div></section>
-<section class="teasers"><div class="section-flag"><span>Still inside from Monday</span></div>
+<section class="teasers"><div class="section-flag"><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="-0.5 -0.5 17 17" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 0 8 4 13 0 10 6.4 16 3 12 8 16 13 10 9.6 13 16 8 12 3 16 6 9.6 0 13 4 8 0 3 6 6.4Z"/></svg><span>Still inside from Monday</span><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="-0.5 -0.5 17 17" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 0 8 4 13 0 10 6.4 16 3 12 8 16 13 10 9.6 13 16 8 12 3 16 6 9.6 0 13 4 8 0 3 6 6.4Z"/></svg></div>
 <div class="teaser"><a href="#print-7" data-go="world" data-id="spain"><div class="sec">Spain</div><p>Pedro Sanchez resigned as Socialist leader after Spain&#x27;s right won a path to power.</p></a></div>
 <div class="teaser"><a href="#print-4" data-go="chicago" data-id="settlements"><div class="sec">City Hall</div><p>The Finance Committee delayed a vote on nearly $21 million in police-misconduct settlements to December 7.</p></a></div>
 <div class="teaser"><a href="#print-8" data-go="sports"><div class="sec">Chicago sports</div><p>The Blackhawks have won six straight, and the Bears closed November atop the NFC North.</p></a></div>
 </section>
-<section class="teasers"><div class="section-flag"><span>In the sections</span></div>
+<section class="teasers"><div class="section-flag"><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="-0.5 -0.5 17 17" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 0 8 4 13 0 10 6.4 16 3 12 8 16 13 10 9.6 13 16 8 12 3 16 6 9.6 0 13 4 8 0 3 6 6.4Z"/></svg><span>In the sections</span><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="-0.5 -0.5 17 17" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 0 8 4 13 0 10 6.4 16 3 12 8 16 13 10 9.6 13 16 8 12 3 16 6 9.6 0 13 4 8 0 3 6 6.4Z"/></svg></div>
 <div class="teaser"><a href="#print-4" data-go="chicago" data-id="parking"><div class="sec">Chicago</div><p>The overnight winter parking ban is in force from 3 to 7 a.m. through April 1, and a tow now costs $250. Partly sunny today, high near 48.</p></a></div>
 <div class="teaser"><a href="#print-5" data-id="vietnam"><div class="sec">The Church</div><p>Vietnam and the Holy See agreed to work toward a visit by Pope Leo XIV and toward diplomatic relations. Today is Tuesday of the First Week of Advent; the color is violet.</p></a></div>
 <div class="teaser"><a href="#print-6" data-go="markets" data-id="deals"><div class="sec">Markets</div><p>Deal Desk: counter-drone startup Oraqon raises $23 million; Icarus raises $25 million for a solar stratospheric aircraft.</p></a></div>
@@ -4075,7 +4084,7 @@ article.workout p.wk-note {
 <blockquote class="quote">The visit is less about striking a deal on a specific issue than cementing strategic trust between the neighbours at the highest level, said Lim Eul-chul, a professor at the Institute for Far Eastern Studies at South Korea&#x27;s Kyungnam University.<cite>— Reuters, December 1, 2026</cite></blockquote>
 <p class="source"><a href="#print-7" data-go="world" data-id="kim">Continue in Nation &amp; World →</a></p>
 </article>
-<section class="whats"><div class="section-flag"><span>What’s News</span></div><div class="whats-body">
+<section class="whats"><div class="section-flag"><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="-0.5 -0.5 17 17" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 0 8 4 13 0 10 6.4 16 3 12 8 16 13 10 9.6 13 16 8 12 3 16 6 9.6 0 13 4 8 0 3 6 6.4Z"/></svg><span>What’s News</span><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="-0.5 -0.5 17 17" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 0 8 4 13 0 10 6.4 16 3 12 8 16 13 10 9.6 13 16 8 12 3 16 6 9.6 0 13 4 8 0 3 6 6.4Z"/></svg></div><div class="whats-body">
 <ol class="whats-col">
 <li><a href="#print-9" data-id="lattice"><strong>Post-quantum encryption.</strong> Anthropic says an unreleased model found theoretical weaknesses in ML-KEM and ML-DSA, the lattice-based encryption standards meant to withstand quantum computers.</a></li>
 <li><a href="#print-2" data-go="politics" data-id="funding"><strong>The funding fight.</strong> Congress has until December 11 to fund the government. Senate Democrats on Tuesday re-elected Chuck Schumer as their leader, 38 to 12.</a></li>
@@ -4085,12 +4094,12 @@ article.workout p.wk-note {
 <li><a href="#print-6" data-go="markets" data-id="premarket"><strong>Before the bell.</strong> Stock futures are modestly higher. Jensen Huang begins meetings on Capitol Hill, Marvell reports after the close, and oil is up on new Hormuz mine reports.</a></li>
 </ol>
 </div></section>
-<section class="teasers"><div class="section-flag"><span>Still inside from Monday</span></div>
+<section class="teasers"><div class="section-flag"><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="-0.5 -0.5 17 17" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 0 8 4 13 0 10 6.4 16 3 12 8 16 13 10 9.6 13 16 8 12 3 16 6 9.6 0 13 4 8 0 3 6 6.4Z"/></svg><span>Still inside from Monday</span><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="-0.5 -0.5 17 17" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 0 8 4 13 0 10 6.4 16 3 12 8 16 13 10 9.6 13 16 8 12 3 16 6 9.6 0 13 4 8 0 3 6 6.4Z"/></svg></div>
 <div class="teaser"><a href="#print-7" data-go="world" data-id="spain"><div class="sec">Spain</div><p>Pedro Sanchez resigned as Socialist leader after Spain&#x27;s right won a path to power.</p></a></div>
 <div class="teaser"><a href="#print-4" data-go="chicago" data-id="settlements"><div class="sec">City Hall</div><p>The Finance Committee delayed a vote on nearly $21 million in police-misconduct settlements to December 7.</p></a></div>
 <div class="teaser"><a href="#print-8" data-go="sports"><div class="sec">Chicago sports</div><p>The Blackhawks have won six straight, and the Bears closed November atop the NFC North.</p></a></div>
 </section>
-<section class="teasers"><div class="section-flag"><span>In the sections</span></div>
+<section class="teasers"><div class="section-flag"><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="-0.5 -0.5 17 17" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 0 8 4 13 0 10 6.4 16 3 12 8 16 13 10 9.6 13 16 8 12 3 16 6 9.6 0 13 4 8 0 3 6 6.4Z"/></svg><span>In the sections</span><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="-0.5 -0.5 17 17" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 0 8 4 13 0 10 6.4 16 3 12 8 16 13 10 9.6 13 16 8 12 3 16 6 9.6 0 13 4 8 0 3 6 6.4Z"/></svg></div>
 <div class="teaser"><a href="#print-4" data-go="chicago" data-id="parking"><div class="sec">Chicago</div><p>The overnight winter parking ban is in force from 3 to 7 a.m. through April 1, and a tow now costs $250. Partly sunny today, high near 48.</p></a></div>
 <div class="teaser"><a href="#print-5" data-id="vietnam"><div class="sec">The Church</div><p>Vietnam and the Holy See agreed to work toward a visit by Pope Leo XIV and toward diplomatic relations. Today is Tuesday of the First Week of Advent; the color is violet.</p></a></div>
 <div class="teaser"><a href="#print-6" data-go="markets" data-id="deals"><div class="sec">Markets</div><p>Deal Desk: counter-drone startup Oraqon raises $23 million; Icarus raises $25 million for a solar stratospheric aircraft.</p></a></div>
