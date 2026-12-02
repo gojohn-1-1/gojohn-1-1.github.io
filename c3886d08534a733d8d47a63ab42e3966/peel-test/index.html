@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex, nofollow, noarchive" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
-  <meta name="tpw-revision" content="peel-8" />
+  <meta name="tpw-revision" content="peel-9" />
   <title>The Paperback Writer · Tue, Dec 01, 2026 · Town Hall Tuesday Edition</title>
   <style>
 /* The Paperback Writer — newspaper design. Phone-first, print-friendly. */
@@ -309,7 +309,7 @@ blockquote.quote cite {
 }
 .section-flag {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   justify-content: center;
   gap: 0.55em;
 }
@@ -317,14 +317,21 @@ blockquote.quote cite {
   font-size: 13px; letter-spacing: 0.22em;
   padding-bottom: 6px; border-bottom: 1px solid var(--rule); margin-top: 0;
 }
+/* Cross is one cap tall (7.36px at the 11px flag size): top on the cap
+   line, bottom on the baseline. 1cap wins where supported. */
 .section-flag .flag-cross {
   display: block;
-  width: 14px;
-  height: 14px;
+  width: 7.36px;
+  height: 7.36px;
+  width: 1cap;
+  height: 1cap;
   margin: 0;
   overflow: visible;
   color: inherit;
   flex: 0 0 auto;
+}
+@supports not (width: 1cap) {
+  .section-flag .flag-cross { width: 7.36px; height: 7.36px; }
 }
 
 .whats { margin: 14px 0 12px; padding-top: 8px; border-top: 2px solid var(--rule); counter-reset: wn; }
@@ -766,7 +773,8 @@ footer.colophon-bar .colophon {
     column-span: all;
   }
   .page-flag { font-size: 9pt; padding-bottom: 3pt; margin-top: 0; }
-  .section-flag .flag-cross { width: 10pt; height: 10pt; margin: 0; }
+  /* 1cap at 8pt is ~5.35pt; keep the same cap-height rule as the screen. */
+  .section-flag .flag-cross { width: 0.67em; height: 0.67em; width: 1cap; height: 1cap; margin: 0; }
 
   .whats { margin: 3pt 0 2pt; padding-top: 2pt; }
   .whats li { font-size: 8.5pt; line-height: 1.22; padding: 2.5pt 0 2.5pt 14pt; }
