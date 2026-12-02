@@ -5239,8 +5239,13 @@ function tpwCreateTurn(cfg) {
     var from = { x: curl.p.x, y: curl.p.y };
     var dist = Math.hypot(target.x - from.x, target.y - from.y);
     var v0 = dist > 8 ? K.clamp(speed / dist, 0, 7) : 0;
+    /* a target on the grabbed corner (a page turning back into place; forward turns never aim there) is where the fold closes: the spring's
+       overshoot would carry the tip past that corner and swing the crease across the sheet (a flash of the
+       old page), so the tip stops there. Turning forward ends off the sheet, where overshoot is unseen. */
+    var pin = curl.back && Math.abs(target.x - curl.p0.x) < 1;
     animCancel = K.spring(v0, function (u) {
       if (!curl) return;
+      if (pin && u > 1) u = 1;
       curl.p.x = from.x + (target.x - from.x) * u;
       curl.p.y = from.y + (target.y - from.y) * u;
       schedule();
