@@ -3916,7 +3916,7 @@ figure.story-toon img, figure.story-photo img {
 </div>
 </div>
   </div>
-<script type="application/json" id="rr-data">{"voice_label":"Andrew (recorded voice)","date_label":"Tuesday, December 1, 2026","chapters":[{"id":"front","title":"Front page","file":"01-front.mp3","start":0.0,"duration":84.05},{"id":"chicago","title":"Chicago","file":"02-chicago.mp3","start":84.05,"duration":133.18},{"id":"church","title":"The Church","file":"03-church.mp3","start":217.22,"duration":126.46},{"id":"markets","title":"Markets","file":"04-markets.mp3","start":343.68,"duration":154.44},{"id":"world","title":"Nation and World","file":"05-world.mp3","start":498.12,"duration":109.66},{"id":"politics","title":"US Politics Weekly","file":"06-politics.mp3","start":607.78,"duration":141.17},{"id":"sports","title":"Sports","file":"07-sports.mp3","start":748.94,"duration":84.84},{"id":"tech","title":"Technology","file":"08-tech.mp3","start":833.78,"duration":111.48},{"id":"desk","title":"Gym and Words","file":"09-desk.mp3","start":945.26,"duration":85.54},{"id":"funnies","title":"Funny Pages","file":"10-funnies.mp3","start":1030.8,"duration":11.35},{"id":"signoff","title":"Sign-off","file":"11-signoff.mp3","start":1042.15,"duration":9.72}]}</script>
+<script type="application/json" id="rr-data">{"voice_label":"Liam (recorded voice)","date_label":"Tuesday, December 1, 2026","chapters":[{"id":"front","title":"Front page","file":"01-front.mp3","start":0.0,"duration":95.66},{"id":"chicago","title":"Chicago","file":"02-chicago.mp3","start":95.66,"duration":147.43},{"id":"church","title":"The Church","file":"03-church.mp3","start":243.1,"duration":136.1},{"id":"markets","title":"Markets","file":"04-markets.mp3","start":379.2,"duration":169.92},{"id":"world","title":"Nation and World","file":"05-world.mp3","start":549.12,"duration":118.2},{"id":"politics","title":"US Politics Weekly","file":"06-politics.mp3","start":667.32,"duration":156.02},{"id":"sports","title":"Sports","file":"07-sports.mp3","start":823.34,"duration":94.37},{"id":"tech","title":"Technology","file":"08-tech.mp3","start":917.71,"duration":119.74},{"id":"desk","title":"Gym and Words","file":"09-desk.mp3","start":1037.45,"duration":95.71},{"id":"funnies","title":"Funny Pages","file":"10-funnies.mp3","start":1133.16,"duration":12.55},{"id":"signoff","title":"Sign-off","file":"11-signoff.mp3","start":1145.71,"duration":11.02}]}</script>
 <script>
 (function () {
   "use strict";
@@ -5090,7 +5090,7 @@ figure.story-toon img, figure.story-photo img {
     rrRevoke();
     var a = rr.audio;
     try { a.pause(); } catch (e) {}
-    a.src = rr.base + c.file;
+    a.src = rr.base + c.file + "?rev=liam-1";
     a.defaultPlaybackRate = rr.rate;
     a.playbackRate = rr.rate;
     var seekTo = offset || 0;
