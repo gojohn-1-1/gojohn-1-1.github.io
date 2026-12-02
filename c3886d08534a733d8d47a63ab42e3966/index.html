@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex, nofollow, noarchive" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
-  <meta name="tpw-revision" content="2026-12-01-tab-active" />
+  <meta name="tpw-revision" content="2026-12-01-radio" />
   <title>The Paperback Writer · Tue, Dec 01, 2026 · US Politics Weekly Edition</title>
   <style>
 /* The Paperback Writer — newspaper design. Phone-first, print-friendly. */
@@ -443,6 +443,7 @@ table.indexes tr, table.paper tr, table.agate tr { height: auto; }
   font-family: "Source Serif Pro", serif; font-size: 10px; font-weight: 600;
   letter-spacing: 0.14em; text-transform: uppercase; color: var(--ear);
   text-align: center; margin: 16px 0 8px; padding-top: 8px; border-top: 2px solid var(--rule);
+  min-height: 0; line-height: 0; font-size: 0;
 }
 
 .comic, .toon {
@@ -2298,6 +2299,63 @@ figure.story-toon img, figure.story-photo img {
   .logo img { filter: none !important; }
 }
 
+/* Recorded radio report (Listen to the whole paper) */
+.rr[hidden] { display: none; }
+.rr { margin: 0 0 10px; padding: 0 0 10px; border-bottom: 1px solid var(--rule); }
+.rr-head {
+  font-family: "Source Serif Pro", serif;
+  font-size: 15px;
+  font-weight: 700;
+  margin: 0 0 2px;
+  color: var(--ink);
+}
+.rr-sub { margin: 0 0 8px; font-size: 12px; color: var(--ink-soft); }
+.rr-controls { display: flex; gap: 6px; }
+.rr-controls button {
+  flex: 1 1 0;
+  min-height: 40px;
+  font-family: "Source Serif Pro", serif;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+}
+.rr-controls button.rr-play {
+  flex: 1.6 1 0;
+  background: var(--joyce-maroon);
+  border-color: var(--joyce-maroon);
+  color: #f7efe6;
+}
+.rr-seekrow { display: flex; align-items: center; gap: 8px; margin: 10px 0 4px; }
+.rr-seekrow input[type="range"] { flex: 1 1 auto; min-width: 0; accent-color: var(--joyce-maroon); height: 28px; }
+.rr-time { font-size: 11px; font-variant-numeric: tabular-nums; color: var(--ink-soft); white-space: nowrap; }
+.chrome-panel .rr-speedrow { margin: 4px 0 6px; }
+.rr-chapters { list-style: none; margin: 6px 0 0; padding: 0; border-top: 1px solid var(--rule); }
+.rr-chapters li { margin: 0; border-bottom: 1px solid var(--rule); }
+.rr-chapters button {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  min-height: 38px;
+  padding: 6px 2px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+.rr-chapters button[aria-current="true"] { color: var(--joyce-maroon); font-weight: 700; }
+.rr-ch-time { font-size: 11px; font-variant-numeric: tabular-nums; color: var(--ink-soft); }
+.rr-or { margin: 10px 0 0; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ear); }
+@media print { .rr { display: none !important; } }
+
 </style>
 <noscript><style>@supports not selector(:has(*)){.panel{display:none!important}.panel[data-view=front],.panel.is-on{display:block!important}}</style></noscript>
 </head>
@@ -2364,6 +2422,28 @@ figure.story-toon img, figure.story-photo img {
             </section>
             <section class="chrome-group">
               <h2>Read Aloud</h2>
+              <div class="rr" id="rr" data-base="audio/2026-12-01/" hidden>
+                <h3 class="rr-head">Listen to the whole paper</h3>
+                <p class="rr-sub">Recorded radio report · <span id="rr-total"></span></p>
+                <div class="rr-controls">
+                  <button type="button" id="rr-back" aria-label="Back 15 seconds">&minus;15</button>
+                  <button type="button" id="rr-play" class="rr-play">Play</button>
+                  <button type="button" id="rr-fwd" aria-label="Forward 15 seconds">+15</button>
+                  <button type="button" id="rr-stop">Stop</button>
+                </div>
+                <div class="rr-seekrow">
+                  <input type="range" id="rr-seek" min="0" max="100" step="1" value="0" aria-label="Playback position" />
+                  <span class="rr-time" id="rr-time">0:00 / 0:00</span>
+                </div>
+                <label class="rr-speedrow">Speed
+                  <select id="rr-speed" aria-label="Playback speed">
+                    <option value="0.85">0.85×</option><option value="1" selected>1×</option><option value="1.15">1.15×</option><option value="1.3">1.3×</option><option value="1.5">1.5×</option><option value="1.75">1.75×</option><option value="2">2×</option>
+                  </select>
+                </label>
+                <ol class="rr-chapters" id="rr-chapters" aria-label="Sections"></ol>
+                <p class="ra-status rr-status" id="rr-status" aria-live="polite"></p>
+                <p class="rr-or">Or read aloud with this device&rsquo;s voice:</p>
+              </div>
               <fieldset class="ra-scope">
                 <legend>Scope</legend>
                 <label><input type="radio" name="tpw-scope" id="scope-tab" value="tab" /> Tab</label>
@@ -2408,10 +2488,9 @@ figure.story-toon img, figure.story-photo img {
       <hr class="rule-double" />
       <div class="dateline break-out">
         <span>Tuesday, December 1, 2026</span>
-        <span>Chicago · Prepared for Mr. Connor Joyce</span>
+        <span>Chicago</span>
       </div>
 <div class="flow">
-<p class="note">Good morning, Mr. Joyce. This final edition updates the overnight paper with Tuesday’s early news; Monday’s reports remain inside each section, and every story carries its source.</p>
 <section class="gym break-out" aria-label="Gym Day"><div class="kicker">Today</div><h2>Gym Day: Tuesday is Pull</h2><p>A standard pull-day template is on the Gym &amp; Words page. The college PPL sheet was not on hand at press time, so the work is not yet personalized to it. <a href="#print-10" data-go="desk" data-id="gym">Open Gym &amp; Words →</a></p></section>
 <article class="lead">
 <h2>Kim Jong Un arrives in Beijing on the first North Korean state visit in 44 years</h2>
@@ -2423,12 +2502,12 @@ figure.story-toon img, figure.story-photo img {
 </article>
 <section class="whats"><div class="section-flag"><span>What’s News</span></div><div class="whats-body">
 <ol class="whats-col">
-<li><a href="#print-9" data-go="tech" data-id="lattice"><strong>Read: post-quantum encryption.</strong> Anthropic says an unreleased model found theoretical weaknesses in ML-KEM and ML-DSA, the lattice-based encryption standards meant to withstand quantum computers.</a></li>
-<li><a href="#print-2" data-go="politics" data-id="funding"><strong>Read: the funding fight.</strong> Congress has until December 11 to fund the government. Senate Democrats on Tuesday re-elected Chuck Schumer as their leader, 38 to 12.</a></li>
+<li><a href="#print-9" data-go="tech" data-id="lattice"><strong>Post-quantum encryption.</strong> Anthropic says an unreleased model found theoretical weaknesses in ML-KEM and ML-DSA, the lattice-based encryption standards meant to withstand quantum computers.</a></li>
+<li><a href="#print-2" data-go="politics" data-id="funding"><strong>The funding fight.</strong> Congress has until December 11 to fund the government. Senate Democrats on Tuesday re-elected Chuck Schumer as their leader, 38 to 12.</a></li>
 </ol>
 <ol class="whats-col" start="3">
-<li><a href="#print-3" data-go="chicago" data-id="stadium"><strong>Read: the veto session.</strong> Springfield&#x27;s veto session opens today with a Bears stadium-authority bill still being negotiated; it ends Thursday and would need a two-thirds House vote this week.</a></li>
-<li><a href="#print-6" data-go="markets" data-id="premarket"><strong>Read: before the bell.</strong> Stock futures are modestly higher. Jensen Huang begins meetings on Capitol Hill, Marvell reports after the close, and oil is up on new Hormuz mine reports.</a></li>
+<li><a href="#print-3" data-go="chicago" data-id="stadium"><strong>The veto session.</strong> Springfield&#x27;s veto session opens today with a Bears stadium-authority bill still being negotiated; it ends Thursday and would need a two-thirds House vote this week.</a></li>
+<li><a href="#print-6" data-go="markets" data-id="premarket"><strong>Before the bell.</strong> Stock futures are modestly higher. Jensen Huang begins meetings on Capitol Hill, Marvell reports after the close, and oil is up on new Hormuz mine reports.</a></li>
 </ol>
 </div></section>
 <section class="teasers"><div class="section-flag"><span>Still inside from Monday</span></div>
@@ -2513,7 +2592,7 @@ figure.story-toon img, figure.story-photo img {
 <p class="source">Source: <a href="https://www.nbcchicago.com/news/local/new-details-emerge-after-fast-spreading-fire-leaves-1-dead-in-arlington-heights/4022896/" target="_blank" rel="noopener">New details emerge after fast-spreading fire leaves 1 dead in Arlington Heights — NBC Chicago (November 30, 2026)</a></p>
 
 </article>
-<div class="earlier break-out">Monday&#x27;s reports follow.</div>
+<div class="earlier break-out" aria-hidden="true"></div>
 <article class="story" id="settlements">
 <h2>Finance Committee delays nearly $21 million in police settlements</h2>
 
@@ -2609,7 +2688,7 @@ figure.story-toon img, figure.story-photo img {
 <p class="source">Source: <a href="https://www.vaticanreport.com/flash?lang=en" target="_blank" rel="noopener">Flash News — Vatican Report (December 1, 2026)</a></p>
 
 </article>
-<div class="earlier break-out">Monday&#x27;s reports follow.</div>
+<div class="earlier break-out" aria-hidden="true"></div>
 <article class="story" id="bartholomew">
 <h2>Pope tells Patriarch Bartholomew that communion requires a shared profession of faith</h2>
 
@@ -2687,7 +2766,7 @@ figure.story-toon img, figure.story-photo img {
 <p class="source">Source: <a href="https://www.tectonicdefense.com/icarus-raises-25m-to-build-the-modern-day-u-2-spy-plane/" target="_blank" rel="noopener">Icarus Raises $25M to Build the Modern-Day U-2 Spy Plane — Tectonic (November 30, 2026)</a></p>
 
 </article>
-<div class="earlier break-out">Monday&#x27;s reports follow.</div>
+<div class="earlier break-out" aria-hidden="true"></div>
 <article class="story" id="close">
 <h2>Stocks rise on an AI rebound, but November still ends lower</h2>
 <p class="caption">Index closes are from <a href="https://www.investing.com/news/stock-market-news/wall-st-futures-rise-as-ai-trade-steadies-after-volatile-run-5055288" target="_blank" rel="noopener">Reuters</a>, November 30, 2026. Treasury yields are from the <a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&amp;field_tdr_date_value=2026" target="_blank" rel="noopener">U.S. Treasury daily par yield curve</a> for the same date. The federal funds figures are from the <a href="https://www.federalreserve.gov/releases/h15/" target="_blank" rel="noopener">Federal Reserve&#x27;s H.15</a> release dated November 30, which reports through Friday, November 27. Oil and gold are omitted; no single primary close was confirmed for this edition.</p>
@@ -2762,7 +2841,7 @@ figure.story-toon img, figure.story-photo img {
 <p class="source">Source: <a href="https://www.reuters.com/3fec1b0a85a0/business/aerospace-defense/escalating-ukrainian-drone-attacks-shrink-traffic-moscow-airports-2026-12-01/" target="_blank" rel="noopener">Escalating Ukrainian drone attacks shrink traffic at Moscow airports — Reuters (December 1, 2026)</a></p>
 
 </article>
-<div class="earlier break-out">Monday&#x27;s reports follow.</div>
+<div class="earlier break-out" aria-hidden="true"></div>
 <article class="story" id="spain">
 <h2>Sanchez steps aside after Spain&#x27;s conservatives win a coalition path</h2>
 
@@ -2815,7 +2894,6 @@ figure.story-toon img, figure.story-photo img {
 </div>
 <div class="panel" data-view="politics"><div class="flow">
 <div class="page-flag break-out">US Politics Weekly</div>
-<p class="note">Tuesday’s politics page covers Washington and Illinois. Reporting is labeled by source.</p>
 
 <article class="story" id="leader">
 <h2>Schumer is re-elected Senate Democratic leader, 38 to 12</h2>
@@ -2928,7 +3006,7 @@ figure.story-toon img, figure.story-photo img {
 <p class="source">Source: <a href="https://www.hockey.com/nhl/teams/chicago-blackhawks/schedule" target="_blank" rel="noopener">Chicago Blackhawks 2026-27 schedule — Hockey.com (2026-27 season)</a></p>
 
 </article>
-<div class="earlier break-out">Monday&#x27;s reports follow.</div>
+<div class="earlier break-out" aria-hidden="true"></div>
 <article class="story" id="hawks">
 <h2>Blackhawks edge the Jets 3-2 for a sixth straight win</h2>
 
@@ -2993,7 +3071,7 @@ figure.story-toon img, figure.story-photo img {
 <p class="source">Source: <a href="https://www.theregister.com/public-sector/2026/11/30/nvidia-cracks-down-on-chinese-chip-smuggling-with-new-gpu-tracking-mandate/5313464" target="_blank" rel="noopener">Nvidia cracks down on Chinese chip smuggling with new GPU tracking mandate — The Register (November 30, 2026)</a></p>
 
 </article>
-<div class="earlier break-out">Monday&#x27;s reports follow.</div>
+<div class="earlier break-out" aria-hidden="true"></div>
 <article class="story" id="anthropic">
 <h2>Anthropic delays its next model and asks for laws to slow the frontier</h2>
 
@@ -3041,7 +3119,7 @@ figure.story-toon img, figure.story-photo img {
 <div class="page-flag break-out">Gym &amp; Words</div>
 <article class="story" id="gym">
 <h2>Gym Day: Tuesday is Pull</h2>
-<p class="caption">A standard pull-day template. Your college sheet was not on hand at press time, so this is not yet personalized to it; adjust loads to your own numbers.</p>
+<p class="caption">Standard pull-day template. The college sheet was not on hand at press time, so loads are not yet personalized.</p>
 <table class="indexes is-wide">
 <thead><tr><th data-label="Block">Block</th><th data-label="Exercise">Exercise</th><th class="num" data-label="Sets x reps">Sets x reps</th><th class="num" data-label="Rest">Rest</th><th data-label="Read between sets">Read between sets</th></tr></thead>
 <tbody>
@@ -3057,8 +3135,8 @@ figure.story-toon img, figure.story-photo img {
 </article>
 
 <aside class="desk-box" id="between-sets">
-<h3>Between sets: a reading guide to today's paper</h3>
-<p>The table assigns a section to each rest. Pages and a line of what you will find:</p>
+<h3>Between sets: reading guide</h3>
+<p>Each rest is paired with a section of the paper:</p>
 <ul>
 <li><strong>Barbell row — <a href="#print-1" data-go="front">page 1</a>.</strong> Kim Jong Un arrives in Beijing on the first North Korean state visit in 44 years.</li>
 <li><strong>Pull-ups — <a href="#print-4" data-go="chicago" data-id="parking">page 4</a>.</strong> Chicago: the overnight winter parking ban is in force, and towing now costs more.</li>
@@ -3067,7 +3145,7 @@ figure.story-toon img, figure.story-photo img {
 <li><strong>Incline curls — <a href="#print-8" data-go="sports" data-id="bulls">page 8</a>.</strong> Sports: the Bulls host the Knicks tonight; the Blackhawks have won six straight.</li>
 <li><strong>Hammer curls — <a href="#print-9" data-go="tech" data-id="nvidia">page 9</a>.</strong> Tech: an Anthropic model and post-quantum encryption; Huang faces lawmakers.</li>
 <li><strong>Easy cardio — <a href="#print-5" data-go="church" data-id="liturgy">page 5</a>.</strong> Church: Tuesday of the First Week of Advent; Vietnam and the Holy See agree to work toward a papal visit.</li>
-<li><strong>If you still have a set — <a href="#print-2" data-go="politics" data-id="leader">pages 2</a>–<a href="#print-3" data-go="politics" data-id="illinois">3</a>.</strong> US Politics Weekly: Schumer is re-elected Senate Democratic leader, 38-12; Springfield's last three days of veto session.</li>
+<li><strong>Extra set — <a href="#print-2" data-go="politics" data-id="leader">pages 2</a>–<a href="#print-3" data-go="politics" data-id="illinois">3</a>.</strong> US Politics Weekly: Schumer is re-elected Senate Democratic leader, 38-12; Springfield's last three days of veto session.</li>
 </ul>
 </aside>
 
@@ -3116,7 +3194,6 @@ figure.story-toon img, figure.story-photo img {
 </div>
 <div class="panel" data-view="funnies"><div class="flow">
 <div class="page-flag break-out">Funny Pages</div>
-<p class="caption">Funny Pages run in the Tuesday and Thursday editions. The strips are credited to each artist and outlet; they need not tie to a news story. Political cartoons appear only when they illustrate a specific article.</p>
 
 <div class="comic break-out">
   <h3 class="kicker">Peanuts</h3>
@@ -3130,7 +3207,7 @@ figure.story-toon img, figure.story-photo img {
 </div>
 <div class="comic break-out">
   <h3 class="kicker">Pearls Before Swine</h3>
-  <p class="caption">Substituted for Dilbert. No new Dilbert is publishing (Scott Adams died in January 2026, the New York Times reported on Jan. 13, 2026), and a verifiable pre-2023 archive image was not available at press time. Rotate a different classic Dilbert strip when a verifiable archive image can be found.</p>
+  <p class="caption">Runs in place of Dilbert, which has no new strips (Scott Adams died in January 2026, the New York Times reported on Jan. 13, 2026).</p>
   <img src="assets/img-e576b802b6590fa8.svg" alt="Pearls Before Swine comic strip for December 1, 2026. Goat asks the cause of unhappiness; Rat says materialism, and that he read it in a great book he would reread if it were not in a storage unit; Pig says that guy can get real sad." width="600" height="188" />
   <p class="credit">Stephan Pastis, Pearls Before Swine, Dec. 1, 2026. Distributed by Andrews McMeel, via ArcaMax. <a href="https://www.arcamax.com/thefunnies/pearlsbeforeswine/s-4352648" target="_blank" rel="noopener">arcamax.com/thefunnies/pearlsbeforeswine</a></p>
 </div>
@@ -3183,9 +3260,8 @@ figure.story-toon img, figure.story-photo img {
       <hr class="rule-double" />
       <div class="dateline break-out">
         <span>Tuesday, December 1, 2026</span>
-        <span>Chicago · Prepared for Mr. Connor Joyce</span>
+        <span>Chicago</span>
       </div>
-<p class="note">Good morning, Mr. Joyce. This final edition updates the overnight paper with Tuesday’s early news; Monday’s reports remain inside each section, and every story carries its source.</p>
 <section class="gym break-out" aria-label="Gym Day"><div class="kicker">Today</div><h2>Gym Day: Tuesday is Pull</h2><p>A standard pull-day template is on the Gym &amp; Words page. The college PPL sheet was not on hand at press time, so the work is not yet personalized to it. <a href="#print-10" data-go="desk" data-id="gym">Open Gym &amp; Words →</a></p></section>
 <article class="lead">
 <h2>Kim Jong Un arrives in Beijing on the first North Korean state visit in 44 years</h2>
@@ -3197,12 +3273,12 @@ figure.story-toon img, figure.story-photo img {
 </article>
 <section class="whats"><div class="section-flag"><span>What’s News</span></div><div class="whats-body">
 <ol class="whats-col">
-<li><a href="#print-9" data-go="tech" data-id="lattice"><strong>Read: post-quantum encryption.</strong> Anthropic says an unreleased model found theoretical weaknesses in ML-KEM and ML-DSA, the lattice-based encryption standards meant to withstand quantum computers.</a></li>
-<li><a href="#print-2" data-go="politics" data-id="funding"><strong>Read: the funding fight.</strong> Congress has until December 11 to fund the government. Senate Democrats on Tuesday re-elected Chuck Schumer as their leader, 38 to 12.</a></li>
+<li><a href="#print-9" data-go="tech" data-id="lattice"><strong>Post-quantum encryption.</strong> Anthropic says an unreleased model found theoretical weaknesses in ML-KEM and ML-DSA, the lattice-based encryption standards meant to withstand quantum computers.</a></li>
+<li><a href="#print-2" data-go="politics" data-id="funding"><strong>The funding fight.</strong> Congress has until December 11 to fund the government. Senate Democrats on Tuesday re-elected Chuck Schumer as their leader, 38 to 12.</a></li>
 </ol>
 <ol class="whats-col" start="3">
-<li><a href="#print-3" data-go="chicago" data-id="stadium"><strong>Read: the veto session.</strong> Springfield&#x27;s veto session opens today with a Bears stadium-authority bill still being negotiated; it ends Thursday and would need a two-thirds House vote this week.</a></li>
-<li><a href="#print-6" data-go="markets" data-id="premarket"><strong>Read: before the bell.</strong> Stock futures are modestly higher. Jensen Huang begins meetings on Capitol Hill, Marvell reports after the close, and oil is up on new Hormuz mine reports.</a></li>
+<li><a href="#print-3" data-go="chicago" data-id="stadium"><strong>The veto session.</strong> Springfield&#x27;s veto session opens today with a Bears stadium-authority bill still being negotiated; it ends Thursday and would need a two-thirds House vote this week.</a></li>
+<li><a href="#print-6" data-go="markets" data-id="premarket"><strong>Before the bell.</strong> Stock futures are modestly higher. Jensen Huang begins meetings on Capitol Hill, Marvell reports after the close, and oil is up on new Hormuz mine reports.</a></li>
 </ol>
 </div></section>
 <section class="teasers"><div class="section-flag"><span>Still inside from Monday</span></div>
@@ -3255,7 +3331,6 @@ figure.story-toon img, figure.story-photo img {
         <nav class="section-runner" aria-label="Sections in this edition"><span class="is-here">US Politics Weekly</span><span>Chicago</span><span>Church</span><span>Markets</span><span>Nation & World</span><span>Sports</span><span>Tech</span><span>Gym & Words</span></nav>
       </header>        <div class="page-body">
           <div class="page-flow">
-<p class="note">Tuesday’s edition focus is US Politics Weekly, covering Washington and Illinois. Reporting is labeled by source.</p>
 
 <article class="story" id="leader">
 <h2>Schumer is re-elected Senate Democratic leader, 38 to 12</h2>
@@ -3766,7 +3841,7 @@ figure.story-toon img, figure.story-photo img {
           <div class="page-flow">
 <article class="story" id="gym">
 <h2>Gym Day: Tuesday is Pull</h2>
-<p class="caption">A standard pull-day template. Your college sheet was not on hand at press time, so this is not yet personalized to it; adjust loads to your own numbers.</p>
+<p class="caption">Standard pull-day template. The college sheet was not on hand at press time, so loads are not yet personalized.</p>
 <table class="indexes is-wide">
 <thead><tr><th data-label="Block">Block</th><th data-label="Exercise">Exercise</th><th class="num" data-label="Sets x reps">Sets x reps</th><th class="num" data-label="Rest">Rest</th><th data-label="Read between sets">Read between sets</th></tr></thead>
 <tbody>
@@ -3781,8 +3856,8 @@ figure.story-toon img, figure.story-photo img {
 
 </article><div class="desk-lower">
 <aside class="desk-box" id="between-sets">
-<h3>Between sets: a reading guide to today's paper</h3>
-<p>The table assigns a section to each rest. Pages and a line of what you will find:</p>
+<h3>Between sets: reading guide</h3>
+<p>Each rest is paired with a section of the paper:</p>
 <ul>
 <li><strong>Barbell row — <a href="#print-1" data-go="front">page 1</a>.</strong> Kim Jong Un arrives in Beijing on the first North Korean state visit in 44 years.</li>
 <li><strong>Pull-ups — <a href="#print-4" data-go="chicago" data-id="parking">page 4</a>.</strong> Chicago: the overnight winter parking ban is in force, and towing now costs more.</li>
@@ -3791,7 +3866,7 @@ figure.story-toon img, figure.story-photo img {
 <li><strong>Incline curls — <a href="#print-8" data-go="sports" data-id="bulls">page 8</a>.</strong> Sports: the Bulls host the Knicks tonight; the Blackhawks have won six straight.</li>
 <li><strong>Hammer curls — <a href="#print-9" data-go="tech" data-id="nvidia">page 9</a>.</strong> Tech: an Anthropic model and post-quantum encryption; Huang faces lawmakers.</li>
 <li><strong>Easy cardio — <a href="#print-5" data-go="church" data-id="liturgy">page 5</a>.</strong> Church: Tuesday of the First Week of Advent; Vietnam and the Holy See agree to work toward a papal visit.</li>
-<li><strong>If you still have a set — <a href="#print-2" data-go="politics" data-id="leader">pages 2</a>–<a href="#print-3" data-go="politics" data-id="illinois">3</a>.</strong> US Politics Weekly: Schumer is re-elected Senate Democratic leader, 38-12; Springfield's last three days of veto session.</li>
+<li><strong>Extra set — <a href="#print-2" data-go="politics" data-id="leader">pages 2</a>–<a href="#print-3" data-go="politics" data-id="illinois">3</a>.</strong> US Politics Weekly: Schumer is re-elected Senate Democratic leader, 38-12; Springfield's last three days of veto session.</li>
 </ul>
 </aside>
 
@@ -3841,6 +3916,7 @@ figure.story-toon img, figure.story-photo img {
 </div>
 </div>
   </div>
+<script type="application/json" id="rr-data">{"voice_label":"Andrew (recorded voice)","date_label":"Tuesday, December 1, 2026","chapters":[{"id":"front","title":"Front page","file":"01-front.mp3","start":0.0,"duration":84.05},{"id":"chicago","title":"Chicago","file":"02-chicago.mp3","start":84.05,"duration":133.18},{"id":"church","title":"The Church","file":"03-church.mp3","start":217.22,"duration":126.46},{"id":"markets","title":"Markets","file":"04-markets.mp3","start":343.68,"duration":154.44},{"id":"world","title":"Nation and World","file":"05-world.mp3","start":498.12,"duration":109.66},{"id":"politics","title":"US Politics Weekly","file":"06-politics.mp3","start":607.78,"duration":141.17},{"id":"sports","title":"Sports","file":"07-sports.mp3","start":748.94,"duration":84.84},{"id":"tech","title":"Technology","file":"08-tech.mp3","start":833.78,"duration":111.48},{"id":"desk","title":"Gym and Words","file":"09-desk.mp3","start":945.26,"duration":85.54},{"id":"funnies","title":"Funny Pages","file":"10-funnies.mp3","start":1030.8,"duration":11.35},{"id":"signoff","title":"Sign-off","file":"11-signoff.mp3","start":1042.15,"duration":9.72}]}</script>
 <script>
 (function () {
   "use strict";
@@ -4905,6 +4981,7 @@ figure.story-toon img, figure.story-photo img {
       setStatus("Read aloud is not available in this browser.");
       return;
     }
+    if (rr.active) rrStop("");
     stopRead("");
     units = unitsIn(root);
     if (!units.length) {
@@ -4914,6 +4991,7 @@ figure.story-toon img, figure.story-photo img {
     speakAt(0);
   }
   function pauseOrResume() {
+    if (rr.active) { rrToggle(); return; }
     var api = getSynth();
     if (!api) return;
     var gen = speakGen;
@@ -4953,6 +5031,249 @@ figure.story-toon img, figure.story-photo img {
     setStatus("Paused.");
   }
 
+
+  /* ---------------- Recorded radio report ("Listen to the whole paper") ---------------- */
+  var rr = { active: false, ready: false, chapters: [], total: 0, idx: 0, audio: null, gen: 0, rate: 1, base: "", triedB64: {}, blobUrl: "", scrubbing: false, wantPlay: false };
+  var rrEl = document.getElementById("rr");
+  var rrPlay = document.getElementById("rr-play");
+  var rrBack = document.getElementById("rr-back");
+  var rrFwd = document.getElementById("rr-fwd");
+  var rrStopBtn = document.getElementById("rr-stop");
+  var rrSeek = document.getElementById("rr-seek");
+  var rrTime = document.getElementById("rr-time");
+  var rrSpeed = document.getElementById("rr-speed");
+  var rrList = document.getElementById("rr-chapters");
+  var rrStatus = document.getElementById("rr-status");
+  var rrNow = document.getElementById("rr-now");
+
+  function rrFmt(s) {
+    s = Math.max(0, Math.round(s || 0));
+    var m = Math.floor(s / 60), r = s % 60;
+    return m + ":" + (r < 10 ? "0" : "") + r;
+  }
+  function rrMsg(t) { if (rrStatus) rrStatus.textContent = t || ""; }
+  function rrPos() {
+    var c = rr.chapters[rr.idx];
+    if (!c) return 0;
+    var t = rr.audio && isFinite(rr.audio.currentTime) ? rr.audio.currentTime : 0;
+    return c.start + Math.min(t, c.duration);
+  }
+  function rrPaint() {
+    var pos = rrPos();
+    if (rrSeek && !rr.scrubbing) rrSeek.value = String(Math.round(pos));
+    if (rrTime) rrTime.textContent = rrFmt(pos) + " / " + rrFmt(rr.total);
+    if (rrPlay) {
+      var playing = rr.active && rr.audio && !rr.audio.paused;
+      rrPlay.textContent = playing ? "Pause" : "Play";
+      rrPlay.setAttribute("aria-pressed", playing ? "true" : "false");
+    }
+    if (rr.active && pauseBtn) {
+      var pl = rr.audio && !rr.audio.paused;
+      pauseBtn.textContent = pl ? "Pause" : "Resume";
+      pauseBtn.setAttribute("aria-pressed", pl ? "false" : "true");
+    }
+    if (rrNow) rrNow.textContent = rr.active ? (rr.chapters[rr.idx] || {}).title || "" : "";
+    if (rrList) {
+      Array.prototype.forEach.call(rrList.querySelectorAll("button"), function (b, i) {
+        if (i === rr.idx && rr.active) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current");
+      });
+    }
+  }
+  function rrRevoke() {
+    if (rr.blobUrl) { try { URL.revokeObjectURL(rr.blobUrl); } catch (e) {} rr.blobUrl = ""; }
+  }
+  function rrLoad(i, offset, autoplay) {
+    var c = rr.chapters[i];
+    if (!c || !rr.audio) return;
+    rr.idx = i;
+    var gen = ++rr.gen;
+    rrRevoke();
+    var a = rr.audio;
+    try { a.pause(); } catch (e) {}
+    a.src = rr.base + c.file;
+    a.defaultPlaybackRate = rr.rate;
+    a.playbackRate = rr.rate;
+    var seekTo = offset || 0;
+    function onMeta() {
+      a.removeEventListener("loadedmetadata", onMeta);
+      if (gen !== rr.gen) return;
+      if (seekTo > 0) { try { a.currentTime = seekTo; } catch (e) {} }
+      a.playbackRate = rr.rate;
+      if (autoplay && rr.active) {
+        var p = a.play();
+        if (p && p.catch) p.catch(function () { rrMsg("Tap Play to start."); rrPaint(); });
+      }
+    }
+    a.addEventListener("loadedmetadata", onMeta);
+    a.load();
+    rrMsg("Section " + (i + 1) + " of " + rr.chapters.length + ": " + c.title);
+    rrPaint();
+  }
+  function rrJump(pos, autoplay) {
+    pos = Math.max(0, Math.min(rr.total - 0.5, pos));
+    var i = 0;
+    for (var k = 0; k < rr.chapters.length; k++) { if (pos >= rr.chapters[k].start) i = k; }
+    var off = pos - rr.chapters[i].start;
+    if (i === rr.idx && rr.audio && rr.audio.getAttribute("src")) {
+      try { rr.audio.currentTime = off; } catch (e) {}
+      if (autoplay && rr.audio.paused) { var p = rr.audio.play(); if (p && p.catch) p.catch(function () {}); }
+      rrPaint();
+    } else {
+      rrLoad(i, off, autoplay);
+    }
+  }
+  function rrStop(msg) {
+    rr.gen += 1;
+    rr.active = false;
+    rr.wantPlay = false;
+    if (rr.audio) {
+      try { rr.audio.pause(); } catch (e) {}
+      rr.audio.removeAttribute("src");
+      try { rr.audio.load(); } catch (e) {}
+    }
+    rrRevoke();
+    if (!(units && units.length)) setReading(false);
+    if (msg !== undefined) rrMsg(msg);
+    rrPaint();
+    if ("mediaSession" in navigator) { try { navigator.mediaSession.playbackState = "none"; } catch (e) {} }
+  }
+  function rrOnError() {
+    if (!rr.active) return;
+    var c = rr.chapters[rr.idx];
+    if (!c || rr.triedB64[c.file]) { rrMsg("The recording could not be loaded. Use the device voice below."); rrStop(); return; }
+    rr.triedB64[c.file] = true;
+    var gen = rr.gen, idx = rr.idx, off = rr.audio ? rr.audio.currentTime : 0;
+    rrMsg("Loading section " + (idx + 1) + "…");
+    fetch(rr.base + c.file + ".b64").then(function (r) {
+      if (!r.ok) throw new Error("http " + r.status);
+      return r.text();
+    }).then(function (txt) {
+      if (gen !== rr.gen || !rr.active) return;
+      var bin = atob(txt.replace(/\s+/g, ""));
+      var bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      rr.blobUrl = URL.createObjectURL(new Blob([bytes], { type: "audio/mpeg" }));
+      var a = rr.audio;
+      a.src = rr.blobUrl;
+      a.playbackRate = rr.rate;
+      var g2 = ++rr.gen;
+      a.addEventListener("loadedmetadata", function once() {
+        a.removeEventListener("loadedmetadata", once);
+        if (g2 !== rr.gen) return;
+        if (off > 0) { try { a.currentTime = off; } catch (e) {} }
+        a.playbackRate = rr.rate;
+        var p = a.play(); if (p && p.catch) p.catch(function () {});
+      });
+      a.load();
+    }).catch(function () {
+      rrMsg("The recording could not be loaded. Use the device voice below.");
+      rrStop();
+    });
+  }
+  function rrEnsureAudio() {
+    if (rr.audio) return;
+    var a = new Audio();
+    a.preload = "auto";
+    rr.audio = a;
+    a.addEventListener("timeupdate", function () { if (rr.active) rrPaint(); });
+    a.addEventListener("play", function () { rrPaint(); });
+    a.addEventListener("pause", function () { rrPaint(); });
+    a.addEventListener("error", rrOnError);
+    a.addEventListener("ended", function () {
+      if (!rr.active) return;
+      if (rr.idx + 1 < rr.chapters.length) rrLoad(rr.idx + 1, 0, true);
+      else rrStop("Finished.");
+    });
+    if ("mediaSession" in navigator) {
+      var ms = navigator.mediaSession;
+      try {
+        ms.setActionHandler("play", function () { rrToggle(true); });
+        ms.setActionHandler("pause", function () { rrToggle(false); });
+        ms.setActionHandler("stop", function () { rrStop("Stopped."); });
+        ms.setActionHandler("seekbackward", function () { rrJump(rrPos() - 15, true); });
+        ms.setActionHandler("seekforward", function () { rrJump(rrPos() + 15, true); });
+        ms.setActionHandler("previoustrack", function () { if (rr.idx > 0) rrJump(rr.chapters[rr.idx - 1].start, true); });
+        ms.setActionHandler("nexttrack", function () { if (rr.idx + 1 < rr.chapters.length) rrJump(rr.chapters[rr.idx + 1].start, true); });
+      } catch (e) {}
+    }
+  }
+  function rrStart(fromPos) {
+    if (!rr.ready) return;
+    stopRead("");
+    exitPick();
+    rrEnsureAudio();
+    rr.active = true;
+    setReading(true);
+    if (rrEl) rrEl.setAttribute("data-on", "true");
+    rrJump(typeof fromPos === "number" ? fromPos : (rr.idx ? rr.chapters[rr.idx].start : 0), true);
+    if ("mediaSession" in navigator) {
+      try {
+        navigator.mediaSession.metadata = new MediaMetadata({ title: "The Paperback Writer", artist: "Radio report", album: rr.dateLabel || "" });
+      } catch (e) {}
+    }
+  }
+  function rrToggle(forcePlay) {
+    if (!rr.ready) return;
+    if (!rr.active) { rrStart(rrPos()); return; }
+    var a = rr.audio;
+    if (!a) return;
+    var wantPlay = typeof forcePlay === "boolean" ? forcePlay : a.paused;
+    if (wantPlay) { var p = a.play(); if (p && p.catch) p.catch(function () {}); }
+    else a.pause();
+    rrPaint();
+  }
+  function rrInit() {
+    var data = document.getElementById("rr-data");
+    if (!rrEl || !data || typeof Audio === "undefined") return;
+    var cfg;
+    try { cfg = JSON.parse(data.textContent); } catch (e) { return; }
+    if (!cfg || !cfg.chapters || !cfg.chapters.length) return;
+    rr.chapters = cfg.chapters;
+    rr.base = rrEl.getAttribute("data-base") || "";
+    rr.dateLabel = cfg.date_label || "";
+    var last = cfg.chapters[cfg.chapters.length - 1];
+    rr.total = Math.round(last.start + last.duration);
+    if (rrSeek) { rrSeek.min = "0"; rrSeek.max = String(rr.total); rrSeek.step = "1"; rrSeek.value = "0"; }
+    var tot = document.getElementById("rr-total");
+    if (tot) tot.textContent = Math.round(rr.total / 60) + " min · " + (cfg.voice_label || "recorded voice");
+    if (rrList) {
+      cfg.chapters.forEach(function (c, i) {
+        var li = document.createElement("li");
+        var b = document.createElement("button");
+        b.type = "button";
+        var t = document.createElement("span"); t.className = "rr-ch-title"; t.textContent = c.title;
+        var d = document.createElement("span"); d.className = "rr-ch-time"; d.textContent = rrFmt(c.start);
+        b.appendChild(t); b.appendChild(d);
+        b.addEventListener("click", function () { rrStart(c.start); });
+        li.appendChild(b);
+        rrList.appendChild(li);
+      });
+    }
+    if (rrPlay) rrPlay.addEventListener("click", function () { rrToggle(); });
+    if (rrBack) rrBack.addEventListener("click", function () { if (!rr.active) rrStart(Math.max(0, rrPos() - 15)); else rrJump(rrPos() - 15, true); });
+    if (rrFwd) rrFwd.addEventListener("click", function () { if (!rr.active) rrStart(rrPos() + 15); else rrJump(rrPos() + 15, true); });
+    if (rrStopBtn) rrStopBtn.addEventListener("click", function () { rrStop("Stopped."); });
+    if (rrSpeed) rrSpeed.addEventListener("change", function () {
+      rr.rate = parseFloat(rrSpeed.value) || 1;
+      if (rr.audio) { rr.audio.defaultPlaybackRate = rr.rate; rr.audio.playbackRate = rr.rate; }
+    });
+    if (rrSeek) {
+      rrSeek.addEventListener("input", function () {
+        rr.scrubbing = true;
+        if (rrTime) rrTime.textContent = rrFmt(parseFloat(rrSeek.value)) + " / " + rrFmt(rr.total);
+      });
+      rrSeek.addEventListener("change", function () {
+        rr.scrubbing = false;
+        var pos = parseFloat(rrSeek.value) || 0;
+        if (rr.active) rrJump(pos, true); else rrStart(pos);
+      });
+    }
+    rr.ready = true;
+    rrEl.hidden = false;
+    rrPaint();
+  }
+  rrInit();
+
   function enterPick() {
     picking = true;
     paper.classList.add("is-picking");
@@ -4974,6 +5295,7 @@ figure.story-toon img, figure.story-photo img {
   if (pauseBtn) pauseBtn.addEventListener("click", pauseOrResume);
   if (stopBtn) stopBtn.addEventListener("click", function () {
     exitPick();
+    rrStop("Stopped.");
     stopRead("Stopped.");
   });
 
@@ -4990,6 +5312,7 @@ figure.story-toon img, figure.story-photo img {
       e.preventDefault();
       return;
     }
+    rrStop("Stopped.");
     stopRead("Stopped.");
   });
 
