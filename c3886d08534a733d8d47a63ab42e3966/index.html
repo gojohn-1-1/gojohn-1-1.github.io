@@ -2284,89 +2284,7 @@ html:has(.peel-root[data-state="open"]) body { overflow: hidden; }
   border-color: var(--rule);
 }
 
-.chrome-panel .ra-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 10px;
-}
-.chrome-panel .ra-actions button,
-.pick-banner button {
-  font-family: "Source Serif Pro", serif;
-  font-size: 10px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  padding: 6px 10px;
-  border: 1px solid var(--rule);
-  background: var(--paper);
-  color: var(--ink);
-  cursor: pointer;
-}
-.chrome-panel .ra-actions button.ra-primary,
-#ra-pick {
-  background: var(--joyce-maroon);
-  border-color: var(--joyce-maroon);
-  color: var(--on-accent);
-}
 .ra-status { margin: 8px 0 0; font-size: 12px; color: var(--ink-soft); }
-
-.pick-banner {
-  display: none;
-  position: sticky;
-  top: var(--chrome-h, 48px);
-  z-index: 45;
-  padding: 6px calc(var(--page-inset) + env(safe-area-inset-right, 0px)) 6px calc(var(--page-inset) + env(safe-area-inset-left, 0px));
-  background: var(--joyce-maroon);
-  color: var(--on-accent);
-  font-size: 13px;
-  text-align: center;
-}
-.paper.is-picking .pick-banner { display: block; }
-.pick-banner button {
-  margin-left: 10px;
-  border-color: var(--on-accent);
-  background: transparent;
-  color: var(--on-accent);
-}
-
-/* Pick-to-read outlines — only the active scope. */
-.paper.is-picking[data-pick-scope="tab"] .edition-chrome .tabs .tab,
-.paper.is-picking[data-pick-scope="section"] .page-flag,
-.paper.is-picking[data-pick-scope="section"] .section-flag,
-.paper.is-picking[data-pick-scope="section"] .word-desk,
-.paper.is-picking[data-pick-scope="section"] .whats,
-.paper.is-picking[data-pick-scope="section"] .teasers,
-.paper.is-picking[data-pick-scope="section"] .flow > h2,
-.paper.is-picking[data-pick-scope="article"] article,
-.paper.is-picking[data-pick-scope="article"] .lead,
-.paper.is-picking[data-pick-scope="article"] .gym,
-.paper.is-picking[data-pick-scope="article"] .word-block,
-.paper.is-picking[data-pick-scope="article"] .desk-box,
-.paper.is-picking[data-pick-scope="article"] .comic,
-.paper.is-picking[data-pick-scope="article"] .toon,
-.paper.is-picking[data-pick-scope="article"] figure.story-toon {
-  cursor: pointer;
-  outline: 1.5px dashed transparent;
-  outline-offset: 3px;
-}
-.paper.is-picking[data-pick-scope="tab"] .edition-chrome .tabs .tab:hover,
-.paper.is-picking[data-pick-scope="section"] .page-flag:hover,
-.paper.is-picking[data-pick-scope="section"] .section-flag:hover,
-.paper.is-picking[data-pick-scope="section"] .word-desk:hover,
-.paper.is-picking[data-pick-scope="section"] .whats:hover,
-.paper.is-picking[data-pick-scope="section"] .teasers:hover,
-.paper.is-picking[data-pick-scope="section"] .flow > h2:hover,
-.paper.is-picking[data-pick-scope="article"] article:hover,
-.paper.is-picking[data-pick-scope="article"] .lead:hover,
-.paper.is-picking[data-pick-scope="article"] .gym:hover,
-.paper.is-picking[data-pick-scope="article"] .word-block:hover,
-.paper.is-picking[data-pick-scope="article"] .desk-box:hover,
-.paper.is-picking[data-pick-scope="article"] .comic:hover,
-.paper.is-picking[data-pick-scope="article"] .toon:hover,
-.paper.is-picking[data-pick-scope="article"] figure.story-toon:hover {
-  outline-color: var(--joyce-maroon);
-  background-color: color-mix(in srgb, var(--joyce-maroon) 8%, var(--paper));
-}
 
 /* -------- Page-turn stage: paper curl (clip-path + flap, rAF) -------- */
 .turn-stage {
@@ -2815,7 +2733,7 @@ figure.story-toon img, figure.story-photo img {
 
 /* Recorded radio report (Listen to the whole paper) */
 .rr[hidden] { display: none; }
-.rr { margin: 0 0 10px; padding: 0 0 10px; border-bottom: 1px solid var(--rule); }
+.rr { margin: 0 0 6px; padding: 0; border-bottom: 0; }
 .rr-head {
   font-family: "Source Serif Pro", serif;
   font-size: 15px;
@@ -2827,7 +2745,7 @@ figure.story-toon img, figure.story-photo img {
 .rr-controls { display: flex; gap: 6px; }
 .rr-controls button {
   flex: 1 1 0;
-  min-height: 40px;
+  min-height: 44px;
   font-family: "Source Serif Pro", serif;
   font-size: 11px;
   letter-spacing: 0.06em;
@@ -2843,10 +2761,10 @@ figure.story-toon img, figure.story-photo img {
   border-color: var(--joyce-maroon);
   color: var(--on-accent);
 }
-.rr-seekrow { display: flex; align-items: center; gap: 8px; margin: 10px 0 4px; }
+.rr-seekrow { display: flex; align-items: center; gap: 8px; margin: 8px 0 4px; min-height: 44px; }
 .rr-seekrow input[type="range"] { flex: 1 1 auto; min-width: 0; accent-color: var(--joyce-maroon); height: 28px; }
 .rr-time { font-size: 11px; font-variant-numeric: tabular-nums; color: var(--ink-soft); white-space: nowrap; }
-.chrome-panel .rr-speedrow { margin: 4px 0 6px; }
+.chrome-panel .rr-speedrow { display: flex; align-items: center; gap: 8px; margin: 4px 0 6px; min-height: 44px; }
 .rr-chapters { list-style: none; margin: 6px 0 0; padding: 0; border-top: 1px solid var(--rule); }
 .rr-chapters li { margin: 0; border-bottom: 1px solid var(--rule); }
 .rr-chapters button {
@@ -2855,7 +2773,7 @@ figure.story-toon img, figure.story-photo img {
   justify-content: space-between;
   align-items: center;
   gap: 10px;
-  min-height: 38px;
+  min-height: 44px;
   padding: 6px 2px;
   border: 0;
   background: transparent;
@@ -2887,8 +2805,8 @@ figure.story-toon img, figure.story-photo img {
 }
 .press-sheet .motto { column-span: all; text-align: center; margin: 0 0 4pt; }
 
-/* Back of the sheet: comfortable, readable newsprint type. */
-.peel-content .chrome-group { padding: 12px 2px 4px; }
+/* Back of the sheet: comfortable, readable newsprint type. One-thumb targets. */
+.peel-content .chrome-group { padding: 8px 2px 6px; }
 .peel-content .chrome-group h2 {
   font-size: 12px;
   letter-spacing: 0.18em;
@@ -2898,12 +2816,245 @@ figure.story-toon img, figure.story-photo img {
   border-bottom: 1px solid var(--rule);
 }
 .peel-content legend { font-size: 10px; color: var(--ink-soft); }
-.peel-content label { font-size: 16px; min-height: 34px; gap: 10px; }
-.peel-content input[type="radio"] { width: 17px; height: 17px; }
-.peel-content select { font-size: 15px; }
-.peel-content .ra-actions button { font-size: 11px; min-height: 42px; padding: 0 18px; }
+.peel-content label { font-size: 16px; min-height: 44px; gap: 10px; }
+.peel-content input[type="radio"] { width: 18px; height: 18px; }
+.peel-content select { font-size: 15px; min-height: 44px; }
+.peel-content .ra-actions button { font-size: 11px; min-height: 44px; padding: 0 18px; }
 .peel-content .ra-status { font-size: 13px; }
 .peel-content .rr-head { font-size: 15px; }
+
+/* Segmented Day/Night and column choices — filled like the active folder tab. */
+.chrome-seg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  margin: 0 0 2px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.chrome-seg legend {
+  padding: 0;
+  margin: 0 0 4px;
+}
+.chrome-leg-hide {
+  position: absolute;
+  width: 1px;
+  height: 0;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+  flex: 0 0 0;
+}
+.chrome-seg legend { flex: 1 0 100%; border: 0; }
+.chrome-seg label {
+  flex: 1 1 0;
+  margin: 0;
+  min-height: 44px;
+  justify-content: center;
+  padding: 0 8px;
+  border: 1px solid var(--rule);
+  border-right-width: 0;
+  background: var(--paper);
+  font-family: "Source Serif Pro", "Nimbus Roman", serif;
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.chrome-seg label:last-of-type { border-right-width: 1px; }
+.chrome-seg label:has(input:checked) {
+  background: var(--joyce-maroon);
+  color: var(--on-accent);
+  border-color: var(--joyce-maroon);
+}
+.chrome-seg input[type="radio"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.chrome-seg label:focus-within {
+  outline: 2px solid var(--joyce-maroon);
+  outline-offset: -2px;
+  z-index: 1;
+}
+.listen-lead {
+  margin: 0 0 8px;
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--ink-soft);
+}
+.rr-chapters-wrap {
+  margin: 8px 0 0;
+  border-top: 1px solid var(--rule);
+}
+.rr-chapters-wrap > summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: "Source Serif Pro", serif;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink);
+  cursor: pointer;
+  list-style: none;
+}
+.rr-chapters-wrap > summary::-webkit-details-marker { display: none; }
+.rr-chapters-wrap > summary::after {
+  content: "▾";
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+.rr-chapters-wrap[open] > summary::after { content: "▴"; }
+.rr-chapters-wrap .rr-chapters { border-top: 1px solid var(--rule); margin-top: 0; }
+
+/* About the paper — last block on the settings sheet. */
+.about-paper { padding-bottom: 12px; }
+.about-heading,
+.peel-content .about-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.55em;
+  text-align: center;
+}
+.about-heading .flag-cross {
+  display: block;
+  width: 7.36px;
+  height: 7.36px;
+  width: 1cap;
+  height: 1cap;
+  margin: 0;
+  overflow: visible;
+  color: inherit;
+  flex: 0 0 auto;
+}
+@supports not (width: 1cap) {
+  .about-heading .flag-cross { width: 8.04px; height: 8.04px; }
+}
+.about-copy {
+  margin: 0 0 8px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--ink);
+}
+.about-sub {
+  font-family: "Source Serif Pro", serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin: 10px 0 6px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid var(--rule);
+}
+.about-slate { margin: 0 0 6px; }
+.about-day {
+  padding: 6px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--rule) 70%, transparent);
+}
+.about-day:last-child { border-bottom: 0; }
+.about-day-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.3;
+  color: var(--ink);
+}
+.about-dow {
+  flex: 0 0 auto;
+  font-family: "Source Serif Pro", serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.about-ed {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-weight: 600;
+}
+.about-gym {
+  flex: 0 0 auto;
+  font-style: italic;
+  color: var(--joyce-maroon);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.about-secs {
+  margin: 2px 0 0 0;
+  font-size: 12px;
+  line-height: 1.3;
+  color: var(--ink-soft);
+}
+.about-blurb {
+  margin: 1px 0 0;
+  font-size: 11.5px;
+  line-height: 1.3;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+.about-lifts {
+  margin: 6px 0 8px;
+  border-top: 1px solid var(--rule);
+}
+.about-lifts > summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: "Source Serif Pro", serif;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink);
+  cursor: pointer;
+  list-style: none;
+}
+.about-lifts > summary::-webkit-details-marker { display: none; }
+.about-lifts > summary::after {
+  content: "▾";
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+.about-lifts[open] > summary::after { content: "▴"; }
+.about-lifts p {
+  margin: 0 0 6px;
+  font-size: 13px;
+  line-height: 1.35;
+}
+.about-lifts p span {
+  display: inline-block;
+  min-width: 6.2em;
+  font-family: "Source Serif Pro", serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.about-note {
+  margin: 8px 0 0;
+  font-size: 11.5px;
+  line-height: 1.4;
+  font-style: italic;
+  color: var(--ink-soft);
+}
 
 /* ---------- Active tab: solid fill, same folder-tab shape ----------
    Day: maroon fill, cream type. Night: mint fill, dark ink type. The box, corners and
@@ -2937,6 +3088,11 @@ figure.story-toon img, figure.story-photo img {
 }
 .paper[data-theme="night"] .peel-content .chrome-group h2,
 .paper:has(#theme-night:checked) .peel-content .chrome-group h2 {
+  color: var(--joyce-maroon);
+  border-bottom-color: color-mix(in srgb, var(--joyce-maroon) 45%, var(--paper-back));
+}
+.paper[data-theme="night"] .about-sub,
+.paper:has(#theme-night:checked) .about-sub {
   color: var(--joyce-maroon);
   border-bottom-color: color-mix(in srgb, var(--joyce-maroon) 45%, var(--paper-back));
 }
@@ -3170,23 +3326,18 @@ article.workout p.wk-note {
               </div>
               <a class="chrome-panel-close" id="chrome-panel-close" href="#peel-closed" role="button" data-peel-close aria-label="Fold back and close settings"><span class="x" aria-hidden="true">&times;</span> Fold back</a>
             </div>
-          <section class="chrome-group">
-            <h2>Appearance</h2>
-            <fieldset>
-              <legend>Columns</legend>
-              <label><input type="radio" name="tpw-layout" id="layout-single" value="single" /> Single column</label>
-              <label><input type="radio" name="tpw-layout" id="layout-newspaper" value="newspaper" /> Two columns</label>
-            </fieldset>
-            <fieldset>
-              <legend>Theme</legend>
+          <section class="chrome-group" id="chrome-theme">
+            <h2>Theme</h2>
+            <fieldset class="chrome-seg">
+              <legend class="chrome-leg-hide">Theme</legend>
               <label><input type="radio" name="tpw-theme" id="theme-day" value="day" /> Day</label>
               <label><input type="radio" name="tpw-theme" id="theme-night" value="night" /> Night</label>
             </fieldset>
           </section>
-          <section class="chrome-group">
-            <h2>Read Aloud</h2>
+          <section class="chrome-group" id="chrome-listen">
+            <h2>Listen</h2>
+            <p class="listen-lead">The edition is read by Liam. Play the whole paper here, or tap the speaker on an article or a Gym Day row.</p>
             <div class="rr" id="rr" data-articles="audio/2026-12-02/articles/" data-base="audio/2026-12-02/" hidden>
-              <h3 class="rr-head">Listen to the whole paper</h3>
               <p class="rr-sub">Recorded radio report · <span id="rr-total"></span></p>
               <div class="rr-controls">
                 <button type="button" id="rr-back" aria-label="Back 15 seconds">&minus;15</button>
@@ -3203,23 +3354,41 @@ article.workout p.wk-note {
                   <option value="0.85">0.85×</option><option value="1" selected>1×</option><option value="1.15">1.15×</option><option value="1.3">1.3×</option><option value="1.5">1.5×</option><option value="1.75">1.75×</option><option value="2">2×</option>
                 </select>
               </label>
-              <ol class="rr-chapters" id="rr-chapters" aria-label="Sections"></ol>
+              <details class="rr-chapters-wrap">
+                <summary>Jump to a section</summary>
+                <ol class="rr-chapters" id="rr-chapters" aria-label="Sections"></ol>
+              </details>
               <p class="ra-status rr-status" id="rr-status" aria-live="polite"></p>
-              <p class="rr-or">Or read aloud with this device&rsquo;s voice:</p>
-            </div>
-            <fieldset class="ra-scope">
-              <legend>Scope</legend>
-              <label><input type="radio" name="tpw-scope" id="scope-tab" value="tab" /> Tab</label>
-              <label><input type="radio" name="tpw-scope" id="scope-section" value="section" /> Section</label>
-              <label><input type="radio" name="tpw-scope" id="scope-article" value="article" checked /> Article</label>
-            </fieldset>
-            <label>Voice <select id="ra-voice" aria-label="Voice"></select></label>
-            <label>Speed <input type="range" id="ra-rate" min="0.7" max="1.6" step="0.05" value="1" aria-label="Reading speed" /><span id="ra-rate-val">1.00×</span></label>
-            <div class="ra-actions">
-              <button type="button" class="ra-primary" id="ra-pick">Read Aloud</button>
             </div>
             <p class="ra-status" id="ra-status" aria-live="polite"></p>
           </section>
+          <section class="chrome-group" id="chrome-page">
+            <h2>Page</h2>
+            <fieldset class="chrome-seg">
+              <legend>Columns</legend>
+              <label><input type="radio" name="tpw-layout" id="layout-single" value="single" /> Single column</label>
+              <label><input type="radio" name="tpw-layout" id="layout-newspaper" value="newspaper" /> Two columns</label>
+            </fieldset>
+          </section>
+                    <section class="chrome-group about-paper" id="about-paper">
+            <h2 class="about-heading"><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg><span>About the paper</span><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg></h2>
+            <p class="about-copy">The Paperback Writer is a private morning newspaper written for the reader in the manner of a classic local daily. The dateline is Chicago. Each story opens with a straight news lede, attributed to its source, without greeting or personal address.</p>
+            <p class="about-copy">House rules follow Magnifica Humanitas (May 15, 2026): facts only, every story sourced and linked; no invented quotes, figures, or names; and a clear line between fact and opinion.</p>
+            <p class="about-copy">An automatic run at about 3:48 a.m. CT issues a hosted web edition, a letter-size PDF, and audio narrated by Liam.</p>
+            <h3 class="about-sub">Weekly slate</h3>
+            <div class="about-slate">
+              <div class="about-day"><p class="about-day-head"><span class="about-dow">Monday</span><span class="about-ed">Market Monday</span><span class="about-gym">Push</span></p><p class="about-secs">Markets; The Deal Room; Defense Tech; Industry &amp; Energy</p><p class="about-blurb">Indexes and the week&#x27;s calendar, private-equity deals, defense technology, and industry and energy.</p></div>
+              <div class="about-day"><p class="about-day-head"><span class="about-dow">Tuesday</span><span class="about-ed">Town Hall Tuesday</span><span class="about-gym">Pull</span></p><p class="about-secs">Politics; World; Chicago</p><p class="about-blurb">Washington and Illinois, world affairs with some Ireland news, and the city and state.</p></div>
+              <div class="about-day"><p class="about-day-head"><span class="about-dow">Wednesday</span><span class="about-ed">World&#x27;s Fair Wednesday</span><span class="about-gym">Legs and Core</span></p><p class="about-secs">AI &amp; Computing; Science &amp; Medicine; Space</p><p class="about-blurb">AI and computing, science and medicine, and spaceflight.</p></div>
+              <div class="about-day"><p class="about-day-head"><span class="about-dow">Thursday</span><span class="about-ed">Theology Thursday</span><span class="about-gym">Push</span></p><p class="about-secs">Theology; Art &amp; Architecture; Letters &amp; Philosophy</p><p class="about-blurb">A theological reading for the week, art and architecture, and letters and philosophy.</p></div>
+              <div class="about-day"><p class="about-day-head"><span class="about-dow">Friday</span><span class="about-ed">Frontier Friday</span><span class="about-gym">Pull</span></p><p class="about-secs">Weekend Preview; Back Home; Table &amp; Town</p><p class="about-blurb">The weekend ahead, Ireland and home-country news, and Chicago food and restaurants.</p></div>
+              <div class="about-day"><p class="about-day-head"><span class="about-dow">Saturday</span><span class="about-ed">The Vigil</span><span class="about-gym">Legs and Core</span></p><p class="about-secs">The Vigil; The Long Read; Field &amp; Fairway</p><p class="about-blurb">The playoff slate, a recipe and Mass prep; the week&#x27;s long reads; golf and the outdoors.</p></div>
+              <div class="about-day"><p class="about-day-head"><span class="about-dow">Sunday</span><span class="about-ed">The Lord&#x27;s Day</span><span class="about-gym">Rest</span></p><p class="about-secs">The Lord&#x27;s Day; The Week Ahead; The Archive</p><p class="about-blurb">Mass readings and the week in one page, the week to come, and this week in history.</p></div>
+            </div>
+            <details class="about-lifts"><summary>Staple lifts</summary><p><span>Push</span> Flat Bench; Over Head Press; Chest Dips</p><p><span>Pull</span> Deadlifts; Barbell Rows; Pull-Ups/Chin-Ups</p><p><span>Legs and Core</span> Squats; Romanian Deadlift; Lunges</p></details>
+            <p class="about-note">Front, The Pew, Headlines, Sports, Iron &amp; Ink, and Comics run every day. Business runs Tuesday through Sunday. Gym Day, on Iron &amp; Ink, is built on the reader&#x27;s college Push/Pull/Legs sheet: staple compounds repeat most weeks; accessories rotate from the sheet.</p>
+          </section>
+
           </div>
         </div>
       </section>
@@ -3228,10 +3397,6 @@ article.workout p.wk-note {
       <div class="peel-flap" aria-hidden="true">
         <div class="peel-ghost"><span class="peel-ghost-lines"></span><span class="peel-ghost-mast">The Paperback Writer</span></div>
       </div>
-    </div>
-    <div class="pick-banner" id="pick-banner" role="status">
-      <span id="pick-hint">Tap an article to read · Esc to cancel</span>
-      <button type="button" id="ra-cancel-pick">Cancel</button>
     </div>
     <div class="sheet screen-edition">
 
@@ -4585,11 +4750,6 @@ article.workout p.wk-note {
   "use strict";
 
   var PREF_KEY = "tpw-prefs";
-  var HINTS = {
-    tab: "Tap a tab to read · Esc to cancel",
-    section: "Tap a section to read · Esc to cancel",
-    article: "Tap an article to read · Esc to cancel"
-  };
 
   var paper = document.getElementById("paper");
   if (!paper) return;
@@ -4599,7 +4759,6 @@ article.workout p.wk-note {
   var foldCorner = document.getElementById("fold-corner");
   var peelRoot = document.getElementById("settings");
   var stage = document.getElementById("turn-stage");
-  var pickBanner = document.getElementById("pick-banner");
 
   function storageGet() {
     try {
@@ -4654,18 +4813,6 @@ article.workout p.wk-note {
     if (persist) storageSet({ theme: theme });
   }
 
-  var scope = "article";
-  function applyScope(next, persist) {
-    if (next !== "tab" && next !== "section" && next !== "article") return;
-    scope = next;
-    paper.setAttribute("data-pick-scope", scope);
-    var r = document.getElementById("scope-" + scope);
-    if (r) r.checked = true;
-    var hint = document.getElementById("pick-hint");
-    if (hint) hint.textContent = HINTS[scope] || HINTS.article;
-    if (persist) storageSet({ scope: scope });
-  }
-
   var saved = storageGet();
   if (saved.layout === "single" || saved.layout === "newspaper") {
     applyLayout(saved.layout, false);
@@ -4681,8 +4828,6 @@ article.workout p.wk-note {
     try { prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches; } catch (err) {}
     applyTheme(prefersDark ? "night" : "day", false);
   }
-  applyScope(saved.scope === "tab" || saved.scope === "section" ? saved.scope : "article", false);
-
   /* ---------------- sticky header ---------------- */
   function findScrollParent(el) {
     var n = el && el.parentElement;
@@ -5706,22 +5851,14 @@ function tpwCreatePeel(cfg) {
       if (r.checked) applyTheme(r.value, true);
     });
   });
-  paper.querySelectorAll('input[name="tpw-scope"]').forEach(function (r) {
-    r.addEventListener("change", function () {
-      if (r.checked) applyScope(r.value, true);
-    });
-  });
 
-  /* Tab label clicks: page-turn (or, in Tab pick scope, turn then read). */
+  /* Tab label clicks: page-turn. */
   if (chrome) {
     chrome.addEventListener("click", function (e) {
       var tab = e.target.closest(".tabs label.tab, .tabs .tab");
       if (!tab) return;
       var view = tab.getAttribute("data-view") || (tab.getAttribute("for") || "").replace(/^view-/, "");
       if (!view) return;
-      if (picking && scope === "tab") {
-        return;
-      }
       e.preventDefault();
       if (turnBusy()) return;
       if (drawerOpen()) closeDrawer();
@@ -5735,7 +5872,6 @@ function tpwCreatePeel(cfg) {
 
   /* in-page jumps */
   paper.addEventListener("click", function (e) {
-    if (picking) return;
     var el = e.target.closest("[data-go], a[data-view]");
     if (!el) return;
     if (el.closest(".tabs")) return;
@@ -5766,7 +5902,7 @@ function tpwCreatePeel(cfg) {
         getView: currentView,
         order: tabOrder,
         panel: panelFor,
-        canStart: function () { return !picking && !drawerOpen(); },
+        canStart: function () { return !drawerOpen(); },
         commit: function (view, scroll) { setViewState(view, "", scroll); warmupNeighbors(); },
         onTarget: function (view) { tpwLightTab(paper, view); }
       });
@@ -5774,66 +5910,23 @@ function tpwCreatePeel(cfg) {
   }
   setTimeout(warmupNeighbors, 400);
 
-  /* ---------------- Read aloud / pick-to-read ---------------- */
-  var picking = false;
-  var units = [];
-  var index = 0;
+  /* ---------------- Recorded article audio (Liam MP3s) ---------------- */
   var paused = false;
-  var utter = null;
   var statusEl = document.getElementById("ra-status");
-  var rateEl = document.getElementById("ra-rate");
-  var rateVal = document.getElementById("ra-rate-val");
-  var voiceEl = document.getElementById("ra-voice");
   var pauseBtn = document.getElementById("ra-pause");
   var stopBtn = document.getElementById("ra-stop");
-  var pickBtn = document.getElementById("ra-pick");
-  var cancelPickBtn = document.getElementById("ra-cancel-pick");
 
   function setStatus(msg) {
     if (statusEl) statusEl.textContent = msg || "";
   }
-  function getSynth() {
-    try {
-      var w = window;
-      if (!w.speechSynthesis || !w.SpeechSynthesisUtterance) return null;
-      return { synth: w.speechSynthesis, Utterance: w.SpeechSynthesisUtterance };
-    } catch (err) {
-      return null;
-    }
-  }
-  function unitText(el) {
-    var clone = el.cloneNode(true);
-    clone.querySelectorAll(".ra-speak, .credit, .source, button, script, style, .edition-chrome, .chrome-panel, .tabs, .pick-banner").forEach(function (n) {
-      n.remove();
-    });
-    return (clone.textContent || "").replace(/\s+/g, " ").trim();
-  }
-  function unitsIn(root) {
-    if (!root) return [];
-    var nodes = root.querySelectorAll("h2, h3, p, li, td, blockquote, figcaption, .page-flag, .section-flag");
-    return Array.prototype.filter.call(nodes, function (el) {
-      if (el.closest(".ra-speak, .read-aloud, .control-bar, .edition-chrome, .chrome-panel, .tabs, .layout-toggle, nav, button, .ra-status, .credit, .source, footer, .pick-banner")) {
-        return false;
-      }
-      if (el.classList.contains("credit") || el.classList.contains("source")) return false;
-      return unitText(el).length > 0;
-    });
-  }
   function closestArticle(el) {
     return el ? el.closest("article, .word-block, .desk-box, .gym, .lead, .whats, .comic, .toon, figure.story-toon") : null;
-  }
-  function closestSection(el) {
-    return el ? el.closest(".word-desk, .whats, .teasers, .gym, article, .desk-box, section, .panel") : null;
-  }
-  function scrollParent() {
-    return findScrollParent(paper) || window;
   }
   function scrollToEl(el) {
     if (!el) return;
     var headerH = (chrome && chrome.offsetHeight) || 0;
-    var bannerH = (picking && pickBanner && pickBanner.offsetHeight) || 0;
     var scroller = findScrollParent(el) || findScrollParent(paper);
-    var extra = headerH + bannerH + 8;
+    var extra = headerH + 8;
     try {
       if (scroller) {
         var top = el.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop - extra;
@@ -5853,7 +5946,6 @@ function tpwCreatePeel(cfg) {
   function setReading(on) {
     paper.classList.toggle("is-reading", !!on);
   }
-  var speakGen = 0;
   var recAudio = null;
   var recGen = 0;
   function articleBase() {
@@ -5868,6 +5960,12 @@ function tpwCreatePeel(cfg) {
     var rev = (rr && rr.rev) || "";
     return rev ? ("?rev=" + encodeURIComponent(rev)) : "";
   }
+  function recordedRate() {
+    var el = document.getElementById("rr-speed");
+    var rate = el ? parseFloat(el.value) : 1;
+    if (!rate) rate = 1;
+    return Math.min(2, Math.max(0.7, rate));
+  }
   function stopRecAudio() {
     recGen += 1;
     if (recAudio) {
@@ -5879,20 +5977,9 @@ function tpwCreatePeel(cfg) {
   function recActive() {
     return !!(recAudio && recAudio.getAttribute("src") && !recAudio.ended);
   }
-  function stopSynth() {
-    speakGen += 1;
-    utter = null;
-    var api = getSynth();
-    if (api) {
-      try { api.synth.cancel(); } catch (err) {}
-    }
-  }
   function stopRead(msg) {
-    stopSynth();
     stopRecAudio();
     paused = false;
-    index = 0;
-    units = [];
     clearHL();
     setReading(false);
     if (pauseBtn) {
@@ -5903,10 +5990,8 @@ function tpwCreatePeel(cfg) {
   }
   function playRecordedArticle(article, id) {
     if (typeof rr !== "undefined" && rr.active) rrStop("");
-    stopSynth();
     stopRecAudio();
     paused = false;
-    units = [];
     if (!recAudio) recAudio = new Audio();
     var gen = recGen;
     recAudio.onended = function () {
@@ -5922,11 +6007,11 @@ function tpwCreatePeel(cfg) {
     recAudio.onerror = function () {
       if (gen !== recGen) return;
       recAudio.removeAttribute("src");
-      startRead(article, "article");
+      clearHL();
+      setReading(false);
+      setStatus("The recording could not be loaded.");
     };
-    var rate = 1;
-    if (rateEl) rate = parseFloat(rateEl.value) || 1;
-    recAudio.playbackRate = Math.min(1.6, Math.max(0.7, rate));
+    recAudio.playbackRate = recordedRate();
     var url = articleBase() + id + ".mp3" + audioRevQuery();
     recAudio.src = url;
     clearHL();
@@ -5942,69 +6027,11 @@ function tpwCreatePeel(cfg) {
     if (p && p.catch) {
       p.catch(function () {
         if (gen !== recGen) return;
-        startRead(article, "article");
+        clearHL();
+        setReading(false);
+        setStatus("The recording could not be loaded.");
       });
     }
-  }
-  function speakAt(i) {
-    var api = getSynth();
-    if (!api) return;
-    if (i >= units.length) {
-      stopRead("Finished.");
-      return;
-    }
-    var gen = speakGen;
-    index = i;
-    var el = units[i];
-    clearHL();
-    el.classList.add("ra-hl");
-    scrollToEl(el);
-    var u = new api.Utterance(unitText(el));
-    var rate = 1;
-    if (rateEl) rate = parseFloat(rateEl.value) || 1;
-    u.rate = Math.min(1.6, Math.max(0.7, rate));
-    if (voiceEl && voiceEl.value) {
-      var voices = [];
-      try { voices = api.synth.getVoices() || []; } catch (err2) {}
-      for (var v = 0; v < voices.length; v++) {
-        if (voices[v].voiceURI === voiceEl.value) { u.voice = voices[v]; break; }
-      }
-    }
-    u.onend = function () {
-      if (gen !== speakGen || utter !== u) return;
-      if (paused) return;
-      speakAt(i + 1);
-    };
-    u.onerror = function (ev) {
-      if (gen !== speakGen || utter !== u) return;
-      var err = ev && ev.error;
-      if (err === "canceled" || err === "interrupted") return;
-      if (!paused) speakAt(i + 1);
-    };
-    utter = u;
-    paused = false;
-    setReading(true);
-    if (pauseBtn) {
-      pauseBtn.setAttribute("aria-pressed", "false");
-      pauseBtn.textContent = "Pause";
-    }
-    setStatus("Reading " + (i + 1) + " of " + units.length);
-    api.synth.speak(u);
-  }
-  function startRead(root, label) {
-    var api = getSynth();
-    if (!api) {
-      setStatus("Read aloud is not available in this browser.");
-      return;
-    }
-    if (rr.active) rrStop("");
-    stopRead("");
-    units = unitsIn(root);
-    if (!units.length) {
-      setStatus("Nothing to read in this " + label + ".");
-      return;
-    }
-    speakAt(0);
   }
   function pauseOrResume() {
     if (rr.active) { rrToggle(); return; }
@@ -6028,45 +6055,7 @@ function tpwCreatePeel(cfg) {
         }
         setStatus("Paused.");
       }
-      return;
     }
-    var api = getSynth();
-    if (!api) return;
-    var gen = speakGen;
-    if (paused) {
-      paused = false;
-      if (pauseBtn) {
-        pauseBtn.setAttribute("aria-pressed", "false");
-        pauseBtn.textContent = "Pause";
-      }
-      setReading(true);
-      setStatus("Reading " + (index + 1) + " of " + units.length);
-      try { api.synth.resume(); } catch (err) {}
-      setTimeout(function () {
-        if (gen !== speakGen || paused) return;
-        if (api.synth.paused || !api.synth.speaking) {
-          utter = null;
-          try { api.synth.cancel(); } catch (err2) {}
-          speakAt(index);
-        }
-      }, 60);
-      return;
-    }
-    if (!api.synth.speaking && !units.length) return;
-    paused = true;
-    if (pauseBtn) {
-      pauseBtn.setAttribute("aria-pressed", "true");
-      pauseBtn.textContent = "Resume";
-    }
-    try { api.synth.pause(); } catch (err3) {}
-    setTimeout(function () {
-      if (gen !== speakGen || !paused) return;
-      if (api.synth.speaking && !api.synth.paused) {
-        utter = null;
-        try { api.synth.cancel(); } catch (err4) {}
-      }
-    }, 60);
-    setStatus("Paused.");
   }
 
 
@@ -6180,7 +6169,7 @@ function tpwCreatePeel(cfg) {
   function rrOnError() {
     if (!rr.active) return;
     var c = rr.chapters[rr.idx];
-    if (!c || rr.triedB64[c.file]) { rrMsg("The recording could not be loaded. Use the device voice below."); rrStop(); return; }
+    if (!c || rr.triedB64[c.file]) { rrMsg("The recording could not be loaded."); rrStop(); return; }
     rr.triedB64[c.file] = true;
     var gen = rr.gen, idx = rr.idx, off = rr.audio ? rr.audio.currentTime : 0;
     rrMsg("Loading section " + (idx + 1) + "…");
@@ -6206,7 +6195,7 @@ function tpwCreatePeel(cfg) {
       });
       a.load();
     }).catch(function () {
-      rrMsg("The recording could not be loaded. Use the device voice below.");
+      rrMsg("The recording could not be loaded.");
       rrStop();
     });
   }
@@ -6240,7 +6229,6 @@ function tpwCreatePeel(cfg) {
   function rrStart(fromPos, opts) {
     if (!rr.ready) return;
     stopRead("");
-    exitPick();
     rrEnsureAudio();
     rr.oneShot = !!(opts && opts.oneShot);
     rr.active = true;
@@ -6364,27 +6352,8 @@ function tpwCreatePeel(cfg) {
   bindGymListen();
 
 
-  function enterPick() {
-    picking = true;
-    paper.classList.add("is-picking");
-    paper.setAttribute("data-pick-scope", scope);
-    applyScope(scope, false);
-    setStatus(HINTS[scope] || HINTS.article);
-    closeDrawer();
-  }
-  function exitPick() {
-    picking = false;
-    paper.classList.remove("is-picking");
-  }
-
-  if (pickBtn) pickBtn.addEventListener("click", function () { enterPick(); });
-  if (cancelPickBtn) cancelPickBtn.addEventListener("click", function () {
-    exitPick();
-    setStatus("");
-  });
   if (pauseBtn) pauseBtn.addEventListener("click", pauseOrResume);
   if (stopBtn) stopBtn.addEventListener("click", function () {
-    exitPick();
     rrStop("Stopped.");
     stopRead("Stopped.");
   });
@@ -6396,120 +6365,28 @@ function tpwCreatePeel(cfg) {
       e.preventDefault();
       return;
     }
-    if (picking) {
-      exitPick();
-      setStatus("");
-      e.preventDefault();
-      return;
-    }
     rrStop("Stopped.");
     stopRead("Stopped.");
   });
 
   paper.addEventListener("click", function (e) {
     var speakBtn = e.target.closest(".ra-speak");
-    if (speakBtn) {
-      e.preventDefault();
-      e.stopPropagation();
-      if (picking) exitPick();
-      var article = closestArticle(speakBtn) || speakBtn.closest("article");
-      var id = speakBtn.getAttribute("data-ra-id") || (article && article.id) || "";
-      if (article && id) playRecordedArticle(article, id);
-      else if (article) startRead(article, "article");
-      return;
-    }
-    if (!picking) return;
-    if (e.target.closest(".chrome-panel, .peel-root, .fold-corner, .pick-banner, .ra-now, .control-panel, .control-menu")) return;
-    var tab = e.target.closest(".tabs label.tab, .tabs .tab");
-    if (tab) {
-      var view = tab.getAttribute("data-view") || (tab.getAttribute("for") || "").replace(/^view-/, "");
-      if (scope !== "tab") {
-        /* stay in pick; just change tab */
-        if (view && view !== currentView()) setView(view, "", { scroll: true });
-        return;
-      }
-      e.preventDefault();
-      e.stopPropagation();
-      exitPick();
-      var go = function () { startRead(panelFor(view || currentView()), "tab"); };
-      if (view && view !== currentView()) {
-        setView(view, "", { scroll: true }).then(go);
-      } else {
-        if (view) setViewState(view, "", false);
-        go();
-      }
-      return;
-    }
-    if (scope === "tab") return;
-    if (scope === "section") {
-      var sectionHead = e.target.closest(".page-flag, .section-flag, .word-desk, .whats, .teasers, .flow > h2, h2");
-      if (!sectionHead) return;
-      var section = closestSection(sectionHead) || sectionHead;
-      e.preventDefault();
-      e.stopPropagation();
-      exitPick();
-      startRead(section, "section");
-      return;
-    }
-    /* article */
-    var article = e.target.closest("article, .lead, .gym, .word-block, .desk-box, .comic, .toon, figure.story-toon");
-    if (!article) return;
+    if (!speakBtn) return;
     e.preventDefault();
     e.stopPropagation();
-    exitPick();
-    startRead(article, "article");
+    var article = closestArticle(speakBtn) || speakBtn.closest("article");
+    var id = speakBtn.getAttribute("data-ra-id") || (article && article.id) || "";
+    if (article && id) playRecordedArticle(article, id);
+    else setStatus("The recording could not be loaded.");
   }, true);
 
-  /* voices + persisted rate/voice */
-  var api0 = getSynth();
-  function fillVoices() {
-    if (!api0 || !voiceEl) return;
-    var list = [];
-    try { list = api0.synth.getVoices() || []; } catch (err) { list = []; }
-    var current = voiceEl.value || (saved.voiceURI || "");
-    voiceEl.innerHTML = "";
-    if (!list.length) {
-      var o = document.createElement("option");
-      o.value = "";
-      o.textContent = "No voices yet";
-      voiceEl.appendChild(o);
-      setStatus(statusEl && statusEl.textContent ? statusEl.textContent : "No voices available yet. Try again in a moment.");
-      return;
-    }
-    list = list.slice().sort(function (a, b) {
-      var ae = /^en(-|_|$)/i.test(a.lang) ? 0 : 1;
-      var be = /^en(-|_|$)/i.test(b.lang) ? 0 : 1;
-      return ae - be;
-    });
-    list.forEach(function (v) {
-      var o = document.createElement("option");
-      o.value = v.voiceURI;
-      o.textContent = v.name + " (" + v.lang + ")";
-      voiceEl.appendChild(o);
-    });
-    if (current) voiceEl.value = current;
-  }
-  if (api0) {
-    fillVoices();
-    try { api0.synth.addEventListener("voiceschanged", fillVoices); } catch (err) {}
-  } else {
-    setStatus("Read aloud is not available in this browser.");
-  }
-  if (rateEl && saved.rate) {
-    rateEl.value = String(saved.rate);
-    if (rateVal) rateVal.textContent = Number(saved.rate).toFixed(2) + "×";
-  }
-  if (rateEl) {
-    rateEl.addEventListener("input", function () {
-      if (rateVal) rateVal.textContent = (parseFloat(rateEl.value) || 1).toFixed(2) + "×";
-      storageSet({ rate: parseFloat(rateEl.value) || 1 });
+  var rrSpeedEl = document.getElementById("rr-speed");
+  if (rrSpeedEl) {
+    rrSpeedEl.addEventListener("change", function () {
+      if (recAudio) recAudio.playbackRate = recordedRate();
     });
   }
-  if (voiceEl) {
-    voiceEl.addEventListener("change", function () {
-      storageSet({ voiceURI: voiceEl.value });
-    });
-  }
+
 })();
 
 </script>
