@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex, nofollow, noarchive" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
-  <meta name="tpw-revision" content="2026-12-01-margins-tables" />
+  <meta name="tpw-revision" content="2026-12-01-margins-tables-2" />
   <title>The Paperback Writer · Tue, Dec 01, 2026 · US Politics Weekly Edition</title>
   <style>
 /* The Paperback Writer — newspaper design. Phone-first, print-friendly. */
@@ -385,6 +385,48 @@ table.indexes .num, table.paper .num, table.agate .num {
 }
 table.indexes .name, table.paper .name, table.agate .name { font-weight: 600; }
 table.indexes thead:not(:has(th:not(:empty))) { display: none; }
+/* Five-column agate (the gym card) cannot fit five nowrap tracks at phone
+   width; stack each row into a labeled block so nothing collides. */
+@media screen and (max-width: 499px) {
+  table.indexes.is-wide thead { display: none; }
+  table.indexes.is-wide,
+  table.indexes.is-wide tbody,
+  table.indexes.is-wide tr,
+  table.indexes.is-wide th,
+  table.indexes.is-wide td {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+  }
+  table.indexes.is-wide tr {
+    padding: 8px 0 6px;
+    border-bottom: 0.5px solid #c4b9a8;
+    height: auto;
+  }
+  table.indexes.is-wide td,
+  table.indexes.is-wide th {
+    text-align: left !important;
+    white-space: normal;
+    padding: 1px 0 2px;
+    border-bottom: 0;
+    overflow-wrap: anywhere;
+  }
+  table.indexes.is-wide td::before,
+  table.indexes.is-wide th::before {
+    content: attr(data-label);
+    display: block;
+    font-family: "Source Serif Pro", serif;
+    font-size: 8.5px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ear);
+    margin: 2px 0 0;
+  }
+  table.indexes.is-wide td.name { font-size: 13.5px; }
+  table.indexes.is-wide td:first-child::before { display: none; }
+}
+
 
 table.indexes tr, table.paper tr, table.agate tr { height: auto; }
 
@@ -2425,13 +2467,13 @@ figure.story-toon img, figure.story-photo img {
 <h2>Weather: partly sunny, high near 48</h2>
 <p class="caption"><a href="https://forecast.weather.gov/MapClick.php?lat=41.8847&amp;lon=-87.6354" target="_blank" rel="noopener">National Weather Service</a> forecast for downtown Chicago, issued early Tuesday. Sunrise and sunset from <a href="https://www.timeanddate.com/sun/usa/chicago" target="_blank" rel="noopener">timeanddate.com</a>.</p>
 <table class="indexes">
-<thead><tr><th>Period</th><th>Forecast</th></tr></thead>
+<thead><tr><th data-label="Period">Period</th><th data-label="Forecast">Forecast</th></tr></thead>
 <tbody>
-<tr><td class="name">Today</td><td>Partly sunny, high near 48. South wind 5 to 10 mph, gusts to 15.</td></tr>
-<tr><td class="name">Tonight</td><td>Partly cloudy, low around 37.</td></tr>
-<tr><td class="name">Wednesday</td><td>Mostly sunny, high near 54.</td></tr>
-<tr><td class="name">Thursday night</td><td>Rain likely after midnight; 80% chance of precipitation.</td></tr>
-<tr><td class="name">Sun</td><td>Rises 6:58 a.m., sets 4:20 p.m. CT</td></tr>
+<tr><td class="name" data-label="Period">Today</td><td data-label="Forecast">Partly sunny, high near 48. South wind 5 to 10 mph, gusts to 15.</td></tr>
+<tr><td class="name" data-label="Period">Tonight</td><td data-label="Forecast">Partly cloudy, low around 37.</td></tr>
+<tr><td class="name" data-label="Period">Wednesday</td><td data-label="Forecast">Mostly sunny, high near 54.</td></tr>
+<tr><td class="name" data-label="Period">Thursday night</td><td data-label="Forecast">Rain likely after midnight; 80% chance of precipitation.</td></tr>
+<tr><td class="name" data-label="Period">Sun</td><td data-label="Forecast">Rises 6:58 a.m., sets 4:20 p.m. CT</td></tr>
 </tbody></table>
 <p class="source">Source: <a href="https://forecast.weather.gov/MapClick.php?lat=41.8847&amp;lon=-87.6354" target="_blank" rel="noopener">Seven-day forecast, Chicago — National Weather Service (December 1, 2026)</a></p>
 
@@ -2611,13 +2653,13 @@ figure.story-toon img, figure.story-photo img {
 <h2>Before the bell: futures edge up; Huang on Capitol Hill, Marvell after the close</h2>
 <p class="caption">Futures as of 3:11 a.m. ET (2:11 a.m. CT), per <a href="https://www.investing.com/news/economy-news/huang-to-meet-with-us-lawmakers-marvell-to-report--whats-moving-markets-5057727" target="_blank" rel="noopener">Investing.com</a>. Oil as of 0915 GMT (3:15 a.m. CT), per <a href="https://www.investing.com/news/commodities-news/oil-edges-higher-as-mideast-disruptions-counter-supply-glut-concern-5057254" target="_blank" rel="noopener">Reuters</a>. These are pre-market readings, not closes.</p>
 <table class="indexes">
-<thead><tr><th>Measure</th><th class="num">Level</th><th class="num">Change</th></tr></thead>
+<thead><tr><th data-label="Measure">Measure</th><th class="num" data-label="Level">Level</th><th class="num" data-label="Change">Change</th></tr></thead>
 <tbody>
-<tr><td class="name">S&amp;P 500 futures</td><td class="num">—</td><td class="num">+22 pts (+0.3%)</td></tr>
-<tr><td class="name">Dow futures</td><td class="num">—</td><td class="num">+138 pts (+0.3%)</td></tr>
-<tr><td class="name">Nasdaq 100 futures</td><td class="num">—</td><td class="num">+35 pts (+0.1%)</td></tr>
-<tr><td class="name">Brent crude</td><td class="num">$91.07</td><td class="num">+$0.63 (+0.7%)</td></tr>
-<tr><td class="name">WTI crude</td><td class="num">$83.06</td><td class="num">+$0.66 (+0.8%)</td></tr>
+<tr><td class="name" data-label="Measure">S&amp;P 500 futures</td><td class="num" data-label="Level">—</td><td class="num" data-label="Change">+22 pts (+0.3%)</td></tr>
+<tr><td class="name" data-label="Measure">Dow futures</td><td class="num" data-label="Level">—</td><td class="num" data-label="Change">+138 pts (+0.3%)</td></tr>
+<tr><td class="name" data-label="Measure">Nasdaq 100 futures</td><td class="num" data-label="Level">—</td><td class="num" data-label="Change">+35 pts (+0.1%)</td></tr>
+<tr><td class="name" data-label="Measure">Brent crude</td><td class="num" data-label="Level">$91.07</td><td class="num" data-label="Change">+$0.63 (+0.7%)</td></tr>
+<tr><td class="name" data-label="Measure">WTI crude</td><td class="num" data-label="Level">$83.06</td><td class="num" data-label="Change">+$0.66 (+0.8%)</td></tr>
 </tbody></table>
 <p>U.S. stock futures pointed modestly higher early Tuesday and Treasury yields rose, Investing.com reported. Nvidia chief executive Jensen Huang is due to begin meetings with lawmakers on Capitol Hill today, where the outlet said he is likely to face questions about whether advanced chips reached China in breach of export controls. Marvell Technology reports quarterly results after the close.</p>
 <p>On the calendar: the ISM manufacturing index for November, which economists expect to ease to 55.3 from 55.5, followed by ISM services on Thursday and the November jobs report later in the week. Investing.com noted that strong data could give the Federal Reserve more room to raise rates at its meeting this month.</p>
@@ -2642,15 +2684,15 @@ figure.story-toon img, figure.story-photo img {
 <p class="caption">Index closes are from <a href="https://www.investing.com/news/stock-market-news/wall-st-futures-rise-as-ai-trade-steadies-after-volatile-run-5055288" target="_blank" rel="noopener">Reuters</a>, November 30, 2026. Treasury yields are from the <a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&amp;field_tdr_date_value=2026" target="_blank" rel="noopener">U.S. Treasury daily par yield curve</a> for the same date. The federal funds figures are from the <a href="https://www.federalreserve.gov/releases/h15/" target="_blank" rel="noopener">Federal Reserve&amp;#x27;s H.15</a> release dated November 30, which reports through Friday, November 27. Oil and gold are omitted; no single primary close was confirmed for this edition.</p>
 <p>Wall Street closed higher on Monday, the final session of November, as shares of companies tied to artificial intelligence extended a recovery from a recent selloff, Reuters reported. It was the second straight gain for the S&amp;P 500. Even so, Reuters said volatility in those stocks left the index with a monthly loss of 3.1 percent, its largest since March, and the Nasdaq Composite with a November loss of 3.8 percent.</p>
 <table class="indexes">
-<thead><tr><th>Measure</th><th class="num">Close</th><th class="num">Change</th></tr></thead>
+<thead><tr><th data-label="Measure">Measure</th><th class="num" data-label="Close">Close</th><th class="num" data-label="Change">Change</th></tr></thead>
 <tbody>
-<tr><td class="name">S&amp;P 500</td><td class="num">7,344.73</td><td class="num">+0.65%</td></tr>
-<tr><td class="name">Dow Jones Industrial Average</td><td class="num">50,823.73</td><td class="num">+0.10%</td></tr>
-<tr><td class="name">Nasdaq Composite</td><td class="num">24,479.21</td><td class="num">+1.45%</td></tr>
-<tr><td class="name">10-year Treasury yield</td><td class="num">4.93%</td><td class="num">-0.01 pt vs Friday</td></tr>
-<tr><td class="name">2-year Treasury yield</td><td class="num">4.74%</td><td class="num">+0.05 pt vs Friday</td></tr>
-<tr><td class="name">30-year Treasury yield</td><td class="num">5.31%</td><td class="num">-0.02 pt vs Friday</td></tr>
-<tr><td class="name">Effective federal funds (Nov. 27)</td><td class="num">3.88%</td><td class="num">Target 3.75–4.00%</td></tr>
+<tr><td class="name" data-label="Measure">S&amp;P 500</td><td class="num" data-label="Close">7,344.73</td><td class="num" data-label="Change">+0.65%</td></tr>
+<tr><td class="name" data-label="Measure">Dow Jones Industrial Average</td><td class="num" data-label="Close">50,823.73</td><td class="num" data-label="Change">+0.10%</td></tr>
+<tr><td class="name" data-label="Measure">Nasdaq Composite</td><td class="num" data-label="Close">24,479.21</td><td class="num" data-label="Change">+1.45%</td></tr>
+<tr><td class="name" data-label="Measure">10-year Treasury yield</td><td class="num" data-label="Close">4.93%</td><td class="num" data-label="Change">-0.01 pt vs Friday</td></tr>
+<tr><td class="name" data-label="Measure">2-year Treasury yield</td><td class="num" data-label="Close">4.74%</td><td class="num" data-label="Change">+0.05 pt vs Friday</td></tr>
+<tr><td class="name" data-label="Measure">30-year Treasury yield</td><td class="num" data-label="Close">5.31%</td><td class="num" data-label="Change">-0.02 pt vs Friday</td></tr>
+<tr><td class="name" data-label="Measure">Effective federal funds (Nov. 27)</td><td class="num" data-label="Close">3.88%</td><td class="num" data-label="Change">Target 3.75–4.00%</td></tr>
 </tbody></table>
 <p>Gains were uneven. Reuters reported that six of the 11 S&amp;P 500 sector indexes fell, led by consumer staples, down 1.58 percent, and that declining stocks outnumbered rising ones in the S&amp;P 500 by a ratio of 1.6 to one. Volume was heavy, at 22.3 billion shares, compared with a 20-session average of 19.9 billion.</p>
 <p class="source">Source: <a href="https://www.investing.com/news/stock-market-news/wall-st-futures-rise-as-ai-trade-steadies-after-volatile-run-5055288" target="_blank" rel="noopener">Wall Street ends up, led by rebounding Alphabet, other AI stocks — Reuters, via Investing.com (November 30, 2026)</a></p>
@@ -2991,16 +3033,16 @@ figure.story-toon img, figure.story-photo img {
 <article class="story" id="gym">
 <h2>Gym Day: Tuesday is Pull</h2>
 <p class="caption">A standard pull-day template. Your college sheet was not on hand at press time, so this is not yet personalized to it; adjust loads to your own numbers.</p>
-<table class="indexes">
-<thead><tr><th>Block</th><th>Exercise</th><th class="num">Sets x reps</th><th class="num">Rest</th><th>Read between sets</th></tr></thead>
+<table class="indexes is-wide">
+<thead><tr><th data-label="Block">Block</th><th data-label="Exercise">Exercise</th><th class="num" data-label="Sets x reps">Sets x reps</th><th class="num" data-label="Rest">Rest</th><th data-label="Read between sets">Read between sets</th></tr></thead>
 <tbody>
-<tr><td class="name">1. Strength</td><td>Barbell row</td><td class="num">4 x 6</td><td class="num">2-3 min</td><td><a data-go="front" href="#print-1">Front page</a></td></tr>
-<tr><td class="name">2. Vertical pull</td><td>Pull-ups or lat pulldown</td><td class="num">4 x 8</td><td class="num">2 min</td><td><a data-go="chicago" href="#print-4">Chicago</a></td></tr>
-<tr><td class="name">3. Horizontal pull</td><td>Seated cable row</td><td class="num">3 x 10</td><td class="num">90 sec</td><td><a data-go="markets" href="#print-6">Markets</a></td></tr>
-<tr><td class="name">4. Rear delts</td><td>Face pulls</td><td class="num">3 x 15</td><td class="num">60 sec</td><td><a data-go="world" href="#print-7">Nation &amp; World</a></td></tr>
-<tr><td class="name">5. Biceps</td><td>Incline dumbbell curl</td><td class="num">3 x 10</td><td class="num">60 sec</td><td><a data-go="sports" href="#print-8">Sports</a></td></tr>
-<tr><td class="name">6. Biceps</td><td>Hammer curl</td><td class="num">3 x 12</td><td class="num">60 sec</td><td><a data-go="tech" href="#print-9">Technology</a></td></tr>
-<tr><td class="name">Optional cardio</td><td>LISS, 20 min</td><td class="num">-</td><td class="num">-</td><td><a data-go="church" href="#print-5">The Church</a></td></tr>
+<tr><td class="name" data-label="Block">1. Strength</td><td data-label="Exercise">Barbell row</td><td class="num" data-label="Sets x reps">4 x 6</td><td class="num" data-label="Rest">2-3 min</td><td data-label="Read between sets"><a data-go="front" href="#print-1">Front page</a></td></tr>
+<tr><td class="name" data-label="Block">2. Vertical pull</td><td data-label="Exercise">Pull-ups or lat pulldown</td><td class="num" data-label="Sets x reps">4 x 8</td><td class="num" data-label="Rest">2 min</td><td data-label="Read between sets"><a data-go="chicago" href="#print-4">Chicago</a></td></tr>
+<tr><td class="name" data-label="Block">3. Horizontal pull</td><td data-label="Exercise">Seated cable row</td><td class="num" data-label="Sets x reps">3 x 10</td><td class="num" data-label="Rest">90 sec</td><td data-label="Read between sets"><a data-go="markets" href="#print-6">Markets</a></td></tr>
+<tr><td class="name" data-label="Block">4. Rear delts</td><td data-label="Exercise">Face pulls</td><td class="num" data-label="Sets x reps">3 x 15</td><td class="num" data-label="Rest">60 sec</td><td data-label="Read between sets"><a data-go="world" href="#print-7">Nation &amp; World</a></td></tr>
+<tr><td class="name" data-label="Block">5. Biceps</td><td data-label="Exercise">Incline dumbbell curl</td><td class="num" data-label="Sets x reps">3 x 10</td><td class="num" data-label="Rest">60 sec</td><td data-label="Read between sets"><a data-go="sports" href="#print-8">Sports</a></td></tr>
+<tr><td class="name" data-label="Block">6. Biceps</td><td data-label="Exercise">Hammer curl</td><td class="num" data-label="Sets x reps">3 x 12</td><td class="num" data-label="Rest">60 sec</td><td data-label="Read between sets"><a data-go="tech" href="#print-9">Technology</a></td></tr>
+<tr><td class="name" data-label="Block">Optional cardio</td><td data-label="Exercise">LISS, 20 min</td><td class="num" data-label="Sets x reps">-</td><td class="num" data-label="Rest">-</td><td data-label="Read between sets"><a data-go="church" href="#print-5">The Church</a></td></tr>
 </tbody></table>
 
 </article>
@@ -3327,13 +3369,13 @@ figure.story-toon img, figure.story-photo img {
 <h2>Weather: partly sunny, high near 48</h2>
 <p class="caption"><a href="https://forecast.weather.gov/MapClick.php?lat=41.8847&amp;lon=-87.6354" target="_blank" rel="noopener">National Weather Service</a> forecast for downtown Chicago, issued early Tuesday. Sunrise and sunset from <a href="https://www.timeanddate.com/sun/usa/chicago" target="_blank" rel="noopener">timeanddate.com</a>.</p>
 <table class="indexes">
-<thead><tr><th>Period</th><th>Forecast</th></tr></thead>
+<thead><tr><th data-label="Period">Period</th><th data-label="Forecast">Forecast</th></tr></thead>
 <tbody>
-<tr><td class="name">Today</td><td>Partly sunny, high near 48. South wind 5 to 10 mph, gusts to 15.</td></tr>
-<tr><td class="name">Tonight</td><td>Partly cloudy, low around 37.</td></tr>
-<tr><td class="name">Wednesday</td><td>Mostly sunny, high near 54.</td></tr>
-<tr><td class="name">Thursday night</td><td>Rain likely after midnight; 80% chance of precipitation.</td></tr>
-<tr><td class="name">Sun</td><td>Rises 6:58 a.m., sets 4:20 p.m. CT</td></tr>
+<tr><td class="name" data-label="Period">Today</td><td data-label="Forecast">Partly sunny, high near 48. South wind 5 to 10 mph, gusts to 15.</td></tr>
+<tr><td class="name" data-label="Period">Tonight</td><td data-label="Forecast">Partly cloudy, low around 37.</td></tr>
+<tr><td class="name" data-label="Period">Wednesday</td><td data-label="Forecast">Mostly sunny, high near 54.</td></tr>
+<tr><td class="name" data-label="Period">Thursday night</td><td data-label="Forecast">Rain likely after midnight; 80% chance of precipitation.</td></tr>
+<tr><td class="name" data-label="Period">Sun</td><td data-label="Forecast">Rises 6:58 a.m., sets 4:20 p.m. CT</td></tr>
 </tbody></table>
 <p class="source">Source: <a href="https://forecast.weather.gov/MapClick.php?lat=41.8847&amp;lon=-87.6354" target="_blank" rel="noopener">Seven-day forecast, Chicago — National Weather Service (December 1, 2026)</a></p>
 
@@ -3457,13 +3499,13 @@ figure.story-toon img, figure.story-photo img {
 <h2>Before the bell: futures edge up; Huang on Capitol Hill, Marvell after the close</h2>
 <p class="caption">Futures as of 3:11 a.m. ET (2:11 a.m. CT), per <a href="https://www.investing.com/news/economy-news/huang-to-meet-with-us-lawmakers-marvell-to-report--whats-moving-markets-5057727" target="_blank" rel="noopener">Investing.com</a>. Oil as of 0915 GMT (3:15 a.m. CT), per <a href="https://www.investing.com/news/commodities-news/oil-edges-higher-as-mideast-disruptions-counter-supply-glut-concern-5057254" target="_blank" rel="noopener">Reuters</a>. These are pre-market readings, not closes.</p>
 <table class="indexes">
-<thead><tr><th>Measure</th><th class="num">Level</th><th class="num">Change</th></tr></thead>
+<thead><tr><th data-label="Measure">Measure</th><th class="num" data-label="Level">Level</th><th class="num" data-label="Change">Change</th></tr></thead>
 <tbody>
-<tr><td class="name">S&amp;P 500 futures</td><td class="num">—</td><td class="num">+22 pts (+0.3%)</td></tr>
-<tr><td class="name">Dow futures</td><td class="num">—</td><td class="num">+138 pts (+0.3%)</td></tr>
-<tr><td class="name">Nasdaq 100 futures</td><td class="num">—</td><td class="num">+35 pts (+0.1%)</td></tr>
-<tr><td class="name">Brent crude</td><td class="num">$91.07</td><td class="num">+$0.63 (+0.7%)</td></tr>
-<tr><td class="name">WTI crude</td><td class="num">$83.06</td><td class="num">+$0.66 (+0.8%)</td></tr>
+<tr><td class="name" data-label="Measure">S&amp;P 500 futures</td><td class="num" data-label="Level">—</td><td class="num" data-label="Change">+22 pts (+0.3%)</td></tr>
+<tr><td class="name" data-label="Measure">Dow futures</td><td class="num" data-label="Level">—</td><td class="num" data-label="Change">+138 pts (+0.3%)</td></tr>
+<tr><td class="name" data-label="Measure">Nasdaq 100 futures</td><td class="num" data-label="Level">—</td><td class="num" data-label="Change">+35 pts (+0.1%)</td></tr>
+<tr><td class="name" data-label="Measure">Brent crude</td><td class="num" data-label="Level">$91.07</td><td class="num" data-label="Change">+$0.63 (+0.7%)</td></tr>
+<tr><td class="name" data-label="Measure">WTI crude</td><td class="num" data-label="Level">$83.06</td><td class="num" data-label="Change">+$0.66 (+0.8%)</td></tr>
 </tbody></table>
 <p>U.S. stock futures pointed modestly higher early Tuesday and Treasury yields rose, Investing.com reported. Nvidia chief executive Jensen Huang is due to begin meetings with lawmakers on Capitol Hill today, where the outlet said he is likely to face questions about whether advanced chips reached China in breach of export controls. Marvell Technology reports quarterly results after the close.</p>
 <p>On the calendar: the ISM manufacturing index for November, which economists expect to ease to 55.3 from 55.5, followed by ISM services on Thursday and the November jobs report later in the week. Investing.com noted that strong data could give the Federal Reserve more room to raise rates at its meeting this month.</p>
@@ -3482,15 +3524,15 @@ figure.story-toon img, figure.story-photo img {
 <p class="caption">Index closes are from <a href="https://www.investing.com/news/stock-market-news/wall-st-futures-rise-as-ai-trade-steadies-after-volatile-run-5055288" target="_blank" rel="noopener">Reuters</a>, November 30, 2026. Treasury yields are from the <a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&amp;field_tdr_date_value=2026" target="_blank" rel="noopener">U.S. Treasury daily par yield curve</a> for the same date. The federal funds figures are from the <a href="https://www.federalreserve.gov/releases/h15/" target="_blank" rel="noopener">Federal Reserve&amp;#x27;s H.15</a> release dated November 30, which reports through Friday, November 27. Oil and gold are omitted; no single primary close was confirmed for this edition.</p>
 <p>Wall Street closed higher on Monday, the final session of November, as shares of companies tied to artificial intelligence extended a recovery from a recent selloff, Reuters reported. It was the second straight gain for the S&amp;P 500. Even so, Reuters said volatility in those stocks left the index with a monthly loss of 3.1 percent, its largest since March, and the Nasdaq Composite with a November loss of 3.8 percent.</p>
 <table class="indexes">
-<thead><tr><th>Measure</th><th class="num">Close</th><th class="num">Change</th></tr></thead>
+<thead><tr><th data-label="Measure">Measure</th><th class="num" data-label="Close">Close</th><th class="num" data-label="Change">Change</th></tr></thead>
 <tbody>
-<tr><td class="name">S&amp;P 500</td><td class="num">7,344.73</td><td class="num">+0.65%</td></tr>
-<tr><td class="name">Dow Jones Industrial Average</td><td class="num">50,823.73</td><td class="num">+0.10%</td></tr>
-<tr><td class="name">Nasdaq Composite</td><td class="num">24,479.21</td><td class="num">+1.45%</td></tr>
-<tr><td class="name">10-year Treasury yield</td><td class="num">4.93%</td><td class="num">-0.01 pt vs Friday</td></tr>
-<tr><td class="name">2-year Treasury yield</td><td class="num">4.74%</td><td class="num">+0.05 pt vs Friday</td></tr>
-<tr><td class="name">30-year Treasury yield</td><td class="num">5.31%</td><td class="num">-0.02 pt vs Friday</td></tr>
-<tr><td class="name">Effective federal funds (Nov. 27)</td><td class="num">3.88%</td><td class="num">Target 3.75–4.00%</td></tr>
+<tr><td class="name" data-label="Measure">S&amp;P 500</td><td class="num" data-label="Close">7,344.73</td><td class="num" data-label="Change">+0.65%</td></tr>
+<tr><td class="name" data-label="Measure">Dow Jones Industrial Average</td><td class="num" data-label="Close">50,823.73</td><td class="num" data-label="Change">+0.10%</td></tr>
+<tr><td class="name" data-label="Measure">Nasdaq Composite</td><td class="num" data-label="Close">24,479.21</td><td class="num" data-label="Change">+1.45%</td></tr>
+<tr><td class="name" data-label="Measure">10-year Treasury yield</td><td class="num" data-label="Close">4.93%</td><td class="num" data-label="Change">-0.01 pt vs Friday</td></tr>
+<tr><td class="name" data-label="Measure">2-year Treasury yield</td><td class="num" data-label="Close">4.74%</td><td class="num" data-label="Change">+0.05 pt vs Friday</td></tr>
+<tr><td class="name" data-label="Measure">30-year Treasury yield</td><td class="num" data-label="Close">5.31%</td><td class="num" data-label="Change">-0.02 pt vs Friday</td></tr>
+<tr><td class="name" data-label="Measure">Effective federal funds (Nov. 27)</td><td class="num" data-label="Close">3.88%</td><td class="num" data-label="Change">Target 3.75–4.00%</td></tr>
 </tbody></table>
 <p>Gains were uneven. Reuters reported that six of the 11 S&amp;P 500 sector indexes fell, led by consumer staples, down 1.58 percent, and that declining stocks outnumbered rising ones in the S&amp;P 500 by a ratio of 1.6 to one. Volume was heavy, at 22.3 billion shares, compared with a 20-session average of 19.9 billion.</p>
 <p class="source">Source: <a href="https://www.investing.com/news/stock-market-news/wall-st-futures-rise-as-ai-trade-steadies-after-volatile-run-5055288" target="_blank" rel="noopener">Wall Street ends up, led by rebounding Alphabet, other AI stocks — Reuters, via Investing.com (November 30, 2026)</a></p>
@@ -3716,16 +3758,16 @@ figure.story-toon img, figure.story-photo img {
 <article class="story" id="gym">
 <h2>Gym Day: Tuesday is Pull</h2>
 <p class="caption">A standard pull-day template. Your college sheet was not on hand at press time, so this is not yet personalized to it; adjust loads to your own numbers.</p>
-<table class="indexes">
-<thead><tr><th>Block</th><th>Exercise</th><th class="num">Sets x reps</th><th class="num">Rest</th><th>Read between sets</th></tr></thead>
+<table class="indexes is-wide">
+<thead><tr><th data-label="Block">Block</th><th data-label="Exercise">Exercise</th><th class="num" data-label="Sets x reps">Sets x reps</th><th class="num" data-label="Rest">Rest</th><th data-label="Read between sets">Read between sets</th></tr></thead>
 <tbody>
-<tr><td class="name">1. Strength</td><td>Barbell row</td><td class="num">4 x 6</td><td class="num">2-3 min</td><td><a data-go="front" href="#print-1">Front page</a></td></tr>
-<tr><td class="name">2. Vertical pull</td><td>Pull-ups or lat pulldown</td><td class="num">4 x 8</td><td class="num">2 min</td><td><a data-go="chicago" href="#print-4">Chicago</a></td></tr>
-<tr><td class="name">3. Horizontal pull</td><td>Seated cable row</td><td class="num">3 x 10</td><td class="num">90 sec</td><td><a data-go="markets" href="#print-6">Markets</a></td></tr>
-<tr><td class="name">4. Rear delts</td><td>Face pulls</td><td class="num">3 x 15</td><td class="num">60 sec</td><td><a data-go="world" href="#print-7">Nation &amp; World</a></td></tr>
-<tr><td class="name">5. Biceps</td><td>Incline dumbbell curl</td><td class="num">3 x 10</td><td class="num">60 sec</td><td><a data-go="sports" href="#print-8">Sports</a></td></tr>
-<tr><td class="name">6. Biceps</td><td>Hammer curl</td><td class="num">3 x 12</td><td class="num">60 sec</td><td><a data-go="tech" href="#print-9">Technology</a></td></tr>
-<tr><td class="name">Optional cardio</td><td>LISS, 20 min</td><td class="num">-</td><td class="num">-</td><td><a data-go="church" href="#print-5">The Church</a></td></tr>
+<tr><td class="name" data-label="Block">1. Strength</td><td data-label="Exercise">Barbell row</td><td class="num" data-label="Sets x reps">4 x 6</td><td class="num" data-label="Rest">2-3 min</td><td data-label="Read between sets"><a data-go="front" href="#print-1">Front page</a></td></tr>
+<tr><td class="name" data-label="Block">2. Vertical pull</td><td data-label="Exercise">Pull-ups or lat pulldown</td><td class="num" data-label="Sets x reps">4 x 8</td><td class="num" data-label="Rest">2 min</td><td data-label="Read between sets"><a data-go="chicago" href="#print-4">Chicago</a></td></tr>
+<tr><td class="name" data-label="Block">3. Horizontal pull</td><td data-label="Exercise">Seated cable row</td><td class="num" data-label="Sets x reps">3 x 10</td><td class="num" data-label="Rest">90 sec</td><td data-label="Read between sets"><a data-go="markets" href="#print-6">Markets</a></td></tr>
+<tr><td class="name" data-label="Block">4. Rear delts</td><td data-label="Exercise">Face pulls</td><td class="num" data-label="Sets x reps">3 x 15</td><td class="num" data-label="Rest">60 sec</td><td data-label="Read between sets"><a data-go="world" href="#print-7">Nation &amp; World</a></td></tr>
+<tr><td class="name" data-label="Block">5. Biceps</td><td data-label="Exercise">Incline dumbbell curl</td><td class="num" data-label="Sets x reps">3 x 10</td><td class="num" data-label="Rest">60 sec</td><td data-label="Read between sets"><a data-go="sports" href="#print-8">Sports</a></td></tr>
+<tr><td class="name" data-label="Block">6. Biceps</td><td data-label="Exercise">Hammer curl</td><td class="num" data-label="Sets x reps">3 x 12</td><td class="num" data-label="Rest">60 sec</td><td data-label="Read between sets"><a data-go="tech" href="#print-9">Technology</a></td></tr>
+<tr><td class="name" data-label="Block">Optional cardio</td><td data-label="Exercise">LISS, 20 min</td><td class="num" data-label="Sets x reps">-</td><td class="num" data-label="Rest">-</td><td data-label="Read between sets"><a data-go="church" href="#print-5">The Church</a></td></tr>
 </tbody></table>
 
 </article><div class="desk-lower">
