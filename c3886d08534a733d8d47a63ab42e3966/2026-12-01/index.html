@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex, nofollow, noarchive" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
-  <meta name="tpw-revision" content="2026-12-01-margins-tables-3" />
+  <meta name="tpw-revision" content="2026-12-01-tab-active" />
   <title>The Paperback Writer · Tue, Dec 01, 2026 · US Politics Weekly Edition</title>
   <style>
 /* The Paperback Writer — newspaper design. Phone-first, print-friendly. */
@@ -119,6 +119,15 @@ body, body.tpw, .tpw-root, div.paper {
 }
 .tabs a[aria-current="page"], .tabs button.tab[aria-current="page"], .tabs label.tab[aria-current="page"] {
   color: var(--joyce-maroon); border-bottom-color: var(--joyce-maroon);
+}
+/* The checked section radio is the visual source of truth. Front is emitted
+   with aria-current="page", which would otherwise stay underlined after
+   another tab is selected in the no-JS :has() path (and whenever JS has
+   not yet called markTabs). Canvas tab buttons have no view radios, so
+   they still use aria-current alone. */
+.paper:has(input[name="tpw-view"]:checked) .tabs label.tab[aria-current="page"] {
+  color: var(--ink-soft);
+  border-bottom-color: transparent;
 }
 
 .layout-toggle {
@@ -4565,6 +4574,7 @@ figure.story-toon img, figure.story-photo img {
   paper.querySelectorAll('input[name="tpw-view"]').forEach(function (r) {
     r.addEventListener("change", function () {
       if (!r.checked) return;
+      markTabs(r.value);
       if (turning || (gesture && gesture.active)) return;
     });
   });
