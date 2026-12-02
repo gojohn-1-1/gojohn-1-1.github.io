@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex, nofollow, noarchive" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
-  <meta name="tpw-revision" content="peel-4" />
+  <meta name="tpw-revision" content="peel-5" />
   <title>The Paperback Writer · Tue, Dec 01, 2026 · Town Hall Tuesday Edition</title>
   <style>
 /* The Paperback Writer — newspaper design. Phone-first, print-friendly. */
@@ -477,12 +477,38 @@ figure.story-toon, figure.story-photo {
   break-inside: avoid;
   page-break-inside: avoid;
 }
+figure.story-photo {
+  width: fit-content;
+  max-width: 100%;
+}
 figure.story-toon img, figure.story-photo img {
   display: block;
   width: 100%;
   height: auto;
   max-width: 100%;
   background: var(--paper);
+}
+figure.story-photo img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+}
+figure.story-photo figcaption {
+  margin: 4px 0 0;
+  max-width: 100%;
+}
+figure.story-photo .cutline {
+  display: block;
+  font-size: 11.5px;
+  line-height: 1.3;
+  color: var(--ink);
+}
+figure.story-photo .credit {
+  display: block;
+  margin-top: 2px;
+  font-size: 9.5px;
+  font-style: italic;
+  color: var(--ink-soft);
 }
 figure.story-toon .opinion-flag { margin: 0 0 4px; }
 figure.story-toon .tie,
@@ -600,6 +626,10 @@ footer.colophon-bar .colophon {
 .paper[data-layout="single"] .flow img:not(.logo),
 .paper[data-layout="single"] .flow table,
 .paper[data-layout="single"] .flow figure {
+  width: 100%;
+}
+.paper[data-layout="single"] .flow figure.story-photo,
+.paper[data-layout="single"] .flow figure.story-photo img {
   width: 100%;
 }
 /* A story with a photo or tied cartoon: headline may span, then the
@@ -3214,6 +3244,10 @@ article.workout p.wk-note {
 <section class="gym break-out" aria-label="Gym Day"><div class="kicker">Today</div><h2>Gym Day: Tuesday is Pull</h2><p>A standard pull-day template is on the Gym &amp; Words page. The college PPL sheet was not on hand at press time, so the work is not yet personalized to it. <a href="#print-10" data-id="gym">Open Gym &amp; Words →</a></p></section>
 <article class="lead" id="lead">
 <h2>Kim Jong Un arrives in Beijing on the first North Korean state visit in 44 years <button type="button" class="ra-speak" data-ra-id="lead" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
+<figure class="story-photo">
+<img src="../assets/img-0981d5c1bcc011e5.svg" alt="A television broadcast of official ceremonies for the North Korean state visit to China." width="1600" height="838" />
+<figcaption><span class="cutline">Coverage of the North Korean state visit to China, as published with Reuters&#x27;s report.</span><span class="credit"><a href="https://www.reuters.com/3fec1b0a85a0/world/china/north-koreas-kim-jong-un-leaves-china-visit-kcna-reports-2026-11-30/" target="_blank" rel="noopener">Photograph published with Reuters&#x27;s report</a></span></figcaption>
+</figure>
 <p>North Korean leader Kim Jong Un arrived in Beijing on Tuesday afternoon, local time, by armored train for a state visit to China, Reuters reported, citing China&#x27;s Xinhua agency. No North Korean leader has made a state visit to China since his grandfather, Kim Il Sung, in 1982.</p>
 <p>Kim is accompanied by Foreign Minister Choe Son Hui and other senior officials, according to North Korea&#x27;s KCNA. Analysts quoted by Reuters said the trip is meant to deepen strategic and economic ties with China, the North&#x27;s largest trading partner, and to strengthen Pyongyang&#x27;s position before any renewed diplomacy with the United States. China&#x27;s Foreign Ministry said Monday that ties had entered a new era, Reuters reported.</p>
 <blockquote class="quote">Kim&#x27;s trip is the first state visit by a North Korean leader since his grandfather, state founder Kim Il Sung, visited in 1982.<cite>— Reuters, December 1, 2026</cite></blockquote>
@@ -3290,6 +3324,10 @@ article.workout p.wk-note {
 <article class="story" id="parking">
 <h2>Winter overnight parking ban begins, and towing now costs more <button type="button" class="ra-speak" data-ra-id="parking" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
+<figure class="story-photo">
+<img src="../assets/img-80de3c9853762d7c.svg" alt="A posted sign reading No Parking When Snow Is Over 2 Inches, Tow Zone." width="1200" height="630" />
+<figcaption><span class="cutline">A Chicago snow-route parking sign, as published with CBS Chicago&#x27;s report.</span><span class="credit"><a href="https://www.cbsnews.com/chicago/news/chicago-overnight-winter-parking-ban/" target="_blank" rel="noopener">Photograph published with CBS Chicago&#x27;s report</a></span></figcaption>
+</figure>
 <p>The city&#x27;s winter overnight parking ban took effect at 3 a.m. Tuesday on marked arterial streets and runs through April 1, 2027, CBS Chicago reported. It applies every night from 3 to 7 a.m. whether or not snow has fallen, and covers 107 miles of streets with permanent signs.</p>
 <p>The cost of a violation is up this year. CBS Chicago reported that the towing fee rose to $250 from $150 and daily storage to $50 from $25, on top of a $60 ticket. Towed cars go to Pound 2, 10301 S. Doty Ave., or Pound 6, 701 N. Sacramento. The full list of streets is at chicagoshovels.org.</p>
 <blockquote class="quote">The ticket is $60. The towing fee is $250, up from $150. The storage fee is now $50 daily, up from the $25.<cite>— CBS Chicago, November 30, 2026</cite></blockquote>
@@ -3309,6 +3347,10 @@ article.workout p.wk-note {
 <article class="story" id="fire">
 <h2>One dead in Arlington Heights house fire; cause under investigation <button type="button" class="ra-speak" data-ra-id="fire" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
+<figure class="story-photo">
+<img src="../assets/img-7dac9b8eb4b7e173.svg" alt="A fire-damaged house in Arlington Heights, with a car in the driveway." width="1200" height="675" />
+<figcaption><span class="cutline">The scene of a house fire in Arlington Heights, as published with NBC Chicago&#x27;s report.</span><span class="credit"><a href="https://www.nbcchicago.com/news/local/new-details-emerge-after-fast-spreading-fire-leaves-1-dead-in-arlington-heights/4022896/" target="_blank" rel="noopener">Photograph published with NBC Chicago&#x27;s report</a></span></figcaption>
+</figure>
 <p>One person died and two firefighters suffered minor injuries in a fire Monday morning in the 600 block of East Pennsylvania Court in Arlington Heights, NBC Chicago reported. Police arrived first and tried to enter the home but were driven back by heat and flames. Firefighters controlled the fire within 20 minutes. The victim had not been identified, and arson investigators were examining the cause, which was unknown as of Monday evening.</p>
 <p class="source">Source: <a href="https://www.nbcchicago.com/news/local/new-details-emerge-after-fast-spreading-fire-leaves-1-dead-in-arlington-heights/4022896/" target="_blank" rel="noopener">New details emerge after fast-spreading fire leaves 1 dead in Arlington Heights — NBC Chicago (November 30, 2026)</a></p>
 
@@ -3423,6 +3465,10 @@ article.workout p.wk-note {
 <article class="story" id="parish">
 <h2>At a Rome parish, the Pope ties Advent watchfulness to care for others <button type="button" class="ra-speak" data-ra-id="parish" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
+<figure class="story-photo">
+<img src="../assets/img-258f974ab6cfab2a.svg" alt="Pope Leo XIV in Advent vestments greets people at a Rome parish." width="1280" height="844" />
+<figcaption><span class="cutline">Pope Leo XIV among parishioners, as published with Vatican News&#x27;s report on his visit to a Rome parish.</span><span class="credit"><a href="https://www.vaticannews.va/en/pope/news/2026-11/pope-leo-xiv-rome-parish-visit-saint-charles-sezze.html" target="_blank" rel="noopener">Photograph published with Vatican News&#x27;s report</a></span></figcaption>
+</figure>
 <p>On Sunday, the First Sunday of Advent, Pope Leo XIV made the second of five planned visits to Roman parishes before Christmas, celebrating Mass at St. Charles of Sezze in the southwest of the city, Vatican News reported. He greeted the sick, those who are alone, and those in particular difficulty, and he preached on prayer and watchfulness.</p>
 <p>Recalling people wounded by war and families living with insecurity, he said prayer does not cancel suffering but keeps the faithful from growing used to it. He described keeping watch as being present for one another, keeping promises, seeking reconciliation, and visiting the sick. He urged the parish, a &#34;home&#34; among homes, to welcome newcomers, seek those who have drifted away, and go into the neighborhood to meet people who might never come through the church doors. He told the young people that their lives are a unique gift, and he remembered Fr. Mario Torregrossa, who was gravely assaulted in the church thirty years ago while praying, and whose charity, the Pope said, was not extinguished.</p>
 <blockquote class="quote">Prayer does not erase suffering. Yet it keeps us from growing accustomed to it, helps us to hope, and draws us close to those in need.<cite>— Pope Leo XIV, homily at St. Charles of Sezze, Nov. 29, 2026, via Vatican News</cite></blockquote>
@@ -3432,6 +3478,10 @@ article.workout p.wk-note {
 <article class="story" id="basilica">
 <h2>Every visitor to St. Peter&#x27;s, the Pope says, should feel there is a place for them <button type="button" class="ra-speak" data-ra-id="basilica" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
+<figure class="story-photo">
+<img src="../assets/img-64bafe09c7a0b6f4.svg" alt="Pope Leo XIV, seated, speaks with members of the Vatican Chapter." width="1280" height="844" />
+<figcaption><span class="cutline">Pope Leo XIV during an audience with the Vatican Chapter, as published with Vatican News&#x27;s report.</span><span class="credit"><a href="https://www.vaticannews.va/en/pope/news/2026-11/pope-leo-xiv-st-peters-basilica-vatican-chapter-fabric-vicariate.html" target="_blank" rel="noopener">Photograph published with Vatican News&#x27;s report</a></span></figcaption>
+</figure>
 <p>In an audience on Monday with the Vatican Chapter, the Vicariate of Vatican City, and the staff of the Fabric of St. Peter, Pope Leo XIV said the basilica should be a place where people feel welcome and can draw near to the faith, Vatican News reported. He spoke in a year that marks the 400th anniversary of the basilica&#x27;s dedication, and he thanked those who welcomed pilgrims during the 2025 Jubilee.</p>
 <p>He pointed to the colonnade of St. Peter&#x27;s Square as a visible embrace, and he said that patient directions and help for those who are lost are part of that care. He recalled that the basilica grew around the tomb of the Apostle Peter, a man who learned to entrust himself to God after his own weakness. He asked priests to make time to listen, saying that for some people a conversation or a blessing can be the first step back toward the Church, and he reminded those who work there not to lose their own life of prayer.</p>
 <blockquote class="quote">I would like everyone who visits St. Peter&#x27;s to always feel that there is a place for them in the Church.<cite>— Pope Leo XIV, audience for St. Peter&#x27;s ministers and staff, Nov. 30, 2026, via Vatican News</cite></blockquote>
@@ -3560,6 +3610,10 @@ article.workout p.wk-note {
 <article class="story" id="moscow">
 <h2>Ukrainian drones have cut traffic at Moscow&#x27;s airports, Reuters analysis finds <button type="button" class="ra-speak" data-ra-id="moscow" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
+<figure class="story-photo">
+<img src="../assets/img-6d267e1d1cc0d031.svg" alt="An airport terminal and parked aircraft in the Moscow area at dusk." width="1600" height="838" />
+<figcaption><span class="cutline">An airport in the Moscow area, as published with Reuters&#x27;s report.</span><span class="credit"><a href="https://www.reuters.com/3fec1b0a85a0/business/aerospace-defense/escalating-ukrainian-drone-attacks-shrink-traffic-moscow-airports-2026-12-01/" target="_blank" rel="noopener">Photograph published with Reuters&#x27;s report</a></span></figcaption>
+</figure>
 <p>Takeoffs and landings at Moscow&#x27;s three main airports fell 3.6 percent year on year from January through November, and 6 percent in August alone, according to a Reuters analysis of data from Russia&#x27;s civil aviation agency. Authorities restricted at least one of the three airports almost 280 times this year in response to drone attacks.</p>
 <blockquote class="quote">Russian authorities have been forced to temporarily suspend operations at Moscow&#x27;s airports dozens of times per month in response to Ukrainian drone attacks, causing flight delays and cancellations<cite>— Reuters, December 1, 2026</cite></blockquote>
 <p class="source">Source: <a href="https://www.reuters.com/3fec1b0a85a0/business/aerospace-defense/escalating-ukrainian-drone-attacks-shrink-traffic-moscow-airports-2026-12-01/" target="_blank" rel="noopener">Escalating Ukrainian drone attacks shrink traffic at Moscow airports — Reuters (December 1, 2026)</a></p>
@@ -3600,6 +3654,10 @@ article.workout p.wk-note {
 <article class="story" id="duterte">
 <h2>Duterte pleads not guilty as his ICC trial opens in The Hague <button type="button" class="ra-speak" data-ra-id="duterte" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
+<figure class="story-photo">
+<img src="../assets/img-98cdde0d573af947.svg" alt="Rodrigo Duterte, photographed in connection with the opening of his trial at the International Criminal Court." width="1200" height="819" />
+<figcaption><span class="cutline">Rodrigo Duterte, as published with the International Criminal Court&#x27;s report on the opening of his trial.</span><span class="credit"><a href="https://www.icc-cpi.int/news/duterte-trial-opens-international-criminal-court" target="_blank" rel="noopener">Photograph published with the International Criminal Court&#x27;s report</a></span></figcaption>
+</figure>
 <p>The trial of Rodrigo Roa Duterte, former president of the Philippines and former mayor of Davao City, opened on November 30 before Trial Chamber III of the International Criminal Court in The Hague, the Court said in an official statement. He is accused of the crimes against humanity of murder and attempted murder, allegedly committed as part of a widespread and systematic attack on a civilian population in the Philippines between November 1, 2011, and March 16, 2019, in connection with what the statement calls the alleged &#34;war on drugs&#34; campaign. The charges remain allegations. The Court stated that Mr. Duterte is presumed innocent until proven guilty.</p>
 <p>The three counts, as the Court described them, concern alleged murders in Davao City during his years as mayor; alleged murders of &#34;High-Value Targets&#34; during his presidency, from about July 2016 to July 2017; and alleged murders and attempted murders in barangay clearance operations from about July 2016 to September 2018. After the charges were read, the Chamber was satisfied that he understood them. He pleaded not guilty to all counts. Deputy Prosecutor Nazhat Shameem Khan and Senior Trial Lawyer Julian Nicholls began the prosecution&#x27;s opening statement. Lawyers for more than 500 victims are to make opening statements in the coming days. The Prosecutor expects to call about 100 witnesses. The first five are scheduled to testify before a winter recess beginning December 18.</p>
 <blockquote class="quote">The Trial Chamber will convict someone only if it is satisfied that the charges have been proven beyond reasonable doubt. Mr Duterte is presumed innocent until proven guilty.<cite>— International Criminal Court press release, Nov. 30, 2026</cite></blockquote>
@@ -3634,6 +3692,10 @@ article.workout p.wk-note {
 
 <article class="story" id="funding">
 <h2>Funding expires after December 11, and Iran spending divides the caucus <button type="button" class="ra-speak" data-ra-id="funding" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
+<figure class="story-photo">
+<img src="../assets/img-9a3ba55e251e00c9.svg" alt="Officials speak at a podium bearing the seal of the United States Senate." width="1200" height="630" />
+<figcaption><span class="cutline">Congressional leaders speak at the Capitol, as published with CBS News&#x27;s report.</span><span class="credit"><a href="https://www.cbsnews.com/news/congress-government-shutdown-deadline/" target="_blank" rel="noopener">Photograph published with CBS News&#x27;s report</a></span></figcaption>
+</figure>
 <p>Federal funding is set to lapse after December 11. CBS News, reporting as lawmakers returned from the Thanksgiving recess, said another stopgap appears inevitable because there is no time to pass all 12 annual spending bills; House Democratic appropriator Rosa DeLauro has said she prefers an extension to February.</p>
 <p>Punchbowl News reported today that Senate Majority Leader John Thune wants compromise text on a stopgap by the weekend or early next week and wants to sit down with Schumer after the Democrats’ leadership vote. A group of Democratic senators led by Tammy Duckworth of Illinois, Tim Kaine of Virginia, and Jeff Merkley of Oregon planned to finalize a proposal to restrict funding for offensive operations in Iran and discuss it at their closed-door lunch, Punchbowl said.</p>
 <p>Senate Appropriations Chair Susan Collins, Republican of Maine, told Punchbowl she is “open to imposing some reasonable restrictions on the use of funding for offensive purposes.” House Appropriations Chair Tom Cole, Republican of Oklahoma, said President Trump would never accept that, Punchbowl reported. Some Democrats have said they will oppose any short-term bill that does not restrict funding for the war, though CBS reported that approach did not appear to have wide support last night.</p>
@@ -3656,6 +3718,10 @@ article.workout p.wk-note {
 <article class="story" id="hasan">
 <h2>Judge halts Fort Hood shooter&#x27;s firing-squad execution; Justice Department appeals <button type="button" class="ra-speak" data-ra-id="hasan" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
+<figure class="story-photo">
+<img src="../assets/img-9c3f88ccf2660901.svg" alt="A photograph of Nidal Hasan published with ABC News&#x27;s report." width="1600" height="900" />
+<figcaption><span class="cutline">Nidal Hasan, as published with ABC News&#x27;s report.</span><span class="credit"><a href="https://abcnews.com/US/fort-hood-shooter-nidal-hasan-due-court-bid/story?id=138527586" target="_blank" rel="noopener">Photograph published with ABC News&#x27;s report</a></span></figcaption>
+</figure>
 <p>A federal judge in Kansas on Monday stayed the execution of Nidal Hasan, the former Army major convicted of killing 13 people at Fort Hood in 2009, which had been set for Thursday by firing squad, ABC News reported. It would have been the first U.S. military execution since 1961. The judge gave Hasan until June 1, 2027, to file a habeas corpus petition. Attorney General Todd Blanche said the department has moved to appeal.</p>
 <blockquote class="quote">The judge gave Hasan until June 1, 2027, to file a habeas corpus petition challenging his conviction and death sentence in civilian court.<cite>— ABC News, November 30, 2026</cite></blockquote>
 <p class="source">Source: <a href="https://abcnews.com/US/fort-hood-shooter-nidal-hasan-due-court-bid/story?id=138527586" target="_blank" rel="noopener">Federal judge blocks execution of Fort Hood shooter Nidal Hasan — ABC News (November 30, 2026)</a></p>
@@ -3736,6 +3802,10 @@ article.workout p.wk-note {
 <article class="story" id="hawks">
 <h2>Blackhawks edge the Jets 3-2 for a sixth straight win <button type="button" class="ra-speak" data-ra-id="hawks" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
+<figure class="story-photo">
+<img src="../assets/img-cc2f9894b69bd8fa.svg" alt="Chicago Blackhawks players in white jerseys celebrate on the ice." width="1280" height="720" />
+<figcaption><span class="cutline">Chicago Blackhawks players celebrate, as published with NHL.com&#x27;s report.</span><span class="credit"><a href="https://www.nhl.com/news/chicago-blackhawks-winnipeg-jets-game-recap-november-30-2026" target="_blank" rel="noopener">Photograph published with NHL.com&#x27;s report</a></span></figcaption>
+</figure>
 <p>Anton Frondell scored the go-ahead goal early in the third period as the Chicago Blackhawks beat the Winnipeg Jets 3-2 on Monday night at Canada Life Centre, NHL.com reported. It was Chicago&#x27;s sixth consecutive victory, and the team has won eight of its past 10 games (8-1-1). The Blackhawks are 12-14-2. NHL.com said it was their first six-game winning streak since January 20 to February 10, 2019.</p>
 <p>Neal Pionk put Winnipeg ahead at 7:41 of the first period. Wyatt Kaiser tied the game at 12:22 of the second, and Dawson Mercer restored the Jets&#x27; lead a little more than a minute later. Andrew Mangiapane tied it again on the power play at 18:18 of the second. Frondell, who also had an assist, gave Chicago a 3-2 lead at 2:46 of the third, redirecting a centering pass from Teuvo Teravainen. Drew Commesso made 24 saves. Roman Kantserov had two assists and extended a road point streak to nine games, the second longest by a rookie in franchise history, behind Connor Bedard, NHL.com said.</p>
 <blockquote class="quote">I just remember making a terrible pass to (Teravainen) on his skate, and I felt like he wanted to give it back to me. So he passed (to) me on my skate, but I was just trying to deflect it towards the net. I didn&#x27;t know if the puck was in the net for a while. So, I was a little confused, but happy that it went in.<cite>— Anton Frondell, after the game, NHL.com, Nov. 30, 2026</cite></blockquote>
@@ -3745,6 +3815,10 @@ article.workout p.wk-note {
 <article class="story" id="bears">
 <h2>The Bears close November in first place in the NFC North <button type="button" class="ra-speak" data-ra-id="bears" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
+<figure class="story-photo">
+<img src="../assets/img-09767982d1a5d3e7.svg" alt="Chicago Bears players in orange jerseys raise their arms on the field." width="1461" height="834" />
+<figcaption><span class="cutline">Chicago Bears players celebrate a play, as published with the Chicago Sun-Times&#x27;s report.</span><span class="credit"><a href="https://chicago.suntimes.com/bears/2026/11/29/bears-leaving-november-tops-in-the-north-and-one-of-nfls-best" target="_blank" rel="noopener">Photograph published with the Chicago Sun-Times&#x27;s report</a></span></figcaption>
+</figure>
 <p>Nothing that happened in the National Football League on Sunday changed the Bears&#x27; standing, the Chicago Sun-Times reported: they leave November in first place in the NFC North, second in the conference, after a 39-35 Thanksgiving victory at Detroit. NBC Chicago, in a Monday wrap, put their record at 9-2. The San Francisco 49ers, at 10-1 after a 20-17 comeback over Seattle, remain one game ahead in the race for the NFC&#x27;s top seed, the Sun-Times said. The Bears are one game ahead of both the Lions and the Minnesota Vikings in the division.</p>
 <p>The Sun-Times, citing NFL.com&#x27;s simulation, reported a 97 percent chance the Bears reach the postseason. That figure is a model, not a result. The Bears play the Jacksonville Jaguars on Sunday at Soldier Field, then face a remaining schedule the paper called the toughest among NFC teams with six games left, including the Buffalo Bills. Coach Ben Johnson, after the Detroit game, told his players they had taken what they wanted: first place in the division.</p>
 <blockquote class="quote">They had something that we wanted, and we had to go take it.<cite>— Bears coach Ben Johnson, after the Thanksgiving win, Chicago Sun-Times, Nov. 29, 2026</cite></blockquote>
@@ -3776,6 +3850,10 @@ article.workout p.wk-note {
 <article class="story" id="lattice">
 <h2>Anthropic says an unreleased model found theoretical weaknesses in post-quantum encryption <button type="button" class="ra-speak" data-ra-id="lattice" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
+<figure class="story-photo">
+<img src="../assets/img-6c1361d13e8b33fe.svg" alt="The Anthropic logo on a large display, in a photograph published by BBC News." width="1024" height="576" />
+<figcaption><span class="cutline">The Anthropic name displayed at a public event, as published with BBC News&#x27;s report.</span><span class="credit"><a href="https://www.bbc.com/news/articles/c6y80vl349zko" target="_blank" rel="noopener">Photograph published with BBC News&#x27;s report</a></span></figcaption>
+</figure>
 <p>Anthropic said an unreleased Claude model found an algorithm that, in theory, solves some of the mathematical problems behind ML-KEM and ML-DSA, the lattice-based encryption standards promoted by the U.S. government for the post-quantum era, the BBC reported. The company said the result poses no practical threat to today&#x27;s systems, since the method would be far slower than existing attacks, but that it lowers its long-term confidence in structured lattices. It shared the results with the U.S. government and recommended continuing the transition to post-quantum cryptography.</p>
 <blockquote class="quote">results do, however, lower our long-term confidence in structured lattices<cite>— Anthropic, as quoted by the BBC, December 1, 2026</cite></blockquote>
 <blockquote class="quote">I think in the near term, no concern. The question longer term is what direction does this go?<cite>— Prof. Chris Peikert, University of Michigan, to BBC Radio 4</cite></blockquote>
@@ -3802,6 +3880,10 @@ article.workout p.wk-note {
 <article class="story" id="anthropic">
 <h2>Anthropic delays its next model and asks for laws to slow the frontier <button type="button" class="ra-speak" data-ra-id="anthropic" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
+<figure class="story-photo">
+<img src="../assets/img-9cecebfb80d9e104.svg" alt="Dario Amodei speaking on stage at The New York Times DealBook Summit." width="1200" height="675" />
+<figcaption><span class="cutline">Dario Amodei at The New York Times DealBook Summit, as published with TechCrunch&#x27;s report.</span><span class="credit"><a href="https://techcrunch.com/2026/11/30/anthropic-delays-its-next-ai-model-as-amodei-calls-for-laws-to-slow-the-frontier/" target="_blank" rel="noopener">Photograph published with TechCrunch&#x27;s report</a></span></figcaption>
+</figure>
 <p>Anthropic has delayed pretraining of its next artificial-intelligence model from November to January, a pause of at least six weeks, chief executive Dario Amodei said on Monday in an essay reported by TechCrunch. He said the delay was not a response to a specific safety or security incident, but a decision to hold the company to a higher standard, and to spend the time improving the security of model weights and the quality of alignment. More than 100 technical employees who had been working on reinforcement learning, pretraining, and inference are being moved to alignment, security, monitoring, and safeguards, TechCrunch reported. Amodei said the company has not paused smaller-scale internal research, which he said would make up some, but far from all, of the delay. If safety goals are not met by January, he said the pause could be extended.</p>
 <p>In the same essay, Amodei argued for legislation that would block the training or deployment of models that reach certain capability thresholds without matching improvements in safety, and for mandatory testing, including by government agencies. He also proposed a &#34;speed limit&#34; on what he called full recursive self-improvement, a waiting period of 60 to 90 days in which a new frontier model could not be used to improve the next one. Anthropic itself, as an experiment, will wait 14 days. Amodei wrote that current systems cannot yet build a successor without human involvement, but that they may be able to do so in the near future, which he said would be dangerous and ill-advised. Those proposals are his policy arguments, not enacted law.</p>
 <blockquote class="quote">One could imagine future AI models that autonomously build their successor, which in turn builds its successor, all without any human intervention and understanding. AI isn&#x27;t yet capable of this latter feat (which we might call &#x27;full RSI&#x27;), but it may be capable of it in the near future, and I believe it would be dangerous and ill-advised for any AI company to do it.<cite>— Dario Amodei, essay as quoted by TechCrunch, Nov. 30, 2026</cite></blockquote>
@@ -3983,6 +4065,10 @@ article.workout p.wk-note {
 <section class="gym break-out" aria-label="Gym Day"><div class="kicker">Today</div><h2>Gym Day: Tuesday is Pull</h2><p>A standard pull-day template is on the Gym &amp; Words page. The college PPL sheet was not on hand at press time, so the work is not yet personalized to it. <a href="#print-10" data-id="gym">Open Gym &amp; Words →</a></p></section>
 <article class="lead" id="lead">
 <h2>Kim Jong Un arrives in Beijing on the first North Korean state visit in 44 years <button type="button" class="ra-speak" data-ra-id="lead" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
+<figure class="story-photo">
+<img src="../assets/img-0981d5c1bcc011e5.svg" alt="A television broadcast of official ceremonies for the North Korean state visit to China." width="1600" height="838" />
+<figcaption><span class="cutline">Coverage of the North Korean state visit to China, as published with Reuters&#x27;s report.</span><span class="credit"><a href="https://www.reuters.com/3fec1b0a85a0/world/china/north-koreas-kim-jong-un-leaves-china-visit-kcna-reports-2026-11-30/" target="_blank" rel="noopener">Photograph published with Reuters&#x27;s report</a></span></figcaption>
+</figure>
 <p>North Korean leader Kim Jong Un arrived in Beijing on Tuesday afternoon, local time, by armored train for a state visit to China, Reuters reported, citing China&#x27;s Xinhua agency. No North Korean leader has made a state visit to China since his grandfather, Kim Il Sung, in 1982.</p>
 <p>Kim is accompanied by Foreign Minister Choe Son Hui and other senior officials, according to North Korea&#x27;s KCNA. Analysts quoted by Reuters said the trip is meant to deepen strategic and economic ties with China, the North&#x27;s largest trading partner, and to strengthen Pyongyang&#x27;s position before any renewed diplomacy with the United States. China&#x27;s Foreign Ministry said Monday that ties had entered a new era, Reuters reported.</p>
 <blockquote class="quote">Kim&#x27;s trip is the first state visit by a North Korean leader since his grandfather, state founder Kim Il Sung, visited in 1982.<cite>— Reuters, December 1, 2026</cite></blockquote>
@@ -4082,6 +4168,10 @@ article.workout p.wk-note {
 <article class="story" id="hasan">
 <h2>Judge halts Fort Hood shooter&#x27;s firing-squad execution; Justice Department appeals <button type="button" class="ra-speak" data-ra-id="hasan" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
+<figure class="story-photo">
+<img src="../assets/img-9c3f88ccf2660901.svg" alt="A photograph of Nidal Hasan published with ABC News&#x27;s report." width="1600" height="900" />
+<figcaption><span class="cutline">Nidal Hasan, as published with ABC News&#x27;s report.</span><span class="credit"><a href="https://abcnews.com/US/fort-hood-shooter-nidal-hasan-due-court-bid/story?id=138527586" target="_blank" rel="noopener">Photograph published with ABC News&#x27;s report</a></span></figcaption>
+</figure>
 <p>A federal judge in Kansas on Monday stayed the execution of Nidal Hasan, the former Army major convicted of killing 13 people at Fort Hood in 2009, which had been set for Thursday by firing squad, ABC News reported. It would have been the first U.S. military execution since 1961. The judge gave Hasan until June 1, 2027, to file a habeas corpus petition. Attorney General Todd Blanche said the department has moved to appeal.</p>
 <blockquote class="quote">The judge gave Hasan until June 1, 2027, to file a habeas corpus petition challenging his conviction and death sentence in civilian court.<cite>— ABC News, November 30, 2026</cite></blockquote>
 <p class="source">Source: <a href="https://abcnews.com/US/fort-hood-shooter-nidal-hasan-due-court-bid/story?id=138527586" target="_blank" rel="noopener">Federal judge blocks execution of Fort Hood shooter Nidal Hasan — ABC News (November 30, 2026)</a></p>
@@ -4186,6 +4276,10 @@ article.workout p.wk-note {
 </article><article class="story" id="parking">
 <h2>Winter overnight parking ban begins, and towing now costs more <button type="button" class="ra-speak" data-ra-id="parking" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
+<figure class="story-photo">
+<img src="../assets/img-80de3c9853762d7c.svg" alt="A posted sign reading No Parking When Snow Is Over 2 Inches, Tow Zone." width="1200" height="630" />
+<figcaption><span class="cutline">A Chicago snow-route parking sign, as published with CBS Chicago&#x27;s report.</span><span class="credit"><a href="https://www.cbsnews.com/chicago/news/chicago-overnight-winter-parking-ban/" target="_blank" rel="noopener">Photograph published with CBS Chicago&#x27;s report</a></span></figcaption>
+</figure>
 <p>The city&#x27;s winter overnight parking ban took effect at 3 a.m. Tuesday on marked arterial streets and runs through April 1, 2027, CBS Chicago reported. It applies every night from 3 to 7 a.m. whether or not snow has fallen, and covers 107 miles of streets with permanent signs.</p>
 <p>The cost of a violation is up this year. CBS Chicago reported that the towing fee rose to $250 from $150 and daily storage to $50 from $25, on top of a $60 ticket. Towed cars go to Pound 2, 10301 S. Doty Ave., or Pound 6, 701 N. Sacramento. The full list of streets is at chicagoshovels.org.</p>
 <p class="source">Source: <a href="https://www.cbsnews.com/chicago/news/chicago-overnight-winter-parking-ban/" target="_blank" rel="noopener">Chicago&#x27;s overnight winter parking ban goes into effect Tuesday; increased fines for violators — CBS Chicago (November 30, 2026)</a></p>
@@ -4193,6 +4287,10 @@ article.workout p.wk-note {
 </article><article class="story" id="fire">
 <h2>One dead in Arlington Heights house fire; cause under investigation <button type="button" class="ra-speak" data-ra-id="fire" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
+<figure class="story-photo">
+<img src="../assets/img-7dac9b8eb4b7e173.svg" alt="A fire-damaged house in Arlington Heights, with a car in the driveway." width="1200" height="675" />
+<figcaption><span class="cutline">The scene of a house fire in Arlington Heights, as published with NBC Chicago&#x27;s report.</span><span class="credit"><a href="https://www.nbcchicago.com/news/local/new-details-emerge-after-fast-spreading-fire-leaves-1-dead-in-arlington-heights/4022896/" target="_blank" rel="noopener">Photograph published with NBC Chicago&#x27;s report</a></span></figcaption>
+</figure>
 <p>One person died and two firefighters suffered minor injuries in a fire Monday morning in the 600 block of East Pennsylvania Court in Arlington Heights, NBC Chicago reported. Police arrived first and tried to enter the home but were driven back by heat and flames. Firefighters controlled the fire within 20 minutes. The victim had not been identified, and arson investigators were examining the cause, which was unknown as of Monday evening.</p>
 <p class="source">Source: <a href="https://www.nbcchicago.com/news/local/new-details-emerge-after-fast-spreading-fire-leaves-1-dead-in-arlington-heights/4022896/" target="_blank" rel="noopener">New details emerge after fast-spreading fire leaves 1 dead in Arlington Heights — NBC Chicago (November 30, 2026)</a></p>
 
@@ -4392,6 +4490,10 @@ article.workout p.wk-note {
 </article><article class="story" id="moscow">
 <h2>Ukrainian drones have cut traffic at Moscow&#x27;s airports, Reuters analysis finds <button type="button" class="ra-speak" data-ra-id="moscow" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
+<figure class="story-photo">
+<img src="../assets/img-6d267e1d1cc0d031.svg" alt="An airport terminal and parked aircraft in the Moscow area at dusk." width="1600" height="838" />
+<figcaption><span class="cutline">An airport in the Moscow area, as published with Reuters&#x27;s report.</span><span class="credit"><a href="https://www.reuters.com/3fec1b0a85a0/business/aerospace-defense/escalating-ukrainian-drone-attacks-shrink-traffic-moscow-airports-2026-12-01/" target="_blank" rel="noopener">Photograph published with Reuters&#x27;s report</a></span></figcaption>
+</figure>
 <p>Takeoffs and landings at Moscow&#x27;s three main airports fell 3.6 percent year on year from January through November, and 6 percent in August alone, according to a Reuters analysis of data from Russia&#x27;s civil aviation agency. Authorities restricted at least one of the three airports almost 280 times this year in response to drone attacks.</p>
 <p class="source">Source: <a href="https://www.reuters.com/3fec1b0a85a0/business/aerospace-defense/escalating-ukrainian-drone-attacks-shrink-traffic-moscow-airports-2026-12-01/" target="_blank" rel="noopener">Escalating Ukrainian drone attacks shrink traffic at Moscow airports — Reuters (December 1, 2026)</a></p>
 
@@ -4412,6 +4514,10 @@ article.workout p.wk-note {
 </article><article class="story" id="duterte">
 <h2>Duterte pleads not guilty as his ICC trial opens in The Hague <button type="button" class="ra-speak" data-ra-id="duterte" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
+<figure class="story-photo">
+<img src="../assets/img-98cdde0d573af947.svg" alt="Rodrigo Duterte, photographed in connection with the opening of his trial at the International Criminal Court." width="1200" height="819" />
+<figcaption><span class="cutline">Rodrigo Duterte, as published with the International Criminal Court&#x27;s report on the opening of his trial.</span><span class="credit"><a href="https://www.icc-cpi.int/news/duterte-trial-opens-international-criminal-court" target="_blank" rel="noopener">Photograph published with the International Criminal Court&#x27;s report</a></span></figcaption>
+</figure>
 <p>The trial of Rodrigo Roa Duterte, former president of the Philippines and former mayor of Davao City, opened on November 30 before Trial Chamber III of the International Criminal Court in The Hague, the Court said in an official statement. He is accused of the crimes against humanity of murder and attempted murder, allegedly committed as part of a widespread and systematic attack on a civilian population in the Philippines between November 1, 2011, and March 16, 2019, in connection with what the statement calls the alleged &#34;war on drugs&#34; campaign. The charges remain allegations. The Court stated that Mr. Duterte is presumed innocent until proven guilty.</p>
 <p class="source">Source: <a href="https://www.icc-cpi.int/news/duterte-trial-opens-international-criminal-court" target="_blank" rel="noopener">Duterte trial opens at International Criminal Court — International Criminal Court (November 30, 2026)</a></p>
 
@@ -4450,6 +4556,10 @@ article.workout p.wk-note {
 </article><article class="story" id="hawks">
 <h2>Blackhawks edge the Jets 3-2 for a sixth straight win <button type="button" class="ra-speak" data-ra-id="hawks" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
+<figure class="story-photo">
+<img src="../assets/img-cc2f9894b69bd8fa.svg" alt="Chicago Blackhawks players in white jerseys celebrate on the ice." width="1280" height="720" />
+<figcaption><span class="cutline">Chicago Blackhawks players celebrate, as published with NHL.com&#x27;s report.</span><span class="credit"><a href="https://www.nhl.com/news/chicago-blackhawks-winnipeg-jets-game-recap-november-30-2026" target="_blank" rel="noopener">Photograph published with NHL.com&#x27;s report</a></span></figcaption>
+</figure>
 <p>Anton Frondell scored the go-ahead goal early in the third period as the Chicago Blackhawks beat the Winnipeg Jets 3-2 on Monday night at Canada Life Centre, NHL.com reported. It was Chicago&#x27;s sixth consecutive victory, and the team has won eight of its past 10 games (8-1-1). The Blackhawks are 12-14-2. NHL.com said it was their first six-game winning streak since January 20 to February 10, 2019.</p>
 <p>Neal Pionk put Winnipeg ahead at 7:41 of the first period. Wyatt Kaiser tied the game at 12:22 of the second, and Dawson Mercer restored the Jets&#x27; lead a little more than a minute later. Andrew Mangiapane tied it again on the power play at 18:18 of the second. Frondell, who also had an assist, gave Chicago a 3-2 lead at 2:46 of the third, redirecting a centering pass from Teuvo Teravainen. Drew Commesso made 24 saves. Roman Kantserov had two assists and extended a road point streak to nine games, the second longest by a rookie in franchise history, behind Connor Bedard, NHL.com said.</p>
 <blockquote class="quote">I just remember making a terrible pass to (Teravainen) on his skate, and I felt like he wanted to give it back to me. So he passed (to) me on my skate, but I was just trying to deflect it towards the net. I didn&#x27;t know if the puck was in the net for a while. So, I was a little confused, but happy that it went in.<cite>— Anton Frondell, after the game, NHL.com, Nov. 30, 2026</cite></blockquote>
@@ -4458,6 +4568,10 @@ article.workout p.wk-note {
 </article><article class="story" id="bears">
 <h2>The Bears close November in first place in the NFC North <button type="button" class="ra-speak" data-ra-id="bears" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
+<figure class="story-photo">
+<img src="../assets/img-09767982d1a5d3e7.svg" alt="Chicago Bears players in orange jerseys raise their arms on the field." width="1461" height="834" />
+<figcaption><span class="cutline">Chicago Bears players celebrate a play, as published with the Chicago Sun-Times&#x27;s report.</span><span class="credit"><a href="https://chicago.suntimes.com/bears/2026/11/29/bears-leaving-november-tops-in-the-north-and-one-of-nfls-best" target="_blank" rel="noopener">Photograph published with the Chicago Sun-Times&#x27;s report</a></span></figcaption>
+</figure>
 <p>Nothing that happened in the National Football League on Sunday changed the Bears&#x27; standing, the Chicago Sun-Times reported: they leave November in first place in the NFC North, second in the conference, after a 39-35 Thanksgiving victory at Detroit. NBC Chicago, in a Monday wrap, put their record at 9-2. The San Francisco 49ers, at 10-1 after a 20-17 comeback over Seattle, remain one game ahead in the race for the NFC&#x27;s top seed, the Sun-Times said. The Bears are one game ahead of both the Lions and the Minnesota Vikings in the division.</p>
 <p>The Sun-Times, citing NFL.com&#x27;s simulation, reported a 97 percent chance the Bears reach the postseason. That figure is a model, not a result. The Bears play the Jacksonville Jaguars on Sunday at Soldier Field, then face a remaining schedule the paper called the toughest among NFC teams with six games left, including the Buffalo Bills. Coach Ben Johnson, after the Detroit game, told his players they had taken what they wanted: first place in the division.</p>
 <blockquote class="quote">They had something that we wanted, and we had to go take it.<cite>— Bears coach Ben Johnson, after the Thanksgiving win, Chicago Sun-Times, Nov. 29, 2026</cite></blockquote>
@@ -4510,6 +4624,10 @@ article.workout p.wk-note {
 <article class="story" id="lattice">
 <h2>Anthropic says an unreleased model found theoretical weaknesses in post-quantum encryption <button type="button" class="ra-speak" data-ra-id="lattice" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
+<figure class="story-photo">
+<img src="../assets/img-6c1361d13e8b33fe.svg" alt="The Anthropic logo on a large display, in a photograph published by BBC News." width="1024" height="576" />
+<figcaption><span class="cutline">The Anthropic name displayed at a public event, as published with BBC News&#x27;s report.</span><span class="credit"><a href="https://www.bbc.com/news/articles/c6y80vl349zko" target="_blank" rel="noopener">Photograph published with BBC News&#x27;s report</a></span></figcaption>
+</figure>
 <p>Anthropic said an unreleased Claude model found an algorithm that, in theory, solves some of the mathematical problems behind ML-KEM and ML-DSA, the lattice-based encryption standards promoted by the U.S. government for the post-quantum era, the BBC reported. The company said the result poses no practical threat to today&#x27;s systems, since the method would be far slower than existing attacks, but that it lowers its long-term confidence in structured lattices. It shared the results with the U.S. government and recommended continuing the transition to post-quantum cryptography.</p>
 <blockquote class="quote">results do, however, lower our long-term confidence in structured lattices<cite>— Anthropic, as quoted by the BBC, December 1, 2026</cite></blockquote>
 <blockquote class="quote">I think in the near term, no concern. The question longer term is what direction does this go?<cite>— Prof. Chris Peikert, University of Michigan, to BBC Radio 4</cite></blockquote>
