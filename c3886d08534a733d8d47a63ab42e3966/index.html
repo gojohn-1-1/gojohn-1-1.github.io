@@ -244,8 +244,9 @@ body, body.tpw, .tpw-root, div.paper {
   display: flex; justify-content: space-between; align-items: baseline;
   font-family: "Source Serif Pro", serif; font-size: 9.5px;
   letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-soft);
-  margin-bottom: 8px; gap: 8px; flex-wrap: wrap;
+  margin-bottom: 8px; gap: 8px; flex-wrap: nowrap;
 }
+.dateline span { white-space: nowrap; min-width: 0; }
 .note {
   font-style: italic; font-size: 13.5px; line-height: 1.35;
   color: var(--ink); margin: 0 0 10px; padding-bottom: 8px;
@@ -3419,7 +3420,7 @@ article.workout p.wk-note {
       <hr class="rule-double" />
       <div class="dateline break-out">
         <span>Wednesday, December 2, 2026</span>
-        <span>Chicago</span>
+        <span>World&#x27;s Fair Wednesday Edition</span>
       </div>
 <div class="flow">
 <section class="gym break-out" aria-label="Gym Day"><div class="kicker">Today</div><h2>Gym Day: Wednesday is Legs and Core</h2><p>Squats, Romanian deadlifts, lunges, leg press, calves and core. A standard template; the college sheet was not on hand.</p>
@@ -4052,7 +4053,7 @@ article.workout p.wk-note {
       <hr class="rule-double" />
       <div class="dateline break-out">
         <span>Wednesday, December 2, 2026</span>
-        <span>Chicago</span>
+        <span>World&#x27;s Fair Wednesday Edition</span>
       </div>
 <section class="gym break-out" aria-label="Gym Day"><div class="kicker">Today</div><h2>Gym Day: Wednesday is Legs and Core</h2><p>Squats, Romanian deadlifts, lunges, leg press, calves and core. A standard template; the college sheet was not on hand.</p>
 <p class="source"><a href="#print-9" data-go="iron" data-id="gym">Open Iron &amp; Ink →</a></p></section>
