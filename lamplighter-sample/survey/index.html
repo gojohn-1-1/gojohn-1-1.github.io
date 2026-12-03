@@ -114,7 +114,8 @@ button:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
 .mh { border: 1px solid var(--rule); padding: 10px 12px; background: #fbf7ec; }
 .mh p { margin: 6px 0; }
 a { color: var(--brand); }
-.ast { color: var(--bad); font-weight: 700; }
+.ast { color: var(--bad); font-weight: 700; display: inline; white-space: nowrap; }
+label.f > .flab { display: inline; min-width: 0; }
 
 .font-picks { display: grid; gap: 8px; margin: 8px 0 16px; }
 .font-pick { display: block; border: 1px solid var(--rule); background: #fbf7ec; padding: 8px 10px; cursor: pointer; }
@@ -203,7 +204,7 @@ a { color: var(--brand); }
 <form id="f" onsubmit="return false" novalidate>
 
 <fieldset><legend><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg> The paper</legend>
-  <label class="f">Name of the paper<span class="ast" aria-hidden="true"> *</span><small>Set in blackletter on the nameplate. Keep it short enough for one line on a phone.</small><input type="text" id="p_name" maxlength="40" placeholder="e.g. The Morning Ledger" /></label>
+  <label class="f"><span class="flab">Name of the paper<span class="ast" aria-hidden="true"> *</span></span><small>Set in blackletter on the nameplate. Keep it short enough for one line on a phone.</small><input type="text" id="p_name" maxlength="40" placeholder="e.g. The Morning Ledger" /></label>
   <label class="f">Motto<small>Optional. One line, e.g. a Latin phrase • its English.</small><input type="text" id="p_motto" maxlength="90" placeholder="e.g. Lux et veritas • Light and truth" /></label>
   <div class="row">
     <label class="f">Footer words<small>Centered in every footer.</small><input type="text" id="p_footer" maxlength="30" placeholder="Private edition" /></label>
@@ -218,12 +219,12 @@ a { color: var(--brand); }
 
 <fieldset><legend><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg> Place and delivery</legend>
   <div class="row">
-    <label class="f">Home city<span class="ast" aria-hidden="true"> *</span><small>Weather, sunrise and the local section.</small><input type="text" id="pl_city" maxlength="60" placeholder="City" /></label>
+    <label class="f"><span class="flab">Home city<span class="ast" aria-hidden="true"> *</span></span><small>Weather, sunrise and the local section.</small><input type="text" id="pl_city" maxlength="60" placeholder="City" /></label>
     <label class="f">Region / state<input type="text" id="pl_region" maxlength="60" /></label>
     <label class="f">Country<input type="text" id="pl_country" maxlength="60" /></label>
   </div>
   <div class="row">
-    <label class="f">Time zone<span class="ast" aria-hidden="true"> *</span><small>IANA name. <button type="button" class="mini" id="tz_detect">Use this device's</button></small><input type="text" id="pl_tz" maxlength="64" placeholder="e.g. America/Denver" list="tzlist" /></label>
+    <label class="f"><span class="flab">Time zone<span class="ast" aria-hidden="true"> *</span></span><small>IANA name. <button type="button" class="mini" id="tz_detect">Use this device's</button></small><input type="text" id="pl_tz" maxlength="64" placeholder="e.g. America/Denver" list="tzlist" /></label>
     <label class="f">Latitude<input type="number" id="pl_lat" step="0.0001" min="-90" max="90" /></label>
     <label class="f">Longitude<input type="number" id="pl_lon" step="0.0001" min="-180" max="180" /></label>
   </div>
@@ -233,7 +234,7 @@ a { color: var(--brand); }
     <label class="f">Left-ear label<small>Defaults to the city.</small><input type="text" id="e_left" maxlength="28" /></label>
   </div>
   <div class="row">
-    <label class="f">Delivery time<span class="ast" aria-hidden="true"> *</span><input type="time" id="d_time" /></label>
+    <label class="f"><span class="flab">Delivery time<span class="ast" aria-hidden="true"> *</span></span><input type="time" id="d_time" /></label>
     <label class="f">Zone label<small>e.g. CT, CET</small><input type="text" id="d_tzl" maxlength="12" /></label>
     <label class="f">Delivered how<small>Chat, email, text…</small><input type="text" id="d_channel" maxlength="120" /></label>
   </div>
@@ -447,11 +448,11 @@ a { color: var(--brand); }
     var dayBoxes = WD.map(function (d) { return '<label><input type="checkbox" data-k="days" value="' + d + '"' + ((s.days || []).indexOf(d) >= 0 ? " checked" : "") + "> " + d.slice(0, 3) + "</label>"; }).join("");
     return '<div class="card" data-i="' + i + '"><h3><span>Section ' + (i + 1) + '</span><span class="acts">' +
       '<button type="button" class="mini" data-act="up" aria-label="Move up">↑</button><button type="button" class="mini" data-act="down" aria-label="Move down">↓</button><button type="button" class="mini" data-act="del">Remove</button></span></h3>' +
-      '<div class="row"><label class="f">Heading<span class="ast" aria-hidden="true"> *</span><input type="text" data-k="title" maxlength="60" value="' + esc(s.title) + '" placeholder="e.g. Science & Technology" /></label>' +
-      '<label class="f">Tab label<span class="ast" aria-hidden="true"> *</span><input type="text" data-k="tab" maxlength="18" value="' + esc(s.tab) + '" placeholder="e.g. Science" /></label>' +
+      '<div class="row"><label class="f"><span class="flab">Heading<span class="ast" aria-hidden="true"> *</span></span><input type="text" data-k="title" maxlength="60" value="' + esc(s.title) + '" placeholder="e.g. Science & Technology" /></label>' +
+      '<label class="f"><span class="flab">Tab label<span class="ast" aria-hidden="true"> *</span></span><input type="text" data-k="tab" maxlength="18" value="' + esc(s.tab) + '" placeholder="e.g. Science" /></label>' +
       '<label class="f">Phone label<small>≤ 10 characters</small><input type="text" data-k="tab_short" maxlength="10" value="' + esc(s.tab_short) + '" /></label>' +
       '<label class="f">Id<small>auto from tab</small><input type="text" data-k="id" maxlength="16" value="' + esc(s.id) + '" /></label></div>' +
-      '<label class="f">Brief<span class="ast" aria-hidden="true"> *</span><small>What it covers, what it never covers, how long.</small><textarea data-k="brief" maxlength="800">' + esc(s.brief) + '</textarea></label>' +
+      '<label class="f"><span class="flab">Brief<span class="ast" aria-hidden="true"> *</span></span><small>What it covers, what it never covers, how long.</small><textarea data-k="brief" maxlength="800">' + esc(s.brief) + '</textarea></label>' +
       '<div class="row"><label class="f">Motto (optional)<input type="text" data-k="motto" maxlength="90" value="' + esc(s.motto) + '" /></label>' +
       '<label class="f">Print pages<input type="number" data-k="pages" min="1" max="3" value="' + esc(s.pages || 1) + '" /></label>' +
       '<label class="f">Max pages<input type="number" data-k="max_pages" min="1" max="3" value="' + esc(s.max_pages || "") + '" /></label></div>' +
@@ -515,7 +516,7 @@ a { color: var(--brand); }
       var e = slate[d];
       var sels = [0, 1, 2, 3].map(function (n) { return '<label class="f">Focus ' + (n + 1) + '<select data-d="' + d + '" data-n="' + n + '">' + opt(e.focus[n] || "") + "</select></label>"; }).join("");
       return '<div class="card"><h3><span>' + d + "</span></h3>" +
-        '<label class="f">Edition name<span class="ast" aria-hidden="true"> *</span><input type="text" data-d="' + d + '" data-k="name" maxlength="48" value="' + esc(e.name) + '" placeholder="e.g. ' + d + ' Edition" /></label>' +
+        '<label class="f"><span class="flab">Edition name<span class="ast" aria-hidden="true"> *</span></span><input type="text" data-d="' + d + '" data-k="name" maxlength="48" value="' + esc(e.name) + '" placeholder="e.g. ' + d + ' Edition" /></label>' +
         '<div class="row"><label class="f">Theme of the day<input type="text" data-d="' + d + '" data-k="theme" maxlength="200" value="' + esc(e.theme) + '" /></label>' +
         '<label class="f">One line for "About the paper"<input type="text" data-d="' + d + '" data-k="slate_line" maxlength="240" value="' + esc(e.slate_line) + '" /></label></div>' +
         '<div class="row">' + sels + "</div>" + '<p class="counter" data-count="' + d + '"></p></div>';
