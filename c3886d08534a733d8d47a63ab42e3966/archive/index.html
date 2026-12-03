@@ -379,6 +379,12 @@ html, body {
   gap: 6px;
   margin: 0 0 8px;
 }
+.chip-row.period-row {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+  align-items: stretch;
+}
 .chip, .dow-chip {
   box-sizing: border-box;
   min-height: 44px;
@@ -398,6 +404,17 @@ html, body {
   border-radius: 0;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
+}
+.period-row .chip {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 6px 2px;
+  text-align: center;
+  line-height: 1.15;
+  white-space: normal;
+  letter-spacing: 0.04em;
+  overflow: hidden;
 }
 .chip-row.dow-row { gap: 4px; }
 .dow-chip { flex: 1 1 44px; padding: 0 4px; }
@@ -449,28 +466,6 @@ html, body {
   text-decoration-thickness: 0.5px;
   text-underline-offset: 2px;
   cursor: pointer;
-}
-.live-paper-note {
-  margin: 0 0 8px;
-  font-size: 15px;
-  line-height: 1.4;
-}
-.live-paper-note a,
-.colophon a,
-.actions a.live-row-link {
-  color: var(--joyce-maroon);
-  font-family: "Source Serif Pro", serif;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  text-decoration: none;
-  border-bottom: 1px solid var(--joyce-maroon);
-  padding-bottom: 1px;
-}
-.live-paper-note a {
-  font-size: 14px;
-  letter-spacing: 0.08em;
 }
 .archive-filters {
   margin: 0;
@@ -998,12 +993,12 @@ html:has(.peel-root[data-state="open"]) body { overflow: hidden; }
             <input type="date" id="filter-to" />
           </div>
         </div>
-        <div class="chip-row" role="group" aria-label="Period">
+        <div class="chip-row period-row" role="group" aria-label="Period">
           <button type="button" class="chip" data-period="all" aria-pressed="true">All</button>
           <button type="button" class="chip" data-period="today" aria-pressed="false">Today</button>
-          <button type="button" class="chip" data-period="week" aria-pressed="false">This week</button>
-          <button type="button" class="chip" data-period="month" aria-pressed="false">This month</button>
-          <button type="button" class="chip" data-period="30" aria-pressed="false">Last 30 days</button>
+          <button type="button" class="chip" data-period="week" aria-pressed="false">This<br>week</button>
+          <button type="button" class="chip" data-period="month" aria-pressed="false">This<br>month</button>
+          <button type="button" class="chip" data-period="30" aria-pressed="false">Last 30<br>days</button>
         </div>
         <div class="filters-row">
           <div class="filter-field">
@@ -1024,10 +1019,6 @@ html:has(.peel-root[data-state="open"]) body { overflow: hidden; }
           <button type="button" class="dow-chip" data-dow="sun" aria-pressed="false" aria-label="Sunday">Sun</button>
         </div>
       </div>
-            </section>
-            <section class="chrome-group" id="chrome-today">
-              <h2>The paper</h2>
-              <p class="live-paper-note"><a href="../">Today&#x27;s paper</a> opens the latest edition.</p>
             </section>
           </div>
         </div>
@@ -1078,7 +1069,7 @@ html:has(.peel-root[data-state="open"]) body { overflow: hidden; }
 </div>
 </section>
       <footer class="colophon">
-        <span>Private edition · <a href="../">Today&#x27;s paper</a></span>
+        <span>Private edition</span>
         <span>The Paperback Writer</span>
       </footer>
     </div>
@@ -2289,19 +2280,6 @@ function tpwCreatePeel(cfg) {
       e.preventDefault();
       clearFilters();
     });
-  });
-
-  var todayIso = chicagoToday();
-  document.querySelectorAll(".edition").forEach(function (el) {
-    if (el.getAttribute("data-date") !== todayIso) return;
-    if (el.querySelector(".live-row-link")) return;
-    var actions = el.querySelector(".actions");
-    if (!actions) return;
-    var a = document.createElement("a");
-    a.className = "live-row-link";
-    a.href = "../";
-    a.textContent = "Today's paper";
-    actions.appendChild(a);
   });
 
   window.addEventListener("hashchange", function () {
