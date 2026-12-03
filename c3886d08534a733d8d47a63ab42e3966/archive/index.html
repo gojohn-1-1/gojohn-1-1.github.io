@@ -8,9 +8,10 @@
   <script>(function () {
   try {
     var t = JSON.parse(localStorage.getItem("tpw-prefs") || "{}").theme;
-    if (t === "day" || t === "night") {
-      document.documentElement.setAttribute("data-theme", t);
+    if (t !== "day" && t !== "night") {
+      t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "night" : "day";
     }
+    document.documentElement.setAttribute("data-theme", t);
   } catch (err) {}
 })();</script>
   <style>
@@ -976,7 +977,8 @@ html:has(.peel-root[data-state="open"]) body { overflow: hidden; }
               <h2>Theme</h2>
               <fieldset class="chrome-seg">
                 <legend class="chrome-leg-hide">Theme</legend>
-                <label><input type="radio" name="tpw-theme" id="theme-day" value="day" checked /> Day</label>
+                <label><input type="radio" name="tpw-theme" id="theme-system" value="system" checked /> System</label>
+                <label><input type="radio" name="tpw-theme" id="theme-day" value="day" /> Day</label>
                 <label><input type="radio" name="tpw-theme" id="theme-night" value="night" /> Night</label>
               </fieldset>
             </section>
@@ -1937,22 +1939,37 @@ function tpwCreatePeel(cfg) {
       localStorage.setItem(PREF_KEY, JSON.stringify(cur));
     } catch (err) {}
   }
+  function systemTheme() {
+    var prefersDark = false;
+    try { prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches; } catch (err) {}
+    return prefersDark ? "night" : "day";
+  }
   function applyTheme(theme, persist) {
-    if (theme !== "day" && theme !== "night") return;
+    if (theme !== "day" && theme !== "night" && theme !== "system") return;
+    var resolved = theme === "system" ? systemTheme() : theme;
     var paper = document.getElementById("paper");
-    try { document.documentElement.setAttribute("data-theme", theme); } catch (err) {}
-    if (paper) paper.setAttribute("data-theme", theme);
-    var r = document.getElementById(theme === "night" ? "theme-night" : "theme-day");
+    try { document.documentElement.setAttribute("data-theme", resolved); } catch (err) {}
+    if (paper) paper.setAttribute("data-theme", resolved);
+    var id = theme === "system" ? "theme-system" : (theme === "night" ? "theme-night" : "theme-day");
+    var r = document.getElementById(id);
     if (r) r.checked = true;
     if (persist) storageSet({ theme: theme });
   }
+  function followSystemTheme() {
+    var saved = storageGet();
+    if (saved.theme === "day" || saved.theme === "night") return;
+    applyTheme("system", false);
+  }
+  try {
+    var schemeMq = window.matchMedia("(prefers-color-scheme: dark)");
+    if (schemeMq.addEventListener) schemeMq.addEventListener("change", followSystemTheme);
+    else if (schemeMq.addListener) schemeMq.addListener(followSystemTheme);
+  } catch (err) {}
   var saved = storageGet();
   if (saved.theme === "day" || saved.theme === "night") {
     applyTheme(saved.theme, false);
   } else {
-    var prefersDark = false;
-    try { prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches; } catch (err) {}
-    applyTheme(prefersDark ? "night" : "day", false);
+    applyTheme("system", false);
   }
   document.querySelectorAll('input[name="tpw-theme"]').forEach(function (r) {
     r.addEventListener("change", function () {
