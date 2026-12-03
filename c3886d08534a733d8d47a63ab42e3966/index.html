@@ -482,27 +482,43 @@ table.indexes tr, table.paper tr, table.agate tr { height: auto; }
   display: block; width: 100%; height: auto;
   background: var(--paper);
 }
+.comic.comic-dilbert,
 .comic.comic-link {
   padding: 8px 10px 6px;
 }
-.comic.comic-link ol.dilbert-lineup {
-  list-style: none;
-  margin: 6px 0 0;
+.comic .dilbert-strip {
+  margin: 10px 0 14px;
   padding: 0;
+  border: 0;
+  background: var(--paper);
 }
-.comic.comic-link ol.dilbert-lineup li {
-  margin: 0 0 8px;
-  padding: 0 0 8px;
-  border-bottom: 0.5px solid var(--rule);
-  line-height: 1.35;
+.comic .dilbert-strip img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  background: var(--paper);
 }
-.comic.comic-link ol.dilbert-lineup li:last-child {
-  margin-bottom: 0;
-  padding-bottom: 2px;
-  border-bottom: 0;
+.comic .dilbert-strip .credit,
+.comic .dilbert-strip figcaption.credit {
+  margin: 4px 0 0;
 }
-.comic.comic-link .strip-date { font-weight: 600; }
-.comic.comic-link .strip-title { font-style: italic; }
+.comic .dilbert-strip .strip-date { font-weight: 600; }
+@media print {
+  .press-sheet[data-section=comics] .dilbert-strip {
+    margin: 6px 0 8px;
+  }
+  .press-sheet[data-section=comics] .dilbert-strip img {
+    max-height: 0.88in;
+    width: auto;
+    max-width: 100%;
+    margin: 0 auto;
+    display: block;
+  }
+  .press-sheet[data-section=comics] .dilbert-strip.is-sunday img {
+    max-height: 1.35in;
+  }
+}
 /* Story-tied cartoons and story photos: one column in newspaper/print;
    full width of the single column in single-column mode. Never a box wider
    than the image (no letterboxed empty bands). Caption stays under the image. */
@@ -3331,7 +3347,7 @@ article.workout p.wk-note {
 
 </style>
 <noscript><style>@supports not selector(:has(*)){.panel{display:none!important}.panel[data-view=front],.panel.is-on{display:block!important}}</style></noscript>
-<style>.swatch{background:#fffdf5!important}@media print{.press-sheet[data-section=headlines] figure.story-photo{display:none!important}.press-sheet .story-photo img{max-height:2.1in;width:100%;object-fit:cover}.press-sheet[data-section=front] .story-photo img{max-height:2.2in}}@media print{.press-sheet[data-section=comics] .comic img{max-height:1.36in;width:auto;max-width:100%;margin:0 auto;display:block}.press-sheet[data-section=comics] .comic.strip-square img{max-height:1.75in}}</style>
+<style>.swatch{background:#fffdf5!important}@media print{.press-sheet[data-section=headlines] figure.story-photo{display:none!important}.press-sheet .story-photo img{max-height:2.1in;width:100%;object-fit:cover}.press-sheet[data-section=front] .story-photo img{max-height:2.2in}}@media print{.press-sheet[data-section=comics] .comic img{max-height:1.36in;width:auto;max-width:100%;margin:0 auto;display:block}.press-sheet[data-section=comics] .comic.strip-square img{max-height:1.75in}.press-sheet[data-section=comics] .dilbert-strip img{max-height:0.88in}.press-sheet[data-section=comics] .dilbert-strip.is-sunday img{max-height:1.35in}}</style>
 </head>
 <body class="tpw">
   <div class="paper" id="paper" data-layout="single" data-theme="day">
@@ -4011,23 +4027,25 @@ article.workout p.wk-note {
 <img src="assets/img-bdce7e82e77a2446.svg" alt="Peanuts comic strip for December 3, 2026. Lucy tells Charlie Brown she has made a new Christmas list, then admits she cannot remember where they put the other one; a voice says not to worry, it knows just where it is; in the last panel Snoopy lies on his doghouse with a sheet of paper, thinking “Joe Spindle!”" width="600" height="146" />
 <p class="credit">Charles M. Schulz, Peanuts, Dec. 3, 2026 (a reprint of a classic strip). © Peanuts Worldwide LLC, distributed by Andrews McMeel, via ArcaMax. <a href="https://www.arcamax.com/thefunnies/peanuts/" target="_blank" rel="noopener">arcamax.com/thefunnies/peanuts</a></p>
 </div>
-<div class="comic comic-link break-out" id="comic-dilbert">
+<div class="comic comic-dilbert break-out" id="comic-dilbert">
   <h3 class="kicker">Classic Dilbert</h3>
-  <p class="caption">Four consecutive strips from the newspaper archive, in chronological order, originally published April 16–19, 1989. Dilbert ran from April 16, 1989, through March 12, 2023. This paper links to the strips and does not reprint them.</p>
-  <ol class="dilbert-lineup">
-    <li>
-      <a class="strip-date" href="https://dilbert-viewer.herokuapp.com/1989-04-16" target="_blank" rel="noopener">Sunday, April 16, 1989</a> — Dilbert by Scott Adams. <a href="https://dilbert-viewer.herokuapp.com/1989-04-16" target="_blank" rel="noopener">dilbert-viewer.herokuapp.com/1989-04-16</a>
-    </li>
-    <li>
-      <a class="strip-date" href="https://dilbert-viewer.herokuapp.com/1989-04-17" target="_blank" rel="noopener">Monday, April 17, 1989</a> — Dilbert by Scott Adams. <a href="https://dilbert-viewer.herokuapp.com/1989-04-17" target="_blank" rel="noopener">dilbert-viewer.herokuapp.com/1989-04-17</a>
-    </li>
-    <li>
-      <a class="strip-date" href="https://dilbert-viewer.herokuapp.com/1989-04-18" target="_blank" rel="noopener">Tuesday, April 18, 1989</a> — Dilbert by Scott Adams. <a href="https://dilbert-viewer.herokuapp.com/1989-04-18" target="_blank" rel="noopener">dilbert-viewer.herokuapp.com/1989-04-18</a>
-    </li>
-    <li>
-      <a class="strip-date" href="https://dilbert-viewer.herokuapp.com/1989-04-19" target="_blank" rel="noopener">Wednesday, April 19, 1989</a> — Dilbert by Scott Adams. <a href="https://dilbert-viewer.herokuapp.com/1989-04-19" target="_blank" rel="noopener">dilbert-viewer.herokuapp.com/1989-04-19</a>
-    </li>
-  </ol>
+  <p class="caption">Four consecutive strips from the newspaper archive, in chronological order, originally published April 16–19, 1989. Dilbert ran from April 16, 1989, through March 12, 2023.</p>
+  <figure class="dilbert-strip is-sunday">
+    <img src="https://assets.amuniversal.com/7cf00b10979d012f2fe400163e41dd5b" alt="Dilbert comic strip by Scott Adams, Sunday, April 16, 1989" width="1200" height="522" referrerpolicy="no-referrer" decoding="async" onerror="this.removeAttribute('src');this.style.display='none';this.classList.add('is-missing');" />
+    <figcaption class="credit"><a class="strip-date" href="https://dilbert-viewer.herokuapp.com/1989-04-16" target="_blank" rel="noopener">Sunday, April 16, 1989</a> — Dilbert by Scott Adams.</figcaption>
+  </figure>
+  <figure class="dilbert-strip">
+    <img src="https://assets.amuniversal.com/7bea7ec0979d012f2fe400163e41dd5b" alt="Dilbert comic strip by Scott Adams, Monday, April 17, 1989" width="1200" height="355" referrerpolicy="no-referrer" decoding="async" onerror="this.removeAttribute('src');this.style.display='none';this.classList.add('is-missing');" />
+    <figcaption class="credit"><a class="strip-date" href="https://dilbert-viewer.herokuapp.com/1989-04-17" target="_blank" rel="noopener">Monday, April 17, 1989</a> — Dilbert by Scott Adams.</figcaption>
+  </figure>
+  <figure class="dilbert-strip">
+    <img src="https://assets.amuniversal.com/7e3b8410979d012f2fe400163e41dd5b" alt="Dilbert comic strip by Scott Adams, Tuesday, April 18, 1989" width="1200" height="355" referrerpolicy="no-referrer" decoding="async" onerror="this.removeAttribute('src');this.style.display='none';this.classList.add('is-missing');" />
+    <figcaption class="credit"><a class="strip-date" href="https://dilbert-viewer.herokuapp.com/1989-04-18" target="_blank" rel="noopener">Tuesday, April 18, 1989</a> — Dilbert by Scott Adams.</figcaption>
+  </figure>
+  <figure class="dilbert-strip">
+    <img src="https://assets.amuniversal.com/7b82e180979d012f2fe400163e41dd5b" alt="Dilbert comic strip by Scott Adams, Wednesday, April 19, 1989" width="1200" height="355" referrerpolicy="no-referrer" decoding="async" onerror="this.removeAttribute('src');this.style.display='none';this.classList.add('is-missing');" />
+    <figcaption class="credit"><a class="strip-date" href="https://dilbert-viewer.herokuapp.com/1989-04-19" target="_blank" rel="noopener">Wednesday, April 19, 1989</a> — Dilbert by Scott Adams.</figcaption>
+  </figure>
 </div>
 
 <div class="comic break-out" id="comic-pickles">
@@ -4725,25 +4743,49 @@ article.workout p.wk-note {
 <img src="assets/img-bdce7e82e77a2446.svg" alt="Peanuts comic strip for December 3, 2026. Lucy tells Charlie Brown she has made a new Christmas list, then admits she cannot remember where they put the other one; a voice says not to worry, it knows just where it is; in the last panel Snoopy lies on his doghouse with a sheet of paper, thinking “Joe Spindle!”" width="600" height="146" />
 <p class="credit">Charles M. Schulz, Peanuts, Dec. 3, 2026 (a reprint of a classic strip). © Peanuts Worldwide LLC, distributed by Andrews McMeel, via ArcaMax. <a href="https://www.arcamax.com/thefunnies/peanuts/" target="_blank" rel="noopener">arcamax.com/thefunnies/peanuts</a></p>
 </div>
-<div class="comic comic-link break-out" id="comic-dilbert">
+<div class="comic comic-dilbert break-out" id="comic-dilbert">
   <h3 class="kicker">Classic Dilbert</h3>
-  <p class="caption">Four consecutive strips from the newspaper archive, in chronological order, originally published April 16–19, 1989. Dilbert ran from April 16, 1989, through March 12, 2023. This paper links to the strips and does not reprint them.</p>
-  <ol class="dilbert-lineup">
-    <li>
-      <a class="strip-date" href="https://dilbert-viewer.herokuapp.com/1989-04-16" target="_blank" rel="noopener">Sunday, April 16, 1989</a> — Dilbert by Scott Adams. <a href="https://dilbert-viewer.herokuapp.com/1989-04-16" target="_blank" rel="noopener">dilbert-viewer.herokuapp.com/1989-04-16</a>
-    </li>
-    <li>
-      <a class="strip-date" href="https://dilbert-viewer.herokuapp.com/1989-04-17" target="_blank" rel="noopener">Monday, April 17, 1989</a> — Dilbert by Scott Adams. <a href="https://dilbert-viewer.herokuapp.com/1989-04-17" target="_blank" rel="noopener">dilbert-viewer.herokuapp.com/1989-04-17</a>
-    </li>
-    <li>
-      <a class="strip-date" href="https://dilbert-viewer.herokuapp.com/1989-04-18" target="_blank" rel="noopener">Tuesday, April 18, 1989</a> — Dilbert by Scott Adams. <a href="https://dilbert-viewer.herokuapp.com/1989-04-18" target="_blank" rel="noopener">dilbert-viewer.herokuapp.com/1989-04-18</a>
-    </li>
-    <li>
-      <a class="strip-date" href="https://dilbert-viewer.herokuapp.com/1989-04-19" target="_blank" rel="noopener">Wednesday, April 19, 1989</a> — Dilbert by Scott Adams. <a href="https://dilbert-viewer.herokuapp.com/1989-04-19" target="_blank" rel="noopener">dilbert-viewer.herokuapp.com/1989-04-19</a>
-    </li>
-  </ol>
+  <p class="caption">Four consecutive strips from the newspaper archive, in chronological order, originally published April 16–19, 1989. Dilbert ran from April 16, 1989, through March 12, 2023.</p>
+  <figure class="dilbert-strip is-sunday">
+    <img src="https://assets.amuniversal.com/7cf00b10979d012f2fe400163e41dd5b" alt="Dilbert comic strip by Scott Adams, Sunday, April 16, 1989" width="1200" height="522" referrerpolicy="no-referrer" decoding="async" onerror="this.removeAttribute('src');this.style.display='none';this.classList.add('is-missing');" />
+    <figcaption class="credit"><a class="strip-date" href="https://dilbert-viewer.herokuapp.com/1989-04-16" target="_blank" rel="noopener">Sunday, April 16, 1989</a> — Dilbert by Scott Adams.</figcaption>
+  </figure>
+  <figure class="dilbert-strip">
+    <img src="https://assets.amuniversal.com/7bea7ec0979d012f2fe400163e41dd5b" alt="Dilbert comic strip by Scott Adams, Monday, April 17, 1989" width="1200" height="355" referrerpolicy="no-referrer" decoding="async" onerror="this.removeAttribute('src');this.style.display='none';this.classList.add('is-missing');" />
+    <figcaption class="credit"><a class="strip-date" href="https://dilbert-viewer.herokuapp.com/1989-04-17" target="_blank" rel="noopener">Monday, April 17, 1989</a> — Dilbert by Scott Adams.</figcaption>
+  </figure>
+  <figure class="dilbert-strip">
+    <img src="https://assets.amuniversal.com/7e3b8410979d012f2fe400163e41dd5b" alt="Dilbert comic strip by Scott Adams, Tuesday, April 18, 1989" width="1200" height="355" referrerpolicy="no-referrer" decoding="async" onerror="this.removeAttribute('src');this.style.display='none';this.classList.add('is-missing');" />
+    <figcaption class="credit"><a class="strip-date" href="https://dilbert-viewer.herokuapp.com/1989-04-18" target="_blank" rel="noopener">Tuesday, April 18, 1989</a> — Dilbert by Scott Adams.</figcaption>
+  </figure>
+  <figure class="dilbert-strip">
+    <img src="https://assets.amuniversal.com/7b82e180979d012f2fe400163e41dd5b" alt="Dilbert comic strip by Scott Adams, Wednesday, April 19, 1989" width="1200" height="355" referrerpolicy="no-referrer" decoding="async" onerror="this.removeAttribute('src');this.style.display='none';this.classList.add('is-missing');" />
+    <figcaption class="credit"><a class="strip-date" href="https://dilbert-viewer.herokuapp.com/1989-04-19" target="_blank" rel="noopener">Wednesday, April 19, 1989</a> — Dilbert by Scott Adams.</figcaption>
+  </figure>
 </div>
 
+          </div>
+        </div>
+      <footer class="running-foot">
+        <hr class="rf-rule" />
+        <div class="rf-row">
+          <span class="logo"><img class="logo" src="assets/img-13a15eb191d97e13.svg" alt="Joyce" width="68" height="20" /></span>
+          <span class="rf-private">Private edition</span>
+          <span class="rf-folio">11</span>
+        </div>
+      </footer>
+</div>
+<div class="press-sheet" id="print-12" data-folio="12" data-section="comics">
+      <header class="running-head">
+        <div class="rh-line">
+          <span class="rh-name">The Paperback Writer</span>
+          <span class="rh-date">Thu, Dec 03, 2026</span>
+          <span class="rh-section">Comics</span>
+        </div>
+        <hr class="rh-rule" />
+        <nav class="section-runner" aria-label="Sections in this edition"><span>Front</span><span>Theology</span><span>Art & Architecture</span><span>Letters & Philosophy</span><span>The Pew</span><span>Headlines</span><span>Business</span><span>Sports</span><span>Iron & Ink</span><span class="is-here">Comics</span></nav>
+      </header>        <div class="page-body">
+          <div class="page-flow">
 <div class="comic break-out" id="comic-pickles">
 <h3 class="kicker">Pickles</h3>
 
@@ -4763,7 +4805,7 @@ article.workout p.wk-note {
         <div class="rf-row">
           <span class="logo"><img class="logo" src="assets/img-13a15eb191d97e13.svg" alt="Joyce" width="68" height="20" /></span>
           <span class="rf-private">Private edition</span>
-          <span class="rf-folio">11</span>
+          <span class="rf-folio">12</span>
         </div>
       </footer>
 </div>
