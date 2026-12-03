@@ -351,6 +351,119 @@ html, body {
   justify-content: space-between;
   gap: 10px;
 }
+.archive-filters[hidden],
+.filter-empty[hidden],
+.month-group[hidden],
+.week-group[hidden],
+.edition[hidden] { display: none !important; }
+.archive-filters {
+  margin: 0 0 8px;
+  padding: 2px 0 8px;
+}
+.filters-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 8px;
+  align-items: stretch;
+}
+.filter-field {
+  flex: 1 1 148px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 3px;
+  min-width: 0;
+}
+.filter-field label {
+  font-family: "Source Serif Pro", serif;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.filter-field input[type="date"],
+.filter-field select {
+  min-height: 44px;
+  height: 44px;
+  width: 100%;
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-radius: 0;
+  font-family: "Crimson Text", "Times New Roman", serif;
+  font-size: 16px;
+  line-height: 1.2;
+  padding: 0 8px;
+  color-scheme: light;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.paper[data-theme="night"] .filter-field input[type="date"],
+.paper[data-theme="night"] .filter-field select,
+:root[data-theme="night"] .filter-field input[type="date"],
+:root[data-theme="night"] .filter-field select {
+  color-scheme: dark;
+}
+.filter-field select {
+  background-image: linear-gradient(45deg, transparent 50%, var(--ink-soft) 50%),
+    linear-gradient(135deg, var(--ink-soft) 50%, transparent 50%);
+  background-position: calc(100% - 16px) 50%, calc(100% - 11px) 50%;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  padding-right: 28px;
+}
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 8px;
+}
+.chip, .dow-chip {
+  box-sizing: border-box;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Source Serif Pro", serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.chip-row.dow-row { gap: 4px; }
+.dow-chip { flex: 1 1 44px; padding: 0 4px; }
+.chip[aria-pressed="true"],
+.dow-chip[aria-pressed="true"] {
+  background: var(--joyce-maroon);
+  color: var(--on-accent);
+  border-color: var(--joyce-maroon);
+}
+.filter-status {
+  margin: 2px 0 8px;
+  font-size: 14px;
+  font-style: italic;
+  line-height: 1.35;
+  color: var(--ink-soft);
+  min-height: 0;
+}
+.filter-status:empty { display: none; }
+.filter-empty {
+  margin: 12px 0 8px;
+  font-size: 15px;
+  font-style: italic;
+  color: var(--ink);
+}
   </style>
 </head>
 <body>
@@ -375,22 +488,64 @@ html, body {
       </div>
       <div class="section-flag"><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg><span>The Archive</span><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg></div>
       <p class="intro">Every edition of the paper, newest first. Open the day&#x27;s page, or download the letter-size PDF.</p>
-      <h2 class="month">December 2026</h2>
+      <div class="archive-filters" id="archive-filters" hidden>
+        <div class="filters-row">
+          <div class="filter-field">
+            <label for="filter-from">From</label>
+            <input type="date" id="filter-from" />
+          </div>
+          <div class="filter-field">
+            <label for="filter-to">To</label>
+            <input type="date" id="filter-to" />
+          </div>
+        </div>
+        <div class="chip-row" role="group" aria-label="Period">
+          <button type="button" class="chip" data-period="all" aria-pressed="true">All</button>
+          <button type="button" class="chip" data-period="week" aria-pressed="false">This week</button>
+          <button type="button" class="chip" data-period="month" aria-pressed="false">This month</button>
+          <button type="button" class="chip" data-period="30" aria-pressed="false">Last 30 days</button>
+        </div>
+        <div class="filters-row">
+          <div class="filter-field">
+            <label for="filter-month">Month</label>
+            <select id="filter-month">
+            <option value="">All months</option>
+            <option value="2026-12">December 2026</option>
+            </select>
+          </div>
+        </div>
+        <div class="chip-row dow-row" role="group" aria-label="Weekday or edition">
+          <button type="button" class="dow-chip" data-dow="mon" aria-pressed="false" aria-label="Monday">Mon</button>
+          <button type="button" class="dow-chip" data-dow="tue" aria-pressed="false" aria-label="Tuesday">Tue</button>
+          <button type="button" class="dow-chip" data-dow="wed" aria-pressed="false" aria-label="Wednesday">Wed</button>
+          <button type="button" class="dow-chip" data-dow="thu" aria-pressed="false" aria-label="Thursday">Thu</button>
+          <button type="button" class="dow-chip" data-dow="fri" aria-pressed="false" aria-label="Friday">Fri</button>
+          <button type="button" class="dow-chip" data-dow="sat" aria-pressed="false" aria-label="Saturday">Sat</button>
+          <button type="button" class="dow-chip" data-dow="sun" aria-pressed="false" aria-label="Sunday">Sun</button>
+        </div>
+        <p class="filter-status" id="filter-status" aria-live="polite"></p>
+      </div>
+      <p class="filter-empty" id="filter-empty" hidden>No editions in that period.</p>
+      <section class="month-group" data-month="2026-12">
+<h2 class="month">December 2026</h2>
+<div class="week-group" data-week="2026-11-30">
 <h3 class="week">Week of November 30 – December 6</h3>
 <ol class="week-list">
-<li class="edition" data-date="2026-12-02">
+<li class="edition" data-date="2026-12-02" data-dow="wed">
   <p class="row-head"><span class="dow-cross"><span class="dow">Wednesday</span><span class="cross" aria-hidden="true"><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg></span></span><span class="ed-name">World&#x27;s Fair Wednesday Edition</span></p>
   <p class="when">December 2, 2026</p>
   <p class="lead">House sends permitting overhaul to Trump, 249-176</p>
   <div class="actions"><a href="../2026-12-02/">Read the paper</a><a class="pdf-link" href="../pdf/2026-12-02.pdf" download="The-Paperback-Writer-2026-12-02.pdf">PDF</a></div>
 </li>
-<li class="edition" data-date="2026-12-01">
+<li class="edition" data-date="2026-12-01" data-dow="tue">
   <p class="row-head"><span class="dow-cross"><span class="dow">Tuesday</span><span class="cross" aria-hidden="true"><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg></span></span><span class="ed-name">US Politics Weekly Edition</span></p>
   <p class="when">December 1, 2026</p>
   <p class="lead">Kim Jong Un arrives in Beijing on the first North Korean state visit in 44 years</p>
   <div class="actions"><a href="../2026-12-01/">Read the paper</a><a class="pdf-link" href="../pdf/2026-12-01.pdf" download="The-Paperback-Writer-2026-12-01.pdf">PDF</a></div>
 </li>
 </ol>
+</div>
+</section>
       <footer class="colophon">
         <span>Private edition</span>
         <span>The Paperback Writer</span>
@@ -435,6 +590,297 @@ html, body {
       if (r.checked) applyTheme(r.value, true);
     });
   });
+})();
+(function () {
+  var TZ = "America/Chicago";
+  var DOW = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
+  var DOW_NAME = {
+    mon: "Monday", tue: "Tuesday", wed: "Wednesday", thu: "Thursday",
+    fri: "Friday", sat: "Saturday", sun: "Sunday"
+  };
+  var MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  var bar = document.getElementById("archive-filters");
+  if (!bar) return;
+  bar.removeAttribute("hidden");
+
+  var fromEl = document.getElementById("filter-from");
+  var toEl = document.getElementById("filter-to");
+  var monthEl = document.getElementById("filter-month");
+  var yearEl = document.getElementById("filter-year");
+  var statusEl = document.getElementById("filter-status");
+  var emptyEl = document.getElementById("filter-empty");
+  var applying = false;
+
+  function pad(n) { return n < 10 ? "0" + n : String(n); }
+
+  function chicagoToday() {
+    try {
+      return new Intl.DateTimeFormat("en-CA", {
+        timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit"
+      }).format(new Date());
+    } catch (err) {
+      var d = new Date();
+      return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+    }
+  }
+
+  function parseISO(iso) {
+    if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return null;
+    var p = iso.split("-");
+    return { y: +p[0], m: +p[1], d: +p[2] };
+  }
+
+  function isoFromParts(y, m, d) {
+    return y + "-" + pad(m) + "-" + pad(d);
+  }
+
+  function addDays(iso, n) {
+    var p = parseISO(iso);
+    if (!p) return "";
+    var dt = new Date(Date.UTC(p.y, p.m - 1, p.d + n));
+    return isoFromParts(dt.getUTCFullYear(), dt.getUTCMonth() + 1, dt.getUTCDate());
+  }
+
+  function lastDayOfMonth(y, m) {
+    var dt = new Date(Date.UTC(y, m, 0));
+    return dt.getUTCDate();
+  }
+
+  function mondayOf(iso) {
+    var p = parseISO(iso);
+    if (!p) return "";
+    var dt = new Date(Date.UTC(p.y, p.m - 1, p.d));
+    var day = dt.getUTCDay();
+    var offset = day === 0 ? 6 : day - 1;
+    dt.setUTCDate(dt.getUTCDate() - offset);
+    return isoFromParts(dt.getUTCFullYear(), dt.getUTCMonth() + 1, dt.getUTCDate());
+  }
+
+  function fmtShort(iso) {
+    var p = parseISO(iso);
+    if (!p) return iso;
+    var today = parseISO(chicagoToday());
+    var label = MONTHS[p.m - 1] + " " + p.d;
+    if (!today || p.y !== today.y) label += ", " + p.y;
+    return label;
+  }
+
+  function selectedDows() {
+    var out = [];
+    bar.querySelectorAll(".dow-chip[aria-pressed='true']").forEach(function (b) {
+      var v = b.getAttribute("data-dow");
+      if (v) out.push(v);
+    });
+    return out;
+  }
+
+  function setPressed(sel, on) {
+    bar.querySelectorAll(sel).forEach(function (b) {
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+
+  function currentPeriod() {
+    var from = fromEl && fromEl.value;
+    var to = toEl && toEl.value;
+    if (!from && !to) return "all";
+    var today = chicagoToday();
+    var mon = mondayOf(today);
+    var sun = addDays(mon, 6);
+    if (from === mon && to === sun) return "week";
+    var p = parseISO(today);
+    var first = isoFromParts(p.y, p.m, 1);
+    var last = isoFromParts(p.y, p.m, lastDayOfMonth(p.y, p.m));
+    if (from === first && to === last) return "month";
+    if (from === addDays(today, -29) && to === today) return "30";
+    return "";
+  }
+
+  function syncPeriodChips() {
+    var period = currentPeriod();
+    bar.querySelectorAll(".chip[data-period]").forEach(function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-period") === period ? "true" : "false");
+    });
+  }
+
+  function syncMonthYear() {
+    var from = fromEl && fromEl.value;
+    var to = toEl && toEl.value;
+    if (monthEl) {
+      var monthVal = "";
+      if (from && to && from.slice(0, 7) === to.slice(0, 7) && from.slice(8) === "01") {
+        var p = parseISO(from);
+        if (p && to === isoFromParts(p.y, p.m, lastDayOfMonth(p.y, p.m))) {
+          monthVal = from.slice(0, 7);
+        }
+      }
+      monthEl.value = monthVal;
+    }
+    if (yearEl) {
+      var yearVal = "";
+      if (from && to && from.slice(0, 4) === to.slice(0, 4) && from.slice(5) === "01-01" && to.slice(5) === "12-31") {
+        yearVal = from.slice(0, 4);
+      }
+      yearEl.value = yearVal;
+    }
+  }
+
+  function isFiltered() {
+    var from = fromEl && fromEl.value;
+    var to = toEl && toEl.value;
+    return !!(from || to || selectedDows().length);
+  }
+
+  function andJoin(names) {
+    if (names.length === 1) return names[0];
+    if (names.length === 2) return names[0] + " and " + names[1];
+    return names.slice(0, -1).join(", ") + ", and " + names[names.length - 1];
+  }
+
+  function statusText() {
+    if (!isFiltered()) return "";
+    var from = fromEl && fromEl.value;
+    var to = toEl && toEl.value;
+    var dows = selectedDows().map(function (k) { return DOW_NAME[k]; }).filter(Boolean);
+    var who = dows.length ? andJoin(dows) + (dows.length === 1 ? " editions" : " editions") : "editions";
+    if (dows.length && !from && !to) return "Showing " + who + ".";
+    if (from && to) return "Showing " + (dows.length ? who + " from " : "editions from ") + fmtShort(from) + " to " + fmtShort(to) + ".";
+    if (from) return "Showing " + (dows.length ? who + " from " : "editions from ") + fmtShort(from) + ".";
+    if (to) return "Showing " + (dows.length ? who + " through " : "editions through ") + fmtShort(to) + ".";
+    return "";
+  }
+
+  function apply() {
+    var from = fromEl && fromEl.value;
+    var to = toEl && toEl.value;
+    var dows = selectedDows();
+    var visible = 0;
+    document.querySelectorAll(".edition").forEach(function (el) {
+      var dt = el.getAttribute("data-date") || "";
+      var dow = el.getAttribute("data-dow") || "";
+      var ok = true;
+      if (from && dt < from) ok = false;
+      if (to && dt > to) ok = false;
+      if (dows.length && dows.indexOf(dow) === -1) ok = false;
+      el.hidden = !ok;
+      if (ok) visible += 1;
+    });
+    document.querySelectorAll(".week-group").forEach(function (g) {
+      g.hidden = !g.querySelector(".edition:not([hidden])");
+    });
+    document.querySelectorAll(".month-group").forEach(function (g) {
+      g.hidden = !g.querySelector(".edition:not([hidden])");
+    });
+    if (emptyEl) emptyEl.hidden = visible !== 0;
+    if (statusEl) {
+      statusEl.textContent = visible === 0 ? "" : statusText();
+    }
+    syncPeriodChips();
+    syncMonthYear();
+    writeHash();
+  }
+
+  function writeHash() {
+    if (applying) return;
+    var params = [];
+    if (fromEl && fromEl.value) params.push("from=" + fromEl.value);
+    if (toEl && toEl.value) params.push("to=" + toEl.value);
+    var dows = selectedDows();
+    if (dows.length) params.push("dow=" + dows.join(","));
+    var next = params.length ? "#" + params.join("&") : "#";
+    var cur = location.hash || "#";
+    if (cur === next || (next === "#" && (cur === "" || cur === "#"))) return;
+    try {
+      history.replaceState(null, "", next === "#" ? location.pathname + location.search : next);
+    } catch (err) {
+      location.hash = params.length ? params.join("&") : "";
+    }
+  }
+
+  function readHash() {
+    var raw = (location.hash || "").replace(/^#/, "");
+    var from = "", to = "", dows = [];
+    raw.split("&").forEach(function (part) {
+      if (!part) return;
+      var i = part.indexOf("=");
+      if (i < 0) return;
+      var k = decodeURIComponent(part.slice(0, i));
+      var v = decodeURIComponent(part.slice(i + 1).replace(/\+/g, " "));
+      if (k === "from" && parseISO(v)) from = v;
+      else if (k === "to" && parseISO(v)) to = v;
+      else if (k === "dow") {
+        v.split(",").forEach(function (d) {
+          d = d.toLowerCase().trim();
+          if (DOW.indexOf(d) !== -1 && dows.indexOf(d) === -1) dows.push(d);
+        });
+      }
+    });
+    applying = true;
+    if (fromEl) fromEl.value = from;
+    if (toEl) toEl.value = to;
+    bar.querySelectorAll(".dow-chip").forEach(function (b) {
+      b.setAttribute("aria-pressed", dows.indexOf(b.getAttribute("data-dow")) !== -1 ? "true" : "false");
+    });
+    applying = false;
+    apply();
+  }
+
+  function setRange(from, to) {
+    if (fromEl) fromEl.value = from || "";
+    if (toEl) toEl.value = to || "";
+    apply();
+  }
+
+  bar.querySelectorAll(".chip[data-period]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var kind = b.getAttribute("data-period");
+      var today = chicagoToday();
+      if (kind === "all") setRange("", "");
+      else if (kind === "week") {
+        var mon = mondayOf(today);
+        setRange(mon, addDays(mon, 6));
+      } else if (kind === "month") {
+        var p = parseISO(today);
+        setRange(isoFromParts(p.y, p.m, 1), isoFromParts(p.y, p.m, lastDayOfMonth(p.y, p.m)));
+      } else if (kind === "30") {
+        setRange(addDays(today, -29), today);
+      }
+    });
+  });
+
+  bar.querySelectorAll(".dow-chip").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var on = b.getAttribute("aria-pressed") !== "true";
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      apply();
+    });
+  });
+
+  if (fromEl) fromEl.addEventListener("change", apply);
+  if (toEl) toEl.addEventListener("change", apply);
+  if (monthEl) {
+    monthEl.addEventListener("change", function () {
+      var v = monthEl.value;
+      if (!v) { setRange("", ""); return; }
+      var y = +v.slice(0, 4), m = +v.slice(5, 7);
+      setRange(isoFromParts(y, m, 1), isoFromParts(y, m, lastDayOfMonth(y, m)));
+    });
+  }
+  if (yearEl) {
+    yearEl.addEventListener("change", function () {
+      var v = yearEl.value;
+      if (!v) { setRange("", ""); return; }
+      var y = +v;
+      setRange(isoFromParts(y, 1, 1), isoFromParts(y, 12, 31));
+    });
+  }
+
+  window.addEventListener("hashchange", function () {
+    if (applying) return;
+    readHash();
+  });
+
+  readHash();
 })();
   </script>
 </body>
