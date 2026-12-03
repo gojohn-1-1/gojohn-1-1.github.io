@@ -34,6 +34,7 @@
   --link: var(--ink);
   --max: 430px;
   --page-inset: 13px;
+  --fold-ear: 34px;
 }
 :root[data-theme="night"],
 :root:has(.paper[data-theme="night"]),
@@ -46,6 +47,7 @@
   --ear: #c8b8a4;
   --joyce-maroon: #86c5a4;
   --on-accent: #14120f;
+  --accent-hi: #a3d9bd;
   --link: #a3d9bd;
 }
 :root[data-theme="day"],
@@ -104,66 +106,19 @@ html, body {
 @media (min-width: 700px) {
   :root { --max: 740px; --page-inset: 22px; }
 }
-.top-bar {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 12px;
-  margin: 0 0 10px;
-}
-.today-link, .theme-seg {
-  font-family: "Source Serif Pro", serif;
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--ink-soft);
-  text-decoration: none;
-}
-.today-link {
-  text-decoration: underline;
-  text-decoration-thickness: 0.5px;
-  text-underline-offset: 2px;
-  color: var(--joyce-maroon);
-}
-.theme-seg {
-  border: 0;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  gap: 10px;
-}
-.theme-seg legend {
-  position: absolute;
-  width: 1px; height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-}
-.theme-seg label {
-  cursor: pointer;
-  color: var(--ink-soft);
-}
-.theme-seg input {
-  position: absolute;
-  width: 1px; height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-}
-.theme-seg input:checked + span {
-  color: var(--joyce-maroon);
-  border-bottom: 1px solid var(--joyce-maroon);
-}
-.masthead { text-align: center; padding: 6px 0 4px; }
+.masthead { text-align: center; padding: 6px calc(var(--fold-ear) + 8px) 4px; }
 .masthead h1 {
   font-family: "Manuskript Gothisch", serif;
   font-weight: normal;
-  font-size: 36px;
+  font-size: 34px;
   line-height: 0.95;
   margin: 0;
   letter-spacing: 0;
   color: var(--ink);
+  white-space: nowrap;
 }
 @media (min-width: 700px) {
+  .masthead { padding: 6px 0 4px; }
   .masthead h1 { font-size: 40px; line-height: 0.9; }
 }
 .rule-double {
@@ -349,8 +304,11 @@ html, body {
   color: var(--ink-soft);
   display: flex;
   justify-content: space-between;
+  align-items: baseline;
   gap: 10px;
+  flex-wrap: wrap;
 }
+.colophon span, .colophon a { white-space: nowrap; }
 .archive-filters[hidden],
 .filter-empty[hidden],
 .month-group[hidden],
@@ -450,45 +408,586 @@ html, body {
   border-color: var(--joyce-maroon);
 }
 .filter-status {
-  margin: 2px 0 8px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  margin: 0 0 12px;
   font-size: 14px;
   font-style: italic;
   line-height: 1.35;
   color: var(--ink-soft);
-  min-height: 0;
 }
-.filter-status:empty { display: none; }
+.filter-status[hidden],
+.filter-empty[hidden] { display: none !important; }
 .filter-empty {
-  margin: 12px 0 8px;
+  margin: 0 0 12px;
   font-size: 15px;
   font-style: italic;
   color: var(--ink);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
 }
+.filter-clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  font-family: "Source Serif Pro", serif;
+  font-size: 11px;
+  font-weight: 700;
+  font-style: normal;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--joyce-maroon);
+  text-decoration: underline;
+  text-decoration-thickness: 0.5px;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.live-paper-note {
+  margin: 0 0 8px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.live-paper-note a,
+.colophon a,
+.actions a.live-row-link {
+  color: var(--joyce-maroon);
+  font-family: "Source Serif Pro", serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-bottom: 1px solid var(--joyce-maroon);
+  padding-bottom: 1px;
+}
+.live-paper-note a {
+  font-size: 14px;
+  letter-spacing: 0.08em;
+}
+.archive-filters {
+  margin: 0;
+  padding: 0;
+}
+#chrome-filters[hidden] { display: none !important; }
+/* ---------- Settings: the page peels back to show the back of the sheet ----------
+   The corner of the page (fixed, top-right) is the control. Dragging or tapping it
+   peels the whole page toward the bottom-left; the flap is the back of the page and the
+   settings are printed on the back of the sheet beneath. peel_engine.js paints the
+   layers (clip-paths, rAF). Without JS the corner is a link and #settings reveals the
+   back of the sheet as a plain panel. */
+.fold-corner {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 90;
+  display: block;
+  box-sizing: border-box;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.fold-corner:focus { outline: none; }
+.fold-corner:focus-visible {
+  outline: 2px solid var(--joyce-maroon);
+  outline-offset: -3px;
+  border-radius: 0 0 0 10px;
+}
+/* Static dog-ear (no-JS, and for the instant before the script paints the peel). */
+.fold-flap {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: var(--fold-ear);
+  height: var(--fold-ear);
+  pointer-events: none;
+  filter: drop-shadow(-3px 3px 5px rgba(20, 18, 15, 0.22));
+}
+.fold-face {
+  position: absolute;
+  inset: 0;
+  border-bottom-left-radius: 12px;
+  background:
+    linear-gradient(225deg,
+      color-mix(in srgb, var(--paper-back) 60%, #fff) 0%,
+      var(--paper-back) 28%,
+      color-mix(in srgb, var(--paper-back) 75%, #fff) 44%,
+      color-mix(in srgb, var(--paper-back) 65%, var(--rule)) 50%,
+      var(--rule) 51%,
+      var(--paper-back) 58%,
+      color-mix(in srgb, var(--paper-back) 90%, #fff) 100%);
+  box-shadow: inset 2px -2px 0 0 color-mix(in srgb, var(--rule) 45%, transparent);
+}
+.paper[data-theme="night"] .fold-face,
+.paper:has(#theme-night:checked) .fold-face {
+  background:
+    linear-gradient(225deg,
+      color-mix(in srgb, var(--paper-back) 60%, var(--rule)) 0%,
+      var(--paper-back) 28%,
+      color-mix(in srgb, var(--paper-back) 50%, var(--ink)) 50%,
+      var(--rule) 51.5%,
+      var(--paper-back) 62%,
+      color-mix(in srgb, var(--paper-back) 80%, var(--rule)) 100%);
+}
+.fold-type { display: none; }
+.paper:has(.peel-root[data-live]) .fold-flap { display: none; }
+
+/* The peel itself: a fixed, full-viewport stack above the page. */
+.peel-root,
+.curl-layer {
+  --peel-hi: rgba(255, 255, 255, 0.6);
+  --peel-lo: rgba(52, 36, 20, 0.17);
+  --peel-crease: rgba(20, 18, 15, 0.4);
+  --peel-shade: rgba(20, 18, 15, 0.24);
+  --peel-cast: rgba(20, 18, 15, 0.3);
+}
+.peel-root {
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  overflow: hidden;
+  pointer-events: none;
+  visibility: hidden;
+  --peel-hi: rgba(255, 255, 255, 0.6);
+  --peel-lo: rgba(52, 36, 20, 0.17);
+  --peel-crease: rgba(20, 18, 15, 0.4);
+  --peel-shade: rgba(20, 18, 15, 0.24);
+  --peel-cast: rgba(20, 18, 15, 0.3);
+  --peel-k: 140px;
+}
+.paper[data-theme="night"] .peel-root,
+.paper[data-theme="night"] .curl-layer,
+.paper:has(#theme-night:checked) .peel-root,
+.paper:has(#theme-night:checked) .curl-layer {
+  --peel-hi: rgba(255, 255, 255, 0.15);
+  --peel-lo: rgba(0, 0, 0, 0.4);
+  --peel-crease: rgba(0, 0, 0, 0.65);
+  --peel-shade: rgba(0, 0, 0, 0.6);
+  --peel-cast: rgba(0, 0, 0, 0.55);
+}
+.peel-sheet,
+.peel-shade,
+.peel-cast,
+.peel-flap {
+  position: absolute;
+  inset: 0;
+}
+.peel-sheet {
+  background: var(--paper-back);
+  color: var(--ink);
+  clip-path: polygon(0 0, 0 0, 0 0);
+  pointer-events: none;
+}
+.peel-shade { pointer-events: none; clip-path: polygon(0 0, 0 0, 0 0); }
+.peel-cast { pointer-events: none; filter: blur(5px); }
+.peel-cast-in {
+  position: absolute;
+  inset: 0;
+  background: var(--peel-cast);
+  clip-path: polygon(0 0, 0 0, 0 0);
+}
+.peel-flap {
+  background-color: var(--paper-back);
+  clip-path: polygon(0 0, 0 0, 0 0);
+  pointer-events: none;
+  overflow: hidden;
+}
+.peel-root[data-state="open"] .peel-sheet,
+.peel-root[data-state="open"] .peel-flap { pointer-events: auto; }
+.peel-root[data-state="open"] .peel-flap { cursor: pointer; touch-action: none; }
+.peel-root[data-state="drag"] .peel-flap,
+.peel-root[data-state="anim"] .peel-flap { cursor: grabbing; }
+
+/* Mirrored show-through type on the back of the flap (reflected across the crease). */
+.peel-ghost {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--peel-w, 100%);
+  height: var(--peel-h, 100%);
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+.peel-ghost-lines {
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(180deg,
+    color-mix(in srgb, var(--ink) 10%, transparent) 0 1.2px, transparent 1.2px 7px);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0 4%, #000 4% 31%, transparent 31% 36%, #000 36% 64%, transparent 64% 69%, #000 69% 96%, transparent 96%);
+  mask-image: linear-gradient(90deg, transparent 0 4%, #000 4% 31%, transparent 31% 36%, #000 36% 64%, transparent 64% 69%, #000 69% 96%, transparent 96%);
+}
+.peel-ghost-mast {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 54px;
+  text-align: center;
+  font-family: "Manuskript Gothisch", "Source Serif Pro", serif;
+  font-size: 34px;
+  line-height: 1;
+  white-space: nowrap;
+  color: color-mix(in srgb, var(--ink) 15%, transparent);
+}
+
+/* The back of the sheet: the settings, printed as newsprint. */
+.peel-scroll {
+  position: absolute;
+  inset: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) 0 env(safe-area-inset-left, 0px);
+}
+.peel-content.chrome-panel {
+  box-sizing: border-box;
+  max-width: 34rem;
+  min-height: 100%;
+  margin: 0 auto;
+  padding: 10px 20px calc(var(--peel-k, 140px) + 28px);
+  background: transparent;
+  color: var(--ink);
+  visibility: hidden;
+}
+.peel-root:not([data-state="closed"]) .peel-content.chrome-panel { visibility: visible; }
+
+/* No-JS: the link target shows the back of the sheet, flat and full. */
+.peel-root:target { visibility: visible; pointer-events: auto; }
+.peel-root:target .peel-sheet { clip-path: none; pointer-events: auto; }
+.peel-root:target .peel-content.chrome-panel { visibility: visible; padding-bottom: 28px; }
+.peel-root:target .peel-flap,
+.peel-root:target .peel-shade,
+.peel-root:target .peel-cast { display: none; }
+.peel-root[data-live] { visibility: visible; }
+
+html:has(.peel-root[data-state="open"]),
+html:has(.peel-root[data-state="open"]) body { overflow: hidden; }
+
+@media print { .peel-root, .fold-corner { display: none !important; } }
+
+.chrome-panel-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 0 10px;
+  margin: 0 0 4px;
+  border-bottom: 3px double var(--rule);
+}
+.chrome-panel-head .peel-heading { min-width: 0; }
+.chrome-panel-head .chrome-panel-title {
+  display: block;
+  margin: 0;
+  font-family: "Source Serif Pro", "Nimbus Roman", serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.chrome-panel-head .peel-sub {
+  display: block;
+  margin-top: 2px;
+  font-style: italic;
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+.chrome-panel-close {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 0 12px 0 10px;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--ink);
+  font-family: "Source Serif Pro", "Nimbus Roman", serif;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  text-decoration: none;
+}
+.chrome-panel-close .x { font-size: 22px; line-height: 1; letter-spacing: 0; }
+.chrome-panel-close:focus-visible { outline: 2px solid var(--joyce-maroon); outline-offset: 2px; }
+.chrome-group {
+  padding: 10px 14px 4px;
+}
+.chrome-group + .chrome-group {
+  border-top: 1px solid var(--rule);
+  margin-top: 6px;
+}
+.chrome-group h2 {
+  font-family: "Source Serif Pro", serif;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ear);
+  margin: 0 0 8px;
+  font-weight: 600;
+}
+.chrome-panel fieldset {
+  border: 0;
+  margin: 0 0 8px;
+  padding: 0;
+}
+.chrome-panel legend {
+  font-family: "Source Serif Pro", serif;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ear);
+  padding: 0;
+  margin: 0 0 4px;
+}
+.chrome-panel label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  line-height: 1.35;
+  margin: 3px 0;
+  min-height: 34px;
+  cursor: pointer;
+  color: var(--ink);
+}
+.chrome-panel {
+  accent-color: var(--joyce-maroon);
+}
+.chrome-panel input[type="radio"],
+.chrome-panel input[type="checkbox"] {
+  accent-color: var(--joyce-maroon);
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  margin: 0;
+  accent-color: var(--joyce-maroon);
+}
+.chrome-panel select,
+.chrome-panel input[type="range"] { max-width: 100%; flex: 1 1 auto; }
+.chrome-panel select {
+  font-family: "Source Serif Pro", "Nimbus Roman", serif;
+  font-size: 13px;
+  line-height: 1.3;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 0;
+  padding: 4px 8px;
+  box-shadow: none;
+  appearance: auto;
+}
+.chrome-panel input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  accent-color: var(--joyce-maroon);
+  height: 28px;
+  background: transparent;
+}
+.chrome-panel input[type="range"]::-webkit-slider-runnable-track {
+  height: 2px;
+  background: var(--ink);
+  border: 0;
+  border-radius: 0;
+}
+.chrome-panel input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -6px;
+  border-radius: 50%;
+  background: var(--joyce-maroon);
+  border: 1px solid var(--rule);
+  box-shadow: none;
+  cursor: pointer;
+}
+.chrome-panel input[type="range"]::-moz-range-track {
+  height: 2px;
+  background: var(--ink);
+  border: 0;
+}
+.chrome-panel input[type="range"]::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--joyce-maroon);
+  border: 1px solid var(--rule);
+  cursor: pointer;
+}
+.paper[data-theme="night"] .chrome-panel,
+.paper:has(#theme-night:checked) .chrome-panel {
+  accent-color: var(--joyce-maroon);
+}
+.paper[data-theme="night"] .chrome-panel select,
+.paper:has(#theme-night:checked) .chrome-panel select {
+  background: var(--paper);
+  color: var(--ink);
+  border-color: var(--rule);
+}
+
+.ra-status { margin: 8px 0 0; font-size: 12px; color: var(--ink-soft); }
+
+/* Back of the sheet: comfortable, readable newsprint type. One-thumb targets. */
+.peel-content .chrome-group { padding: 8px 2px 6px; }
+.peel-content .chrome-group h2 {
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  color: var(--ink);
+  margin: 0 0 8px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--rule);
+}
+.peel-content legend { font-size: 10px; color: var(--ink-soft); }
+.peel-content label { font-size: 16px; min-height: 44px; gap: 10px; }
+.peel-content input[type="radio"] { width: 18px; height: 18px; }
+.peel-content select { font-size: 15px; min-height: 44px; }
+.peel-content .ra-actions button { font-size: 11px; min-height: 44px; padding: 0 18px; }
+.peel-content .ra-status { font-size: 13px; }
+.peel-content .rr-head { font-size: 15px; }
+
+/* Segmented Day/Night and column choices — filled like the active folder tab. */
+.chrome-seg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  margin: 0 0 2px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.chrome-seg legend {
+  padding: 0;
+  margin: 0 0 4px;
+}
+.chrome-leg-hide {
+  position: absolute;
+  width: 1px;
+  height: 0;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+  flex: 0 0 0;
+}
+.chrome-seg legend { flex: 1 0 100%; border: 0; }
+.chrome-seg label {
+  flex: 1 1 0;
+  margin: 0;
+  min-height: 44px;
+  justify-content: center;
+  padding: 0 8px;
+  border: 1px solid var(--rule);
+  border-right-width: 0;
+  background: var(--paper);
+  font-family: "Source Serif Pro", "Nimbus Roman", serif;
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.chrome-seg label:last-of-type { border-right-width: 1px; }
+.chrome-seg label:has(input:checked) {
+  background: var(--joyce-maroon);
+  color: var(--on-accent);
+  border-color: var(--joyce-maroon);
+}
+.chrome-seg input[type="radio"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.chrome-seg label:focus-within {
+  outline: 2px solid var(--joyce-maroon);
+  outline-offset: -2px;
+  z-index: 1;
+}
+
+/* ---------- Night: muted mint accent (replaces the maroon/rose accent) ----------
+   mint #86c5a4 on paper #1c1a17 = 8.7:1, on the back-of-sheet #2a2622 = 7.5:1;
+   dark ink #14120f on mint = 9.4:1; link/hover mint #a3d9bd on paper = 10.5:1. */
+.paper[data-theme="night"] .chrome-panel-head,
+.paper:has(#theme-night:checked) .chrome-panel-head {
+  border-bottom-color: color-mix(in srgb, var(--joyce-maroon) 70%, var(--paper-back));
+}
+.paper[data-theme="night"] .peel-content .chrome-group h2,
+.paper:has(#theme-night:checked) .peel-content .chrome-group h2 {
+  color: var(--joyce-maroon);
+  border-bottom-color: color-mix(in srgb, var(--joyce-maroon) 45%, var(--paper-back));
+}
+.paper[data-theme="night"] .about-sub,
+.paper:has(#theme-night:checked) .about-sub {
+  color: var(--joyce-maroon);
+  border-bottom-color: color-mix(in srgb, var(--joyce-maroon) 45%, var(--paper-back));
+}
+.paper[data-theme="night"] .chrome-panel-title,
+.paper:has(#theme-night:checked) .chrome-panel-title { color: var(--joyce-maroon); }
+.paper[data-theme="night"] .chrome-panel-close,
+.paper:has(#theme-night:checked) .chrome-panel-close {
+  border-color: var(--joyce-maroon);
+  color: var(--joyce-maroon);
+}
+.paper[data-theme="night"] a:hover,
+.paper:has(#theme-night:checked) a:hover { color: var(--accent-hi); }
+
   </style>
 </head>
 <body>
   <div class="paper" id="paper" data-theme="day">
     <div class="paper-fill" aria-hidden="true"></div>
-    <div class="edition-column">
-      <div class="top-bar">
-        <a class="today-link" href="../">Today&#x27;s paper</a>
-        <fieldset class="theme-seg">
-          <legend>Theme</legend>
-          <label><input type="radio" name="tpw-theme" id="theme-day" value="day" checked /> <span>Day</span></label>
-          <label><input type="radio" name="tpw-theme" id="theme-night" value="night" /> <span>Night</span></label>
-        </fieldset>
-      </div>
-      <header class="masthead">
-        <h1>The Paperback Writer</h1>
-      </header>
-      <hr class="rule-double" />
-      <div class="dateline">
-        <span>The Archive</span>
-        <span>Private edition</span>
-      </div>
-      <div class="section-flag"><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg><span>The Archive</span><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg></div>
-      <p class="intro">Every edition of the paper, newest first. Open the day&#x27;s page, or download the letter-size PDF.</p>
-      <div class="archive-filters" id="archive-filters" hidden>
+    <a class="fold-corner" id="fold-corner" href="#settings" draggable="false" role="button" aria-label="Settings" aria-controls="settings" aria-expanded="false" title="Settings">
+      <span class="fold-flap" aria-hidden="true">
+        <span class="fold-face"></span>
+        <span class="fold-type">The Paperback Writer</span>
+      </span>
+    </a>
+    <div class="peel-root" id="settings" data-state="closed">
+      <section class="peel-sheet" role="dialog" aria-modal="true" aria-labelledby="peel-title">
+        <div class="peel-scroll">
+          <div class="chrome-panel peel-content" id="chrome-panel">
+            <div class="chrome-panel-head">
+              <div class="peel-heading">
+                <h2 class="chrome-panel-title peel-title" id="peel-title" tabindex="-1">Settings</h2>
+                <span class="peel-sub">The reverse of the sheet</span>
+              </div>
+              <a class="chrome-panel-close" id="chrome-panel-close" href="#peel-closed" role="button" data-peel-close aria-label="Fold back and close settings"><span class="x" aria-hidden="true">&times;</span> Fold back</a>
+            </div>
+            <section class="chrome-group" id="chrome-theme">
+              <h2>Theme</h2>
+              <fieldset class="chrome-seg">
+                <legend class="chrome-leg-hide">Theme</legend>
+                <label><input type="radio" name="tpw-theme" id="theme-day" value="day" checked /> Day</label>
+                <label><input type="radio" name="tpw-theme" id="theme-night" value="night" /> Night</label>
+              </fieldset>
+            </section>
+            <section class="chrome-group" id="chrome-filters" hidden>
+              <h2>The archive</h2>
+              <div class="archive-filters" id="archive-filters" hidden>
         <div class="filters-row">
           <div class="filter-field">
             <label for="filter-from">From</label>
@@ -501,6 +1000,7 @@ html, body {
         </div>
         <div class="chip-row" role="group" aria-label="Period">
           <button type="button" class="chip" data-period="all" aria-pressed="true">All</button>
+          <button type="button" class="chip" data-period="today" aria-pressed="false">Today</button>
           <button type="button" class="chip" data-period="week" aria-pressed="false">This week</button>
           <button type="button" class="chip" data-period="month" aria-pressed="false">This month</button>
           <button type="button" class="chip" data-period="30" aria-pressed="false">Last 30 days</button>
@@ -523,9 +1023,34 @@ html, body {
           <button type="button" class="dow-chip" data-dow="sat" aria-pressed="false" aria-label="Saturday">Sat</button>
           <button type="button" class="dow-chip" data-dow="sun" aria-pressed="false" aria-label="Sunday">Sun</button>
         </div>
-        <p class="filter-status" id="filter-status" aria-live="polite"></p>
       </div>
-      <p class="filter-empty" id="filter-empty" hidden>No editions in that period.</p>
+            </section>
+            <section class="chrome-group" id="chrome-today">
+              <h2>The paper</h2>
+              <p class="live-paper-note"><a href="../">Today&#x27;s paper</a> opens the latest edition.</p>
+            </section>
+          </div>
+        </div>
+      </section>
+      <div class="peel-shade" aria-hidden="true"></div>
+      <div class="peel-cast" aria-hidden="true"><i class="peel-cast-in"></i></div>
+      <div class="peel-flap" aria-hidden="true">
+        <div class="peel-ghost"><span class="peel-ghost-lines"></span><span class="peel-ghost-mast">The Paperback Writer</span></div>
+      </div>
+    </div>
+    <div class="edition-column">
+      <header class="masthead">
+        <h1>The Paperback Writer</h1>
+      </header>
+      <hr class="rule-double" />
+      <div class="dateline">
+        <span>The Archive</span>
+        <span>Private edition</span>
+      </div>
+      <div class="section-flag"><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg><span>The Archive</span><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg></div>
+      <p class="intro">Every edition of the paper, newest first. Open the day&#x27;s page, or download the letter-size PDF.</p>
+      <p class="filter-status" id="filter-status" hidden aria-live="polite"><span id="filter-status-text"></span> <button type="button" class="filter-clear" data-filter-clear>Clear</button></p>
+      <p class="filter-empty" id="filter-empty" hidden>No editions in that period. <button type="button" class="filter-clear" data-filter-clear>Clear</button></p>
       <section class="month-group" data-month="2026-12">
 <h2 class="month">December 2026</h2>
 <div class="week-group" data-week="2026-11-30">
@@ -547,12 +1072,859 @@ html, body {
 </div>
 </section>
       <footer class="colophon">
-        <span>Private edition</span>
+        <span>Private edition · <a href="../">Today&#x27;s paper</a></span>
         <span>The Paperback Writer</span>
       </footer>
     </div>
   </div>
   <script>
+/* The Paperback Writer: shared page-fold kit.
+   One set of geometry, springs, palette hooks and layer painting used by
+   (1) the settings peel (tpwCreatePeel), (2) the tab page-turn (tpwCreateTurn)
+   and (3) the active-tab fill (tpwLightTab), so they share one easing and palette.
+   Plain DOM, rAF, no deps. Inlined verbatim by reader.js and canvas_app.tsx. */
+var tpwPeelKit = (function () {
+  var DEG = Math.PI / 180;
+  var NONE = "polygon(0 0, 0 0, 0 0)";
+  var SPRING = { k: 165, c: 19 };   /* the peel / page-turn spring (slight overshoot) */
+  var QUICK = { k: 300, c: 28 };    /* same shape, shorter: tab taps */
+  function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
+  function reduced() {
+    try { return window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; }
+  }
+  function uniq(pts) {
+    var out = [];
+    pts.forEach(function (pt) {
+      for (var i = 0; i < out.length; i++) if (Math.hypot(out[i].x - pt.x, out[i].y - pt.y) < 0.75) return;
+      out.push(pt);
+    });
+    return out;
+  }
+  function orderPoly(pts) {
+    pts = uniq(pts);
+    if (pts.length < 3) return pts;
+    var cx = 0, cy = 0;
+    pts.forEach(function (pt) { cx += pt.x; cy += pt.y; });
+    cx /= pts.length; cy /= pts.length;
+    return pts.slice().sort(function (a, b) {
+      return Math.atan2(a.y - cy, a.x - cx) - Math.atan2(b.y - cy, b.x - cx);
+    });
+  }
+  function poly(pts) {
+    if (!pts || pts.length < 3) return NONE;
+    return "polygon(" + pts.map(function (pt) { return pt.x.toFixed(1) + "px " + pt.y.toFixed(1) + "px"; }).join(", ") + ")";
+  }
+  function sideOf(pt, p0, p) {
+    return (p.x - p0.x) * (pt.x - (p0.x + p.x) / 2) + (p.y - p0.y) * (pt.y - (p0.y + p.y) / 2);
+  }
+  function reflectPt(q, p0, p) {
+    var mx = (p0.x + p.x) / 2, my = (p0.y + p.y) / 2;
+    var cx = -(p.y - p0.y), cy = (p.x - p0.x);
+    var len = Math.hypot(cx, cy) || 1;
+    cx /= len; cy /= len;
+    var t = (q.x - mx) * cx + (q.y - my) * cy;
+    return { x: 2 * (mx + t * cx) - q.x, y: 2 * (my + t * cy) - q.y };
+  }
+  /* crease = perpendicular bisector of (grabbed point p0 -> finger p), cut to the W x H sheet */
+  function creaseHits(W, H, p0, p) {
+    var mx = (p0.x + p.x) / 2, my = (p0.y + p.y) / 2;
+    var dx = p.x - p0.x, dy = p.y - p0.y;
+    if (dx * dx + dy * dy < 16) return [];
+    var pts = [];
+    function add(x, y) {
+      if (x >= -0.75 && x <= W + 0.75 && y >= -0.75 && y <= H + 0.75) pts.push({ x: clamp(x, 0, W), y: clamp(y, 0, H) });
+    }
+    if (Math.abs(dx) > 1e-6) { add(mx - dy * (0 - my) / dx, 0); add(mx - dy * (H - my) / dx, H); }
+    if (Math.abs(dy) > 1e-6) { add(0, my - dx * (0 - mx) / dy); add(W, my - dx * (W - mx) / dy); }
+    return uniq(pts);
+  }
+  /* kept (the part still lying flat) and folded (the part that lifts) polygons, with a rounded roll on the crease */
+  function split(W, H, p0, p) {
+    var hits = creaseHits(W, H, p0, p);
+    if (hits.length < 2) return null;
+    var s0 = sideOf(p0, p0, p);
+    var edges = [
+      [{ x: 0, y: 0 }, { x: W, y: 0 }], [{ x: W, y: 0 }, { x: W, y: H }],
+      [{ x: W, y: H }, { x: 0, y: H }], [{ x: 0, y: H }, { x: 0, y: 0 }]
+    ];
+    function onEdge(a, b, pt) {
+      var e = 0.85;
+      return pt.x >= Math.min(a.x, b.x) - e && pt.x <= Math.max(a.x, b.x) + e &&
+             pt.y >= Math.min(a.y, b.y) - e && pt.y <= Math.max(a.y, b.y) + e;
+    }
+    var ring = [];
+    edges.forEach(function (e) {
+      var a = e[0], b = e[1];
+      var mid = hits.filter(function (h) { return onEdge(a, b, h); });
+      mid.sort(function (u, v) { return Math.hypot(a.x - u.x, a.y - u.y) - Math.hypot(a.x - v.x, a.y - v.y); });
+      ring.push(a);
+      mid.forEach(function (h) { ring.push(h); });
+    });
+    ring = uniq(ring);
+    var folded = [], kept = [];
+    ring.forEach(function (pt) {
+      var s = sideOf(pt, p0, p);
+      if (Math.abs(s) < 1.2) { folded.push(pt); kept.push(pt); }
+      else if (s * s0 > 0) folded.push(pt);
+      else kept.push(pt);
+    });
+    var a = hits[0], b = hits[1];
+    var nx = b.y - a.y, ny = a.x - b.x, len = Math.hypot(nx, ny) || 1;
+    nx /= len; ny /= len;
+    var mid0 = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+    if ((p.x - mid0.x) * nx + (p.y - mid0.y) * ny < 0) { nx = -nx; ny = -ny; }
+    var pulled = Math.hypot(p.x - p0.x, p.y - p0.y);
+    var bulge = Math.min(20, Math.max(2.5, pulled * 0.07));
+    var curve = [a];
+    for (var i = 1; i < 10; i++) {
+      var t = i / 10, s2 = Math.sin(Math.PI * t);
+      curve.push({ x: a.x + (b.x - a.x) * t + nx * bulge * s2, y: a.y + (b.y - a.y) * t + ny * bulge * s2 });
+    }
+    curve.push(b);
+    return { kept: orderPoly(kept.concat(curve)), folded: orderPoly(folded.concat(curve)), hits: hits };
+  }
+  /* css linear-gradient along n: angle + the px position of the crease on that line */
+  function gradPx(W, H, n, m) {
+    var a = Math.atan2(n.x, -n.y);
+    var Lg = Math.abs(W * Math.sin(a)) + Math.abs(H * Math.cos(a));
+    var sx = W / 2 - (Lg / 2) * n.x, sy = H / 2 - (Lg / 2) * n.y;
+    return { deg: a / DEG, sc: (m.x - sx) * n.x + (m.y - sy) * n.y };
+  }
+  /* L = { shade, castIn, flap, ghost } (any may be null). Paints the lifted flap: back-of-sheet
+     gradient with crease + highlight, the shade it throws on what lies beneath, the cast shadow,
+     and the mirrored show-through type. Same look for the settings peel and the page-turn. */
+  function paintFold(L, W, H, P0, p, sp) {
+    var pl = Math.hypot(p.x - P0.x, p.y - P0.y) || 1;
+    var nx = (p.x - P0.x) / pl, ny = (p.y - P0.y) / pl;
+    var m = { x: (P0.x + p.x) / 2, y: (P0.y + p.y) / 2 };
+    var g = gradPx(W, H, { x: nx, y: ny }, m);
+    var fpoly = orderPoly(sp.folded.map(function (pt) { return reflectPt(pt, P0, p); }));
+    if (L.shade) {
+      L.shade.style.clipPath = poly(sp.folded);
+      L.shade.style.backgroundImage = "linear-gradient(" + g.deg.toFixed(2) + "deg, transparent " + (g.sc - 62).toFixed(1) + "px, var(--peel-shade) " + (g.sc - 1).toFixed(1) + "px, transparent " + (g.sc + 0.5).toFixed(1) + "px)";
+    }
+    L.flap.style.clipPath = poly(fpoly);
+    L.flap.style.backgroundImage = "linear-gradient(" + g.deg.toFixed(2) + "deg, " +
+      "transparent " + (g.sc - 3).toFixed(1) + "px, var(--peel-crease) " + (g.sc - 0.5).toFixed(1) + "px, var(--peel-hi) " + (g.sc + 1).toFixed(1) + "px, transparent " + (g.sc + 12).toFixed(1) + "px, " +
+      "var(--peel-lo) " + (g.sc + 46).toFixed(1) + "px, transparent " + (g.sc + 150).toFixed(1) + "px)";
+    if (L.castIn) {
+      var ox = nx * 7, oy = ny * 7 + 2;
+      L.castIn.style.clipPath = poly(fpoly.map(function (pt) { return { x: pt.x + ox, y: pt.y + oy }; }));
+    }
+    if (L.ghost) {
+      var ux = -ny, uy = nx;
+      var a = 2 * ux * ux - 1, b = 2 * ux * uy, c = b, d = 2 * uy * uy - 1;
+      var e = m.x - (a * m.x + c * m.y), f = m.y - (b * m.x + d * m.y);
+      L.ghost.style.transform = "matrix(" + a.toFixed(5) + "," + b.toFixed(5) + "," + c.toFixed(5) + "," + d.toFixed(5) + "," + e.toFixed(2) + "," + f.toFixed(2) + ")";
+    }
+  }
+  function hideFold(L) {
+    if (L.shade) L.shade.style.clipPath = NONE;
+    if (L.castIn) L.castIn.style.clipPath = NONE;
+    L.flap.style.clipPath = NONE;
+  }
+  /* spring on a unit coordinate 0 -> 1 (v0 in 1/s), slight overshoot, settles. returns cancel(). */
+  function spring(v0, onUpdate, onDone, o) {
+    o = o || SPRING;
+    var x = 0, v = v0 || 0, k = o.k, c = o.c, last = performance.now(), id = 0;
+    function step(now) {
+      var dt = Math.min(0.032, (now - last) / 1000); last = now;
+      var n = Math.max(1, Math.round(dt / 0.004)), h = dt / n;
+      for (var i = 0; i < n; i++) { v += (-k * (x - 1) - c * v) * h; x += v * h; }
+      onUpdate(x);
+      if (Math.abs(x - 1) < 0.0015 && Math.abs(v) < 0.02) { onUpdate(1); id = 0; onDone(); return; }
+      id = requestAnimationFrame(step);
+    }
+    id = requestAnimationFrame(step);
+    return function () { if (id) cancelAnimationFrame(id); id = 0; };
+  }
+  /* the page-turn's layers inside the stage: shade, cast shadow, flap (+ mirrored ghost) */
+  function ensureCurlLayer(stage) {
+    var layer = stage.querySelector(".curl-layer");
+    if (layer && !layer.querySelector(".curl-flap")) { layer.parentNode.removeChild(layer); layer = null; }
+    if (!layer) {
+      layer = document.createElement("div");
+      layer.id = "curl-layer";
+      layer.className = "curl-layer";
+      layer.setAttribute("aria-hidden", "true");
+      layer.innerHTML = '<div class="curl-shade"></div><div class="curl-cast"><i class="curl-cast-in"></i></div><div class="curl-flap"><div class="curl-ghost"></div></div>';
+      stage.insertBefore(layer, stage.firstChild);
+    }
+    return {
+      layer: layer,
+      shade: layer.querySelector(".curl-shade"),
+      castIn: layer.querySelector(".curl-cast-in"),
+      flap: layer.querySelector(".curl-flap"),
+      ghost: layer.querySelector(".curl-ghost")
+    };
+  }
+  return {
+    DEG: DEG, NONE: NONE, SPRING: SPRING, QUICK: QUICK, clamp: clamp, reduced: reduced,
+    uniq: uniq, orderPoly: orderPoly, poly: poly, sideOf: sideOf, reflectPt: reflectPt,
+    creaseHits: creaseHits, split: split, gradPx: gradPx, paintFold: paintFold, hideFold: hideFold,
+    spring: spring, ensureCurlLayer: ensureCurlLayer
+  };
+})();
+
+/* The Paperback Writer: active-tab fill.
+   The active tab keeps its folder-tab shape; only its fill changes (maroon / cream by day,
+   mint / dark ink by night). When a page-turn commits, the target tab is lit at once so the fill
+   cross-fades (CSS transition) while the page turns; markTabs()/the view effect clears it. */
+function tpwLightTab(paper, view) {
+  if (!paper) return;
+  var tabs = paper.querySelectorAll(".edition-chrome .tabs .tab");
+  for (var i = 0; i < tabs.length; i++) {
+    var t = tabs[i];
+    var id = t.getAttribute("data-view") || (t.getAttribute("for") || "").replace(/^view-/, "");
+    t.classList.toggle("is-lit", !!view && id === view);
+  }
+  paper.classList.toggle("tab-pending", !!view);
+  if (paper.__tpwLit) { clearTimeout(paper.__tpwLit); paper.__tpwLit = 0; }
+  if (view) paper.__tpwLit = setTimeout(function () { tpwLightTab(paper, ""); }, 2500);
+}
+
+/* The Paperback Writer: tab page-turn.
+   Same fold as the settings peel (shared tpwPeelKit): the finger drags the corner of a sheet,
+   the crease follows, the flap shows the back of the page with the crease highlight, shade and
+   cast shadow, and the release uses the peel's spring. Swipe left turns forward (the current
+   page peels off from the right edge, revealing the next tab); swipe right turns back (the
+   previous page curls back into place from the left). Tab taps play a quick version.
+   cfg: paper, stage, getView(), order(), panel(id), canStart(), commit(view, scroll),
+        onTarget(view, quick) */
+function tpwCreateTurn(cfg) {
+  var K = tpwPeelKit;
+  var paper = cfg.paper, stage = cfg.stage;
+  if (!paper || !stage) return null;
+  var L = K.ensureCurlLayer(stage);
+  var GAIN = 1.6;        /* flap tip travels this much per px of finger */
+  var COMMIT = 0.3;      /* fraction of the width the finger must travel */
+  var FLICK = 0.45;      /* px/ms in the turning direction */
+  var OVER = 1.1;        /* tip distance (x width) that clears the sheet */
+  var busy = false;
+  var gesture = null;
+  var curl = null;
+  var raf = 0;
+  var animCancel = null;
+  var leaveEl = null;
+  var enterEl = null;
+  var offs = [];
+  function on(t, ev, fn, o) { t.addEventListener(ev, fn, o); offs.push(function () { t.removeEventListener(ev, fn, o); }); }
+
+  function decode(panel) {
+    if (!panel) return Promise.resolve();
+    var jobs = [];
+    Array.prototype.forEach.call(panel.querySelectorAll("img"), function (img) {
+      if (typeof img.decode === "function") jobs.push(img.decode().catch(function () {}));
+    });
+    if (!jobs.length) return Promise.resolve();
+    return Promise.race([Promise.all(jobs), new Promise(function (r) { setTimeout(r, 180); })]);
+  }
+
+  function paint() {
+    raf = 0;
+    if (!curl || !leaveEl) return;
+    var W = curl.W, H = curl.H, P0 = curl.p0, p = curl.p;
+    var sp = K.split(W, H, P0, p);
+    if (!sp) {
+      /* no crease on the sheet: tip is still home (page flat) or has cleared the sheet (page gone) */
+      var gone = Math.hypot(p.x - P0.x, p.y - P0.y) > W * 0.5;
+      leaveEl.style.clipPath = gone ? K.NONE : "";
+      K.hideFold(L);
+      return;
+    }
+    leaveEl.style.clipPath = K.poly(sp.kept);
+    K.paintFold(L, W, H, P0, p, sp);
+  }
+  function schedule() { if (!raf) raf = requestAnimationFrame(paint); }
+  function paintNow() { if (raf) { cancelAnimationFrame(raf); raf = 0; } paint(); }
+
+  function clearEl(el) {
+    if (!el) return;
+    el.style.clipPath = "";
+    el.style.minHeight = "";
+    el.style.willChange = "";
+    el.classList.remove("is-enter", "is-leave");
+  }
+  function cleanup() {
+    if (animCancel) { animCancel(); animCancel = null; }
+    if (raf) { cancelAnimationFrame(raf); raf = 0; }
+    paper.classList.remove("is-turning", "is-gesturing");
+    clearEl(leaveEl); clearEl(enterEl);
+    K.hideFold(L);
+    while (L.ghost.firstChild) L.ghost.removeChild(L.ghost.firstChild);
+    L.ghost.style.transform = "";
+    leaveEl = null; enterEl = null; curl = null; busy = false;
+  }
+
+  /* dir 1 = forward (to a later tab), -1 = back. grab = {y} in stage coordinates, or null for a tap. */
+  function prepare(from, to, dir, grabY) {
+    var cur = cfg.panel(from), nxt = to ? cfg.panel(to) : null;
+    if (!cur || cur === nxt) return false;
+    var back = !!nxt && dir === -1;
+    leaveEl = back ? nxt : cur;
+    enterEl = back ? cur : nxt;
+    leaveEl.classList.add("is-leave");
+    if (enterEl) enterEl.classList.add("is-enter");
+    paper.classList.add("is-turning");
+    var hs = Math.max(leaveEl.offsetHeight, enterEl ? enterEl.offsetHeight : 0);
+    leaveEl.style.minHeight = hs + "px";
+    leaveEl.style.willChange = "clip-path";
+    var ghost = leaveEl.cloneNode(true);
+    ghost.classList.remove("is-leave", "is-on", "is-enter");
+    ghost.removeAttribute("id");
+    Array.prototype.forEach.call(ghost.querySelectorAll("[id]"), function (n) { n.removeAttribute("id"); });
+    ghost.style.clipPath = "";
+    ghost.setAttribute("aria-hidden", "true");
+    try { ghost.setAttribute("inert", ""); } catch (e) {}
+    while (L.ghost.firstChild) L.ghost.removeChild(L.ghost.firstChild);
+    L.ghost.appendChild(ghost);
+    var box = stage.getBoundingClientRect();
+    var W = Math.max(1, box.width), H = Math.max(1, box.height);
+    var y = grabY != null ? grabY : K.clamp(-box.top + (window.innerHeight || 800) * 0.55, 20, H - 20);
+    y = K.clamp(y, 8, H - 8);
+    var rubber = !enterEl;
+    var p0 = { x: (dir === 1 || back) ? W : 0, y: y };
+    var home, done;
+    if (back) {
+      home = { x: -OVER * W, y: y };
+      done = { x: W, y: y };
+    } else {
+      home = { x: p0.x, y: y };
+      done = { x: -OVER * W, y: y + 0.14 * W };
+    }
+    curl = { W: W, H: H, p0: p0, p: { x: home.x, y: home.y }, home: home, done: done, back: back, rubber: rubber, dir: dir, d: 0 };
+    paintNow();
+    return true;
+  }
+
+  function animateTo(target, speed, done, o) {
+    if (animCancel) { animCancel(); animCancel = null; }
+    var from = { x: curl.p.x, y: curl.p.y };
+    var dist = Math.hypot(target.x - from.x, target.y - from.y);
+    var v0 = dist > 8 ? K.clamp(speed / dist, 0, 7) : 0;
+    /* a target on the grabbed corner (a page turning back into place; forward turns never aim there) is where the fold closes: the spring's
+       overshoot would carry the tip past that corner and swing the crease across the sheet (a flash of the
+       old page), so the tip stops there. Turning forward ends off the sheet, where overshoot is unseen. */
+    var pin = curl.back && Math.abs(target.x - curl.p0.x) < 1;
+    animCancel = K.spring(v0, function (u) {
+      if (!curl) return;
+      if (pin && u > 1) u = 1;
+      curl.p.x = from.x + (target.x - from.x) * u;
+      curl.p.y = from.y + (target.y - from.y) * u;
+      schedule();
+    }, function () {
+      animCancel = null;
+      if (curl) { curl.p.x = target.x; curl.p.y = target.y; paintNow(); }
+      done();
+    }, o);
+  }
+
+  function finish(view, committed, scroll) {
+    if (!committed) { cleanup(); return; }
+    /* the end frame (new page full, flap gone) is already on screen; swap the view under it, then drop the layers */
+    cfg.commit(view, !!scroll);
+    var n = 0;
+    (function wait() {
+      if (cfg.getView() === view || ++n > 10) { cleanup(); return; }
+      requestAnimationFrame(wait);
+    })();
+  }
+
+  function fade(view, scroll) {
+    paper.classList.add("is-fade");
+    cfg.commit(view, !!scroll);
+    setTimeout(function () { paper.classList.remove("is-fade"); }, 260);
+  }
+
+  /* tab tap / in-page jump: the same turn, quicker */
+  function go(to, o) {
+    o = o || {};
+    var from = cfg.getView();
+    if (!to || to === from || busy) return Promise.resolve(false);
+    var scroll = o.scroll !== false;
+    if (K.reduced()) {
+      if (cfg.onTarget) cfg.onTarget(to, true);
+      fade(to, scroll);
+      return Promise.resolve(true);
+    }
+    var ids = cfg.order();
+    var dir = ids.indexOf(to) >= 0 && ids.indexOf(to) < ids.indexOf(from) ? -1 : 1;
+    busy = true;
+    if (!prepare(from, to, dir, null)) { busy = false; cfg.commit(to, scroll); return Promise.resolve(true); }
+    if (cfg.onTarget) cfg.onTarget(to, true);
+    return decode(cfg.panel(to)).then(function () {
+      return new Promise(function (resolve) {
+        if (!curl) { resolve(false); return; }
+        animateTo(curl.done, 0, function () { finish(to, true, scroll); resolve(true); }, K.QUICK);
+      });
+    });
+  }
+
+  /* ---------- swipe ---------- */
+  function neighbor(d) {
+    var ids = cfg.order(), i = ids.indexOf(cfg.getView()), j = i + d;
+    if (i < 0 || j < 0 || j >= ids.length) return "";
+    return ids[j];
+  }
+  function endGesture(e) {
+    if (!gesture) return;
+    if (e && e.pointerId != null && e.pointerId !== gesture.id) return;
+    var g = gesture;
+    gesture = null;
+    if (!g.active) return;
+    var dirv = g.dir === 1 ? -g.vx : g.vx;   /* px/ms in the turning direction */
+    if (g.reduced) {
+      if (g.toView && (g.d > curl0W(g) * COMMIT || dirv > FLICK)) { if (cfg.onTarget) cfg.onTarget(g.toView, true); fade(g.toView, false); }
+      return;
+    }
+    if (!curl) { cleanup(); return; }
+    if (curl.rubber) {
+      animateTo(curl.home, 0, function () { cleanup(); });
+      return;
+    }
+    var commit = curl.d > curl.W * COMMIT || dirv > FLICK;
+    if (commit) {
+      if (cfg.onTarget) cfg.onTarget(g.toView, false);
+      var tgt = { x: curl.done.x, y: curl.back ? curl.done.y : curl.p0.y + (curl.p.y - curl.p0.y) * 0.35 };
+      curl.done = tgt;
+      animateTo(tgt, Math.max(0, dirv) * 1000 * GAIN, function () { finish(g.toView, true, false); }, K.SPRING);
+    } else {
+      animateTo(curl.home, 0, function () { finish("", false, false); }, K.SPRING);
+    }
+  }
+  function curl0W(g) { return g.W || stage.clientWidth || 390; }
+
+  on(stage, "pointerdown", function (e) {
+    if (e.button != null && e.button !== 0) return;
+    if (busy || !cfg.canStart()) return;
+    if (e.target.closest && e.target.closest("a, button, input, select, textarea, .edition-chrome, .chrome-panel, .peel-root, .fold-corner")) return;
+    var box = stage.getBoundingClientRect();
+    gesture = { id: e.pointerId, x0: e.clientX, y0: e.clientY, lastX: e.clientX, lastT: performance.now(), vx: 0,
+      active: false, v: false, dir: 0, toView: "", d: 0, W: box.width, boxTop: box.top };
+  });
+  on(stage, "pointermove", function (e) {
+    var g = gesture;
+    if (!g || e.pointerId !== g.id) return;
+    var dx = e.clientX - g.x0, dy = e.clientY - g.y0;
+    var now = performance.now(), dt = Math.max(1, now - g.lastT);
+    g.vx = 0.6 * g.vx + 0.4 * ((e.clientX - g.lastX) / dt);
+    g.lastX = e.clientX; g.lastT = now;
+    if (!g.active) {
+      if (g.v) return;
+      /* lock to horizontal only after clear horizontal intent; a vertical start stays a scroll */
+      if (Math.abs(dy) > 12 && Math.abs(dy) > Math.abs(dx)) { g.v = true; return; }
+      if (Math.abs(dx) < 12 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+      var dir = dx < 0 ? 1 : -1;
+      var to = neighbor(dir);
+      g.dir = dir; g.toView = to;
+      g.active = true;
+      try { stage.setPointerCapture(e.pointerId); } catch (err) {}
+      if (K.reduced()) { g.reduced = true; g.d = 0; return; }
+      busy = true;
+      paper.classList.add("is-gesturing");
+      if (!prepare(cfg.getView(), to, dir, g.y0 - g.boxTop)) {
+        busy = false; paper.classList.remove("is-gesturing"); gesture = null; return;
+      }
+      decode(cfg.panel(to));
+    }
+    if (g.reduced) { g.d = Math.max(0, dir0(g) * dx); return; }
+    if (!curl) return;
+    var p0 = curl.p0;
+    if (curl.rubber) {
+      var max = curl.W * 0.28;
+      curl.p = { x: p0.x + max * Math.tanh(dx / Math.max(24, max)), y: p0.y + dy * 0.45 };
+      curl.d = 0;
+    } else if (curl.back) {
+      var r = Math.max(0, dx);
+      curl.p = { x: Math.min(curl.p0.x, curl.home.x + GAIN * r), y: p0.y + dy * 0.8 };
+      curl.d = r;
+    } else {
+      var l = Math.max(0, -dx);
+      curl.p = { x: p0.x - GAIN * l, y: p0.y + dy * 0.8 };
+      curl.d = l;
+    }
+    schedule();
+  });
+  function dir0(g) { return g.dir === 1 ? -1 : 1; }
+  on(stage, "pointerup", endGesture);
+  on(stage, "pointercancel", endGesture);
+  /* touch pointers are implicitly captured by the element under the finger; handing capture to the stage
+     fires lostpointercapture from that child, which bubbles here and must not end the gesture */
+  on(stage, "lostpointercapture", function (e) { if (e.target === stage) endGesture(e); });
+  on(window, "blur", function () { endGesture(null); });
+  on(document, "visibilitychange", function () { if (document.visibilityState !== "visible") endGesture(null); });
+
+  return {
+    go: go,
+    busy: function () { return busy || !!(gesture && gesture.active); },
+    destroy: function () { offs.forEach(function (f) { f(); }); offs = []; cleanup(); gesture = null; }
+  };
+}
+
+/* The Paperback Writer: page-peel settings.
+   The whole page peels back from its top-right corner and the flap shows the
+   back of the sheet, which carries the settings. Plain DOM, rAF, no deps.
+   Shared verbatim by reader.js (static edition) and canvas_app.tsx (live Page);
+   gen step: build_edition.py / gen_tpw_canvas.py inline this file.
+
+   Geometry, spring and flap painting come from tpwPeelKit, shared with the
+   tab page-turn (tpwCreateTurn) so both folds look and move the same.
+
+   Layers inside #peel-root (fixed, full viewport), bottom to top:
+     .peel-sheet   back of the sheet (settings), clipped to the peeled-away region
+     .peel-shade   soft shadow on the sheet beside the crease
+     .peel-cast    shadow of the flap on the page
+     .peel-flap    reflected region = back of the page (+ mirrored show-through type)
+*/
+function tpwCreatePeel(cfg) {
+  var paper = cfg.paper, root = cfg.root, corner = cfg.corner;
+  if (!paper || !root || !corner) return null;
+  var sheet = root.querySelector(".peel-sheet");
+  var shade = root.querySelector(".peel-shade");
+  var cast = root.querySelector(".peel-cast");
+  var castIn = (cast && cast.querySelector(".peel-cast-in")) || cast;
+  var flap = root.querySelector(".peel-flap");
+  var ghost = root.querySelector(".peel-ghost");
+  var scroll = root.querySelector(".peel-scroll");
+  var title = root.querySelector(".peel-title");
+  var closeBtns = root.querySelectorAll("[data-peel-close]");
+  if (!sheet || !flap) return null;
+
+  var REST_A = 34;            /* dog-ear leg at rest, px */
+  var HOVER_A = 43;           /* a touch lifted on hover */
+  var DEG = Math.PI / 180;
+  var TH_OPEN = 135 * DEG;    /* flap parks toward the bottom-left corner */
+  var TH_MIN = 92 * DEG, TH_MAX = 178 * DEG;
+  var COMMIT = 0.4;           /* fraction of the way to the far corner */
+  var FLICK = 0.55;           /* px/ms toward the far corner */
+
+  var state = "closed";       /* closed | drag | anim | open */
+  var W = 0, H = 0, K = 140;
+  var restA = REST_A, restAnim = 0;
+  var pull = 0, th = TH_OPEN;
+  var raf = 0, painted = false;
+  var drag = null;
+  var animCancel = null;
+  var lastFocus = null;
+  var suppressClick = false;
+  var offs = [];
+  function on(t, ev, fn, o) { t.addEventListener(ev, fn, o); offs.push(function () { t.removeEventListener(ev, fn, o); }); }
+  var target = "closed";      /* where the current animation is heading */
+
+  function reduced() {
+    try { return window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; }
+  }
+  function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
+
+  /* ---------- geometry: shared with the page-turn (tpwPeelKit) ---------- */
+  var KIT = tpwPeelKit;
+  var uniq = KIT.uniq, orderPoly = KIT.orderPoly, poly = KIT.poly, sideOf = KIT.sideOf, reflectPt = KIT.reflectPt;
+  function split(p0, p) { return KIT.split(W, H, p0, p); }
+
+  /* ---------- measuring ---------- */
+  function measure() {
+    W = root.clientWidth || window.innerWidth || 390;
+    H = root.clientHeight || window.innerHeight || 800;
+    K = Math.round(clamp(W * 0.36, 120, 190));
+    root.style.setProperty("--peel-k", K + "px");
+    root.style.setProperty("--peel-w", W + "px");
+    root.style.setProperty("--peel-h", H + "px");
+  }
+  function p0() { return { x: W, y: 0 }; }
+  function openPull() { return Math.SQRT2 * (W + H - K); }
+  function restPull() { return Math.SQRT2 * restA; }
+  function fullPull() { return Math.hypot(W, H) * 0.9; }
+  function frac() { return (pull - Math.SQRT2 * REST_A) / Math.max(1, fullPull() - Math.SQRT2 * REST_A); }
+
+  /* ---------- painting ---------- */
+  function hideAll() {
+    var none = "polygon(0 0, 0 0, 0 0)";
+    sheet.style.clipPath = none;
+    if (shade) shade.style.clipPath = none;
+    if (castIn) castIn.style.clipPath = none;
+    flap.style.clipPath = none;
+  }
+  function paint() {
+    raf = 0;
+    var P0 = p0();
+    var pl = Math.max(pull, 6);
+    var p = { x: P0.x + pl * Math.cos(th), y: P0.y + pl * Math.sin(th) };
+    var sp = split(P0, p);
+    if (!sp) {
+      if (pull > Math.max(W, H) * 0.6) {
+        /* crease off the sheet: fully peeled */
+        sheet.style.clipPath = "none";
+        if (shade) shade.style.clipPath = "polygon(0 0, 0 0, 0 0)";
+        flap.style.clipPath = "polygon(0 0, 0 0, 0 0)";
+        if (castIn) castIn.style.clipPath = "polygon(0 0, 0 0, 0 0)";
+      } else {
+        hideAll();
+      }
+      return;
+    }
+    sheet.style.clipPath = poly(sp.folded);
+    KIT.paintFold({ shade: shade, castIn: castIn, flap: flap, ghost: ghost }, W, H, P0, p, sp);
+  }
+  function schedule() { if (!raf) raf = requestAnimationFrame(paint); }
+  function paintNow() { if (raf) { cancelAnimationFrame(raf); raf = 0; } paint(); }
+
+  /* ---------- state plumbing ---------- */
+  function setState(s) {
+    state = s;
+    root.setAttribute("data-state", s);
+    paper.classList.toggle("is-peeling", s === "drag" || s === "anim");
+    paper.classList.toggle("is-peel-open", s === "open");
+  }
+  function pageInert(on) {
+    Array.prototype.forEach.call(paper.children, function (el) {
+      if (el === root || el.tagName === "SCRIPT" || el.tagName === "STYLE") return;
+      if (el.contains(corner) && on) { /* keep the corner out of the tab order while open */ }
+      try { if (on) el.setAttribute("inert", ""); else el.removeAttribute("inert"); } catch (e) {}
+    });
+  }
+  function sheetLive(on) {
+    if (on) { sheet.removeAttribute("inert"); sheet.setAttribute("aria-hidden", "false"); }
+    else { sheet.setAttribute("inert", ""); sheet.setAttribute("aria-hidden", "true"); }
+  }
+  function finishOpen(focusIn) {
+    pull = openPull(); th = TH_OPEN;
+    setState("open");
+    corner.setAttribute("aria-expanded", "true");
+    sheetLive(true);
+    pageInert(true);
+    paintNow();
+    if (focusIn !== false) {
+      var t = title || scroll || sheet;
+      try { t.setAttribute("tabindex", "-1"); t.focus({ preventScroll: true }); } catch (e) {}
+    }
+    if (cfg.onChange) cfg.onChange(true);
+  }
+  function finishClosed(returnFocus) {
+    pull = Math.SQRT2 * REST_A; th = TH_OPEN;
+    setState("closed");
+    corner.setAttribute("aria-expanded", "false");
+    sheetLive(false);
+    pageInert(false);
+    paintNow();
+    if (returnFocus !== false) {
+      try { (lastFocus && document.contains(lastFocus) ? lastFocus : corner).focus({ preventScroll: true }); } catch (e) {}
+    }
+    if (cfg.onChange) cfg.onChange(false);
+  }
+
+  var spring = KIT.spring;   /* unit spring 0 -> 1: the same one the page-turn uses */
+  function stopAnim() { if (animCancel) { animCancel(); animCancel = null; } }
+
+  function flyTo(toPull, toTh, v0, done) {
+    stopAnim();
+    var fp = pull, ft = th;
+    setState("anim");
+    if (reduced()) { pull = toPull; th = toTh; paintNow(); done(); return; }
+    animCancel = spring(v0, function (u) {
+      pull = Math.max(8, fp + (toPull - fp) * u);
+      th = clamp(ft + (toTh - ft) * Math.min(1, u), TH_MIN, TH_MAX);
+      schedule();
+    }, function () { animCancel = null; done(); });
+  }
+
+  function open(fromKeyboard) {
+    if (state === "open" || (state === "anim" && target === "open")) return;
+    target = "open";
+    measure();
+    lastFocus = document.activeElement && document.activeElement !== document.body ? document.activeElement : corner;
+    if (state === "closed") { pull = restPull(); th = TH_OPEN; }
+    sheetLive(false);
+    flyTo(openPull(), TH_OPEN, 0, function () { finishOpen(true); });
+  }
+  function close() {
+    if (state === "closed" || (state === "anim" && target === "closed")) return;
+    target = "closed";
+    measure();
+    if (state === "open") { pull = openPull(); th = TH_OPEN; }
+    sheetLive(false);
+    pageInert(false);
+    /* same un-peel: the flap travels back from the bottom-left to the corner */
+    flyTo(Math.SQRT2 * REST_A, TH_OPEN, 0, function () { finishClosed(true); });
+  }
+
+  /* ---------- pointer: drag the corner (or the parked flap) ---------- */
+  var samples = [];
+  function sample(e) {
+    var t = performance.now();
+    samples.push({ t: t, x: e.clientX, y: e.clientY });
+    while (samples.length > 2 && t - samples[0].t > 110) samples.shift();
+  }
+  function velToward() {
+    if (samples.length < 2) return 0;
+    var a = samples[0], b = samples[samples.length - 1];
+    var dt = Math.max(1, b.t - a.t);
+    return ((b.x - a.x) * -0.7071 + (b.y - a.y) * 0.7071) / dt; /* px/ms toward bottom-left */
+  }
+  function startDrag(e, from) {
+    if (e.button != null && e.button !== 0) return;
+    measure();
+    stopAnim();
+    if (from === "corner" && state === "closed") { pull = restPull(); th = TH_OPEN; lastFocus = document.activeElement && document.activeElement !== document.body ? document.activeElement : corner; }
+    if (from === "flap" && state === "open") { pull = openPull(); th = TH_OPEN; sheetLive(false); }
+    var P0 = p0();
+    drag = {
+      id: e.pointerId, from: from, x0: e.clientX, y0: e.clientY, moved: false,
+      sx: P0.x + pull * Math.cos(th), sy: P0.y + pull * Math.sin(th), el: e.currentTarget || corner,
+      wasOpen: state === "open"
+    };
+    samples = []; sample(e);
+    try { drag.el.setPointerCapture(e.pointerId); } catch (err) {}
+  }
+  function moveDrag(e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    var dx = e.clientX - drag.x0, dy = e.clientY - drag.y0;
+    if (!drag.moved) {
+      if (dx * dx + dy * dy < 36) return;
+      drag.moved = true;
+      setState("drag");
+      if (drag.wasOpen) { pageInert(false); }
+    }
+    sample(e);
+    var P0 = p0();
+    var px = drag.sx + dx, py = drag.sy + dy;
+    var vx = px - P0.x, vy = py - P0.y;
+    var ang = clamp(Math.atan2(vy, vx), TH_MIN, TH_MAX);
+    th = ang;
+    pull = clamp(Math.hypot(vx, vy), 8, openPull() * 1.03);
+    schedule();
+    e.preventDefault();
+  }
+  function endDrag(e, cancelled) {
+    if (!drag || (e && e.pointerId !== drag.id)) return;
+    var d = drag; drag = null;
+    try { d.el.releasePointerCapture(d.id); } catch (err) {}
+    if (!d.moved) {
+      /* a tap */
+      suppressClick = true;
+      setTimeout(function () { suppressClick = false; }, 0);
+      if (cancelled) return;
+      if (d.from === "corner") open(false);
+      else if (d.from === "flap") close();
+      return;
+    }
+    suppressClick = true;
+    setTimeout(function () { suppressClick = false; }, 0);
+    var v = velToward();
+    var v0 = clamp(v * 1000 / Math.max(80, Math.abs(openPull() - pull)), -6, 6);
+    if (!d.wasOpen) {
+      var go = frac() >= COMMIT || v > FLICK;
+      if (cancelled) go = false;
+      if (go && v >= -FLICK) { target = "open"; flyTo(openPull(), TH_OPEN, Math.max(0, v0), function () { finishOpen(true); }); }
+      else { target = "closed"; flyTo(Math.SQRT2 * REST_A, TH_OPEN, 0, function () { finishClosed(true); }); }
+    } else {
+      /* dragging the parked flap back toward the corner */
+      var closeIt = (openPull() - pull) / Math.max(1, openPull() - Math.SQRT2 * REST_A) >= 0.28 || v < -FLICK;
+      if (cancelled) closeIt = false;
+      if (closeIt && v <= FLICK) { target = "closed"; flyTo(Math.SQRT2 * REST_A, TH_OPEN, 0, function () { finishClosed(true); }); }
+      else { target = "open"; flyTo(openPull(), TH_OPEN, 0, function () { finishOpen(false); }); }
+    }
+  }
+
+  corner.setAttribute("draggable", "false");
+  on(corner, "dragstart", function (e) { e.preventDefault(); });
+  on(corner, "pointerdown", function (e) {
+    if (state === "open") return;
+    startDrag(e, "corner");
+  });
+  on(corner, "pointermove", function (e) {
+    if (drag) moveDrag(e);
+  });
+  on(corner, "pointerup", function (e) { endDrag(e, false); });
+  on(corner, "pointercancel", function (e) { endDrag(e, true); });
+  on(corner, "lostpointercapture", function (e) { if (e.target === corner && drag && e.pointerId === drag.id) endDrag(e, false); });
+  on(corner, "click", function (e) {
+    e.preventDefault();
+    if (suppressClick) return;
+    open(true);          /* keyboard Enter / Space or synthetic click */
+  });
+  on(corner, "keydown", function (e) {
+    if (e.key === " " || e.key === "Spacebar") { e.preventDefault(); open(true); }
+  });
+  /* desktop: the corner lifts a little under the pointer */
+  function tweenRest(to) {
+    if (restAnim) cancelAnimationFrame(restAnim);
+    if (reduced()) { restA = to; if (state === "closed") { pull = restPull(); paintNow(); } return; }
+    var from = restA, t0 = performance.now();
+    (function f(now) {
+      var t = clamp((now - t0) / 140, 0, 1);
+      restA = from + (to - from) * (1 - Math.pow(1 - t, 3));
+      if (state === "closed") { pull = restPull(); schedule(); }
+      restAnim = t < 1 ? requestAnimationFrame(f) : 0;
+    })(t0);
+  }
+  on(corner, "pointerenter", function (e) { if (e.pointerType === "mouse" && state === "closed") tweenRest(HOVER_A); });
+  on(corner, "pointerleave", function () { if (restA !== REST_A) tweenRest(REST_A); });
+
+  /* parked flap: tap or drag to fold back */
+  on(flap, "pointerdown", function (e) { if (state === "open") startDrag(e, "flap"); });
+  on(flap, "pointermove", function (e) { if (drag) moveDrag(e); });
+  on(flap, "pointerup", function (e) { endDrag(e, false); });
+  on(flap, "pointercancel", function (e) { endDrag(e, true); });
+  on(flap, "lostpointercapture", function (e) { if (e.target === flap && drag && e.pointerId === drag.id) endDrag(e, false); });
+
+  Array.prototype.forEach.call(closeBtns, function (b) {
+    on(b, "click", function (e) { e.preventDefault(); close(); });
+  });
+  on(document, "keydown", function (e) {
+    if (state !== "open" && state !== "anim" && state !== "drag") return;
+    if (e.key === "Escape" || e.key === "Esc") {
+      if (state === "open") { e.preventDefault(); e.stopPropagation(); close(); }
+      return;
+    }
+    if (e.key === "Tab" && state === "open") {
+      var f = Array.prototype.filter.call(
+        sheet.querySelectorAll("a[href], button, input, select, textarea, [tabindex]"),
+        function (el) { return !el.disabled && el.tabIndex >= 0 && el.offsetParent !== null && !el.closest("[hidden]"); }
+      );
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1], act = document.activeElement;
+      if (e.shiftKey && (act === first || act === title || !sheet.contains(act))) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && (act === last || !sheet.contains(act))) { e.preventDefault(); first.focus(); }
+    }
+  }, true);
+  on(window, "resize", function () {
+    measure();
+    if (state === "open") { pull = openPull(); th = TH_OPEN; }
+    else if (state === "closed") { pull = restPull(); th = TH_OPEN; }
+    schedule();
+  });
+
+  /* ---------- init ---------- */
+  measure();
+  pull = restPull(); th = TH_OPEN;
+  sheetLive(false);
+  corner.setAttribute("aria-expanded", "false");
+  paper.classList.add("has-peel");
+  root.setAttribute("data-live", "1");
+  setState("closed");
+  paintNow();
+  setTimeout(function () { measure(); paintNow(); }, 60);
+
+  return {
+    open: function () { open(true); },
+    close: close,
+    destroy: function () {
+      stopAnim(); if (raf) cancelAnimationFrame(raf); if (restAnim) cancelAnimationFrame(restAnim);
+      offs.forEach(function (f) { f(); }); offs = [];
+      root.removeAttribute("data-live"); root.setAttribute("data-state", "closed");
+      sheet.removeAttribute("inert"); pageInert(false);
+      paper.classList.remove("has-peel", "is-peeling", "is-peel-open");
+    },
+    isOpen: function () { return state === "open"; },
+    state: function () { return state; },
+    /* QA hook: freeze at an exact pull fraction (0..1 of the far corner) */
+    _set: function (f, instant) {
+      measure(); stopAnim(); setState(f > 0 ? "drag" : "closed");
+      pull = f <= 0 ? restPull() : Math.SQRT2 * REST_A + f * (fullPull() - Math.SQRT2 * REST_A); th = TH_OPEN; paintNow();
+    }
+  };
+}
+
 (function () {
   var PREF_KEY = "tpw-prefs";
   function storageGet() {
@@ -592,6 +1964,21 @@ html, body {
   });
 })();
 (function () {
+  var paper = document.getElementById("paper");
+  var root = document.getElementById("settings");
+  var corner = document.getElementById("fold-corner");
+  if (paper) paper.classList.add("has-js");
+  if (typeof tpwCreatePeel !== "function" || !paper || !root || !corner) return;
+  var peel = null;
+  try {
+    peel = tpwCreatePeel({ paper: paper, root: root, corner: corner });
+  } catch (err) { peel = null; }
+  if (location.hash === "#settings") {
+    try { history.replaceState(null, "", location.pathname + location.search); } catch (err) {}
+    if (peel && peel.open) peel.open();
+  }
+})();
+(function () {
   var TZ = "America/Chicago";
   var DOW = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
   var DOW_NAME = {
@@ -601,7 +1988,6 @@ html, body {
   var MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   var bar = document.getElementById("archive-filters");
   if (!bar) return;
-  bar.removeAttribute("hidden");
 
   var fromEl = document.getElementById("filter-from");
   var toEl = document.getElementById("filter-to");
@@ -685,6 +2071,7 @@ html, body {
     var to = toEl && toEl.value;
     if (!from && !to) return "all";
     var today = chicagoToday();
+    if (from === today && to === today) return "today";
     var mon = mondayOf(today);
     var sun = addDays(mon, 6);
     if (from === mon && to === sun) return "week";
@@ -744,6 +2131,8 @@ html, body {
     var dows = selectedDows().map(function (k) { return DOW_NAME[k]; }).filter(Boolean);
     var who = dows.length ? andJoin(dows) + (dows.length === 1 ? " editions" : " editions") : "editions";
     if (dows.length && !from && !to) return "Showing " + who + ".";
+    if (from && to && from === to && from === chicagoToday() && !dows.length) return "Showing today's edition.";
+    if (from && to && from === to && from === chicagoToday() && dows.length) return "Showing " + who + " from " + fmtShort(from) + ".";
     if (from && to) return "Showing " + (dows.length ? who + " from " : "editions from ") + fmtShort(from) + " to " + fmtShort(to) + ".";
     if (from) return "Showing " + (dows.length ? who + " from " : "editions from ") + fmtShort(from) + ".";
     if (to) return "Showing " + (dows.length ? who + " through " : "editions through ") + fmtShort(to) + ".";
@@ -773,7 +2162,10 @@ html, body {
     });
     if (emptyEl) emptyEl.hidden = visible !== 0;
     if (statusEl) {
-      statusEl.textContent = visible === 0 ? "" : statusText();
+      var text = visible === 0 ? "" : statusText();
+      var textEl = document.getElementById("filter-status-text");
+      if (textEl) textEl.textContent = text;
+      statusEl.hidden = !text;
     }
     syncPeriodChips();
     syncMonthYear();
@@ -836,6 +2228,7 @@ html, body {
       var kind = b.getAttribute("data-period");
       var today = chicagoToday();
       if (kind === "all") setRange("", "");
+      else if (kind === "today") setRange(today, today);
       else if (kind === "week") {
         var mon = mondayOf(today);
         setRange(mon, addDays(mon, 6));
@@ -874,6 +2267,36 @@ html, body {
       setRange(isoFromParts(y, 1, 1), isoFromParts(y, 12, 31));
     });
   }
+
+  var filtersSection = document.getElementById("chrome-filters");
+  if (filtersSection) filtersSection.removeAttribute("hidden");
+  bar.removeAttribute("hidden");
+
+  function clearFilters() {
+    bar.querySelectorAll(".dow-chip").forEach(function (b) {
+      b.setAttribute("aria-pressed", "false");
+    });
+    setRange("", "");
+  }
+  document.querySelectorAll("[data-filter-clear]").forEach(function (btn) {
+    btn.addEventListener("click", function (e) {
+      e.preventDefault();
+      clearFilters();
+    });
+  });
+
+  var todayIso = chicagoToday();
+  document.querySelectorAll(".edition").forEach(function (el) {
+    if (el.getAttribute("data-date") !== todayIso) return;
+    if (el.querySelector(".live-row-link")) return;
+    var actions = el.querySelector(".actions");
+    if (!actions) return;
+    var a = document.createElement("a");
+    a.className = "live-row-link";
+    a.href = "../";
+    a.textContent = "Today's paper";
+    actions.appendChild(a);
+  });
 
   window.addEventListener("hashchange", function () {
     if (applying) return;
