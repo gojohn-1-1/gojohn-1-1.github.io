@@ -1,0 +1,67 @@
+name: decode-pdf
+# The upload tools used by The Paperback Writer can only write text, so each
+# letter-size PDF is uploaded as base64 parts (NAME.pdf.b64.partNN) plus a
+# NAME.pdf.b64.ready marker with the SHA-256 of the original file. This job
+# concatenates the parts, decodes them, verifies the checksum, and commits
+# NAME.pdf. It runs only when a .ready file is pushed, so a partial upload
+# cannot be decoded into a broken PDF.
+on:
+  push:
+    paths:
+      - '**/pdf/**/*.ready'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  decode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode base64 edition PDFs
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          mapfile -t ready_files < <(find . -name '*.pdf.b64.ready' -print | sort)
+          if [ "${#ready_files[@]}" -eq 0 ]; then
+            echo "No .ready markers found"
+            exit 0
+          fi
+          for ready in "${ready_files[@]}"; do
+            dir=$(dirname "$ready")
+            stem=$(basename "$ready" .b64.ready)
+            parts=( "$dir"/"$stem".b64.part* )
+            single="$dir/$stem.b64"
+            tmp=$(mktemp)
+            if [ "${#parts[@]}" -gt 0 ]; then
+              # Sort so part01, part02, … concatenate in order.
+              IFS=$'\n' parts=( $(printf '%s\n' "${parts[@]}" | sort) )
+              cat "${parts[@]}" | base64 -d > "$tmp"
+            elif [ -f "$single" ]; then
+              base64 -d "$single" > "$tmp"
+            else
+              echo "No payload for $ready" >&2
+              rm -f "$tmp"
+              exit 1
+            fi
+            if ! head -c 4 "$tmp" | grep -q '%PDF'; then
+              echo "Decoded $stem is not a PDF" >&2
+              rm -f "$tmp"
+              exit 1
+            fi
+            expect=$(awk -F= '/^sha256=/ { print $2 }' "$ready" | tr -d '[:space:]')
+            got=$(sha256sum "$tmp" | awk '{print $1}')
+            if [ -n "$expect" ] && [ "$expect" != "$got" ]; then
+              echo "Checksum mismatch for $stem: got $got want $expect" >&2
+              rm -f "$tmp"
+              exit 1
+            fi
+            mv "$tmp" "$dir/$stem"
+            rm -f "$ready"
+            echo "Decoded $dir/$stem ($got)"
+          done
+      - name: Commit decoded PDFs
+        run: |
+          git config user.name "paperback-press"
+          git config user.email "paperback-press@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "nothing to commit"; else git commit -m "Decode edition PDFs" && git push; fi
