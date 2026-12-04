@@ -3570,6 +3570,31 @@ article.workout p.wk-note {
   .press-sheet[data-section="almanac"] table.indexes th:first-child { width: 22%; }
 }
 
+/* Almanac futures: one compact agate table that fits a 390px phone screen whole
+   (exempt from the is-wide stacking rule). */
+table.indexes.ag-futures { width: 100%; table-layout: auto; font-size: 12px; line-height: 1.25; font-variant-numeric: tabular-nums; }
+table.indexes.ag-futures th, table.indexes.ag-futures td { white-space: nowrap; padding: 2px 3px; height: auto; }
+table.indexes.ag-futures th { font-size: 9.5px; letter-spacing: 0.06em; }
+table.indexes.ag-futures th:first-child, table.indexes.ag-futures td:first-child { padding-left: 0; text-align: left; }
+table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:first-child) { text-align: right; }
+@media screen and (max-width: 499px) {
+  table.indexes.ag-futures { font-size: 11px; }
+  table.indexes.ag-futures th, table.indexes.ag-futures td { padding: 2px 2px; }
+  table.indexes.ag-futures th { font-size: 8.5px; }
+}
+@media print {
+  /* Futures board closes the Almanac: span the full leaf under the columns, tight agate. */
+  .press-sheet[data-section="almanac"] #agtable,
+  .press-sheet[data-section="almanac"] [id="agtable"] { column-span: all; break-inside: avoid; margin-top: 0; }
+  .press-sheet[data-section="almanac"] table.indexes.ag-futures { font-size: 7pt; line-height: 1.05; table-layout: auto; }
+  .press-sheet[data-section="almanac"] table.indexes.ag-futures th,
+  .press-sheet[data-section="almanac"] table.indexes.ag-futures td { padding: 0 3pt; white-space: nowrap; overflow-wrap: normal; width: auto; }
+  .press-sheet[data-section="almanac"] table.indexes.ag-futures th { font-size: 6.5pt; }
+  .press-sheet[data-section="almanac"] #agtable h2 { font-size: 10.5pt; margin: 0; }
+  .press-sheet[data-section="almanac"] #agtable p { font-size: 6.5pt; line-height: 1.2; margin: 1pt 0 0; }
+  .press-sheet[data-section="almanac"] #agtable p.source { display: inline; }
+}
+
 </style>
 <noscript><style>@supports not selector(:has(*)){.panel{display:none!important}.panel[data-view=front],.panel.is-on{display:block!important}}</style></noscript>
 <style>@media print{.press-sheet[data-section=headlines] figure.story-photo{display:none!important}.press-sheet .story-photo img{max-height:2.1in;width:100%;object-fit:cover}.press-sheet[data-section=front] .story-photo img{max-height:2.2in}}@media print{.press-sheet[data-section=artarch] .story-photo img{max-height:1.55in;object-position:50% 36%}}@media print{.press-sheet[data-section=comics] .comic img{max-height:1.36in;width:auto;max-width:100%;margin:0 auto;display:block}.press-sheet[data-section=comics] .comic.strip-square img{max-height:1.75in}.press-sheet[data-section=comics] .dilbert-strip img{max-height:0.88in}.press-sheet[data-section=comics] .dilbert-strip.is-sunday img{max-height:1.35in}}</style>
@@ -3894,10 +3919,7 @@ article.workout p.wk-note {
 </div>
 <div class="panel" data-view="almanac"><div class="flow">
 <div class="page-flag break-out">The Almanac</div>
-<article class="story motto-unum">
-<h2>Terra dedit fructum suum</h2>
-<p class="motto"><em>The earth has yielded her fruit</em> • Psalm 66:7 (Vulgate)</p>
-</article>
+<p class="motto"><i>Terra dedit fructum suum</i> • The earth has yielded her fruit</p>
 <article class="story" id="ia-harvest">
 <h2>Naig: a good harvest despite a wet September; drought ‘basically eliminated’ <button type="button" class="ra-speak" data-ra-id="ia-harvest" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
@@ -3923,39 +3945,43 @@ article.workout p.wk-note {
 
 </article>
 <article class="story" id="agfutures">
-<h2>Ag futures: soybeans and meal up on the month; diesel down 16% <button type="button" class="ra-speak" data-ra-id="agfutures" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
+<h2>Ag markets: soybeans and meal up on the month; diesel down 16% <button type="button" class="ra-speak" data-ra-id="agfutures" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
-<table class="indexes is-wide">
-<thead><tr><th data-label="Futures">Futures</th><th data-label="Contract">Contract</th><th class="num" data-label="Last">Last</th><th class="num" data-label="1 wk">1 wk</th><th class="num" data-label="1 mo">1 mo</th><th class="num" data-label="1 yr">1 yr</th></tr></thead>
-<tbody>
-<tr><td class="name" data-label="Futures">Corn</td><td data-label="Contract">Mar 2027</td><td class="num" data-label="Last">$4.60/bu</td><td class="num" data-label="1 wk">+0.035 (+0.8%)</td><td class="num" data-label="1 mo">+0.0175 (+0.4%)</td><td class="num" data-label="1 yr">−0.175 (−3.7%)</td></tr>
-<tr><td class="name" data-label="Futures">Soybeans</td><td data-label="Contract">Jan 2027</td><td class="num" data-label="Last">$12.58/bu</td><td class="num" data-label="1 wk">+0.14 (+1.1%)</td><td class="num" data-label="1 mo">+0.5575 (+4.6%)</td><td class="num" data-label="1 yr">+1.35 (+12.0%)</td></tr>
-<tr><td class="name" data-label="Futures">Wheat, CBOT SRW</td><td data-label="Contract">Mar 2027</td><td class="num" data-label="Last">$5.83/bu</td><td class="num" data-label="1 wk">−0.045 (−0.8%)</td><td class="num" data-label="1 mo">−0.265 (−4.3%)</td><td class="num" data-label="1 yr">−0.1275 (−2.1%)</td></tr>
-<tr><td class="name" data-label="Futures">Wheat, KC HRW</td><td data-label="Contract">Mar 2027</td><td class="num" data-label="Last">$6.2525/bu</td><td class="num" data-label="1 wk">−0.0525 (−0.8%)</td><td class="num" data-label="1 mo">−0.145 (−2.3%)</td><td class="num" data-label="1 yr">+0.175 (+2.9%)</td></tr>
-<tr><td class="name" data-label="Futures">Soybean meal</td><td data-label="Contract">Jan 2027</td><td class="num" data-label="Last">$349.80/short ton</td><td class="num" data-label="1 wk">−8.30 (−2.3%)</td><td class="num" data-label="1 mo">+31.30 (+9.8%)</td><td class="num" data-label="1 yr">+18.60 (+5.6%)</td></tr>
-<tr><td class="name" data-label="Futures">Soybean oil</td><td data-label="Contract">Jan 2027</td><td class="num" data-label="Last">59.27¢/lb</td><td class="num" data-label="1 wk">+0.90 (+1.5%)</td><td class="num" data-label="1 mo">−4.47 (−7.0%)</td><td class="num" data-label="1 yr">+7.31 (+14.1%)</td></tr>
-<tr><td class="name" data-label="Futures">Live cattle</td><td data-label="Contract">Feb 2027</td><td class="num" data-label="Last">$221.45/cwt</td><td class="num" data-label="1 wk">−5.525 (−2.4%)</td><td class="num" data-label="1 mo">+0.625 (+0.3%)</td><td class="num" data-label="1 yr">+6.80 (+3.2%)</td></tr>
-<tr><td class="name" data-label="Futures">Feeder cattle</td><td data-label="Contract">Jan 2027</td><td class="num" data-label="Last">$324.025/cwt</td><td class="num" data-label="1 wk">−3.50 (−1.1%)</td><td class="num" data-label="1 mo">−1.70 (−0.5%)</td><td class="num" data-label="1 yr">+9.85 (+3.1%)</td></tr>
-<tr><td class="name" data-label="Futures">Lean hogs</td><td data-label="Contract">Feb 2027</td><td class="num" data-label="Last">$59.775/cwt</td><td class="num" data-label="1 wk">+4.35 (+7.8%)</td><td class="num" data-label="1 mo">−2.525 (−4.1%)</td><td class="num" data-label="1 yr">−19.65 (−24.7%)</td></tr>
-<tr><td class="name" data-label="Futures">Class III milk</td><td data-label="Contract">Dec 2026</td><td class="num" data-label="Last">$17.17/cwt</td><td class="num" data-label="1 wk">−0.16 (−0.9%)</td><td class="num" data-label="1 mo">+0.08 (+0.5%)</td><td class="num" data-label="1 yr">+0.10 (+0.6%)</td></tr>
-<tr><td class="name" data-label="Futures">ULSD, NY Harbor</td><td data-label="Contract">Jan 2027</td><td class="num" data-label="Last">$3.4548/gal</td><td class="num" data-label="1 wk">−0.1983 (−5.4%)</td><td class="num" data-label="1 mo">−0.6569 (−16.0%)</td><td class="num" data-label="1 yr">+1.3078 (+60.9%)</td></tr>
-</tbody></table>
-<p>Front-month contracts; last trade or settle as of Dec. 4, 2026, 3:50 p.m. CT. Changes are the same contract over 7, 30 and 365 days, net and percent (Yahoo Finance, delayed CME Group data). On Thursday, March corn settled up a quarter cent and January soybeans fell 11¼ cents, with meal leading the losses; China bought nearly 10 million more bushels of U.S. soybeans, but weekly export data softened, Farm Futures reported.</p>
-<p class="source">Source: <a href="https://finance.yahoo.com/markets/commodities/" target="_blank" rel="noopener">Futures quotes: corn, soybeans, wheat, meal, soybean oil, cattle, hogs, Class III milk, NY Harbor ULSD — Yahoo Finance (CME Group data, delayed) (Dec. 4, 2026, 3:50 p.m. CT)</a></p>
+<p>In front-month futures through Friday, 3:50 p.m. CT, soybeans rose 4.6% and meal 9.8% over the month, while NY Harbor diesel fell 16.0% (Yahoo Finance, delayed CME Group data; full table at the end of this page). China bought nearly 10 million more bushels of U.S. soybeans Thursday, but weekly export data softened, Farm Futures reported.</p>
 <p class="source">Source: <a href="https://www.farmprogress.com/markets-and-quotes/afternoon-market-recap" target="_blank" rel="noopener">Grains struggle to keep rally in motion — Farm Futures / Farm Progress (Dec. 3, 2026)</a></p>
 
 </article>
 <article class="story" id="agmarkets">
 <h2>Companies: Deere recalls its last laid-off workers; Corteva sees Brazil prices fall <button type="button" class="ra-speak" data-ra-id="agmarkets" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
-<p>Deere is bringing back about 100 employees to Des Moines Works, completing callbacks of all eligible laid-off workers, about 1,200 since 2024, and plans to hire more than 400 people at plants in Iowa, Illinois and Kansas, the company said Friday. Its board raised the quarterly dividend 8 cents to $1.70 a share. A federal judge holds a hearing Friday afternoon on a Missouri farm’s bid to extend the opt-out deadline in the right-to-repair class settlement, Mid-West Farm Report said.</p>
-<p>Corteva expects fourth-quarter prices in Brazil to fall 15% from a year earlier before a 2027 recovery, Investing.com reported. A Missouri court gave final approval Nov. 20 to Bayer’s Monsanto unit’s Roundup class settlement of up to $7.25 billion over as many as 21 years, Bayer said; online claim forms open Monday, Dec. 7.</p>
+<p>Deere is bringing back about 100 employees to Des Moines Works, completing callbacks of all eligible laid-off workers, and plans to hire more than 400 people at plants in Iowa, Illinois and Kansas, the company said Friday; its board raised the quarterly dividend 8 cents to $1.70 a share.</p>
+<p>Corteva expects fourth-quarter prices in Brazil to fall 15% from a year earlier before a 2027 recovery, Investing.com reported. Claim forms for Bayer’s Roundup class settlement of up to $7.25 billion open Monday, Dec. 7, Open Class Actions reported.</p>
 <p class="source">Source: <a href="https://www.deere.com/en-us/john-deere-news/des-moines-works-callbacks" target="_blank" rel="noopener">John Deere Completes All Callbacks; Announces Hiring — John Deere (Dec. 4, 2026)</a></p>
 <p class="source">Source: <a href="https://www.prnewswire.com/news-releases/deere--company-announces-quarterly-dividend-302955755.html" target="_blank" rel="noopener">Deere &amp; Company Announces Quarterly Dividend — PR Newswire (Dec. 2, 2026)</a></p>
-<p class="source">Source: <a href="https://www.midwestfarmreport.com/2026/12/04/emergency-friday-hearing-could-impact-deere-class-action-settlement/" target="_blank" rel="noopener">Emergency Friday Hearing Could Impact Deere Class Action Settlement — Mid-West Farm Report (Dec. 4, 2026)</a></p>
 <p class="source">Source: <a href="https://www.investing.com/news/stock-market-news/corteva-sees-brazil-price-drop-of-15-expects-2027-recovery-93CH-5062452" target="_blank" rel="noopener">Corteva sees Brazil price drop of 15%, expects 2027 recovery — Investing.com (Dec. 2, 2026)</a></p>
-<p class="source">Source: <a href="https://www.bayer.com/en-us/united-states/news-and-stories/2026/settlement" target="_blank" rel="noopener">Court Grants Final Approval to Roundup Class Settlement — Bayer (Nov. 20, 2026)</a></p>
 <p class="source">Source: <a href="https://openclassactions.com/news/roundup-settlement-claim-forms-open-december-7-2026.php" target="_blank" rel="noopener">Roundup Settlement Claim Forms Open Monday, Dec. 7 — Open Class Actions (Dec. 4, 2026)</a></p>
+
+</article>
+<article class="story" id="agtable">
+<h2>Ag futures board <button type="button" class="ra-speak" data-ra-id="agtable" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
+
+<table class="indexes ag-futures">
+<thead><tr><th data-label="Commodity">Commodity</th><th data-label="Contract">Contract</th><th class="num" data-label="Last">Last</th><th class="num" data-label="1W">1W</th><th class="num" data-label="1M">1M</th><th class="num" data-label="1Y">1Y</th></tr></thead>
+<tbody>
+<tr><td class="name" data-label="Commodity">Corn</td><td data-label="Contract">Mar &#x27;27</td><td class="num" data-label="Last">4.60/bu</td><td class="num" data-label="1W">+0.8%</td><td class="num" data-label="1M">+0.4%</td><td class="num" data-label="1Y">−3.7%</td></tr>
+<tr><td class="name" data-label="Commodity">Soybeans</td><td data-label="Contract">Jan &#x27;27</td><td class="num" data-label="Last">12.58/bu</td><td class="num" data-label="1W">+1.1%</td><td class="num" data-label="1M">+4.6%</td><td class="num" data-label="1Y">+12.0%</td></tr>
+<tr><td class="name" data-label="Commodity">SRW wheat</td><td data-label="Contract">Mar &#x27;27</td><td class="num" data-label="Last">5.83/bu</td><td class="num" data-label="1W">−0.8%</td><td class="num" data-label="1M">−4.3%</td><td class="num" data-label="1Y">−2.1%</td></tr>
+<tr><td class="name" data-label="Commodity">HRW wheat</td><td data-label="Contract">Mar &#x27;27</td><td class="num" data-label="Last">6.2525/bu</td><td class="num" data-label="1W">−0.8%</td><td class="num" data-label="1M">−2.3%</td><td class="num" data-label="1Y">+2.9%</td></tr>
+<tr><td class="name" data-label="Commodity">Meal</td><td data-label="Contract">Jan &#x27;27</td><td class="num" data-label="Last">349.80/t</td><td class="num" data-label="1W">−2.3%</td><td class="num" data-label="1M">+9.8%</td><td class="num" data-label="1Y">+5.6%</td></tr>
+<tr><td class="name" data-label="Commodity">Soy oil</td><td data-label="Contract">Jan &#x27;27</td><td class="num" data-label="Last">59.27¢/lb</td><td class="num" data-label="1W">+1.5%</td><td class="num" data-label="1M">−7.0%</td><td class="num" data-label="1Y">+14.1%</td></tr>
+<tr><td class="name" data-label="Commodity">Live cattle</td><td data-label="Contract">Feb &#x27;27</td><td class="num" data-label="Last">221.45/cwt</td><td class="num" data-label="1W">−2.4%</td><td class="num" data-label="1M">+0.3%</td><td class="num" data-label="1Y">+3.2%</td></tr>
+<tr><td class="name" data-label="Commodity">Feeders</td><td data-label="Contract">Jan &#x27;27</td><td class="num" data-label="Last">324.025/cwt</td><td class="num" data-label="1W">−1.1%</td><td class="num" data-label="1M">−0.5%</td><td class="num" data-label="1Y">+3.1%</td></tr>
+<tr><td class="name" data-label="Commodity">Hogs</td><td data-label="Contract">Feb &#x27;27</td><td class="num" data-label="Last">59.775/cwt</td><td class="num" data-label="1W">+7.8%</td><td class="num" data-label="1M">−4.1%</td><td class="num" data-label="1Y">−24.7%</td></tr>
+<tr><td class="name" data-label="Commodity">Milk III</td><td data-label="Contract">Dec &#x27;26</td><td class="num" data-label="Last">17.17/cwt</td><td class="num" data-label="1W">−0.9%</td><td class="num" data-label="1M">+0.5%</td><td class="num" data-label="1Y">+0.6%</td></tr>
+<tr><td class="name" data-label="Commodity">ULSD</td><td data-label="Contract">Jan &#x27;27</td><td class="num" data-label="Last">3.4548/gal</td><td class="num" data-label="1W">−5.4%</td><td class="num" data-label="1M">−16.0%</td><td class="num" data-label="1Y">+60.9%</td></tr>
+</tbody></table>
+<p>Units: grains $/bu; meal $/short ton (t); soy oil ¢/lb; cattle, hogs and milk $/cwt; ULSD (NY Harbor) $/gal. Last trade or settle as of Dec. 4, 2026, 3:50 p.m. CT; 1W, 1M and 1Y are percent changes in the same contract over 7, 30 and 365 days; n/a where that contract has no price that far back. Source: Yahoo Finance (CME Group delayed futures data).</p>
+<p class="source">Source: <a href="https://finance.yahoo.com/markets/commodities/" target="_blank" rel="noopener">Futures quotes: corn, soybeans, wheat, meal, soybean oil, cattle, hogs, Class III milk, NY Harbor ULSD — Yahoo Finance (CME Group data, delayed) (Dec. 4, 2026, 3:50 p.m. CT)</a></p>
 
 </article>
 </div>
@@ -4048,10 +4074,7 @@ article.workout p.wk-note {
 </div>
 <div class="panel" data-view="headlines"><div class="flow">
 <div class="page-flag break-out">Headlines</div>
-<article class="story motto-unum">
-<h2>Semper aliquid novi</h2>
-<p class="motto"><em>Always something new</em></p>
-</article>
+<p class="motto"><i>Semper aliquid novi</i> • Always something new</p>
 <article class="story" id="bears">
 <h2>Illinois lawmakers pass Bears stadium bill; Pritzker says he will sign <button type="button" class="ra-speak" data-ra-id="bears" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
@@ -4611,10 +4634,7 @@ article.workout p.wk-note {
         <nav class="section-runner" aria-label="Sections in this edition"><span>Front</span><span>Preview</span><span>Back Home</span><span class="is-here">The Almanac</span><span>The Pew</span><span>Headlines</span><span>Business</span><span>Sports</span><span>Iron & Ink</span><span>Comics</span></nav>
       </header>        <div class="page-body">
           <div class="page-flow">
-<article class="story motto-unum">
-<h2>Terra dedit fructum suum</h2>
-<p class="motto"><em>The earth has yielded her fruit</em> • Psalm 66:7 (Vulgate)</p>
-</article>
+<p class="motto"><i>Terra dedit fructum suum</i> • The earth has yielded her fruit</p>
 <article class="story" id="ia-harvest">
 <h2>Naig: a good harvest despite a wet September; drought ‘basically eliminated’ <button type="button" class="ra-speak" data-ra-id="ia-harvest" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
@@ -4640,39 +4660,43 @@ article.workout p.wk-note {
 
 </article>
 <article class="story" id="agfutures">
-<h2>Ag futures: soybeans and meal up on the month; diesel down 16% <button type="button" class="ra-speak" data-ra-id="agfutures" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
+<h2>Ag markets: soybeans and meal up on the month; diesel down 16% <button type="button" class="ra-speak" data-ra-id="agfutures" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
-<table class="indexes is-wide">
-<thead><tr><th data-label="Futures">Futures</th><th data-label="Contract">Contract</th><th class="num" data-label="Last">Last</th><th class="num" data-label="1 wk">1 wk</th><th class="num" data-label="1 mo">1 mo</th><th class="num" data-label="1 yr">1 yr</th></tr></thead>
-<tbody>
-<tr><td class="name" data-label="Futures">Corn</td><td data-label="Contract">Mar 2027</td><td class="num" data-label="Last">$4.60/bu</td><td class="num" data-label="1 wk">+0.035 (+0.8%)</td><td class="num" data-label="1 mo">+0.0175 (+0.4%)</td><td class="num" data-label="1 yr">−0.175 (−3.7%)</td></tr>
-<tr><td class="name" data-label="Futures">Soybeans</td><td data-label="Contract">Jan 2027</td><td class="num" data-label="Last">$12.58/bu</td><td class="num" data-label="1 wk">+0.14 (+1.1%)</td><td class="num" data-label="1 mo">+0.5575 (+4.6%)</td><td class="num" data-label="1 yr">+1.35 (+12.0%)</td></tr>
-<tr><td class="name" data-label="Futures">Wheat, CBOT SRW</td><td data-label="Contract">Mar 2027</td><td class="num" data-label="Last">$5.83/bu</td><td class="num" data-label="1 wk">−0.045 (−0.8%)</td><td class="num" data-label="1 mo">−0.265 (−4.3%)</td><td class="num" data-label="1 yr">−0.1275 (−2.1%)</td></tr>
-<tr><td class="name" data-label="Futures">Wheat, KC HRW</td><td data-label="Contract">Mar 2027</td><td class="num" data-label="Last">$6.2525/bu</td><td class="num" data-label="1 wk">−0.0525 (−0.8%)</td><td class="num" data-label="1 mo">−0.145 (−2.3%)</td><td class="num" data-label="1 yr">+0.175 (+2.9%)</td></tr>
-<tr><td class="name" data-label="Futures">Soybean meal</td><td data-label="Contract">Jan 2027</td><td class="num" data-label="Last">$349.80/short ton</td><td class="num" data-label="1 wk">−8.30 (−2.3%)</td><td class="num" data-label="1 mo">+31.30 (+9.8%)</td><td class="num" data-label="1 yr">+18.60 (+5.6%)</td></tr>
-<tr><td class="name" data-label="Futures">Soybean oil</td><td data-label="Contract">Jan 2027</td><td class="num" data-label="Last">59.27¢/lb</td><td class="num" data-label="1 wk">+0.90 (+1.5%)</td><td class="num" data-label="1 mo">−4.47 (−7.0%)</td><td class="num" data-label="1 yr">+7.31 (+14.1%)</td></tr>
-<tr><td class="name" data-label="Futures">Live cattle</td><td data-label="Contract">Feb 2027</td><td class="num" data-label="Last">$221.45/cwt</td><td class="num" data-label="1 wk">−5.525 (−2.4%)</td><td class="num" data-label="1 mo">+0.625 (+0.3%)</td><td class="num" data-label="1 yr">+6.80 (+3.2%)</td></tr>
-<tr><td class="name" data-label="Futures">Feeder cattle</td><td data-label="Contract">Jan 2027</td><td class="num" data-label="Last">$324.025/cwt</td><td class="num" data-label="1 wk">−3.50 (−1.1%)</td><td class="num" data-label="1 mo">−1.70 (−0.5%)</td><td class="num" data-label="1 yr">+9.85 (+3.1%)</td></tr>
-<tr><td class="name" data-label="Futures">Lean hogs</td><td data-label="Contract">Feb 2027</td><td class="num" data-label="Last">$59.775/cwt</td><td class="num" data-label="1 wk">+4.35 (+7.8%)</td><td class="num" data-label="1 mo">−2.525 (−4.1%)</td><td class="num" data-label="1 yr">−19.65 (−24.7%)</td></tr>
-<tr><td class="name" data-label="Futures">Class III milk</td><td data-label="Contract">Dec 2026</td><td class="num" data-label="Last">$17.17/cwt</td><td class="num" data-label="1 wk">−0.16 (−0.9%)</td><td class="num" data-label="1 mo">+0.08 (+0.5%)</td><td class="num" data-label="1 yr">+0.10 (+0.6%)</td></tr>
-<tr><td class="name" data-label="Futures">ULSD, NY Harbor</td><td data-label="Contract">Jan 2027</td><td class="num" data-label="Last">$3.4548/gal</td><td class="num" data-label="1 wk">−0.1983 (−5.4%)</td><td class="num" data-label="1 mo">−0.6569 (−16.0%)</td><td class="num" data-label="1 yr">+1.3078 (+60.9%)</td></tr>
-</tbody></table>
-<p>Front-month contracts; last trade or settle as of Dec. 4, 2026, 3:50 p.m. CT. Changes are the same contract over 7, 30 and 365 days, net and percent (Yahoo Finance, delayed CME Group data). On Thursday, March corn settled up a quarter cent and January soybeans fell 11¼ cents, with meal leading the losses; China bought nearly 10 million more bushels of U.S. soybeans, but weekly export data softened, Farm Futures reported.</p>
-<p class="source">Source: <a href="https://finance.yahoo.com/markets/commodities/" target="_blank" rel="noopener">Futures quotes: corn, soybeans, wheat, meal, soybean oil, cattle, hogs, Class III milk, NY Harbor ULSD — Yahoo Finance (CME Group data, delayed) (Dec. 4, 2026, 3:50 p.m. CT)</a></p>
+<p>In front-month futures through Friday, 3:50 p.m. CT, soybeans rose 4.6% and meal 9.8% over the month, while NY Harbor diesel fell 16.0% (Yahoo Finance, delayed CME Group data; full table at the end of this page). China bought nearly 10 million more bushels of U.S. soybeans Thursday, but weekly export data softened, Farm Futures reported.</p>
 <p class="source">Source: <a href="https://www.farmprogress.com/markets-and-quotes/afternoon-market-recap" target="_blank" rel="noopener">Grains struggle to keep rally in motion — Farm Futures / Farm Progress (Dec. 3, 2026)</a></p>
 
 </article>
 <article class="story" id="agmarkets">
 <h2>Companies: Deere recalls its last laid-off workers; Corteva sees Brazil prices fall <button type="button" class="ra-speak" data-ra-id="agmarkets" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
-<p>Deere is bringing back about 100 employees to Des Moines Works, completing callbacks of all eligible laid-off workers, about 1,200 since 2024, and plans to hire more than 400 people at plants in Iowa, Illinois and Kansas, the company said Friday. Its board raised the quarterly dividend 8 cents to $1.70 a share. A federal judge holds a hearing Friday afternoon on a Missouri farm’s bid to extend the opt-out deadline in the right-to-repair class settlement, Mid-West Farm Report said.</p>
-<p>Corteva expects fourth-quarter prices in Brazil to fall 15% from a year earlier before a 2027 recovery, Investing.com reported. A Missouri court gave final approval Nov. 20 to Bayer’s Monsanto unit’s Roundup class settlement of up to $7.25 billion over as many as 21 years, Bayer said; online claim forms open Monday, Dec. 7.</p>
+<p>Deere is bringing back about 100 employees to Des Moines Works, completing callbacks of all eligible laid-off workers, and plans to hire more than 400 people at plants in Iowa, Illinois and Kansas, the company said Friday; its board raised the quarterly dividend 8 cents to $1.70 a share.</p>
+<p>Corteva expects fourth-quarter prices in Brazil to fall 15% from a year earlier before a 2027 recovery, Investing.com reported. Claim forms for Bayer’s Roundup class settlement of up to $7.25 billion open Monday, Dec. 7, Open Class Actions reported.</p>
 <p class="source">Source: <a href="https://www.deere.com/en-us/john-deere-news/des-moines-works-callbacks" target="_blank" rel="noopener">John Deere Completes All Callbacks; Announces Hiring — John Deere (Dec. 4, 2026)</a></p>
 <p class="source">Source: <a href="https://www.prnewswire.com/news-releases/deere--company-announces-quarterly-dividend-302955755.html" target="_blank" rel="noopener">Deere &amp; Company Announces Quarterly Dividend — PR Newswire (Dec. 2, 2026)</a></p>
-<p class="source">Source: <a href="https://www.midwestfarmreport.com/2026/12/04/emergency-friday-hearing-could-impact-deere-class-action-settlement/" target="_blank" rel="noopener">Emergency Friday Hearing Could Impact Deere Class Action Settlement — Mid-West Farm Report (Dec. 4, 2026)</a></p>
 <p class="source">Source: <a href="https://www.investing.com/news/stock-market-news/corteva-sees-brazil-price-drop-of-15-expects-2027-recovery-93CH-5062452" target="_blank" rel="noopener">Corteva sees Brazil price drop of 15%, expects 2027 recovery — Investing.com (Dec. 2, 2026)</a></p>
-<p class="source">Source: <a href="https://www.bayer.com/en-us/united-states/news-and-stories/2026/settlement" target="_blank" rel="noopener">Court Grants Final Approval to Roundup Class Settlement — Bayer (Nov. 20, 2026)</a></p>
 <p class="source">Source: <a href="https://openclassactions.com/news/roundup-settlement-claim-forms-open-december-7-2026.php" target="_blank" rel="noopener">Roundup Settlement Claim Forms Open Monday, Dec. 7 — Open Class Actions (Dec. 4, 2026)</a></p>
+
+</article>
+<article class="story" id="agtable">
+<h2>Ag futures board <button type="button" class="ra-speak" data-ra-id="agtable" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
+
+<table class="indexes ag-futures">
+<thead><tr><th data-label="Commodity">Commodity</th><th data-label="Contract">Contract</th><th class="num" data-label="Last">Last</th><th class="num" data-label="1W">1W</th><th class="num" data-label="1M">1M</th><th class="num" data-label="1Y">1Y</th></tr></thead>
+<tbody>
+<tr><td class="name" data-label="Commodity">Corn</td><td data-label="Contract">Mar &#x27;27</td><td class="num" data-label="Last">4.60/bu</td><td class="num" data-label="1W">+0.8%</td><td class="num" data-label="1M">+0.4%</td><td class="num" data-label="1Y">−3.7%</td></tr>
+<tr><td class="name" data-label="Commodity">Soybeans</td><td data-label="Contract">Jan &#x27;27</td><td class="num" data-label="Last">12.58/bu</td><td class="num" data-label="1W">+1.1%</td><td class="num" data-label="1M">+4.6%</td><td class="num" data-label="1Y">+12.0%</td></tr>
+<tr><td class="name" data-label="Commodity">SRW wheat</td><td data-label="Contract">Mar &#x27;27</td><td class="num" data-label="Last">5.83/bu</td><td class="num" data-label="1W">−0.8%</td><td class="num" data-label="1M">−4.3%</td><td class="num" data-label="1Y">−2.1%</td></tr>
+<tr><td class="name" data-label="Commodity">HRW wheat</td><td data-label="Contract">Mar &#x27;27</td><td class="num" data-label="Last">6.2525/bu</td><td class="num" data-label="1W">−0.8%</td><td class="num" data-label="1M">−2.3%</td><td class="num" data-label="1Y">+2.9%</td></tr>
+<tr><td class="name" data-label="Commodity">Meal</td><td data-label="Contract">Jan &#x27;27</td><td class="num" data-label="Last">349.80/t</td><td class="num" data-label="1W">−2.3%</td><td class="num" data-label="1M">+9.8%</td><td class="num" data-label="1Y">+5.6%</td></tr>
+<tr><td class="name" data-label="Commodity">Soy oil</td><td data-label="Contract">Jan &#x27;27</td><td class="num" data-label="Last">59.27¢/lb</td><td class="num" data-label="1W">+1.5%</td><td class="num" data-label="1M">−7.0%</td><td class="num" data-label="1Y">+14.1%</td></tr>
+<tr><td class="name" data-label="Commodity">Live cattle</td><td data-label="Contract">Feb &#x27;27</td><td class="num" data-label="Last">221.45/cwt</td><td class="num" data-label="1W">−2.4%</td><td class="num" data-label="1M">+0.3%</td><td class="num" data-label="1Y">+3.2%</td></tr>
+<tr><td class="name" data-label="Commodity">Feeders</td><td data-label="Contract">Jan &#x27;27</td><td class="num" data-label="Last">324.025/cwt</td><td class="num" data-label="1W">−1.1%</td><td class="num" data-label="1M">−0.5%</td><td class="num" data-label="1Y">+3.1%</td></tr>
+<tr><td class="name" data-label="Commodity">Hogs</td><td data-label="Contract">Feb &#x27;27</td><td class="num" data-label="Last">59.775/cwt</td><td class="num" data-label="1W">+7.8%</td><td class="num" data-label="1M">−4.1%</td><td class="num" data-label="1Y">−24.7%</td></tr>
+<tr><td class="name" data-label="Commodity">Milk III</td><td data-label="Contract">Dec &#x27;26</td><td class="num" data-label="Last">17.17/cwt</td><td class="num" data-label="1W">−0.9%</td><td class="num" data-label="1M">+0.5%</td><td class="num" data-label="1Y">+0.6%</td></tr>
+<tr><td class="name" data-label="Commodity">ULSD</td><td data-label="Contract">Jan &#x27;27</td><td class="num" data-label="Last">3.4548/gal</td><td class="num" data-label="1W">−5.4%</td><td class="num" data-label="1M">−16.0%</td><td class="num" data-label="1Y">+60.9%</td></tr>
+</tbody></table>
+<p>Units: grains $/bu; meal $/short ton (t); soy oil ¢/lb; cattle, hogs and milk $/cwt; ULSD (NY Harbor) $/gal. Last trade or settle as of Dec. 4, 2026, 3:50 p.m. CT; 1W, 1M and 1Y are percent changes in the same contract over 7, 30 and 365 days; n/a where that contract has no price that far back. Source: Yahoo Finance (CME Group delayed futures data).</p>
+<p class="source">Source: <a href="https://finance.yahoo.com/markets/commodities/" target="_blank" rel="noopener">Futures quotes: corn, soybeans, wheat, meal, soybean oil, cattle, hogs, Class III milk, NY Harbor ULSD — Yahoo Finance (CME Group data, delayed) (Dec. 4, 2026, 3:50 p.m. CT)</a></p>
 
 </article>
           </div>
@@ -4763,10 +4787,7 @@ article.workout p.wk-note {
         <nav class="section-runner" aria-label="Sections in this edition"><span>Front</span><span>Preview</span><span>Back Home</span><span>The Almanac</span><span>The Pew</span><span class="is-here">Headlines</span><span>Business</span><span>Sports</span><span>Iron & Ink</span><span>Comics</span></nav>
       </header>        <div class="page-body">
           <div class="page-flow">
-<article class="story motto-unum">
-<h2>Semper aliquid novi</h2>
-<p class="motto"><em>Always something new</em></p>
-</article>
+<p class="motto"><i>Semper aliquid novi</i> • Always something new</p>
 <article class="story" id="bears">
 <h2>Illinois lawmakers pass Bears stadium bill; Pritzker says he will sign <button type="button" class="ra-speak" data-ra-id="bears" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
@@ -5159,7 +5180,7 @@ article.workout p.wk-note {
 </div>
 </div>
   </div>
-<script type="application/json" id="rr-data">{"voice_label":"Liam (recorded voice)","date_label":"Friday, December 4, 2026","rev":"2026-12-04","chapters":[{"id":"front","title":"Front page","file":"01-front.mp3","start":0.0,"duration":194.93},{"id":"preview","title":"Weekend Preview","file":"02-preview.mp3","start":194.93,"duration":164.71},{"id":"backhome","title":"Back Home","file":"03-backhome.mp3","start":359.64,"duration":277.42},{"id":"almanac","title":"The Almanac","file":"04-almanac.mp3","start":637.06,"duration":246.62},{"id":"pew","title":"The Pew","file":"05-pew.mp3","start":883.68,"duration":204.31},{"id":"headlines","title":"Headlines","file":"06-headlines.mp3","start":1087.99,"duration":253.42},{"id":"business","title":"Business","file":"07-business.mp3","start":1341.41,"duration":203.62},{"id":"sports","title":"Sports","file":"08-sports.mp3","start":1545.02,"duration":195.29},{"id":"iron","title":"Iron and Ink","file":"09-iron.mp3","start":1740.31,"duration":85.97},{"id":"signoff","title":"Sign-off","file":"10-signoff.mp3","start":1826.28,"duration":8.74}]}</script>
+<script type="application/json" id="rr-data">{"voice_label":"Liam (recorded voice)","date_label":"Friday, December 4, 2026","rev":"2026-12-04","chapters":[{"id":"front","title":"Front page","file":"01-front.mp3","start":0.0,"duration":194.93},{"id":"preview","title":"Weekend Preview","file":"02-preview.mp3","start":194.93,"duration":164.71},{"id":"backhome","title":"Back Home","file":"03-backhome.mp3","start":359.64,"duration":277.42},{"id":"almanac","title":"The Almanac","file":"04-almanac.mp3","start":637.06,"duration":221.88},{"id":"pew","title":"The Pew","file":"05-pew.mp3","start":858.94,"duration":202.32},{"id":"headlines","title":"Headlines","file":"06-headlines.mp3","start":1061.26,"duration":248.86},{"id":"business","title":"Business","file":"07-business.mp3","start":1310.11,"duration":203.62},{"id":"sports","title":"Sports","file":"08-sports.mp3","start":1513.73,"duration":195.29},{"id":"iron","title":"Iron and Ink","file":"09-iron.mp3","start":1709.02,"duration":85.97},{"id":"signoff","title":"Sign-off","file":"10-signoff.mp3","start":1794.98,"duration":8.74}]}</script>
 <script>
 (function () {
   "use strict";
