@@ -1401,13 +1401,42 @@ footer.colophon-bar .colophon {
   .press-sheet p { margin: 0 0 3.5pt; }
   .press-sheet blockquote.quote { font-size: 9pt; margin: 3pt 0 4pt; padding: 0 0 0 8pt; }
   .press-sheet table { font-size: 8.5pt; width: 100%; margin: 0 0 6pt; }
-  .press-sheet article.pew-foot { margin-top: 8pt; padding-top: 6pt; break-inside: avoid; page-break-inside: avoid; }
-  .press-sheet .comic.pew-cartoon { margin-top: 6pt; padding-top: 4pt; }
-  .press-sheet table.pew-times { font-size: 8pt; }
-  .press-sheet table.pew-times th { font-size: 6.5pt; }
-  .press-sheet ul.pew-events { font-size: 8.5pt; }
-  .press-sheet ul.pew-events .parish-name { font-size: 8pt; }
-  .press-sheet table.pew-times .when { font-size: 6.5pt; margin-top: 2pt; }
+  /* Pew footers on the print leaf: compact so Mass Times, Parish Events
+     and The Catholic Cartoon fit with the news well on one letter page.
+     Schedule labels and event items run inline; sources share a line.
+     Do not re-add this as a per-day EXTRA_CSS patch. */
+  .press-sheet[data-section="pew"] article.pew-foot {
+    margin-top: 6pt;
+    padding-top: 4pt;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .press-sheet[data-section="pew"] .comic.pew-cartoon { margin-top: 6pt; padding-top: 4pt; }
+  .press-sheet[data-section="pew"] table.pew-times { font-size: 8pt; }
+  .press-sheet[data-section="pew"] table.pew-times th { font-size: 6.5pt; }
+  .press-sheet[data-section="pew"] table.pew-times td { padding: 1.5pt 2pt; }
+  .press-sheet[data-section="pew"] table.pew-times td.parish { width: 22%; }
+  .press-sheet[data-section="pew"] table.pew-times .when {
+    display: inline;
+    font-size: 6.5pt;
+    margin: 0 0.3em 0 0;
+  }
+  .press-sheet[data-section="pew"] table.pew-times .when:not(:first-child) { margin-left: 0.7em; }
+  .press-sheet[data-section="pew"] ul.pew-events { font-size: 8.5pt; }
+  .press-sheet[data-section="pew"] ul.pew-events > li {
+    font-size: 8.5pt;
+    line-height: 1.25;
+    padding: 1.5pt 0;
+  }
+  .press-sheet[data-section="pew"] ul.pew-events .parish-name {
+    display: inline;
+    font-size: 8.5pt;
+    margin-right: 0.4em;
+  }
+  .press-sheet[data-section="pew"] ul.pew-events .event { display: inline; margin: 0; }
+  .press-sheet[data-section="pew"] ul.pew-events .event + .event::before { content: " · "; }
+  .press-sheet[data-section="pew"] article.pew-foot p.source { display: inline; margin: 0; }
+  .press-sheet[data-section="pew"] article.pew-foot p.source + p.source::before { content: " · "; }
   .press-sheet .front-glance {
     display: grid !important;
     grid-template-columns: 1fr 1fr 1fr;
@@ -3530,9 +3559,20 @@ article.workout p.wk-note {
   .workout-table td.wk-ex b { font-size: 12px; }
 }
 
+
+/* The Almanac futures table (6 columns): stacks as labeled rows on phones (is-wide);
+   compact on the print leaf so it spans the page without overflowing. */
+@media print {
+  .press-sheet[data-section="almanac"] table.indexes { font-size: 7.5pt; table-layout: fixed; width: 100%; }
+  .press-sheet[data-section="almanac"] table.indexes th,
+  .press-sheet[data-section="almanac"] table.indexes td { padding: 1pt 2pt; overflow-wrap: anywhere; }
+  .press-sheet[data-section="almanac"] table.indexes td:first-child,
+  .press-sheet[data-section="almanac"] table.indexes th:first-child { width: 22%; }
+}
+
 </style>
 <noscript><style>@supports not selector(:has(*)){.panel{display:none!important}.panel[data-view=front],.panel.is-on{display:block!important}}</style></noscript>
-<style>@media print{.press-sheet[data-section=pew] table.pew-times td.parish{width:22%}.press-sheet[data-section=pew] table.pew-times .when{display:inline;margin:0 .3em 0 0}.press-sheet[data-section=pew] table.pew-times .when:not(:first-child){margin-left:.7em}.press-sheet[data-section=pew] table.pew-times td{padding:1.5pt 2pt}.press-sheet[data-section=pew] ul.pew-events>li{font-size:8.5pt;line-height:1.25;padding:1.5pt 0}.press-sheet[data-section=pew] ul.pew-events .parish-name{display:inline;font-size:8.5pt;margin-right:.4em}.press-sheet[data-section=pew] ul.pew-events .event{display:inline;margin:0}.press-sheet[data-section=pew] ul.pew-events .event+.event::before{content:" · "}.press-sheet[data-section=pew] article.pew-foot p.source{display:inline;margin:0}.press-sheet[data-section=pew] article.pew-foot p.source+p.source::before{content:" · "}.press-sheet[data-section=pew] article.pew-foot{margin-top:6pt;padding-top:4pt}}@media print{.press-sheet[data-section=headlines] figure.story-photo{display:none!important}.press-sheet .story-photo img{max-height:2.1in;width:100%;object-fit:cover}.press-sheet[data-section=front] .story-photo img{max-height:2.2in}}@media print{.press-sheet[data-section=artarch] .story-photo img{max-height:1.55in;object-position:50% 36%}}@media print{.press-sheet[data-section=comics] .comic img{max-height:1.36in;width:auto;max-width:100%;margin:0 auto;display:block}.press-sheet[data-section=comics] .comic.strip-square img{max-height:1.75in}.press-sheet[data-section=comics] .dilbert-strip img{max-height:0.88in}.press-sheet[data-section=comics] .dilbert-strip.is-sunday img{max-height:1.35in}}</style>
+<style>@media print{.press-sheet[data-section=headlines] figure.story-photo{display:none!important}.press-sheet .story-photo img{max-height:2.1in;width:100%;object-fit:cover}.press-sheet[data-section=front] .story-photo img{max-height:2.2in}}@media print{.press-sheet[data-section=artarch] .story-photo img{max-height:1.55in;object-position:50% 36%}}@media print{.press-sheet[data-section=comics] .comic img{max-height:1.36in;width:auto;max-width:100%;margin:0 auto;display:block}.press-sheet[data-section=comics] .comic.strip-square img{max-height:1.75in}.press-sheet[data-section=comics] .dilbert-strip img{max-height:0.88in}.press-sheet[data-section=comics] .dilbert-strip.is-sunday img{max-height:1.35in}}</style>
 </head>
 <body class="tpw">
   <div class="paper" id="paper" data-layout="single" data-theme="day">
@@ -3854,8 +3894,10 @@ article.workout p.wk-note {
 </div>
 <div class="panel" data-view="almanac"><div class="flow">
 <div class="page-flag break-out">The Almanac</div>
-<p class="motto-head">Terra dedit fructum suum</p>
-<p class="motto"><em>The earth has yielded her fruit</em></p>
+<article class="story motto-unum">
+<h2>Terra dedit fructum suum</h2>
+<p class="motto"><em>The earth has yielded her fruit</em> • Psalm 66:7 (Vulgate)</p>
+</article>
 <article class="story" id="ia-harvest">
 <h2>Naig: a good harvest despite a wet September; drought ‘basically eliminated’ <button type="button" class="ra-speak" data-ra-id="ia-harvest" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
@@ -3880,17 +3922,34 @@ article.workout p.wk-note {
 <p class="source">Source: <a href="https://www.agri-pulse.com/articles/25602-all-eyes-on-farm-bill-as-thune-moves-to-tee-up-year-end-package" target="_blank" rel="noopener">All eyes on farm bill as Thune moves to tee up year-end package — Agri-Pulse (Dec. 3, 2026)</a></p>
 
 </article>
-<article class="story" id="agmarkets">
-<h2>Markets and companies: soybeans slip; Deere recalls its last laid-off workers <button type="button" class="ra-speak" data-ra-id="agmarkets" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
+<article class="story" id="agfutures">
+<h2>Ag futures: soybeans and meal up on the month; diesel down 16% <button type="button" class="ra-speak" data-ra-id="agfutures" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
-<figure class="story-photo">
-<img src="assets/img-2641d2cfd6492f38.svg" alt="A John Deere self-propelled sprayer working a field at dusk." width="900" height="450" />
-<figcaption><span class="cutline">A John Deere sprayer, from the company’s Dec. 4 announcement on Des Moines Works callbacks.</span><span class="credit"><a href="https://www.deere.com/en-us/john-deere-news/des-moines-works-callbacks" target="_blank" rel="noopener">Photo: John Deere</a></span></figcaption>
-</figure>
-<p>March corn settled up a quarter cent at $4.65 on Thursday and January soybeans fell 11¼ cents to $12.62, with meal leading the losses; China bought nearly 10 million more bushels of U.S. soybeans, but weekly export data softened, Farm Futures reported.</p>
+<table class="indexes is-wide">
+<thead><tr><th data-label="Futures">Futures</th><th data-label="Contract">Contract</th><th class="num" data-label="Last">Last</th><th class="num" data-label="1 wk">1 wk</th><th class="num" data-label="1 mo">1 mo</th><th class="num" data-label="1 yr">1 yr</th></tr></thead>
+<tbody>
+<tr><td class="name" data-label="Futures">Corn</td><td data-label="Contract">Mar 2027</td><td class="num" data-label="Last">$4.60/bu</td><td class="num" data-label="1 wk">+0.035 (+0.8%)</td><td class="num" data-label="1 mo">+0.0175 (+0.4%)</td><td class="num" data-label="1 yr">−0.175 (−3.7%)</td></tr>
+<tr><td class="name" data-label="Futures">Soybeans</td><td data-label="Contract">Jan 2027</td><td class="num" data-label="Last">$12.58/bu</td><td class="num" data-label="1 wk">+0.14 (+1.1%)</td><td class="num" data-label="1 mo">+0.5575 (+4.6%)</td><td class="num" data-label="1 yr">+1.35 (+12.0%)</td></tr>
+<tr><td class="name" data-label="Futures">Wheat, CBOT SRW</td><td data-label="Contract">Mar 2027</td><td class="num" data-label="Last">$5.83/bu</td><td class="num" data-label="1 wk">−0.045 (−0.8%)</td><td class="num" data-label="1 mo">−0.265 (−4.3%)</td><td class="num" data-label="1 yr">−0.1275 (−2.1%)</td></tr>
+<tr><td class="name" data-label="Futures">Wheat, KC HRW</td><td data-label="Contract">Mar 2027</td><td class="num" data-label="Last">$6.2525/bu</td><td class="num" data-label="1 wk">−0.0525 (−0.8%)</td><td class="num" data-label="1 mo">−0.145 (−2.3%)</td><td class="num" data-label="1 yr">+0.175 (+2.9%)</td></tr>
+<tr><td class="name" data-label="Futures">Soybean meal</td><td data-label="Contract">Jan 2027</td><td class="num" data-label="Last">$349.80/short ton</td><td class="num" data-label="1 wk">−8.30 (−2.3%)</td><td class="num" data-label="1 mo">+31.30 (+9.8%)</td><td class="num" data-label="1 yr">+18.60 (+5.6%)</td></tr>
+<tr><td class="name" data-label="Futures">Soybean oil</td><td data-label="Contract">Jan 2027</td><td class="num" data-label="Last">59.27¢/lb</td><td class="num" data-label="1 wk">+0.90 (+1.5%)</td><td class="num" data-label="1 mo">−4.47 (−7.0%)</td><td class="num" data-label="1 yr">+7.31 (+14.1%)</td></tr>
+<tr><td class="name" data-label="Futures">Live cattle</td><td data-label="Contract">Feb 2027</td><td class="num" data-label="Last">$221.45/cwt</td><td class="num" data-label="1 wk">−5.525 (−2.4%)</td><td class="num" data-label="1 mo">+0.625 (+0.3%)</td><td class="num" data-label="1 yr">+6.80 (+3.2%)</td></tr>
+<tr><td class="name" data-label="Futures">Feeder cattle</td><td data-label="Contract">Jan 2027</td><td class="num" data-label="Last">$324.025/cwt</td><td class="num" data-label="1 wk">−3.50 (−1.1%)</td><td class="num" data-label="1 mo">−1.70 (−0.5%)</td><td class="num" data-label="1 yr">+9.85 (+3.1%)</td></tr>
+<tr><td class="name" data-label="Futures">Lean hogs</td><td data-label="Contract">Feb 2027</td><td class="num" data-label="Last">$59.775/cwt</td><td class="num" data-label="1 wk">+4.35 (+7.8%)</td><td class="num" data-label="1 mo">−2.525 (−4.1%)</td><td class="num" data-label="1 yr">−19.65 (−24.7%)</td></tr>
+<tr><td class="name" data-label="Futures">Class III milk</td><td data-label="Contract">Dec 2026</td><td class="num" data-label="Last">$17.17/cwt</td><td class="num" data-label="1 wk">−0.16 (−0.9%)</td><td class="num" data-label="1 mo">+0.08 (+0.5%)</td><td class="num" data-label="1 yr">+0.10 (+0.6%)</td></tr>
+<tr><td class="name" data-label="Futures">ULSD, NY Harbor</td><td data-label="Contract">Jan 2027</td><td class="num" data-label="Last">$3.4548/gal</td><td class="num" data-label="1 wk">−0.1983 (−5.4%)</td><td class="num" data-label="1 mo">−0.6569 (−16.0%)</td><td class="num" data-label="1 yr">+1.3078 (+60.9%)</td></tr>
+</tbody></table>
+<p>Front-month contracts; last trade or settle as of Dec. 4, 2026, 3:50 p.m. CT. Changes are the same contract over 7, 30 and 365 days, net and percent (Yahoo Finance, delayed CME Group data). On Thursday, March corn settled up a quarter cent and January soybeans fell 11¼ cents, with meal leading the losses; China bought nearly 10 million more bushels of U.S. soybeans, but weekly export data softened, Farm Futures reported.</p>
+<p class="source">Source: <a href="https://finance.yahoo.com/markets/commodities/" target="_blank" rel="noopener">Futures quotes: corn, soybeans, wheat, meal, soybean oil, cattle, hogs, Class III milk, NY Harbor ULSD — Yahoo Finance (CME Group data, delayed) (Dec. 4, 2026, 3:50 p.m. CT)</a></p>
+<p class="source">Source: <a href="https://www.farmprogress.com/markets-and-quotes/afternoon-market-recap" target="_blank" rel="noopener">Grains struggle to keep rally in motion — Farm Futures / Farm Progress (Dec. 3, 2026)</a></p>
+
+</article>
+<article class="story" id="agmarkets">
+<h2>Companies: Deere recalls its last laid-off workers; Corteva sees Brazil prices fall <button type="button" class="ra-speak" data-ra-id="agmarkets" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
+
 <p>Deere is bringing back about 100 employees to Des Moines Works, completing callbacks of all eligible laid-off workers, about 1,200 since 2024, and plans to hire more than 400 people at plants in Iowa, Illinois and Kansas, the company said Friday. Its board raised the quarterly dividend 8 cents to $1.70 a share. A federal judge holds a hearing Friday afternoon on a Missouri farm’s bid to extend the opt-out deadline in the right-to-repair class settlement, Mid-West Farm Report said.</p>
 <p>Corteva expects fourth-quarter prices in Brazil to fall 15% from a year earlier before a 2027 recovery, Investing.com reported. A Missouri court gave final approval Nov. 20 to Bayer’s Monsanto unit’s Roundup class settlement of up to $7.25 billion over as many as 21 years, Bayer said; online claim forms open Monday, Dec. 7.</p>
-<p class="source">Source: <a href="https://www.farmprogress.com/markets-and-quotes/afternoon-market-recap" target="_blank" rel="noopener">Grains struggle to keep rally in motion — Farm Futures / Farm Progress (Dec. 3, 2026)</a></p>
 <p class="source">Source: <a href="https://www.deere.com/en-us/john-deere-news/des-moines-works-callbacks" target="_blank" rel="noopener">John Deere Completes All Callbacks; Announces Hiring — John Deere (Dec. 4, 2026)</a></p>
 <p class="source">Source: <a href="https://www.prnewswire.com/news-releases/deere--company-announces-quarterly-dividend-302955755.html" target="_blank" rel="noopener">Deere &amp; Company Announces Quarterly Dividend — PR Newswire (Dec. 2, 2026)</a></p>
 <p class="source">Source: <a href="https://www.midwestfarmreport.com/2026/12/04/emergency-friday-hearing-could-impact-deere-class-action-settlement/" target="_blank" rel="noopener">Emergency Friday Hearing Could Impact Deere Class Action Settlement — Mid-West Farm Report (Dec. 4, 2026)</a></p>
@@ -3989,7 +4048,10 @@ article.workout p.wk-note {
 </div>
 <div class="panel" data-view="headlines"><div class="flow">
 <div class="page-flag break-out">Headlines</div>
-<p class="motto"><i>Veritas</i> • Truth</p>
+<article class="story motto-unum">
+<h2>Semper aliquid novi</h2>
+<p class="motto"><em>Always something new</em></p>
+</article>
 <article class="story" id="bears">
 <h2>Illinois lawmakers pass Bears stadium bill; Pritzker says he will sign <button type="button" class="ra-speak" data-ra-id="bears" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
@@ -4167,6 +4229,14 @@ article.workout p.wk-note {
 <p class="source">Source: <a href="https://raiderswire.usatoday.com/story/sports/nfl/raiders/2026/12/03/raiders-mendoza-bowers-return-after-bye/93071174007/" target="_blank" rel="noopener">Fernando Mendoza and Brock Bowers could reunite after Raiders bye — USA Today Raiders Wire (Dec. 3, 2026)</a></p>
 
 </article>
+<article class="story" id="bulls">
+<h2>NBA: Cavaliers end Bulls’ four-game win streak, 116-104 <button type="button" class="ra-speak" data-ra-id="bulls" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
+
+<p>The Bulls (8-13) lost 116-104 to Cleveland at the United Center on Thursday, ending a four-game winning streak, AP reported. Jarrett Allen had 22 points and 12 rebounds and Donovan Mitchell scored 22 for the Cavaliers. Buddy Hield made 5 of 6 3-pointers and scored 17 and Matas Buzelis added 16 for Chicago, which committed 20 turnovers; the Bulls have won seven of 11 since a 1-9 start and again played without Norman Powell (hamstring) and rookie Caleb Wilson (hand fracture).</p>
+<p class="source">Source: <a href="https://www.espn.com/nba/recap/_/gameId/401910087" target="_blank" rel="noopener">Allen and Mitchell each score 22 as the Cavaliers beat the Bulls 116-104 to end their 4-game skid — AP via ESPN (Dec. 3, 2026)</a></p>
+<p class="source">Source: <a href="https://www.nba.com/bulls/game/0022600338-cavaliers-vs-bulls-chicago-il-12-03-2026/box-score" target="_blank" rel="noopener">Cavaliers vs. Bulls, Dec. 3, 2026: box score — NBA.com (Dec. 3, 2026)</a></p>
+
+</article>
 <article class="story" id="iowa-hoops">
 <h2>Iowa men beat Purdue 67-66; Indiana visits Monday <button type="button" class="ra-speak" data-ra-id="iowa-hoops" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
@@ -4293,6 +4363,11 @@ article.workout p.wk-note {
 
 <img src="assets/img-4b3eb86e08a5ea37.svg" alt="Pickles comic strip for December 4, 2026. Opal asks Earl what he is looking for; he says the dang TV remote, crawling on the floor by the couch; she asks why he doesn&#x27;t just walk over and change the channel by hand; he says, “Never! It’s a matter of principle!”; Opal answers, “But if you did it for me, I&#x27;d be okay with it.”" width="600" height="191" />
 <p class="credit">Brian Crane, Pickles, Dec. 4, 2026. Washington Post Writers Group, distributed by Andrews McMeel Syndication, via ArcaMax. <a href="https://www.arcamax.com/thefunnies/pickles/" target="_blank" rel="noopener">arcamax.com/thefunnies/pickles</a></p>
+</div>
+<div class="comic break-out" id="comic-calvin">
+<h3 class="kicker">Calvin and Hobbes</h3>
+<img src="assets/img-e5170bfff5bec088.svg" alt="Calvin and Hobbes comic strip for December 4, 2026 (a 1986 rerun). Calvin, holding a clipboard, tells his father, who is reading the newspaper in his armchair, “Bad news on your polls, Dad. You slipped another two notches. Things are looking grim for future office.” Dad says, “Is that so?” and asks, “Any ideas on what would improve my standings?” Calvin answers, “I need a VCR.” Dad says, “Right. I’ll keep that in mind,” and Calvin says, “I hope you’re reading the ‘Help Wanted’ section.”" width="900" height="285" />
+<p class="credit">Calvin and Hobbes by Bill Watterson, <a href="https://www.gocomics.com/calvinandhobbes/2026/12/04" target="_blank" rel="noopener">Dec. 4, 2026</a> (a daily rerun). Distributed by Andrews McMeel Syndication, via GoComics.</p>
 </div>
 </div>
       <footer class="colophon-bar print-footer break-out">
@@ -4536,8 +4611,10 @@ article.workout p.wk-note {
         <nav class="section-runner" aria-label="Sections in this edition"><span>Front</span><span>Preview</span><span>Back Home</span><span class="is-here">The Almanac</span><span>The Pew</span><span>Headlines</span><span>Business</span><span>Sports</span><span>Iron & Ink</span><span>Comics</span></nav>
       </header>        <div class="page-body">
           <div class="page-flow">
-<p class="motto-head">Terra dedit fructum suum</p>
-<p class="motto"><em>The earth has yielded her fruit</em></p>
+<article class="story motto-unum">
+<h2>Terra dedit fructum suum</h2>
+<p class="motto"><em>The earth has yielded her fruit</em> • Psalm 66:7 (Vulgate)</p>
+</article>
 <article class="story" id="ia-harvest">
 <h2>Naig: a good harvest despite a wet September; drought ‘basically eliminated’ <button type="button" class="ra-speak" data-ra-id="ia-harvest" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
@@ -4562,17 +4639,34 @@ article.workout p.wk-note {
 <p class="source">Source: <a href="https://www.agri-pulse.com/articles/25602-all-eyes-on-farm-bill-as-thune-moves-to-tee-up-year-end-package" target="_blank" rel="noopener">All eyes on farm bill as Thune moves to tee up year-end package — Agri-Pulse (Dec. 3, 2026)</a></p>
 
 </article>
-<article class="story" id="agmarkets">
-<h2>Markets and companies: soybeans slip; Deere recalls its last laid-off workers <button type="button" class="ra-speak" data-ra-id="agmarkets" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
+<article class="story" id="agfutures">
+<h2>Ag futures: soybeans and meal up on the month; diesel down 16% <button type="button" class="ra-speak" data-ra-id="agfutures" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
-<figure class="story-photo">
-<img src="assets/img-2641d2cfd6492f38.svg" alt="A John Deere self-propelled sprayer working a field at dusk." width="900" height="450" />
-<figcaption><span class="cutline">A John Deere sprayer, from the company’s Dec. 4 announcement on Des Moines Works callbacks.</span><span class="credit"><a href="https://www.deere.com/en-us/john-deere-news/des-moines-works-callbacks" target="_blank" rel="noopener">Photo: John Deere</a></span></figcaption>
-</figure>
-<p>March corn settled up a quarter cent at $4.65 on Thursday and January soybeans fell 11¼ cents to $12.62, with meal leading the losses; China bought nearly 10 million more bushels of U.S. soybeans, but weekly export data softened, Farm Futures reported.</p>
+<table class="indexes is-wide">
+<thead><tr><th data-label="Futures">Futures</th><th data-label="Contract">Contract</th><th class="num" data-label="Last">Last</th><th class="num" data-label="1 wk">1 wk</th><th class="num" data-label="1 mo">1 mo</th><th class="num" data-label="1 yr">1 yr</th></tr></thead>
+<tbody>
+<tr><td class="name" data-label="Futures">Corn</td><td data-label="Contract">Mar 2027</td><td class="num" data-label="Last">$4.60/bu</td><td class="num" data-label="1 wk">+0.035 (+0.8%)</td><td class="num" data-label="1 mo">+0.0175 (+0.4%)</td><td class="num" data-label="1 yr">−0.175 (−3.7%)</td></tr>
+<tr><td class="name" data-label="Futures">Soybeans</td><td data-label="Contract">Jan 2027</td><td class="num" data-label="Last">$12.58/bu</td><td class="num" data-label="1 wk">+0.14 (+1.1%)</td><td class="num" data-label="1 mo">+0.5575 (+4.6%)</td><td class="num" data-label="1 yr">+1.35 (+12.0%)</td></tr>
+<tr><td class="name" data-label="Futures">Wheat, CBOT SRW</td><td data-label="Contract">Mar 2027</td><td class="num" data-label="Last">$5.83/bu</td><td class="num" data-label="1 wk">−0.045 (−0.8%)</td><td class="num" data-label="1 mo">−0.265 (−4.3%)</td><td class="num" data-label="1 yr">−0.1275 (−2.1%)</td></tr>
+<tr><td class="name" data-label="Futures">Wheat, KC HRW</td><td data-label="Contract">Mar 2027</td><td class="num" data-label="Last">$6.2525/bu</td><td class="num" data-label="1 wk">−0.0525 (−0.8%)</td><td class="num" data-label="1 mo">−0.145 (−2.3%)</td><td class="num" data-label="1 yr">+0.175 (+2.9%)</td></tr>
+<tr><td class="name" data-label="Futures">Soybean meal</td><td data-label="Contract">Jan 2027</td><td class="num" data-label="Last">$349.80/short ton</td><td class="num" data-label="1 wk">−8.30 (−2.3%)</td><td class="num" data-label="1 mo">+31.30 (+9.8%)</td><td class="num" data-label="1 yr">+18.60 (+5.6%)</td></tr>
+<tr><td class="name" data-label="Futures">Soybean oil</td><td data-label="Contract">Jan 2027</td><td class="num" data-label="Last">59.27¢/lb</td><td class="num" data-label="1 wk">+0.90 (+1.5%)</td><td class="num" data-label="1 mo">−4.47 (−7.0%)</td><td class="num" data-label="1 yr">+7.31 (+14.1%)</td></tr>
+<tr><td class="name" data-label="Futures">Live cattle</td><td data-label="Contract">Feb 2027</td><td class="num" data-label="Last">$221.45/cwt</td><td class="num" data-label="1 wk">−5.525 (−2.4%)</td><td class="num" data-label="1 mo">+0.625 (+0.3%)</td><td class="num" data-label="1 yr">+6.80 (+3.2%)</td></tr>
+<tr><td class="name" data-label="Futures">Feeder cattle</td><td data-label="Contract">Jan 2027</td><td class="num" data-label="Last">$324.025/cwt</td><td class="num" data-label="1 wk">−3.50 (−1.1%)</td><td class="num" data-label="1 mo">−1.70 (−0.5%)</td><td class="num" data-label="1 yr">+9.85 (+3.1%)</td></tr>
+<tr><td class="name" data-label="Futures">Lean hogs</td><td data-label="Contract">Feb 2027</td><td class="num" data-label="Last">$59.775/cwt</td><td class="num" data-label="1 wk">+4.35 (+7.8%)</td><td class="num" data-label="1 mo">−2.525 (−4.1%)</td><td class="num" data-label="1 yr">−19.65 (−24.7%)</td></tr>
+<tr><td class="name" data-label="Futures">Class III milk</td><td data-label="Contract">Dec 2026</td><td class="num" data-label="Last">$17.17/cwt</td><td class="num" data-label="1 wk">−0.16 (−0.9%)</td><td class="num" data-label="1 mo">+0.08 (+0.5%)</td><td class="num" data-label="1 yr">+0.10 (+0.6%)</td></tr>
+<tr><td class="name" data-label="Futures">ULSD, NY Harbor</td><td data-label="Contract">Jan 2027</td><td class="num" data-label="Last">$3.4548/gal</td><td class="num" data-label="1 wk">−0.1983 (−5.4%)</td><td class="num" data-label="1 mo">−0.6569 (−16.0%)</td><td class="num" data-label="1 yr">+1.3078 (+60.9%)</td></tr>
+</tbody></table>
+<p>Front-month contracts; last trade or settle as of Dec. 4, 2026, 3:50 p.m. CT. Changes are the same contract over 7, 30 and 365 days, net and percent (Yahoo Finance, delayed CME Group data). On Thursday, March corn settled up a quarter cent and January soybeans fell 11¼ cents, with meal leading the losses; China bought nearly 10 million more bushels of U.S. soybeans, but weekly export data softened, Farm Futures reported.</p>
+<p class="source">Source: <a href="https://finance.yahoo.com/markets/commodities/" target="_blank" rel="noopener">Futures quotes: corn, soybeans, wheat, meal, soybean oil, cattle, hogs, Class III milk, NY Harbor ULSD — Yahoo Finance (CME Group data, delayed) (Dec. 4, 2026, 3:50 p.m. CT)</a></p>
+<p class="source">Source: <a href="https://www.farmprogress.com/markets-and-quotes/afternoon-market-recap" target="_blank" rel="noopener">Grains struggle to keep rally in motion — Farm Futures / Farm Progress (Dec. 3, 2026)</a></p>
+
+</article>
+<article class="story" id="agmarkets">
+<h2>Companies: Deere recalls its last laid-off workers; Corteva sees Brazil prices fall <button type="button" class="ra-speak" data-ra-id="agmarkets" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
+
 <p>Deere is bringing back about 100 employees to Des Moines Works, completing callbacks of all eligible laid-off workers, about 1,200 since 2024, and plans to hire more than 400 people at plants in Iowa, Illinois and Kansas, the company said Friday. Its board raised the quarterly dividend 8 cents to $1.70 a share. A federal judge holds a hearing Friday afternoon on a Missouri farm’s bid to extend the opt-out deadline in the right-to-repair class settlement, Mid-West Farm Report said.</p>
 <p>Corteva expects fourth-quarter prices in Brazil to fall 15% from a year earlier before a 2027 recovery, Investing.com reported. A Missouri court gave final approval Nov. 20 to Bayer’s Monsanto unit’s Roundup class settlement of up to $7.25 billion over as many as 21 years, Bayer said; online claim forms open Monday, Dec. 7.</p>
-<p class="source">Source: <a href="https://www.farmprogress.com/markets-and-quotes/afternoon-market-recap" target="_blank" rel="noopener">Grains struggle to keep rally in motion — Farm Futures / Farm Progress (Dec. 3, 2026)</a></p>
 <p class="source">Source: <a href="https://www.deere.com/en-us/john-deere-news/des-moines-works-callbacks" target="_blank" rel="noopener">John Deere Completes All Callbacks; Announces Hiring — John Deere (Dec. 4, 2026)</a></p>
 <p class="source">Source: <a href="https://www.prnewswire.com/news-releases/deere--company-announces-quarterly-dividend-302955755.html" target="_blank" rel="noopener">Deere &amp; Company Announces Quarterly Dividend — PR Newswire (Dec. 2, 2026)</a></p>
 <p class="source">Source: <a href="https://www.midwestfarmreport.com/2026/12/04/emergency-friday-hearing-could-impact-deere-class-action-settlement/" target="_blank" rel="noopener">Emergency Friday Hearing Could Impact Deere Class Action Settlement — Mid-West Farm Report (Dec. 4, 2026)</a></p>
@@ -4669,7 +4763,10 @@ article.workout p.wk-note {
         <nav class="section-runner" aria-label="Sections in this edition"><span>Front</span><span>Preview</span><span>Back Home</span><span>The Almanac</span><span>The Pew</span><span class="is-here">Headlines</span><span>Business</span><span>Sports</span><span>Iron & Ink</span><span>Comics</span></nav>
       </header>        <div class="page-body">
           <div class="page-flow">
-<p class="motto"><i>Veritas</i> • Truth</p>
+<article class="story motto-unum">
+<h2>Semper aliquid novi</h2>
+<p class="motto"><em>Always something new</em></p>
+</article>
 <article class="story" id="bears">
 <h2>Illinois lawmakers pass Bears stadium bill; Pritzker says he will sign <button type="button" class="ra-speak" data-ra-id="bears" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
@@ -4867,6 +4964,14 @@ article.workout p.wk-note {
 <p class="source">Source: <a href="https://raiderswire.usatoday.com/story/sports/nfl/raiders/2026/12/03/raiders-mendoza-bowers-return-after-bye/93071174007/" target="_blank" rel="noopener">Fernando Mendoza and Brock Bowers could reunite after Raiders bye — USA Today Raiders Wire (Dec. 3, 2026)</a></p>
 
 </article>
+<article class="story" id="bulls">
+<h2>NBA: Cavaliers end Bulls’ four-game win streak, 116-104 <button type="button" class="ra-speak" data-ra-id="bulls" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
+
+<p>The Bulls (8-13) lost 116-104 to Cleveland at the United Center on Thursday, ending a four-game winning streak, AP reported. Jarrett Allen had 22 points and 12 rebounds and Donovan Mitchell scored 22 for the Cavaliers. Buddy Hield made 5 of 6 3-pointers and scored 17 and Matas Buzelis added 16 for Chicago, which committed 20 turnovers; the Bulls have won seven of 11 since a 1-9 start and again played without Norman Powell (hamstring) and rookie Caleb Wilson (hand fracture).</p>
+<p class="source">Source: <a href="https://www.espn.com/nba/recap/_/gameId/401910087" target="_blank" rel="noopener">Allen and Mitchell each score 22 as the Cavaliers beat the Bulls 116-104 to end their 4-game skid — AP via ESPN (Dec. 3, 2026)</a></p>
+<p class="source">Source: <a href="https://www.nba.com/bulls/game/0022600338-cavaliers-vs-bulls-chicago-il-12-03-2026/box-score" target="_blank" rel="noopener">Cavaliers vs. Bulls, Dec. 3, 2026: box score — NBA.com (Dec. 3, 2026)</a></p>
+
+</article>
 <article class="story" id="iowa-hoops">
 <h2>Iowa men beat Purdue 67-66; Indiana visits Monday <button type="button" class="ra-speak" data-ra-id="iowa-hoops" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
@@ -4881,13 +4986,6 @@ article.workout p.wk-note {
 <p class="source">Source: <a href="https://exa.ai/library/sports/competition/84tkdhbrfbk?view=scoreboard&amp;date=2026-12-03" target="_blank" rel="noopener">NHL Games Scores — December 3, 2026 — Exa sports library (Dec. 3, 2026)</a></p>
 
 </article>
-        <aside class="strip-foot comic">
-<h3 class="kicker">Pickles</h3>
-
-<img src="assets/img-0ebbf292cff757dc.svg" alt="Pickles comic strip for December 4, 2026. Opal asks Earl what he is looking for; he says the dang TV remote, crawling on the floor by the couch; she asks why he doesn&#x27;t just walk over and change the channel by hand; he says, “Never! It’s a matter of principle!”; Opal answers, “But if you did it for me, I&#x27;d be okay with it.”" width="600" height="191" />
-<p class="credit">Brian Crane, Pickles, Dec. 4, 2026. Washington Post Writers Group, distributed by Andrews McMeel Syndication, via ArcaMax. <a href="https://www.arcamax.com/thefunnies/pickles/" target="_blank" rel="noopener">arcamax.com/thefunnies/pickles</a></p>
-        </aside>
-
           </div>
         </div>
       <footer class="running-foot">
@@ -5043,6 +5141,11 @@ article.workout p.wk-note {
 <img src="assets/img-4b3eb86e08a5ea37.svg" alt="Pickles comic strip for December 4, 2026. Opal asks Earl what he is looking for; he says the dang TV remote, crawling on the floor by the couch; she asks why he doesn&#x27;t just walk over and change the channel by hand; he says, “Never! It’s a matter of principle!”; Opal answers, “But if you did it for me, I&#x27;d be okay with it.”" width="600" height="191" />
 <p class="credit">Brian Crane, Pickles, Dec. 4, 2026. Washington Post Writers Group, distributed by Andrews McMeel Syndication, via ArcaMax. <a href="https://www.arcamax.com/thefunnies/pickles/" target="_blank" rel="noopener">arcamax.com/thefunnies/pickles</a></p>
 </div>
+<div class="comic break-out" id="comic-calvin">
+<h3 class="kicker">Calvin and Hobbes</h3>
+<img src="assets/img-e5170bfff5bec088.svg" alt="Calvin and Hobbes comic strip for December 4, 2026 (a 1986 rerun). Calvin, holding a clipboard, tells his father, who is reading the newspaper in his armchair, “Bad news on your polls, Dad. You slipped another two notches. Things are looking grim for future office.” Dad says, “Is that so?” and asks, “Any ideas on what would improve my standings?” Calvin answers, “I need a VCR.” Dad says, “Right. I’ll keep that in mind,” and Calvin says, “I hope you’re reading the ‘Help Wanted’ section.”" width="900" height="285" />
+<p class="credit">Calvin and Hobbes by Bill Watterson, <a href="https://www.gocomics.com/calvinandhobbes/2026/12/04" target="_blank" rel="noopener">Dec. 4, 2026</a> (a daily rerun). Distributed by Andrews McMeel Syndication, via GoComics.</p>
+</div>
           </div>
         </div>
       <footer class="running-foot">
@@ -5056,7 +5159,7 @@ article.workout p.wk-note {
 </div>
 </div>
   </div>
-<script type="application/json" id="rr-data">{"voice_label":"Liam (recorded voice)","date_label":"Friday, December 4, 2026","rev":"2026-12-04","chapters":[{"id":"front","title":"Front page","file":"01-front.mp3","start":0.0,"duration":194.93},{"id":"preview","title":"Weekend Preview","file":"02-preview.mp3","start":194.93,"duration":164.71},{"id":"backhome","title":"Back Home","file":"03-backhome.mp3","start":359.64,"duration":277.42},{"id":"almanac","title":"The Almanac","file":"04-almanac.mp3","start":637.06,"duration":225.58},{"id":"pew","title":"The Pew","file":"05-pew.mp3","start":862.63,"duration":204.31},{"id":"headlines","title":"Headlines","file":"06-headlines.mp3","start":1066.94,"duration":246.48},{"id":"business","title":"Business","file":"07-business.mp3","start":1313.42,"duration":203.62},{"id":"sports","title":"Sports","file":"08-sports.mp3","start":1517.04,"duration":166.37},{"id":"iron","title":"Iron and Ink","file":"09-iron.mp3","start":1683.41,"duration":85.97},{"id":"signoff","title":"Sign-off","file":"10-signoff.mp3","start":1769.38,"duration":8.74}]}</script>
+<script type="application/json" id="rr-data">{"voice_label":"Liam (recorded voice)","date_label":"Friday, December 4, 2026","rev":"2026-12-04","chapters":[{"id":"front","title":"Front page","file":"01-front.mp3","start":0.0,"duration":194.93},{"id":"preview","title":"Weekend Preview","file":"02-preview.mp3","start":194.93,"duration":164.71},{"id":"backhome","title":"Back Home","file":"03-backhome.mp3","start":359.64,"duration":277.42},{"id":"almanac","title":"The Almanac","file":"04-almanac.mp3","start":637.06,"duration":246.62},{"id":"pew","title":"The Pew","file":"05-pew.mp3","start":883.68,"duration":204.31},{"id":"headlines","title":"Headlines","file":"06-headlines.mp3","start":1087.99,"duration":253.42},{"id":"business","title":"Business","file":"07-business.mp3","start":1341.41,"duration":203.62},{"id":"sports","title":"Sports","file":"08-sports.mp3","start":1545.02,"duration":195.29},{"id":"iron","title":"Iron and Ink","file":"09-iron.mp3","start":1740.31,"duration":85.97},{"id":"signoff","title":"Sign-off","file":"10-signoff.mp3","start":1826.28,"duration":8.74}]}</script>
 <script>
 (function () {
   "use strict";
