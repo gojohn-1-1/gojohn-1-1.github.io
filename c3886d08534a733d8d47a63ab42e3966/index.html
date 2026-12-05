@@ -3,6 +3,10 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#f4eede" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#1c1a17" media="(prefers-color-scheme: dark)" />
+  <script>(function(){var D="#1c1a17",L="#f4eede",t="system";try{var r=localStorage.getItem("tpw-prefs");if(r){var o=JSON.parse(r);if(o&&(o.theme==="day"||o.theme==="night"))t=o.theme}}catch(e){}var d=false;try{d=matchMedia("(prefers-color-scheme: dark)").matches}catch(e){}var k=t==="system"?(d?"night":"day"):t,h=document.documentElement;h.setAttribute("data-theme",k);h.setAttribute("data-theme-pref",t);var m=document.querySelectorAll('meta[name="theme-color"]');for(var i=0;i<m.length;i++){var q=m[i].getAttribute("media")||"",c;if(t==="system")c=/dark/.test(q)?D:L;else c=k==="night"?D:L;m[i].setAttribute("content",c)}})();</script>
   <meta name="robots" content="noindex, nofollow, noarchive" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
@@ -464,6 +468,44 @@ table.indexes thead:not(:has(th:not(:empty))) { display: none; }
 
 
 table.indexes tr, table.paper tr, table.agate tr { height: auto; }
+
+/* Parish schedule tables (Sunday Mass Prep: Parish | Vigil (Sat.) | Sunday).
+   Wide screens and print: a normal wrapping table with a real parish column.
+   Phones (< 600px): each parish is a full-width header row, then one labeled line per
+   column (Vigil, Sunday), like Parish Events. Never nowrap, never letter-by-letter. */
+table.indexes.parish-prep { table-layout: fixed; }
+table.indexes.parish-prep th:nth-child(1), table.indexes.parish-prep td:nth-child(1) { width: 30%; }
+table.indexes.parish-prep th:nth-child(2), table.indexes.parish-prep td:nth-child(2) { width: 17%; }
+table.indexes.parish-prep td, table.indexes.parish-prep th {
+  white-space: normal; text-align: left; overflow-wrap: break-word; word-break: normal;
+  padding-right: 8px;
+}
+table.indexes.parish-prep td.name { font-weight: 700; }
+@media screen and (max-width: 599px) {
+  table.indexes.parish-prep { table-layout: auto; }
+  table.indexes.parish-prep thead { display: none; }
+  table.indexes.parish-prep,
+  table.indexes.parish-prep tbody,
+  table.indexes.parish-prep tr { display: block; width: 100%; max-width: 100%; }
+  table.indexes.parish-prep tr { padding: 8px 0 6px; border-bottom: 0.5px solid var(--rule); }
+  table.indexes.parish-prep tbody tr:first-child { padding-top: 2px; }
+  table.indexes.parish-prep td {
+    display: block; width: auto !important; max-width: 100%;
+    border-bottom: 0; padding: 1px 0 1px;
+  }
+  table.indexes.parish-prep td.name {
+    font-size: 13.5px; line-height: 1.2; padding-bottom: 3px;
+  }
+  table.indexes.parish-prep td:not(.name) {
+    display: grid; grid-template-columns: 5.6em minmax(0, 1fr); column-gap: 8px; align-items: baseline;
+  }
+  table.indexes.parish-prep td:not(.name)::before {
+    content: attr(data-label);
+    font-family: "Source Serif Pro", serif;
+    font-size: 8.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--ear);
+  }
+}
 
 
 /* The Pew footers: Mass Times and Parish Events. Fixed blocks at the
@@ -2905,6 +2947,7 @@ html:has(.peel-root[data-state="open"]) body { overflow: hidden; }
 }
 
 /* ---- Night / day newsprint palette ---- */
+:root[data-theme="night"],
 :root:has(#theme-night:checked),
 :root:has(.paper[data-theme="night"]),
 .paper[data-theme="night"],
@@ -2924,6 +2967,7 @@ html:has(.peel-root[data-state="open"]) body { overflow: hidden; }
   --accent-hi: #a3d9bd;
   --link: #a3d9bd;
 }
+:root[data-theme="day"],
 :root:has(#theme-day:checked),
 :root:has(.paper[data-theme="day"]),
 .paper[data-theme="day"],
@@ -2942,8 +2986,17 @@ html:has(.peel-root[data-state="open"]) body { overflow: hidden; }
   --on-accent: #f7efe6;
   --link: var(--ink);
 }
+/* color-scheme follows the theme: UA canvas, scrollbars, form controls and the Safari
+   overscroll / status-bar strip never fall back to a light default under a dark page. */
+:root { color-scheme: light dark; }
+:root[data-theme="night"],
+:root:has(#theme-night:checked),
+:root:has(.paper[data-theme="night"]) { color-scheme: dark; }
+:root[data-theme="day"],
+:root:has(#theme-day:checked),
+:root:has(.paper[data-theme="day"]) { color-scheme: light; }
 @media (prefers-color-scheme: dark) {
-  :root:not(:has(#theme-day:checked)):not(:has(.paper[data-theme="day"])) {
+  :root:not([data-theme="day"]):not(:has(#theme-day:checked)):not(:has(.paper[data-theme="day"])) {
     --paper: #1c1a17;
   --paper-back: #2a2622;
     --ink: #f3eadc;
@@ -3027,6 +3080,7 @@ figure.story-toon img, figure.story-photo img {
 }
 
 @media print {
+  :root { color-scheme: light; }
   .control-bar, .pick-banner, .tab-radio, .chrome-radio-sr, .edition-chrome, .chrome-panel, .chrome-backdrop, .ra-now { display: none !important; }
   :root, div.paper, body, body.tpw {
     --paper: #f4eede;
@@ -3748,7 +3802,8 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
 <style>@media print{.press-sheet .story-photo img{max-height:2.1in;width:100%;object-fit:cover}.press-sheet[data-section=front] .story-photo img{max-height:2.2in}}@media print{.press-sheet[data-section=artarch] .story-photo img{max-height:1.55in;object-position:50% 36%}}@media print{.press-sheet[data-section=comics] .comic img{max-height:1.36in;width:auto;max-width:100%;margin:0 auto;display:block}.press-sheet[data-section=comics] .comic.strip-square img{max-height:1.75in}.press-sheet[data-section=comics] .dilbert-strip img{max-height:0.88in}.press-sheet[data-section=comics] .dilbert-strip.is-sunday img{max-height:1.35in}}</style>
 </head>
 <body class="tpw">
-  <div class="paper" id="paper" data-layout="single" data-theme="day">
+  <div class="paper" id="paper" data-layout="single" data-theme="system">
+    <script>try{var p=document.getElementById("paper"),k=document.documentElement.getAttribute("data-theme");if(p&&k)p.setAttribute("data-theme",k)}catch(e){}</script>
     <div class="paper-fill" aria-hidden="true"></div>
         <input class="tab-radio" type="radio" name="tpw-view" id="view-front" value="front" checked />
     <input class="tab-radio" type="radio" name="tpw-view" id="view-saturday" value="saturday" />
@@ -3985,13 +4040,13 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
 <h2>Sunday Mass Prep: Second Sunday of Advent <button type="button" class="ra-speak" data-ra-id="massprep" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
 <p>Novus Ordo (Lectionary 5): Isaiah 40:1-5, 9-11; Psalm 85; 2 Peter 3:8-14; Mark 1:1-8 — John the Baptist in the desert, “Prepare the way of the Lord.” 1962 Missal (Populus Sion): Romans 15:4-13; Matthew 11:2-10.</p>
-<table class="indexes">
-<thead><tr><th data-label="Parish">Parish</th><th class="num" data-label="Vigil (Sat.)">Vigil (Sat.)</th><th class="num" data-label="Sunday">Sunday</th></tr></thead>
+<table class="indexes parish-prep">
+<thead><tr><th data-label="Parish">Parish</th><th data-label="Vigil (Sat.)">Vigil (Sat.)</th><th data-label="Sunday">Sunday</th></tr></thead>
 <tbody>
-<tr><td class="name" data-label="Parish">St. Mary of the Angels</td><td class="num" data-label="Vigil (Sat.)">5 p.m.</td><td class="num" data-label="Sunday">8, 10 a.m., noon (Spanish), 7:15 p.m.</td></tr>
-<tr><td class="name" data-label="Parish">St. John Cantius</td><td class="num" data-label="Vigil (Sat.)">5 p.m.</td><td class="num" data-label="Sunday">7:30, 9, 11 a.m., 12:30, 5 p.m. (first Sunday: 7:30 and 12:30 in the 2002 Missal)</td></tr>
-<tr><td class="name" data-label="Parish">St. Peter’s in the Loop</td><td class="num" data-label="Vigil (Sat.)">5 p.m.</td><td class="num" data-label="Sunday">9, 11 a.m.</td></tr>
-<tr><td class="name" data-label="Parish">Holy Family, Emmetsburg</td><td class="num" data-label="Vigil (Sat.)">5:30 p.m.</td><td class="num" data-label="Sunday">8 a.m.; 10:30 a.m. Estherville; 5:30 p.m. Graettinger</td></tr>
+<tr><td class="name" data-label="Parish">St. Mary of the Angels</td><td data-label="Vigil (Sat.)">5 p.m.</td><td data-label="Sunday">8, 10 a.m., noon (Spanish), 7:15 p.m.</td></tr>
+<tr><td class="name" data-label="Parish">St. John Cantius</td><td data-label="Vigil (Sat.)">5 p.m.</td><td data-label="Sunday">7:30, 9, 11 a.m., 12:30, 5 p.m. (first Sunday: 7:30 and 12:30 in the 2002 Missal)</td></tr>
+<tr><td class="name" data-label="Parish">St. Peter’s in the Loop</td><td data-label="Vigil (Sat.)">5 p.m.</td><td data-label="Sunday">9, 11 a.m.</td></tr>
+<tr><td class="name" data-label="Parish">Holy Family, Emmetsburg</td><td data-label="Vigil (Sat.)">5:30 p.m.</td><td data-label="Sunday">8 a.m.; 10:30 a.m. Estherville; 5:30 p.m. Graettinger</td></tr>
 </tbody></table>
 <p class="source">Source: <a href="https://bible.usccb.org/bible/readings/120626.cfm" target="_blank" rel="noopener">Second Sunday of Advent, Lectionary 5 — USCCB (Dec. 6, 2026)</a></p>
 <p class="source">Source: <a href="https://www.divinumofficium.com/cgi-bin/missa/missa.pl?date1=12-6-2026&amp;version=Rubrics%201960%20-%201960" target="_blank" rel="noopener">Missa: Dominica II Adventus, 1960 rubrics — Divinum Officium (Dec. 6, 2026)</a></p>
@@ -4124,7 +4179,6 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
 <h2>Ut Unum Sint <span class="unum-en">That they may be one</span> <button type="button" class="ra-speak" data-ra-id="unum" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 <p class="unum-cite">John 17:21</p>
 
-<p>John 17:21</p>
 <p>Orthodox in America: The chancellor of the Greek Orthodox Archdiocese of America called for dialogue after four jurisdictions — the Antiochian, Serbian (New Gracanica-Midwestern), Romanian and OCA — said in a Dec. 1 letter they were suspending participation in the Assembly of Canonical Orthodox Bishops, citing the ordination of Alexander Belya, the Union of Orthodox Journalists reported. Anglicans: Secretary General Anthony Poggo issued the Anglican Communion’s Advent message.</p>
 <p class="source">Source: <a href="https://uoj.news/news/goarch-chancellor-calls-for-dialogue-after-four-jurisdictions-suspend-assembly-participation/" target="_blank" rel="noopener">GOARCH chancellor calls for dialogue after four jurisdictions suspend Assembly participation — Union of Orthodox Journalists (Dec. 4, 2026)</a></p>
 <p class="source">Source: <a href="https://www.anglicannews.org/news/2026/12/the-secretary-general-of-the-anglican-communions-advent-message.aspx" target="_blank" rel="noopener">The Secretary General of the Anglican Communion’s Advent message — Anglican Communion News Service (Dec. 2026)</a></p>
@@ -4663,13 +4717,13 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
 <h2>Sunday Mass Prep: Second Sunday of Advent <button type="button" class="ra-speak" data-ra-id="massprep" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
 <p>Novus Ordo (Lectionary 5): Isaiah 40:1-5, 9-11; Psalm 85; 2 Peter 3:8-14; Mark 1:1-8 — John the Baptist in the desert, “Prepare the way of the Lord.” 1962 Missal (Populus Sion): Romans 15:4-13; Matthew 11:2-10.</p>
-<table class="indexes">
-<thead><tr><th data-label="Parish">Parish</th><th class="num" data-label="Vigil (Sat.)">Vigil (Sat.)</th><th class="num" data-label="Sunday">Sunday</th></tr></thead>
+<table class="indexes parish-prep">
+<thead><tr><th data-label="Parish">Parish</th><th data-label="Vigil (Sat.)">Vigil (Sat.)</th><th data-label="Sunday">Sunday</th></tr></thead>
 <tbody>
-<tr><td class="name" data-label="Parish">St. Mary of the Angels</td><td class="num" data-label="Vigil (Sat.)">5 p.m.</td><td class="num" data-label="Sunday">8, 10 a.m., noon (Spanish), 7:15 p.m.</td></tr>
-<tr><td class="name" data-label="Parish">St. John Cantius</td><td class="num" data-label="Vigil (Sat.)">5 p.m.</td><td class="num" data-label="Sunday">7:30, 9, 11 a.m., 12:30, 5 p.m. (first Sunday: 7:30 and 12:30 in the 2002 Missal)</td></tr>
-<tr><td class="name" data-label="Parish">St. Peter’s in the Loop</td><td class="num" data-label="Vigil (Sat.)">5 p.m.</td><td class="num" data-label="Sunday">9, 11 a.m.</td></tr>
-<tr><td class="name" data-label="Parish">Holy Family, Emmetsburg</td><td class="num" data-label="Vigil (Sat.)">5:30 p.m.</td><td class="num" data-label="Sunday">8 a.m.; 10:30 a.m. Estherville; 5:30 p.m. Graettinger</td></tr>
+<tr><td class="name" data-label="Parish">St. Mary of the Angels</td><td data-label="Vigil (Sat.)">5 p.m.</td><td data-label="Sunday">8, 10 a.m., noon (Spanish), 7:15 p.m.</td></tr>
+<tr><td class="name" data-label="Parish">St. John Cantius</td><td data-label="Vigil (Sat.)">5 p.m.</td><td data-label="Sunday">7:30, 9, 11 a.m., 12:30, 5 p.m. (first Sunday: 7:30 and 12:30 in the 2002 Missal)</td></tr>
+<tr><td class="name" data-label="Parish">St. Peter’s in the Loop</td><td data-label="Vigil (Sat.)">5 p.m.</td><td data-label="Sunday">9, 11 a.m.</td></tr>
+<tr><td class="name" data-label="Parish">Holy Family, Emmetsburg</td><td data-label="Vigil (Sat.)">5:30 p.m.</td><td data-label="Sunday">8 a.m.; 10:30 a.m. Estherville; 5:30 p.m. Graettinger</td></tr>
 </tbody></table>
 <p class="source">Source: <a href="https://bible.usccb.org/bible/readings/120626.cfm" target="_blank" rel="noopener">Second Sunday of Advent, Lectionary 5 — USCCB (Dec. 6, 2026)</a></p>
 <p class="source">Source: <a href="https://www.divinumofficium.com/cgi-bin/missa/missa.pl?date1=12-6-2026&amp;version=Rubrics%201960%20-%201960" target="_blank" rel="noopener">Missa: Dominica II Adventus, 1960 rubrics — Divinum Officium (Dec. 6, 2026)</a></p>
@@ -4832,7 +4886,6 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
 <h2>Ut Unum Sint <span class="unum-en">That they may be one</span> <button type="button" class="ra-speak" data-ra-id="unum" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 <p class="unum-cite">John 17:21</p>
 
-<p>John 17:21</p>
 <p>Orthodox in America: The chancellor of the Greek Orthodox Archdiocese of America called for dialogue after four jurisdictions — the Antiochian, Serbian (New Gracanica-Midwestern), Romanian and OCA — said in a Dec. 1 letter they were suspending participation in the Assembly of Canonical Orthodox Bishops, citing the ordination of Alexander Belya, the Union of Orthodox Journalists reported. Anglicans: Secretary General Anthony Poggo issued the Anglican Communion’s Advent message.</p>
 <p class="source">Source: <a href="https://uoj.news/news/goarch-chancellor-calls-for-dialogue-after-four-jurisdictions-suspend-assembly-participation/" target="_blank" rel="noopener">GOARCH chancellor calls for dialogue after four jurisdictions suspend Assembly participation — Union of Orthodox Journalists (Dec. 4, 2026)</a></p>
 <p class="source">Source: <a href="https://www.anglicannews.org/news/2026/12/the-secretary-general-of-the-anglican-communions-advent-message.aspx" target="_blank" rel="noopener">The Secretary General of the Anglican Communion’s Advent message — Anglican Communion News Service (Dec. 2026)</a></p>
@@ -5385,11 +5438,25 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
     try { prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches; } catch (err) {}
     return prefersDark ? "night" : "day";
   }
+  /* Keep <meta name="theme-color"> (iOS status-bar / Dynamic Island strip, Android toolbar) in step
+     with the page. System: light/dark variants follow the OS. Forced day or night: both variants
+     carry the chosen colour so the OS scheme cannot override the reader's choice. */
+  function syncThemeColor(pref, resolved) {
+    var DARK = "#1c1a17", LIGHT = "#f4eede";
+    var metas = document.querySelectorAll('meta[name="theme-color"]');
+    for (var i = 0; i < metas.length; i++) {
+      var q = metas[i].getAttribute("media") || "";
+      var c = pref === "system" ? (/dark/.test(q) ? DARK : LIGHT) : (resolved === "night" ? DARK : LIGHT);
+      metas[i].setAttribute("content", c);
+    }
+  }
   function applyTheme(theme, persist) {
     if (theme !== "day" && theme !== "night" && theme !== "system") return;
     var resolved = theme === "system" ? systemTheme() : theme;
     paper.setAttribute("data-theme", resolved);
     try { document.documentElement.setAttribute("data-theme", resolved); } catch (err) {}
+    try { document.documentElement.setAttribute("data-theme-pref", theme); } catch (err) {}
+    syncThemeColor(theme, resolved);
     var id = theme === "system" ? "theme-system" : (theme === "night" ? "theme-night" : "theme-day");
     var r = document.getElementById(id);
     if (r) r.checked = true;
