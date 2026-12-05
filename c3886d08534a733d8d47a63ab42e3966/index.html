@@ -536,33 +536,106 @@ table.pew-times .when {
   margin: 4px 0 0;
 }
 table.pew-times .when:first-child { margin-top: 0; }
-ul.pew-events {
-  list-style: none;
+table.pew-events {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  min-height: 0 !important;
   margin: 0 0 8px;
-  padding: 0;
+  border-collapse: collapse;
+  border-spacing: 0;
+  font-size: 12.5px;
+  line-height: 1.25;
+  table-layout: fixed;
 }
-ul.pew-events > li {
-  margin: 0;
-  padding: 4px 0;
+table.pew-events th,
+table.pew-events td {
+  text-align: left;
+  padding: 3px 8px 3px 0;
   border-bottom: 0.5px solid var(--rule);
-  font-size: 13px;
-  line-height: 1.3;
-  break-inside: avoid;
-  page-break-inside: avoid;
+  vertical-align: top;
+  height: auto;
+  line-height: 1.25;
 }
-ul.pew-events > li:last-child { border-bottom: 0; }
-ul.pew-events .parish-name {
-  display: block;
+table.pew-events thead th {
+  font-family: "Source Serif Pro", serif;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ear);
+  padding-bottom: 4px;
+}
+table.pew-events col.when,
+table.pew-events th.when,
+table.pew-events td.when {
+  width: 32%;
+  padding-right: 10px;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+table.pew-events td.event,
+table.pew-events th.event {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+table.pew-events tr.parish-group th {
   font-family: "Source Serif Pro", serif;
   font-weight: 700;
   font-size: 12.5px;
   line-height: 1.2;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--ink);
+  padding-top: 8px;
+  padding-bottom: 3px;
+  border-bottom: 0.5px solid var(--rule);
 }
-ul.pew-events .event { margin: 1px 0 0; }
-ul.pew-events .quiet {
+table.pew-events tbody tr.parish-group:first-child th { padding-top: 2px; }
+table.pew-events .quiet {
   font-style: italic;
   color: var(--ink-soft);
 }
+/* Phone and desktop stay two columns; never stack When above Event. */
+@media (max-width: 640px) {
+  table.pew-events { font-size: 12px; }
+  table.pew-events col.when,
+  table.pew-events th.when,
+  table.pew-events td.when { width: 34%; }
+  table.pew-events,
+  table.pew-events thead,
+  table.pew-events tbody,
+  table.pew-events tr,
+  table.pew-events th,
+  table.pew-events td {
+    display: revert;
+  }
+}
+
+/* Ut Unum Sint (a section motto inside The Pew, not a tab motto):
+   Latin and English share the heading line; John 17:21 is left-aligned under it. */
+h2 .unum-en {
+  font-weight: 400;
+  font-style: italic;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+  margin-left: 0.5em;
+  white-space: nowrap;
+}
+.unum-cite {
+  margin: 2px 0 8px;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  color: var(--ink-soft);
+  text-align: left;
+  line-height: 1.25;
+}
+@media print {
+  h2 .unum-en { font-size: 9pt; }
+  .unum-cite { font-size: 8.5pt; margin: 1pt 0 4pt; text-align: left; }
+}
+.press-sheet .unum-cite { text-align: left; margin: 0 0 3pt; }
 
 
 /* Catholic Cartoon as the last Pew footer: compact, so The Pew stays one leaf. */
@@ -662,8 +735,8 @@ ul.pew-events .quiet {
   }
   .press-sheet[data-section=pew] .comic-catholic img,
   .press-sheet .comic.pew-cartoon img {
-    max-height: 2.15in;
-    max-width: 2.15in;
+    max-height: 1.85in;
+    max-width: 1.85in;
     width: auto;
     height: auto;
     margin: 0 auto;
@@ -995,10 +1068,11 @@ footer.colophon-bar .colophon {
   .teaser h3 { font-size: 10pt; margin: 0 0 1pt; }
   .teaser p { font-size: 8.5pt; margin: 0; line-height: 1.22; }
 
-  table.indexes, table.paper, table.agate, table.pew-times { font-size: 8.5pt; margin: 0 0 5pt; }
+  table.indexes, table.paper, table.agate, table.pew-times, table.pew-events { font-size: 8.5pt; margin: 0 0 5pt; }
   table.indexes th, table.indexes td, table.paper th, table.paper td,
-  table.agate th, table.agate td, table.pew-times th, table.pew-times td { padding: 2pt 2pt; }
-  table.indexes th, table.paper th, table.agate th, table.pew-times th { font-size: 7pt; }
+  table.agate th, table.agate td, table.pew-times th, table.pew-times td,
+  table.pew-events th, table.pew-events td { padding: 2pt 2pt; }
+  table.indexes th, table.paper th, table.agate th, table.pew-times th, table.pew-events thead th { font-size: 7pt; }
 
   .earlier { font-size: 7.5pt; margin: 8pt 0 4pt; padding-top: 4pt; column-span: all; }
 
@@ -1018,7 +1092,7 @@ footer.colophon-bar .colophon {
   .note, .gym, .lead h2, article h2, .story h2,
   .section-flag, .page-flag, .earlier,
   .comic, .toon, table.indexes, table.paper,
-  article.pew-foot, table.pew-times, ul.pew-events,
+  article.pew-foot, table.pew-times, table.pew-events,
   .comic.pew-cartoon {
     column-span: all;
   }
@@ -1403,7 +1477,8 @@ footer.colophon-bar .colophon {
   .press-sheet table { font-size: 8.5pt; width: 100%; margin: 0 0 6pt; }
   /* Pew footers on the print leaf: compact so Mass Times, Parish Events
      and The Catholic Cartoon fit with the news well on one letter page.
-     Schedule labels and event items run inline; sources share a line.
+     Mass Times schedule labels run inline; Parish Events stays a two-column
+     table (When | Event) with tight type; sources share a line.
      Do not re-add this as a per-day EXTRA_CSS patch. */
   .press-sheet[data-section="pew"] article.pew-foot {
     margin-top: 6pt;
@@ -1411,7 +1486,7 @@ footer.colophon-bar .colophon {
     break-inside: avoid;
     page-break-inside: avoid;
   }
-  .press-sheet[data-section="pew"] .comic.pew-cartoon { margin-top: 6pt; padding-top: 4pt; }
+  .press-sheet[data-section="pew"] .comic.pew-cartoon { margin-top: 3pt; padding-top: 2pt; }
   .press-sheet[data-section="pew"] table.pew-times { font-size: 8pt; }
   .press-sheet[data-section="pew"] table.pew-times th { font-size: 6.5pt; }
   .press-sheet[data-section="pew"] table.pew-times td { padding: 1.5pt 2pt; }
@@ -1422,19 +1497,22 @@ footer.colophon-bar .colophon {
     margin: 0 0.3em 0 0;
   }
   .press-sheet[data-section="pew"] table.pew-times .when:not(:first-child) { margin-left: 0.7em; }
-  .press-sheet[data-section="pew"] ul.pew-events { font-size: 8.5pt; }
-  .press-sheet[data-section="pew"] ul.pew-events > li {
-    font-size: 8.5pt;
-    line-height: 1.25;
-    padding: 1.5pt 0;
+  .press-sheet[data-section="pew"] table.pew-events { font-size: 7pt; line-height: 1.15; margin: 0 0 2pt; }
+  .press-sheet[data-section="pew"] table.pew-events th,
+  .press-sheet[data-section="pew"] table.pew-events td { padding: 0.4pt 2.5pt 0.4pt 0; }
+  .press-sheet[data-section="pew"] table.pew-events thead th { font-size: 5.5pt; padding-bottom: 1pt; }
+  .press-sheet[data-section="pew"] table.pew-events tr.parish-group th {
+    font-size: 7pt;
+    padding-top: 2pt;
+    padding-bottom: 0.4pt;
+    letter-spacing: 0;
+    text-transform: none;
   }
-  .press-sheet[data-section="pew"] ul.pew-events .parish-name {
-    display: inline;
-    font-size: 8.5pt;
-    margin-right: 0.4em;
-  }
-  .press-sheet[data-section="pew"] ul.pew-events .event { display: inline; margin: 0; }
-  .press-sheet[data-section="pew"] ul.pew-events .event + .event::before { content: " · "; }
+  .press-sheet[data-section="pew"] table.pew-events col.when,
+  .press-sheet[data-section="pew"] table.pew-events th.when,
+  .press-sheet[data-section="pew"] table.pew-events td.when { width: 26%; }
+  .press-sheet[data-section="pew"] article.pew-foot { margin-top: 4pt; padding-top: 3pt; }
+  .press-sheet[data-section="pew"] article.pew-foot h2 { margin: 0 0 2pt; }
   .press-sheet[data-section="pew"] article.pew-foot p.source { display: inline; margin: 0; }
   .press-sheet[data-section="pew"] article.pew-foot p.source + p.source::before { content: " · "; }
   .press-sheet .front-glance {
@@ -4021,9 +4099,9 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
 
 </article>
 <article class="story" id="unum">
-<h2>Ut Unum Sint <button type="button" class="ra-speak" data-ra-id="unum" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
+<h2>Ut Unum Sint <span class="unum-en">That they may be one</span> <button type="button" class="ra-speak" data-ra-id="unum" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
+<p class="unum-cite">John 17:21</p>
 
-<p class="motto"><em>That they may be one</em> • John 17:21</p>
 <p>The King inaugurated the Church of England’s 12th General Synod, urging the new members to seek wisdom and graciousness in debate and to strengthen ties between Anglicanism, Roman Catholicism and Orthodoxy, the Church Times reported. He said he was glad to have visited Pope Leo and to have welcomed the Ecumenical Patriarch to Britain. The Archbishop of York, Stephen Cottrell, said “the continuing disunity of the Church blunts its mission.”</p>
 <p class="source">Source: <a href="https://www.churchtimes.co.uk/articles/2026/4-december/news/uk/general-synod-digest-royal-word-put-in-for-unity" target="_blank" rel="noopener">General Synod Digest: Royal word put in for unity — Church Times (Dec. 4, 2026)</a></p>
 
@@ -4048,12 +4126,28 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
 <article class="story pew-foot" id="parish-events">
 <h2>Parish Events <button type="button" class="ra-speak" data-ra-id="parish-events" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
-<ul class="pew-events">
-<li><span class="parish-name">St. Mary of the Angels</span><div class="event">Through Dec. 8 — <a href="https://container.parishesonline.com/bulletins/01/0510/20261206B.pdf" target="_blank" rel="noopener">Novena to the Immaculate Conception: Mass each evening at 7:15 p.m., Rosary 25 minutes before</a></div><div class="event">Fri., Dec. 11, 7 p.m. — <a href="https://www.sma.family/handel-messiah-tickets-on-sale-now/" target="_blank" rel="noopener">Handel’s Messiah, Stefano Flavoni conducting; one-night fundraiser for church and school, tickets on sale</a></div><div class="event">Sat., Dec. 12 — <a href="https://container.parishesonline.com/bulletins/01/0510/20261206B.pdf" target="_blank" rel="noopener">Our Lady of Guadalupe: 6 a.m. Mañanitas, Rosary and Mexican chocolate; 7:15 p.m. Solemn Mass with mariachi</a></div><div class="event">Sun., Dec. 13, 3 p.m. — <a href="https://container.parishesonline.com/bulletins/01/0510/20261206B.pdf" target="_blank" rel="noopener">Women’s retreat (Spanish) in the St. Josemaría chapel</a></div></li>
-<li><span class="parish-name">St. John Cantius</span><div class="event">Sat., Dec. 5, 6 a.m. — <a href="https://www.cantius.org/post/copy-of-rorate-mass-the-golden-mass-dec-5th" target="_blank" rel="noopener">Rorate High Mass, the “Golden Mass,” by candlelight</a></div><div class="event">Sat., Dec. 5, 10 a.m. — <a href="https://www.cantius.org/news" target="_blank" rel="noopener">Presentation on Our Lady of Laus by Père Michel Desplanches, rector of the French shrine</a></div><div class="event">Sat., Dec. 12, 7 p.m. — <a href="https://www.cantius.org/news" target="_blank" rel="noopener">22nd annual Festival of Nine Lessons and Carols</a></div><div class="event">Dec. 16, 18, 19 — <a href="https://www.cantius.org/post/ember-days-of-advent-4" target="_blank" rel="noopener">Ember Days of Advent, with fasting and abstinence; the Christmas schedule is posted</a></div></li>
-<li><span class="parish-name">St. Peter&#x27;s in the Loop</span><div class="event">Tue., Dec. 8, 12:15 p.m. — <a href="https://stpetersloop.org/events" target="_blank" rel="noopener">Faith sharing with Fr. Tom Ess, “Jesus Among Us”</a></div><div class="event">Sat., Dec. 12, 12:30 p.m. — <a href="https://stpetersloop.org/events" target="_blank" rel="noopener">Our Lady of Guadalupe Mass, reception after in St. Clare Auditorium</a></div><div class="event">Dec. 12–13 — <a href="https://stpetersloop.org/events" target="_blank" rel="noopener">Holy Land Goods Sale</a></div></li>
-<li><span class="parish-name">Holy Family / Assumption</span><div class="event quiet">Nothing new listed.</div></li>
-</ul>
+<table class="pew-events">
+<colgroup><col class="when" /><col class="event" /></colgroup>
+<thead><tr><th class="when" scope="col">When</th><th class="event" scope="col">Event</th></tr></thead>
+<tbody>
+<tr class="parish-group"><th colspan="2" scope="colgroup">St. Mary of the Angels</th></tr>
+<tr><td class="when">Through Dec. 8</td><td class="event"><a href="https://container.parishesonline.com/bulletins/01/0510/20261206B.pdf" target="_blank" rel="noopener">Novena to the Immaculate Conception: Mass each evening at 7:15 p.m., Rosary 25 minutes before</a></td></tr>
+<tr><td class="when">Fri., Dec. 11, 7 p.m.</td><td class="event"><a href="https://www.sma.family/handel-messiah-tickets-on-sale-now/" target="_blank" rel="noopener">Handel’s Messiah, Stefano Flavoni conducting; one-night fundraiser for church and school, tickets on sale</a></td></tr>
+<tr><td class="when">Sat., Dec. 12</td><td class="event"><a href="https://container.parishesonline.com/bulletins/01/0510/20261206B.pdf" target="_blank" rel="noopener">Our Lady of Guadalupe: 6 a.m. Mañanitas, Rosary and Mexican chocolate; 7:15 p.m. Solemn Mass with mariachi</a></td></tr>
+<tr><td class="when">Sun., Dec. 13, 3 p.m.</td><td class="event"><a href="https://container.parishesonline.com/bulletins/01/0510/20261206B.pdf" target="_blank" rel="noopener">Women’s retreat (Spanish) in the St. Josemaría chapel</a></td></tr>
+<tr class="parish-group"><th colspan="2" scope="colgroup">St. John Cantius</th></tr>
+<tr><td class="when">Sat., Dec. 5, 6 a.m.</td><td class="event"><a href="https://www.cantius.org/post/copy-of-rorate-mass-the-golden-mass-dec-5th" target="_blank" rel="noopener">Rorate High Mass, the “Golden Mass,” by candlelight</a></td></tr>
+<tr><td class="when">Sat., Dec. 5, 10 a.m.</td><td class="event"><a href="https://www.cantius.org/news" target="_blank" rel="noopener">Presentation on Our Lady of Laus by Père Michel Desplanches, rector of the French shrine</a></td></tr>
+<tr><td class="when">Sat., Dec. 12, 7 p.m.</td><td class="event"><a href="https://www.cantius.org/news" target="_blank" rel="noopener">22nd annual Festival of Nine Lessons and Carols</a></td></tr>
+<tr><td class="when">Dec. 16, 18, 19</td><td class="event"><a href="https://www.cantius.org/post/ember-days-of-advent-4" target="_blank" rel="noopener">Ember Days of Advent, with fasting and abstinence; the Christmas schedule is posted</a></td></tr>
+<tr class="parish-group"><th colspan="2" scope="colgroup">St. Peter&#x27;s in the Loop</th></tr>
+<tr><td class="when">Tue., Dec. 8, 12:15 p.m.</td><td class="event"><a href="https://stpetersloop.org/events" target="_blank" rel="noopener">Faith sharing with Fr. Tom Ess, “Jesus Among Us”</a></td></tr>
+<tr><td class="when">Sat., Dec. 12, 12:30 p.m.</td><td class="event"><a href="https://stpetersloop.org/events" target="_blank" rel="noopener">Our Lady of Guadalupe Mass, reception after in St. Clare Auditorium</a></td></tr>
+<tr><td class="when">Dec. 12–13</td><td class="event"><a href="https://stpetersloop.org/events" target="_blank" rel="noopener">Holy Land Goods Sale</a></td></tr>
+<tr class="parish-group"><th colspan="2" scope="colgroup">Holy Family / Assumption</th></tr>
+<tr class="empty"><td class="when"></td><td class="event quiet">Nothing new listed.</td></tr>
+</tbody>
+</table>
 
 </article>
 <div class="comic pew-foot pew-cartoon break-out comic-catholic" id="comic-catholic">
@@ -4751,12 +4845,28 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
 <article class="story pew-foot" id="parish-events">
 <h2>Parish Events <button type="button" class="ra-speak" data-ra-id="parish-events" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
-<ul class="pew-events">
-<li><span class="parish-name">St. Mary of the Angels</span><div class="event">Through Dec. 8 — <a href="https://container.parishesonline.com/bulletins/01/0510/20261206B.pdf" target="_blank" rel="noopener">Novena to the Immaculate Conception: Mass each evening at 7:15 p.m., Rosary 25 minutes before</a></div><div class="event">Fri., Dec. 11, 7 p.m. — <a href="https://www.sma.family/handel-messiah-tickets-on-sale-now/" target="_blank" rel="noopener">Handel’s Messiah, Stefano Flavoni conducting; one-night fundraiser for church and school, tickets on sale</a></div><div class="event">Sat., Dec. 12 — <a href="https://container.parishesonline.com/bulletins/01/0510/20261206B.pdf" target="_blank" rel="noopener">Our Lady of Guadalupe: 6 a.m. Mañanitas, Rosary and Mexican chocolate; 7:15 p.m. Solemn Mass with mariachi</a></div><div class="event">Sun., Dec. 13, 3 p.m. — <a href="https://container.parishesonline.com/bulletins/01/0510/20261206B.pdf" target="_blank" rel="noopener">Women’s retreat (Spanish) in the St. Josemaría chapel</a></div></li>
-<li><span class="parish-name">St. John Cantius</span><div class="event">Sat., Dec. 5, 6 a.m. — <a href="https://www.cantius.org/post/copy-of-rorate-mass-the-golden-mass-dec-5th" target="_blank" rel="noopener">Rorate High Mass, the “Golden Mass,” by candlelight</a></div><div class="event">Sat., Dec. 5, 10 a.m. — <a href="https://www.cantius.org/news" target="_blank" rel="noopener">Presentation on Our Lady of Laus by Père Michel Desplanches, rector of the French shrine</a></div><div class="event">Sat., Dec. 12, 7 p.m. — <a href="https://www.cantius.org/news" target="_blank" rel="noopener">22nd annual Festival of Nine Lessons and Carols</a></div><div class="event">Dec. 16, 18, 19 — <a href="https://www.cantius.org/post/ember-days-of-advent-4" target="_blank" rel="noopener">Ember Days of Advent, with fasting and abstinence; the Christmas schedule is posted</a></div></li>
-<li><span class="parish-name">St. Peter&#x27;s in the Loop</span><div class="event">Tue., Dec. 8, 12:15 p.m. — <a href="https://stpetersloop.org/events" target="_blank" rel="noopener">Faith sharing with Fr. Tom Ess, “Jesus Among Us”</a></div><div class="event">Sat., Dec. 12, 12:30 p.m. — <a href="https://stpetersloop.org/events" target="_blank" rel="noopener">Our Lady of Guadalupe Mass, reception after in St. Clare Auditorium</a></div><div class="event">Dec. 12–13 — <a href="https://stpetersloop.org/events" target="_blank" rel="noopener">Holy Land Goods Sale</a></div></li>
-<li><span class="parish-name">Holy Family / Assumption</span><div class="event quiet">Nothing new listed.</div></li>
-</ul>
+<table class="pew-events">
+<colgroup><col class="when" /><col class="event" /></colgroup>
+<thead><tr><th class="when" scope="col">When</th><th class="event" scope="col">Event</th></tr></thead>
+<tbody>
+<tr class="parish-group"><th colspan="2" scope="colgroup">St. Mary of the Angels</th></tr>
+<tr><td class="when">Through Dec. 8</td><td class="event"><a href="https://container.parishesonline.com/bulletins/01/0510/20261206B.pdf" target="_blank" rel="noopener">Novena to the Immaculate Conception: Mass each evening at 7:15 p.m., Rosary 25 minutes before</a></td></tr>
+<tr><td class="when">Fri., Dec. 11, 7 p.m.</td><td class="event"><a href="https://www.sma.family/handel-messiah-tickets-on-sale-now/" target="_blank" rel="noopener">Handel’s Messiah, Stefano Flavoni conducting; one-night fundraiser for church and school, tickets on sale</a></td></tr>
+<tr><td class="when">Sat., Dec. 12</td><td class="event"><a href="https://container.parishesonline.com/bulletins/01/0510/20261206B.pdf" target="_blank" rel="noopener">Our Lady of Guadalupe: 6 a.m. Mañanitas, Rosary and Mexican chocolate; 7:15 p.m. Solemn Mass with mariachi</a></td></tr>
+<tr><td class="when">Sun., Dec. 13, 3 p.m.</td><td class="event"><a href="https://container.parishesonline.com/bulletins/01/0510/20261206B.pdf" target="_blank" rel="noopener">Women’s retreat (Spanish) in the St. Josemaría chapel</a></td></tr>
+<tr class="parish-group"><th colspan="2" scope="colgroup">St. John Cantius</th></tr>
+<tr><td class="when">Sat., Dec. 5, 6 a.m.</td><td class="event"><a href="https://www.cantius.org/post/copy-of-rorate-mass-the-golden-mass-dec-5th" target="_blank" rel="noopener">Rorate High Mass, the “Golden Mass,” by candlelight</a></td></tr>
+<tr><td class="when">Sat., Dec. 5, 10 a.m.</td><td class="event"><a href="https://www.cantius.org/news" target="_blank" rel="noopener">Presentation on Our Lady of Laus by Père Michel Desplanches, rector of the French shrine</a></td></tr>
+<tr><td class="when">Sat., Dec. 12, 7 p.m.</td><td class="event"><a href="https://www.cantius.org/news" target="_blank" rel="noopener">22nd annual Festival of Nine Lessons and Carols</a></td></tr>
+<tr><td class="when">Dec. 16, 18, 19</td><td class="event"><a href="https://www.cantius.org/post/ember-days-of-advent-4" target="_blank" rel="noopener">Ember Days of Advent, with fasting and abstinence; the Christmas schedule is posted</a></td></tr>
+<tr class="parish-group"><th colspan="2" scope="colgroup">St. Peter&#x27;s in the Loop</th></tr>
+<tr><td class="when">Tue., Dec. 8, 12:15 p.m.</td><td class="event"><a href="https://stpetersloop.org/events" target="_blank" rel="noopener">Faith sharing with Fr. Tom Ess, “Jesus Among Us”</a></td></tr>
+<tr><td class="when">Sat., Dec. 12, 12:30 p.m.</td><td class="event"><a href="https://stpetersloop.org/events" target="_blank" rel="noopener">Our Lady of Guadalupe Mass, reception after in St. Clare Auditorium</a></td></tr>
+<tr><td class="when">Dec. 12–13</td><td class="event"><a href="https://stpetersloop.org/events" target="_blank" rel="noopener">Holy Land Goods Sale</a></td></tr>
+<tr class="parish-group"><th colspan="2" scope="colgroup">Holy Family / Assumption</th></tr>
+<tr class="empty"><td class="when"></td><td class="event quiet">Nothing new listed.</td></tr>
+</tbody>
+</table>
 
 </article>
 <div class="comic pew-foot pew-cartoon break-out comic-catholic" id="comic-catholic">
