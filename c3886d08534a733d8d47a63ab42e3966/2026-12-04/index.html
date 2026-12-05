@@ -3673,9 +3673,79 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
   .press-sheet[data-section="almanac"] #agtable p.source { display: inline; }
 }
 
+/* ---- The Pew, page two: Worship & Parish Life (Dec. 5, 2026) ---- */
+.pew-divider {
+  column-span: all;
+  margin: 18px 0 10px;
+  padding: 8px 0 6px;
+  border-top: 3px double var(--rule);
+  border-bottom: 1px solid var(--rule);
+  text-align: center;
+}
+.pew-divider-kicker {
+  margin: 0;
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.pew-divider-title {
+  margin: 2px 0 0;
+  font-size: 1.45em;
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.15;
+}
+#saint figure.story-photo img { max-height: 340px; }
+#readings table.indexes td:first-child,
+#confession table.indexes td:first-child { font-weight: 600; width: 34%; }
+#pope-week blockquote, #pope-week p.quote { font-style: italic; }
+@media print {
+  .press-sheet .pew-divider { margin: 0 0 5pt; padding: 3pt 0 2pt; }
+  .press-sheet .pew-divider-kicker { font-size: 6.5pt; }
+  .press-sheet .pew-divider-title { font-size: 13pt; }
+  .press-sheet figure.story-photo img { max-height: 1.55in; width: auto; max-width: 100%; }
+  .press-sheet #saint figure.story-photo img { max-height: 1.45in; }
+  .press-sheet #readings table.indexes, .press-sheet #confession table.indexes,
+  .press-sheet #week-ahead table.indexes { font-size: 7.2pt; line-height: 1.15; }
+}
+@media print {
+  /* Pew leaf two (Worship & Parish Life): denser type so worship sections, Mass Times
+     and Parish Events share one letter leaf. */
+  .press-sheet:has(.pew-divider) .page-flow { font-size: 7.6pt; line-height: 1.17; }
+  .press-sheet:has(.pew-divider) article.story h2 { font-size: 10.5pt; margin: 3pt 0 1.5pt; }
+  .press-sheet:has(.pew-divider) article.story p { margin: 0 0 2pt; }
+  .press-sheet:has(.pew-divider) .source, .press-sheet:has(.pew-divider) .sources,
+  .press-sheet:has(.pew-divider) .src { font-size: 6pt; line-height: 1.1; margin: 0; }
+  .press-sheet:has(.pew-divider) #saint figure.story-photo { float: left; width: 1.25in; margin: 0 6pt 2pt 0; }
+  .press-sheet:has(.pew-divider) #saint figure.story-photo img { max-height: 1.05in; }
+  .press-sheet:has(.pew-divider) figure.story-photo figcaption .cutline { font-size: 6pt; line-height: 1.1; }
+  .press-sheet:has(.pew-divider) table.pew-times { font-size: 6.8pt; }
+  .press-sheet:has(.pew-divider) table.pew-events { font-size: 6.6pt; line-height: 1.1; }
+  .press-sheet:has(.pew-divider) article.pew-foot { margin-top: 3pt; }
+}
+@media print {
+  .press-sheet:has(.pew-divider) article.story p,
+  .press-sheet:has(.pew-divider) article.story li { font-size: 7.1pt; line-height: 1.15; }
+  .press-sheet:has(.pew-divider) article.story p.source { font-size: 5.8pt; }
+  .press-sheet:has(.pew-divider) article.story h2 { font-size: 9.5pt; }
+  .press-sheet:has(.pew-divider) .pew-divider { margin: 0 0 2pt; padding: 1pt 0 1pt; }
+  .press-sheet:has(.pew-divider) .pew-divider-title { font-size: 11pt; }
+  .press-sheet:has(.pew-divider) table.pew-times .where { display: inline; font-size: 6pt; margin-left: 3pt; }
+  .press-sheet:has(.pew-divider) table.pew-times td, .press-sheet:has(.pew-divider) table.pew-times th { padding-top: 0.5pt; padding-bottom: 0.5pt; }
+  .press-sheet:has(.pew-divider) table.pew-events td, .press-sheet:has(.pew-divider) table.pew-events th { padding-top: 0; padding-bottom: 0; }
+  .press-sheet:has(.pew-divider) table.pew-events { font-size: 6.3pt; line-height: 1.08; }
+}
+@media print {
+  .press-sheet:has(.pew-divider) article.story { margin-top: 0; margin-bottom: 2pt; padding-top: 0; padding-bottom: 0; }
+  .press-sheet:has(.pew-divider) article.story h2 { margin: 2pt 0 1pt; line-height: 1.1; }
+  .press-sheet:has(.pew-divider) table.pew-times + p, .press-sheet:has(.pew-divider) .pew-foot p.source { margin: 1pt 0 0; }
+  .press-sheet:has(.pew-divider) table.pew-events tr.parish-group th { padding-top: 1pt; }
+}
+
 </style>
 <noscript><style>@supports not selector(:has(*)){.panel{display:none!important}.panel[data-view=front],.panel.is-on{display:block!important}}</style></noscript>
-<style>@media print{.press-sheet[data-section=headlines] figure.story-photo{display:none!important}.press-sheet .story-photo img{max-height:2.1in;width:100%;object-fit:cover}.press-sheet[data-section=front] .story-photo img{max-height:2.2in}}@media print{.press-sheet[data-section=artarch] .story-photo img{max-height:1.55in;object-position:50% 36%}}@media print{.press-sheet[data-section=comics] .comic img{max-height:1.36in;width:auto;max-width:100%;margin:0 auto;display:block}.press-sheet[data-section=comics] .comic.strip-square img{max-height:1.75in}.press-sheet[data-section=comics] .dilbert-strip img{max-height:0.88in}.press-sheet[data-section=comics] .dilbert-strip.is-sunday img{max-height:1.35in}}</style>
+<style>@media print{.press-sheet .story-photo img{max-height:2.1in;width:100%;object-fit:cover}.press-sheet[data-section=front] .story-photo img{max-height:2.2in}.press-sheet[data-section=headlines] .story-photo img{max-height:1.45in}.press-sheet[data-section=headlines] article#campus{display:none!important}.press-sheet[data-section=business] .story-photo img{max-height:1.25in}}@media print{.press-sheet[data-section=artarch] .story-photo img{max-height:1.55in;object-position:50% 36%}}@media print{.press-sheet[data-section=comics] .comic img{max-height:1.36in;width:auto;max-width:100%;margin:0 auto;display:block}.press-sheet[data-section=comics] .comic.strip-square img{max-height:1.75in}.press-sheet[data-section=comics] .dilbert-strip img{max-height:0.88in}.press-sheet[data-section=comics] .dilbert-strip.is-sunday img{max-height:1.35in}}</style>
 </head>
 <body class="tpw">
   <div class="paper" id="paper" data-layout="single" data-theme="day">
@@ -3828,7 +3898,7 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
         <span>Frontier Friday Edition</span>
       </div>
 <div class="flow">
-<section class="gym break-out" aria-label="Gym Day"><div class="kicker">Today</div><h2>Gym Day: Friday is Pull</h2><p>Deadlifts, Barbell Rows, Pull-Ups/Chin-Ups, Wider Grip, Cable Curls, Reverse Grip Curls. Optional cardio: HIIT · Sprinting. Built on the college PPL sheet. <a href="#print-9" data-go="iron" data-id="gym">Open Iron &amp; Ink →</a></p></section>
+<section class="gym break-out" aria-label="Gym Day"><div class="kicker">Today</div><h2>Gym Day: Friday is Pull</h2><p>Deadlifts, Barbell Rows, Pull-Ups/Chin-Ups, Wider Grip, Cable Curls, Reverse Grip Curls. Optional cardio: HIIT · Sprinting. Built on the college PPL sheet. <a href="#print-10" data-go="iron" data-id="gym">Open Iron &amp; Ink →</a></p></section>
 <article class="lead" id="lead">
 <h2>Senators from both parties press Nvidia’s Huang on chip smuggling to China <button type="button" class="ra-speak" data-ra-id="lead" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 <figure class="story-photo">
@@ -3842,16 +3912,16 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
 
 </article>
 <section class="teasers"><div class="section-flag"><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg><span>What’s News</span><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg></div>
-<div class="teaser"><a href="#print-6" data-go="headlines" data-id="bears"><div class="sec">Headlines</div><p>Illinois lawmakers pass the Bears stadium bill; Russia hits Kyiv a third day; fighting in the Strait of Hormuz reaches a summer-high pace.</p></a></div>
-<div class="teaser"><a href="#print-7" data-go="business" data-id="closes"><div class="sec">Business</div><p>The November jobs report is due at 8:30 a.m. Central; the S&amp;P 500 and Nasdaq edge up while the Dow ends a seven-day rally.</p></a></div>
-<div class="teaser"><a href="#print-5" data-go="pew" data-id="ambassadors"><div class="sec">The Pew</div><p>Pope Leo meets new ambassadors; the Vatican’s child-protection commission presents its third annual report.</p></a></div>
-<div class="teaser"><a href="#print-8" data-go="sports" data-id="cfb"><div class="sec">Sports</div><p>Iowa projected at Wake Forest in the playoff; Notre Dame eyes a bye; Blackhawks shut out 6-0 in Nashville.</p></a></div>
+<div class="teaser"><a href="#print-7" data-go="headlines" data-id="bears"><div class="sec">Headlines</div><p>Illinois lawmakers pass the Bears stadium bill; Russia hits Kyiv a third day; fighting in the Strait of Hormuz reaches a summer-high pace.</p></a></div>
+<div class="teaser"><a href="#print-8" data-go="business" data-id="closes"><div class="sec">Business</div><p>The November jobs report is due at 8:30 a.m. Central; the S&amp;P 500 and Nasdaq edge up while the Dow ends a seven-day rally.</p></a></div>
+<div class="teaser"><a href="#print-5" data-go="pew" data-id="ambassadors"><div class="sec">The Pew</div><p>Pope Leo meets new ambassadors; the Vatican’s child-protection commission presents its third annual report; page two: St. John Damascene, St. Peter Chrysologus and St. Barbara.</p></a></div>
+<div class="teaser"><a href="#print-9" data-go="sports" data-id="cfb"><div class="sec">Sports</div><p>Iowa projected at Wake Forest in the playoff; Notre Dame eyes a bye; Blackhawks shut out 6-0 in Nashville.</p></a></div>
 </section>
 <section class="teasers"><div class="section-flag"><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg><span>In the sections</span><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg></div>
 <div class="teaser"><a href="#print-2" data-go="preview" data-id="weather-wknd"><div class="sec">Preview</div><p>Rain Friday, a dry Saturday and rain with the Bears on Sunday; Town &amp; Table picks Pixa for date night.</p></a></div>
 <div class="teaser"><a href="#print-3" data-go="backhome" data-id="emmetsburg"><div class="sec">Back Home</div><p>Emmetsburg’s lighted parade; a $3.5 million gift in Sioux Center; Gov.-elect Sand on the budget.</p></a></div>
 <div class="teaser"><a href="#print-4" data-go="almanac" data-id="ia-harvest"><div class="sec">The Almanac</div><p>Naig on the harvest; E15 and the farm bill; Deere recalls its last laid-off workers.</p></a></div>
-<div class="teaser"><a href="#print-9" data-go="iron" data-id="gym"><div class="sec">Iron &amp; Ink</div><p>Friday is pull; the Word Desk takes up “word.”</p></a></div>
+<div class="teaser"><a href="#print-10" data-go="iron" data-id="gym"><div class="sec">Iron &amp; Ink</div><p>Friday is pull; the Word Desk takes up “word.”</p></a></div>
 </section>
 <section class="teasers"><div class="section-flag"><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg><span>Chicago weather: Rain in the morning, then drizzle; high in the upper 50s</span><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg></div>
 <p>The National Weather Service forecast for central Cook County calls for rain in the morning on Friday, then a slight chance of rain and very light drizzle in the afternoon, with highs in the upper 50s and southeast winds of 10 to 15 mph turning southwest. Friday night is mostly cloudy with lows in the upper 40s. Saturday is cloudy with highs in the mid 50s; Sunday brings rain, with highs in the mid 50s. Sunrise is 7:01 a.m. and sunset 4:19 p.m., per timeanddate.com.</p>
@@ -3872,9 +3942,6 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
 <p class="glance-hed">Rain in the morning, then drizzle; high in the upper 50s</p>
 <ul class="glance-list"><li><span class="name">Today</span> Rain a.m.; light drizzle p.m.; SE wind 10–15 mph  Hi upper 50s</li><li><span class="name">Tonight</span> Mostly cloudy; slight chance of drizzle early  Lo upper 40s</li><li><span class="name">Saturday</span> Cloudy; NE wind 5–10 mph  Hi mid 50s</li><li><span class="name">Sunday</span> Rain  Hi mid 50s</li></ul>
 <p class="credit"><a href="https://forecast.weather.gov/MapClick.php?lat=41.8847&amp;lon=-87.6354" target="_blank" rel="noopener">NWS downtown Chicago forecast</a>; sun: <a href="https://www.timeanddate.com/sun/usa/chicago" target="_blank" rel="noopener">timeanddate.com</a></p>
-</div><div class="glance-col" data-glance="liturgy">
-<h3>Today’s liturgy</h3>
-<p class="credit"><a href="https://bible.usccb.org/bible/readings/120426.cfm" target="_blank" rel="noopener">USCCB daily readings</a>; intention: <a href="https://www.popesprayer.va/wp-content/uploads/2025/06/ING-PRAYER-INTENTIONS-OF-THE-HOLY-FATHER-2026-1.pdf" target="_blank" rel="noopener">Pope&#x27;s Worldwide Prayer Network</a></p>
 </div></section>
       <footer class="colophon-bar print-footer break-out">
         <div class="rf-row">
@@ -3981,6 +4048,10 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
 <article class="story" id="oldcountry">
 <h2>Old Country <button type="button" class="ra-speak" data-ra-id="oldcountry" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
+<figure class="story-photo">
+<img src="../assets/img-b1e64d33e793eff2.svg" alt="The new Commemorative Bridge at the Irish National War Memorial Gardens, Islandbridge." width="900" height="506" />
+<figcaption><span class="cutline">The new Commemorative Bridge at the Irish National War Memorial Gardens, Islandbridge.</span><span class="credit"><a href="https://www.rte.ie/news/dublin/2026/1203/1601627-new-dublin-bridge-lifted-into-place-over-river-liffey/" target="_blank" rel="noopener">Photo: RTÉ</a></span></figcaption>
+</figure>
 <p>DUBLIN — Health Minister Jennifer Carroll MacNeill “got this one wrong,” Tánaiste Simon Harris said, while saying she retains his full confidence, RTÉ reported. She has sent a written apology to Cork University Hospital chief executive Jennifer Kearney, who told the Public Accounts Committee she felt “threatened” in a conversation with the minister about vacancy rates. The minister, backed by Taoiseach Micheál Martin, faces a motion of no confidence next week.</p>
 <p class="source">Source: <a href="https://www.rte.ie/news/politics/2026/1204/1601666-carroll-macneill-health/" target="_blank" rel="noopener">Minister ‘got this one wrong’ says Harris on CUH dealings — RTÉ (Dec. 4, 2026)</a></p>
 
@@ -4032,6 +4103,10 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
 <article class="story" id="agmarkets">
 <h2>Companies: Deere recalls its last laid-off workers; Corteva sees Brazil prices fall <button type="button" class="ra-speak" data-ra-id="agmarkets" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
+<figure class="story-photo">
+<img src="../assets/img-2641d2cfd6492f38.svg" alt="A John Deere self-propelled sprayer working a field at dusk." width="900" height="450" />
+<figcaption><span class="cutline">A John Deere sprayer, from the company’s Dec. 4 announcement on Des Moines Works callbacks.</span><span class="credit"><a href="https://www.deere.com/en-us/john-deere-news/des-moines-works-callbacks" target="_blank" rel="noopener">Photo: John Deere</a></span></figcaption>
+</figure>
 <p>Deere is bringing back about 100 employees to Des Moines Works, completing callbacks of all eligible laid-off workers, and plans to hire more than 400 people at plants in Iowa, Illinois and Kansas, the company said Friday; its board raised the quarterly dividend 8 cents to $1.70 a share.</p>
 <p>Corteva expects fourth-quarter prices in Brazil to fall 15% from a year earlier before a 2027 recovery, Investing.com reported. Claim forms for Bayer’s Roundup class settlement of up to $7.25 billion open Monday, Dec. 7, Open Class Actions reported.</p>
 <p class="source">Source: <a href="https://www.deere.com/en-us/john-deere-news/des-moines-works-callbacks" target="_blank" rel="noopener">John Deere Completes All Callbacks; Announces Hiring — John Deere (Dec. 4, 2026)</a></p>
@@ -4075,18 +4150,13 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
 <div class="panel" data-view="pew"><div class="flow">
 <div class="page-flag break-out">The Pew</div>
 <p class="motto"><i>Ora et labora</i> • Pray and work</p>
-<article class="story" id="liturgy">
-<h2>St. Peter Chrysologus, Friday of Advent I, First Friday <button type="button" class="ra-speak" data-ra-id="liturgy" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
-
-<p>The Church in the United States keeps Friday of the First Week of Advent, with the optional memorial of St. John Damascene; today is also a First Friday. On the 1962 calendar the day is St. Peter Chrysologus, Bishop, Confessor and Doctor, a third-class feast with commemorations of the feria and St. Barbara, according to the SSPX ordo. The Archbishop of Ravenna’s surname means “golden-worded.” Pope Leo XIV’s December intention is for single-parent families, Vatican News reported.</p>
-<p class="source">Source: <a href="https://bible.usccb.org/bible/readings/120426.cfm" target="_blank" rel="noopener">Daily Readings, December 4, 2026 — USCCB (Dec. 4, 2026)</a></p>
-<p class="source">Source: <a href="https://ordo.fsspx.org/en/day/2026-12-04" target="_blank" rel="noopener">St. Peter Chrysologus, December 4, 2026 — Ordo SSPX (Dec. 4, 2026)</a></p>
-<p class="source">Source: <a href="https://www.vaticannews.va/en/pope/news/2026-12/pope-december-prayer-intention-for-single-parent-families.html" target="_blank" rel="noopener">Pope’s December prayer intention: ‘For single-parent families’ — Vatican News (Dec. 1, 2026)</a></p>
-
-</article>
 <article class="story" id="ambassadors">
 <h2>Pope tells new ambassadors that human dignity is “at risk today of being obscured” <button type="button" class="ra-speak" data-ra-id="ambassadors" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
+<figure class="story-photo">
+<img src="../assets/img-f0e05fa647a70315.svg" alt="Pope Leo XIV greets new ambassadors to the Holy See, Dec. 3." width="900" height="593" />
+<figcaption><span class="cutline">Pope Leo XIV greets new ambassadors to the Holy See, Dec. 3.</span><span class="credit"><a href="https://www.vaticannews.va/en/pope/news/2026-12/pope-welcomes-five-new-ambassadors-urging-dialogue.html" target="_blank" rel="noopener">Photo: Vatican Media, via Vatican News</a></span></figcaption>
+</figure>
 <p>Receiving credentials from new ambassadors of Guinea-Bissau, Norway, Estonia, Botswana and the Marshall Islands on Thursday, Pope Leo XIV urged nations to persevere in dialogue and diplomacy amid polarization and war, and cited his encyclical Magnifica Humanitas, Vatican News reported.</p>
 <p class="source">Source: <a href="https://www.vaticannews.va/en/pope/news/2026-12/pope-welcomes-five-new-ambassadors-urging-dialogue.html" target="_blank" rel="noopener">Pope: Dignity of every man and woman ‘at risk today of being obscured’ — Vatican News (Dec. 3, 2026)</a></p>
 
@@ -4106,6 +4176,64 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
 <p class="source">Source: <a href="https://www.churchtimes.co.uk/articles/2026/4-december/news/uk/general-synod-digest-royal-word-put-in-for-unity" target="_blank" rel="noopener">General Synod Digest: Royal word put in for unity — Church Times (Dec. 4, 2026)</a></p>
 
 </article>
+<div class="comic pew-foot pew-cartoon break-out comic-catholic" id="comic-catholic">
+<h3 class="kicker">The Catholic Cartoon</h3>
+<p class="caption">From the artist’s comic archive.</p>
+<img src="../assets/img-55068d4c0279031c.svg" alt="The Catholic Cartoon by Joshua Masterson." width="1440" height="1094" />
+<p class="credit">Joshua Masterson, The Catholic Cartoon, from the artist’s comic archive. <a href="https://www.the-catholic-cartoon.com/comic-archive" target="_blank" rel="noopener">the-catholic-cartoon.com/comic-archive</a></p>
+</div>
+<div class="pew-divider" id="pew-worship">
+<p class="pew-divider-kicker">The Pew · Page Two</p>
+<h2 class="pew-divider-title">Worship &amp; Parish Life</h2>
+</div>
+<article class="story" id="saint">
+<h2>Saint of the day: St. John Damascene; St. Peter Chrysologus and St. Barbara <button type="button" class="ra-speak" data-ra-id="saint" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
+
+<figure class="story-photo">
+<img src="../assets/img-af72bdf312e5f9d7.svg" alt="Athonite fresco of St. John of Damascus, shown with a halo, a scroll in his left hand and his right hand raised in blessing." width="796" height="1200" />
+<figcaption><span class="cutline">St. John of Damascus, Athonite fresco (public domain).</span><span class="credit"><a href="https://commons.wikimedia.org/wiki/File:Athonite_Fresco_Icon_of_Saint_John_of_Damascus_2.jpg" target="_blank" rel="noopener">Unknown artist, public domain, via Wikimedia Commons</a></span></figcaption>
+</figure>
+<p>The Church in the United States keeps Friday of the First Week of Advent, with the optional memorial of St. John Damascene (John of Damascus), priest and doctor of the Church; today is also a First Friday. On the 1962 calendar the day is St. Peter Chrysologus, Bishop, Confessor and Doctor, a third-class feast, with commemorations of the Advent feria and of St. Barbara, Virgin and Martyr, according to the SSPX ordo. Damascene, an eighth-century monk of the lavra of Mar Saba, is remembered as a defender of the holy icons. Chrysologus, the Archbishop of Ravenna, was called “golden-worded” for his preaching.</p>
+<p class="source">Source: <a href="https://bible.usccb.org/bible/readings/120426.cfm" target="_blank" rel="noopener">St. John of Damascus — USCCB, optional memorial readings (Dec. 4)</a></p>
+<p class="source">Source: <a href="https://ordo.fsspx.org/en/day/2026-12-04" target="_blank" rel="noopener">St. Peter Chrysologus, December 4, 2026 — Ordo SSPX (Dec. 4, 2026)</a></p>
+
+</article>
+<article class="story" id="readings">
+<h2>Today’s readings <button type="button" class="ra-speak" data-ra-id="readings" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
+
+<p>Novus Ordo — Friday of the First Week of Advent (Lect. 179), violet; optional memorial of St. John Damascene: Isaiah 29:17-24; Psalm 27:1, 4, 13-14; Matthew 9:27-31 (Jesus heals two blind men).</p>
+<p>1962 Missal — St. Peter Chrysologus, III class, white, with commemorations of the Advent feria and of St. Barbara; Mass of a Doctor (In medio Ecclesiae).</p>
+<p class="source">Source: <a href="https://bible.usccb.org/bible/readings/120426.cfm" target="_blank" rel="noopener">Friday of the First Week of Advent, December 4, 2026 — USCCB (Dec. 4, 2026)</a></p>
+<p class="source">Source: <a href="https://www.divinumofficium.com/cgi-bin/missa/missa.pl?date1=12-4-2026&amp;version=Rubrics%201960%20-%201960" target="_blank" rel="noopener">Missa, Dec. 4, 2026 (1960 rubrics) — Divinum Officium (Dec. 4, 2026)</a></p>
+
+</article>
+<article class="story" id="week-ahead">
+<h2>The liturgical week ahead <button type="button" class="ra-speak" data-ra-id="week-ahead" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
+
+<p>Sat., Dec. 5: a Rorate Mass at St. John Cantius, 6 a.m. Sun., Dec. 6: Second Sunday of Advent. Mon., Dec. 7: St. Ambrose, bishop and doctor; evening vigil Masses for the holy day. Tue., Dec. 8: the Immaculate Conception of the Blessed Virgin Mary, a holy day of obligation (I class in 1962). Sat., Dec. 12: Our Lady of Guadalupe, a feast in the U.S. Sun., Dec. 13: Third Sunday of Advent, Gaudete Sunday (rose vestments). Wed. Dec. 16, Fri. Dec. 18 and Sat. Dec. 19: Ember Days of Advent on the 1962 calendar, traditionally days of fasting and abstinence.</p>
+<p class="source">Source: <a href="https://bible.usccb.org/bible/readings/120826.cfm" target="_blank" rel="noopener">Solemnity of the Immaculate Conception readings — USCCB (Dec. 8, 2026)</a></p>
+<p class="source">Source: <a href="https://www.cantius.org/post/ember-days-of-advent-4" target="_blank" rel="noopener">Ember Days of Advent — St. John Cantius (Dec. 2026)</a></p>
+<p class="source">Source: <a href="https://www.cantius.org/post/copy-of-rorate-mass-the-golden-mass-dec-5th" target="_blank" rel="noopener">Rorate Mass, the Golden Mass, Dec. 5 — St. John Cantius (Dec. 2026)</a></p>
+
+</article>
+<article class="story" id="pope-week">
+<h2>Pope Leo XIV’s week <button type="button" class="ra-speak" data-ra-id="pope-week" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
+
+<p>Pope Leo XIV’s December prayer intention is “For single-parent families,” Vatican News reported.</p>
+<p class="source">Source: <a href="https://www.vaticannews.va/en/pope/news/2026-12/pope-december-prayer-intention-for-single-parent-families.html" target="_blank" rel="noopener">Pope’s December prayer intention: ‘For single-parent families’ — Vatican News (Dec. 1, 2026)</a></p>
+
+</article>
+<article class="story" id="confession">
+<h2>Confession times <button type="button" class="ra-speak" data-ra-id="confession" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
+
+<p>St. Mary of the Angels: 20 minutes before every Mass (English and Spanish); Wed. 4:30–5:20 p.m.; Thu. 10–11:30 a.m. and 4:30–5:20 p.m.; Sat. 10 a.m.–noon and 4–5 p.m.</p>
+<p>St. John Cantius: Sundays before and during all Masses; other times on the parish’s confession page.</p>
+<p>Holy Family, Emmetsburg: Tue. 4:30–5:15 p.m.; Sat. 4–5:15 p.m.; Sun. 7–7:45 a.m. Also Graettinger, Sun. 4–5:15 p.m.; Estherville, Sun. 9:45–10:15 a.m. and Mon. 11 a.m.–noon.</p>
+<p class="source">Source: <a href="https://www.sma.family/church/mass-and-confession-times/" target="_blank" rel="noopener">Mass and Confession Times — St. Mary of the Angels (Dec. 2026)</a></p>
+<p class="source">Source: <a href="https://www.cantius.org/full-liturgy-schedule" target="_blank" rel="noopener">Full Liturgy Schedule — St. John Cantius (Dec. 2026)</a></p>
+<p class="source">Source: <a href="https://files.ecatholic.com/3025/bulletins/20261206.pdf" target="_blank" rel="noopener">Bulletin, Second Sunday of Advent — Holy Family Parish, Emmetsburg (Dec. 6, 2026)</a></p>
+
+</article>
 <article class="story pew-foot" id="mass-times">
 <h2>Mass Times <button type="button" class="ra-speak" data-ra-id="mass-times" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
@@ -4115,12 +4243,12 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
 <tr><td class="parish">St. Mary of the Angels<div class="where">Chicago</div></td><td class="times"><span class="when">Today</span>7 a.m., 5:30 p.m.; novena 7:15 p.m. <span class="when">Weekend</span>Sat. 8 a.m., 5 p.m. vigil · Sun. 8, 10, noon (Spanish), 7:15 p.m. <span class="when">Holy day</span>Dec. 8: 7, 8:15 a.m., noon, 7:15 p.m.</td></tr>
 <tr><td class="parish">St. John Cantius<div class="where">Chicago</div></td><td class="times"><span class="when">Today</span>6:30 a.m. (1962), 8 a.m. (sung) <span class="when">Weekend</span>Sat. 6 a.m. Rorate, 8:30 (1962), 5 p.m. vigil · Sun. 7:30, 9, 11, 12:30, 5 p.m. (first Sunday: 7:30 and 12:30 in the 2002 Missal) <span class="when">Holy day</span>Dec. 8: 6:30 (1962), 8 (sung), noon, 7:30 p.m. (High Mass, 1962)</td></tr>
 <tr><td class="parish">St. Peter&#x27;s in the Loop<div class="where">Chicago</div></td><td class="times"><span class="when">Today</span>7:30, 11:40 a.m., 1:15 p.m. <span class="when">Weekend</span>Sat. 5 p.m. · Sun. 9, 11 a.m. <span class="when">Holy day</span>Dec. 8: 7:30, 11:40 a.m. (music), 1:15 p.m.</td></tr>
-<tr><td class="parish">Holy Family / Assumption<div class="where">Emmetsburg, Iowa</div></td><td class="times"><span class="when">Today</span>No Mass Friday <span class="when">Weekend</span>Sat. 5:30 p.m. · Sun. 8 a.m. <span class="when">Holy day</span>Dec. 8: 9 a.m. (school Mass), 5:30 p.m.; vigil Dec. 7, 5:30 p.m., Estherville</td></tr>
+<tr><td class="parish">Holy Family / Assumption<div class="where">Emmetsburg, Iowa</div></td><td class="times"><span class="when">Today</span>No Mass Friday <span class="when">Weekend</span>Sat. 5:30 p.m. · Sun. 8 a.m. <span class="when">Holy day</span>Dec. 8: 9 a.m. (ECS Mass), 5:30 p.m.; 7:30 a.m. Graettinger; vigil Dec. 7, 5:30 p.m., Estherville</td></tr>
 </tbody></table>
 <p class="source">Source: <a href="https://container.parishesonline.com/bulletins/01/0510/20261206B.pdf" target="_blank" rel="noopener">Bulletin, Second Sunday of Advent — St. Mary of the Angels (Dec. 6, 2026)</a></p>
 <p class="source">Source: <a href="https://www.cantius.org/post/holy-day-of-obligation-the-immaculate-conception-1" target="_blank" rel="noopener">Holy Day of Obligation: The Immaculate Conception — St. John Cantius (Dec. 2026)</a></p>
 <p class="source">Source: <a href="https://stpetersloop.org/mass-times-1" target="_blank" rel="noopener">Mass Times — St. Peter&#x27;s in the Loop (Dec. 2026)</a></p>
-<p class="source">Source: <a href="https://holyfamilyemmetsburg.org/bulletins" target="_blank" rel="noopener">Bulletins, Nov. 29 and Dec. 6, 2026 — Holy Family Parish, Emmetsburg (Dec. 2026)</a></p>
+<p class="source">Source: <a href="https://files.ecatholic.com/3025/bulletins/20261206.pdf" target="_blank" rel="noopener">Bulletin, Second Sunday of Advent — Holy Family Parish, Emmetsburg (Dec. 6, 2026)</a></p>
 
 </article>
 <article class="story pew-foot" id="parish-events">
@@ -4145,17 +4273,18 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
 <tr><td class="when">Sat., Dec. 12, 12:30 p.m.</td><td class="event"><a href="https://stpetersloop.org/events" target="_blank" rel="noopener">Our Lady of Guadalupe Mass, reception after in St. Clare Auditorium</a></td></tr>
 <tr><td class="when">Dec. 12–13</td><td class="event"><a href="https://stpetersloop.org/events" target="_blank" rel="noopener">Holy Land Goods Sale</a></td></tr>
 <tr class="parish-group"><th colspan="2" scope="colgroup">Holy Family / Assumption</th></tr>
-<tr class="empty"><td class="when"></td><td class="event quiet">Nothing new listed.</td></tr>
+<tr><td class="when">Sun., Dec. 6, 5–7 p.m.</td><td class="event"><a href="https://files.ecatholic.com/3025/bulletins/20261206.pdf" target="_blank" rel="noopener">Chili and cinnamon-roll supper at Sacred Heart, Ruthven, for Christmas charities</a></td></tr>
+<tr><td class="when">Sun., Dec. 6</td><td class="event"><a href="https://files.ecatholic.com/3025/bulletins/20261206.pdf" target="_blank" rel="noopener">Catholic Daughters Court 1710 bake sale before and after the 5:30 p.m. Mass, Immaculate Conception, Graettinger</a></td></tr>
+<tr><td class="when">Mon., Dec. 7–Tue., Dec. 8</td><td class="event"><a href="https://files.ecatholic.com/3025/bulletins/20261206.pdf" target="_blank" rel="noopener">Immaculate Conception (holy day): vigil 5:30 p.m. Estherville; Dec. 8, 7:30 a.m. Graettinger, 9 a.m. (ECS Mass) and 5:30 p.m. Emmetsburg</a></td></tr>
+<tr><td class="when">Tue., Dec. 8, after 5:30 p.m. Mass</td><td class="event"><a href="https://files.ecatholic.com/3025/bulletins/20261206.pdf" target="_blank" rel="noopener">Knights of Columbus Council #936 meeting, Holy Family Parish Center</a></td></tr>
+<tr><td class="when">Sun., Dec. 13, 2 p.m.</td><td class="event"><a href="https://files.ecatholic.com/3025/bulletins/20261206.pdf" target="_blank" rel="noopener">Emmetsburg Catholic School Lessons in Carols, Corrigan Hall; reception follows</a></td></tr>
+<tr><td class="when">Wed., Dec. 16, 6:30 p.m.</td><td class="event"><a href="https://files.ecatholic.com/3025/bulletins/20261206.pdf" target="_blank" rel="noopener">Immaculate Conception choir practice for Christmas Eve Mass</a></td></tr>
+<tr><td class="when">Through Dec. 20</td><td class="event"><a href="https://files.ecatholic.com/3025/bulletins/20261206.pdf" target="_blank" rel="noopener">Catholic Daughters Advent Angel Tree, Holy Family atrium: gifts for care-center residents, returned by Dec. 20</a></td></tr>
+<tr><td class="when">Dec. 24–25</td><td class="event"><a href="https://files.ecatholic.com/3025/bulletins/20261206.pdf" target="_blank" rel="noopener">Christmas Masses: Dec. 24, 4 p.m. Armstrong, 5 p.m. Estherville, 6 p.m. Graettinger, 10 p.m. Emmetsburg; Dec. 25, 9 a.m. Estherville, 10:30 a.m. Emmetsburg</a></td></tr>
 </tbody>
 </table>
 
 </article>
-<div class="comic pew-foot pew-cartoon break-out comic-catholic" id="comic-catholic">
-<h3 class="kicker">The Catholic Cartoon</h3>
-<p class="caption">From the artist’s comic archive.</p>
-<img src="../assets/img-55068d4c0279031c.svg" alt="The Catholic Cartoon by Joshua Masterson." width="1440" height="1094" />
-<p class="credit">Joshua Masterson, The Catholic Cartoon, from the artist’s comic archive. <a href="https://www.the-catholic-cartoon.com/comic-archive" target="_blank" rel="noopener">the-catholic-cartoon.com/comic-archive</a></p>
-</div>
 </div>
       <footer class="colophon-bar print-footer break-out">
         <div class="rf-row">
@@ -4247,6 +4376,10 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
 <article class="story" id="closes">
 <h2>Stocks mixed as Dow ends seven-day rally; jobs report due Friday <button type="button" class="ra-speak" data-ra-id="closes" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
+<figure class="story-photo">
+<img src="../assets/img-3e52213fe4e869f7.svg" alt="Two traders on the New York Stock Exchange floor, one pointing at a tablet." width="1200" height="675" />
+<figcaption><span class="cutline">Traders on the New York Stock Exchange floor.</span><span class="credit"><a href="https://www.cnbc.com/2026/12/02/stock-market-today-live-updates.html" target="_blank" rel="noopener">Photograph published with CNBC’s market report</a></span></figcaption>
+</figure>
 <p>The S&amp;P 500 rose 0.06% to 7,405.98 and the Nasdaq gained 0.34% to 24,773.02 on Thursday, while the Dow fell 100.45 points, or 0.2%, to 51,156.87, ending a seven-day winning streak, CNBC reported. Nvidia shares fell 0.8% as CEO Jensen Huang testified; cybersecurity stocks rose on worries about AI and encryption, Reuters said. The 10-year Treasury yield closed at 5.08%. WTI crude settled $2.63 lower at $84.36 and Brent $2.39 lower at $92.94 on rising U.S. inventories, Channel NewsAsia and DTN reported, and Comex gold settled up 2.52% at $3,743.80.</p>
 <table class="indexes">
 <thead><tr><th data-label="Market">Market</th><th class="num" data-label="Close">Close</th><th class="num" data-label="Change">Change</th></tr></thead>
@@ -4319,6 +4452,10 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
 <article class="story" id="cfb">
 <h2>College football: playoff field revealed Sunday; Iowa at Wake Forest, Notre Dame with a bye in the projection <button type="button" class="ra-speak" data-ra-id="cfb" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
+<figure class="story-photo">
+<img src="../assets/img-c702d73ea06401f6.svg" alt="Georgia football players in red jerseys gathered on the field during a game." width="1023" height="682" />
+<figcaption><span class="cutline">Georgia players on the field, from NCAA.com’s playoff-bracket report.</span><span class="credit"><a href="https://www.ncaa.com/news/football/article/2026-12-01/college-football-playoff-bracket-based-current-committee-rankings" target="_blank" rel="noopener">Photograph published with NCAA.com’s committee-rankings report</a></span></figcaption>
+</figure>
 <p>Iowa: 10-2 and No. 10, the final at-large team in the bracket built from the penultimate rankings, would play at No. 7 Wake Forest; the winner draws No. 2 Utah (NCAA.com, ESPN). Notre Dame: 11-1, projected No. 4 with a first-round bye. Iowa State: finished 6-6, per its schedule page. The field is announced Sunday.</p>
 <p class="source">Source: <a href="https://www.ncaa.com/news/football/article/2026-12-01/college-football-playoff-bracket-based-current-committee-rankings" target="_blank" rel="noopener">College Football Playoff bracket, based on current committee rankings — NCAA.com (Dec. 1, 2026)</a></p>
 <p class="source">Source: <a href="https://cyclones.com/sports/football/schedule?path=football" target="_blank" rel="noopener">2026 Football Schedule — Iowa State Athletics (2026)</a></p>
@@ -4383,8 +4520,8 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
 <p class="motto"><i>Corpus et verbum</i> • Body and word</p>
 <article class="story workout break-out" id="gym">
 <div class="kicker">Gym Day</div><h2>Friday · Pull <button type="button" class="ra-speak" data-ra-id="gym" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
-<table class="workout-table"><thead><tr><th class="wk-n">No.</th><th class="wk-ex">Exercise</th><th class="wk-sr">Sets×reps</th><th class="wk-rest">Rest</th><th class="wk-rd">Read</th></tr></thead><tbody><tr><td class="wk-n">1</td><td class="wk-ex"><b>Deadlifts</b><small>Back · Lower</small></td><td class="wk-sr">4×5</td><td class="wk-rest">3–5 min</td><td class="wk-rd"><span class="wk-acts"><button type="button" class="wk-play" data-chapter="front" data-label="Front page" aria-label="Listen to Front page" title="Listen to Front page"><svg class="wk-ic-play" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg><svg class="wk-ic-pause" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button><a href="#print-1" data-go="front" aria-label="Read Front page between sets" title="Front page">read</a></span></td></tr><tr><td class="wk-n">2</td><td class="wk-ex"><b>Barbell Rows</b><small>Back · Middle</small></td><td class="wk-sr">3×8</td><td class="wk-rest">1–2 min</td><td class="wk-rd"><span class="wk-acts"><button type="button" class="wk-play" data-chapter="preview" data-label="Weekend Preview" aria-label="Listen to Weekend Preview" title="Listen to Weekend Preview"><svg class="wk-ic-play" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg><svg class="wk-ic-pause" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button><a href="#print-2" data-go="preview" aria-label="Read Weekend Preview between sets" title="Weekend Preview">read</a></span></td></tr><tr><td class="wk-n">3</td><td class="wk-ex"><b>Pull-Ups/Chin-Ups</b><small>Back · Lats</small></td><td class="wk-sr">3×8</td><td class="wk-rest">1–2 min</td><td class="wk-rd"><span class="wk-acts"><button type="button" class="wk-play" data-chapter="backhome" data-label="Back Home" aria-label="Listen to Back Home" title="Listen to Back Home"><svg class="wk-ic-play" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg><svg class="wk-ic-pause" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button><a href="#print-3" data-go="backhome" aria-label="Read Back Home between sets" title="Back Home">read</a></span></td></tr><tr><td class="wk-n">4</td><td class="wk-ex"><b>Wider Grip</b><small>Bicep · Short</small></td><td class="wk-sr">3×8</td><td class="wk-rest">1–2 min</td><td class="wk-rd"><span class="wk-acts"><button type="button" class="wk-play" data-chapter="almanac" data-label="The Almanac" aria-label="Listen to The Almanac" title="Listen to The Almanac"><svg class="wk-ic-play" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg><svg class="wk-ic-pause" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button><a href="#print-4" data-go="almanac" aria-label="Read The Almanac between sets" title="The Almanac">read</a></span></td></tr><tr><td class="wk-n">5</td><td class="wk-ex"><b>Cable Curls</b><small>Bicep · Long</small></td><td class="wk-sr">3×8</td><td class="wk-rest">1–2 min</td><td class="wk-rd"><span class="wk-acts"><button type="button" class="wk-play" data-chapter="pew" data-label="The Pew" aria-label="Listen to The Pew" title="Listen to The Pew"><svg class="wk-ic-play" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg><svg class="wk-ic-pause" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button><a href="#print-5" data-go="pew" aria-label="Read The Pew between sets" title="The Pew">read</a></span></td></tr><tr><td class="wk-n">6</td><td class="wk-ex"><b>Reverse Grip Curls</b><small>Bicep · Brachialis</small></td><td class="wk-sr">3×8</td><td class="wk-rest">1–2 min</td><td class="wk-rd"><span class="wk-acts"><button type="button" class="wk-play" data-chapter="headlines" data-label="Headlines" aria-label="Listen to Headlines" title="Listen to Headlines"><svg class="wk-ic-play" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg><svg class="wk-ic-pause" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button><a href="#print-6" data-go="headlines" aria-label="Read Headlines between sets" title="Headlines">read</a></span></td></tr></tbody></table>
-<p class="wk-cardio"><span>Optional cardio</span> HIIT · Sprinting <span class="wk-acts"><button type="button" class="wk-play" data-chapter="business" data-label="Business" aria-label="Listen to Business" title="Listen to Business"><svg class="wk-ic-play" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg><svg class="wk-ic-pause" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button><a href="#print-7" data-go="business" aria-label="Read Business between sets" title="Business">read</a></span></p><p class="wk-note">Built on the college PPL sheet.</p>
+<table class="workout-table"><thead><tr><th class="wk-n">No.</th><th class="wk-ex">Exercise</th><th class="wk-sr">Sets×reps</th><th class="wk-rest">Rest</th><th class="wk-rd">Read</th></tr></thead><tbody><tr><td class="wk-n">1</td><td class="wk-ex"><b>Deadlifts</b><small>Back · Lower</small></td><td class="wk-sr">4×5</td><td class="wk-rest">3–5 min</td><td class="wk-rd"><span class="wk-acts"><button type="button" class="wk-play" data-chapter="front" data-label="Front page" aria-label="Listen to Front page" title="Listen to Front page"><svg class="wk-ic-play" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg><svg class="wk-ic-pause" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button><a href="#print-1" data-go="front" aria-label="Read Front page between sets" title="Front page">read</a></span></td></tr><tr><td class="wk-n">2</td><td class="wk-ex"><b>Barbell Rows</b><small>Back · Middle</small></td><td class="wk-sr">3×8</td><td class="wk-rest">1–2 min</td><td class="wk-rd"><span class="wk-acts"><button type="button" class="wk-play" data-chapter="preview" data-label="Weekend Preview" aria-label="Listen to Weekend Preview" title="Listen to Weekend Preview"><svg class="wk-ic-play" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg><svg class="wk-ic-pause" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button><a href="#print-2" data-go="preview" aria-label="Read Weekend Preview between sets" title="Weekend Preview">read</a></span></td></tr><tr><td class="wk-n">3</td><td class="wk-ex"><b>Pull-Ups/Chin-Ups</b><small>Back · Lats</small></td><td class="wk-sr">3×8</td><td class="wk-rest">1–2 min</td><td class="wk-rd"><span class="wk-acts"><button type="button" class="wk-play" data-chapter="backhome" data-label="Back Home" aria-label="Listen to Back Home" title="Listen to Back Home"><svg class="wk-ic-play" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg><svg class="wk-ic-pause" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button><a href="#print-3" data-go="backhome" aria-label="Read Back Home between sets" title="Back Home">read</a></span></td></tr><tr><td class="wk-n">4</td><td class="wk-ex"><b>Wider Grip</b><small>Bicep · Short</small></td><td class="wk-sr">3×8</td><td class="wk-rest">1–2 min</td><td class="wk-rd"><span class="wk-acts"><button type="button" class="wk-play" data-chapter="almanac" data-label="The Almanac" aria-label="Listen to The Almanac" title="Listen to The Almanac"><svg class="wk-ic-play" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg><svg class="wk-ic-pause" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button><a href="#print-4" data-go="almanac" aria-label="Read The Almanac between sets" title="The Almanac">read</a></span></td></tr><tr><td class="wk-n">5</td><td class="wk-ex"><b>Cable Curls</b><small>Bicep · Long</small></td><td class="wk-sr">3×8</td><td class="wk-rest">1–2 min</td><td class="wk-rd"><span class="wk-acts"><button type="button" class="wk-play" data-chapter="pew" data-label="The Pew" aria-label="Listen to The Pew" title="Listen to The Pew"><svg class="wk-ic-play" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg><svg class="wk-ic-pause" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button><a href="#print-5" data-go="pew" aria-label="Read The Pew between sets" title="The Pew">read</a></span></td></tr><tr><td class="wk-n">6</td><td class="wk-ex"><b>Reverse Grip Curls</b><small>Bicep · Brachialis</small></td><td class="wk-sr">3×8</td><td class="wk-rest">1–2 min</td><td class="wk-rd"><span class="wk-acts"><button type="button" class="wk-play" data-chapter="headlines" data-label="Headlines" aria-label="Listen to Headlines" title="Listen to Headlines"><svg class="wk-ic-play" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg><svg class="wk-ic-pause" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button><a href="#print-7" data-go="headlines" aria-label="Read Headlines between sets" title="Headlines">read</a></span></td></tr></tbody></table>
+<p class="wk-cardio"><span>Optional cardio</span> HIIT · Sprinting <span class="wk-acts"><button type="button" class="wk-play" data-chapter="business" data-label="Business" aria-label="Listen to Business" title="Listen to Business"><svg class="wk-ic-play" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg><svg class="wk-ic-pause" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button><a href="#print-8" data-go="business" aria-label="Read Business between sets" title="Business">read</a></span></p><p class="wk-note">Built on the college PPL sheet.</p>
 </article>
 <article class="story word-desk" id="words">
 <h2>Word Desk <button type="button" class="ra-speak" data-ra-id="words" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
@@ -4417,6 +4554,10 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
 <article class="story" id="this-day">
 <h2>This day in history: December 4, 1679 <button type="button" class="ra-speak" data-ra-id="this-day" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
+<figure class="story-photo">
+<img src="../assets/img-6eebd8125849f4c5.svg" alt="Portrait of the English philosopher Thomas Hobbes, white hair and mustache, in a dark coat and white collar, against a dark background." width="960" height="1171" />
+<figcaption><span class="cutline">Thomas Hobbes (1588–1679), portrait by John Michael Wright.</span><span class="credit"><a href="https://commons.wikimedia.org/wiki/File:Thomas_Hobbes_by_John_Michael_Wright.jpg" target="_blank" rel="noopener">John Michael Wright, public domain, via Wikimedia Commons</a></span></figcaption>
+</figure>
 <p>The English philosopher Thomas Hobbes, author of Leviathan, died on Dec. 4, 1679, according to Britannica’s This Day in History.</p>
 <p class="source">Source: <a href="https://www.britannica.com/on-this-day/December-4" target="_blank" rel="noopener">This Day in History: December 4 — Encyclopaedia Britannica</a></p>
 
@@ -4429,10 +4570,10 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
 <li><strong>Barbell Rows — <a href="#print-2" data-go="preview">page 2</a>.</strong> Weekend Preview: Weekend weather: rain Friday morning, dry Saturday, rain Sunday</li>
 <li><strong>Pull-Ups/Chin-Ups — <a href="#print-3" data-go="backhome">page 3</a>.</strong> Back Home: Back Home</li>
 <li><strong>Wider Grip — <a href="#print-4" data-go="almanac">page 4</a>.</strong> The Almanac: Naig: a good harvest despite a wet September; drought ‘basically eliminated’</li>
-<li><strong>Cable Curls — <a href="#print-5" data-go="pew">page 5</a>.</strong> The Pew: St. Peter Chrysologus, Friday of Advent I, First Friday</li>
-<li><strong>Reverse Grip Curls — <a href="#print-6" data-go="headlines">page 6</a>.</strong> Headlines: Illinois lawmakers pass Bears stadium bill; Pritzker says he will sign</li>
-<li><strong>Cardio — <a href="#print-7" data-go="business">page 7</a>.</strong> Business: Stocks mixed as Dow ends seven-day rally; jobs report due Friday</li>
-<li><strong>Extra set — <a href="#print-8" data-go="sports">page 8</a>.</strong> Sports: College football: playoff field revealed Sunday; Iowa at Wake Forest, Notre Dame with a bye in the projection</li>
+<li><strong>Cable Curls — <a href="#print-5" data-go="pew">page 5</a>.</strong> The Pew: Pope tells new ambassadors that human dignity is “at risk today of being obscured”</li>
+<li><strong>Reverse Grip Curls — <a href="#print-7" data-go="headlines">page 7</a>.</strong> Headlines: Illinois lawmakers pass Bears stadium bill; Pritzker says he will sign</li>
+<li><strong>Cardio — <a href="#print-8" data-go="business">page 8</a>.</strong> Business: Stocks mixed as Dow ends seven-day rally; jobs report due Friday</li>
+<li><strong>Extra set — <a href="#print-9" data-go="sports">page 9</a>.</strong> Sports: College football: playoff field revealed Sunday; Iowa at Wake Forest, Notre Dame with a bye in the projection</li>
 </ul>
 </aside>
 </div>
@@ -4530,7 +4671,7 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
         <span>Friday, December 4, 2026</span>
         <span>Frontier Friday Edition</span>
       </div>
-<section class="gym break-out" aria-label="Gym Day"><div class="kicker">Today</div><h2>Gym Day: Friday is Pull</h2><p>Deadlifts, Barbell Rows, Pull-Ups/Chin-Ups, Wider Grip, Cable Curls, Reverse Grip Curls. Optional cardio: HIIT · Sprinting. Built on the college PPL sheet. <a href="#print-9" data-go="iron" data-id="gym">Open Iron &amp; Ink →</a></p></section>
+<section class="gym break-out" aria-label="Gym Day"><div class="kicker">Today</div><h2>Gym Day: Friday is Pull</h2><p>Deadlifts, Barbell Rows, Pull-Ups/Chin-Ups, Wider Grip, Cable Curls, Reverse Grip Curls. Optional cardio: HIIT · Sprinting. Built on the college PPL sheet. <a href="#print-10" data-go="iron" data-id="gym">Open Iron &amp; Ink →</a></p></section>
 <article class="lead" id="lead">
 <h2>Senators from both parties press Nvidia’s Huang on chip smuggling to China <button type="button" class="ra-speak" data-ra-id="lead" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 <figure class="story-photo">
@@ -4544,16 +4685,16 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
 
 </article>
 <section class="teasers"><div class="section-flag"><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg><span>What’s News</span><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg></div>
-<div class="teaser"><a href="#print-6" data-go="headlines" data-id="bears"><div class="sec">Headlines</div><p>Illinois lawmakers pass the Bears stadium bill; Russia hits Kyiv a third day; fighting in the Strait of Hormuz reaches a summer-high pace.</p></a></div>
-<div class="teaser"><a href="#print-7" data-go="business" data-id="closes"><div class="sec">Business</div><p>The November jobs report is due at 8:30 a.m. Central; the S&amp;P 500 and Nasdaq edge up while the Dow ends a seven-day rally.</p></a></div>
-<div class="teaser"><a href="#print-5" data-go="pew" data-id="ambassadors"><div class="sec">The Pew</div><p>Pope Leo meets new ambassadors; the Vatican’s child-protection commission presents its third annual report.</p></a></div>
-<div class="teaser"><a href="#print-8" data-go="sports" data-id="cfb"><div class="sec">Sports</div><p>Iowa projected at Wake Forest in the playoff; Notre Dame eyes a bye; Blackhawks shut out 6-0 in Nashville.</p></a></div>
+<div class="teaser"><a href="#print-7" data-go="headlines" data-id="bears"><div class="sec">Headlines</div><p>Illinois lawmakers pass the Bears stadium bill; Russia hits Kyiv a third day; fighting in the Strait of Hormuz reaches a summer-high pace.</p></a></div>
+<div class="teaser"><a href="#print-8" data-go="business" data-id="closes"><div class="sec">Business</div><p>The November jobs report is due at 8:30 a.m. Central; the S&amp;P 500 and Nasdaq edge up while the Dow ends a seven-day rally.</p></a></div>
+<div class="teaser"><a href="#print-5" data-go="pew" data-id="ambassadors"><div class="sec">The Pew</div><p>Pope Leo meets new ambassadors; the Vatican’s child-protection commission presents its third annual report; page two: St. John Damascene, St. Peter Chrysologus and St. Barbara.</p></a></div>
+<div class="teaser"><a href="#print-9" data-go="sports" data-id="cfb"><div class="sec">Sports</div><p>Iowa projected at Wake Forest in the playoff; Notre Dame eyes a bye; Blackhawks shut out 6-0 in Nashville.</p></a></div>
 </section>
 <section class="teasers"><div class="section-flag"><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg><span>In the sections</span><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg></div>
 <div class="teaser"><a href="#print-2" data-go="preview" data-id="weather-wknd"><div class="sec">Preview</div><p>Rain Friday, a dry Saturday and rain with the Bears on Sunday; Town &amp; Table picks Pixa for date night.</p></a></div>
 <div class="teaser"><a href="#print-3" data-go="backhome" data-id="emmetsburg"><div class="sec">Back Home</div><p>Emmetsburg’s lighted parade; a $3.5 million gift in Sioux Center; Gov.-elect Sand on the budget.</p></a></div>
 <div class="teaser"><a href="#print-4" data-go="almanac" data-id="ia-harvest"><div class="sec">The Almanac</div><p>Naig on the harvest; E15 and the farm bill; Deere recalls its last laid-off workers.</p></a></div>
-<div class="teaser"><a href="#print-9" data-go="iron" data-id="gym"><div class="sec">Iron &amp; Ink</div><p>Friday is pull; the Word Desk takes up “word.”</p></a></div>
+<div class="teaser"><a href="#print-10" data-go="iron" data-id="gym"><div class="sec">Iron &amp; Ink</div><p>Friday is pull; the Word Desk takes up “word.”</p></a></div>
 </section>
 <section class="teasers"><div class="section-flag"><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg><span>Chicago weather: Rain in the morning, then drizzle; high in the upper 50s</span><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg></div>
 <p>The National Weather Service forecast for central Cook County calls for rain in the morning on Friday, then a slight chance of rain and very light drizzle in the afternoon, with highs in the upper 50s and southeast winds of 10 to 15 mph turning southwest. Friday night is mostly cloudy with lows in the upper 40s. Saturday is cloudy with highs in the mid 50s; Sunday brings rain, with highs in the mid 50s. Sunrise is 7:01 a.m. and sunset 4:19 p.m., per timeanddate.com.</p>
@@ -4574,9 +4715,6 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
 <p class="glance-hed">Rain in the morning, then drizzle; high in the upper 50s</p>
 <ul class="glance-list"><li><span class="name">Today</span> Rain a.m.; light drizzle p.m.; SE wind 10–15 mph  Hi upper 50s</li><li><span class="name">Tonight</span> Mostly cloudy; slight chance of drizzle early  Lo upper 40s</li><li><span class="name">Saturday</span> Cloudy; NE wind 5–10 mph  Hi mid 50s</li><li><span class="name">Sunday</span> Rain  Hi mid 50s</li></ul>
 <p class="credit"><a href="https://forecast.weather.gov/MapClick.php?lat=41.8847&amp;lon=-87.6354" target="_blank" rel="noopener">NWS downtown Chicago forecast</a>; sun: <a href="https://www.timeanddate.com/sun/usa/chicago" target="_blank" rel="noopener">timeanddate.com</a></p>
-</div><div class="glance-col" data-glance="liturgy">
-<h3>Today’s liturgy</h3>
-<p class="credit"><a href="https://bible.usccb.org/bible/readings/120426.cfm" target="_blank" rel="noopener">USCCB daily readings</a>; intention: <a href="https://www.popesprayer.va/wp-content/uploads/2025/06/ING-PRAYER-INTENTIONS-OF-THE-HOLY-FATHER-2026-1.pdf" target="_blank" rel="noopener">Pope&#x27;s Worldwide Prayer Network</a></p>
 </div></section>        </div>
       <footer class="running-foot">
         <hr class="rf-rule" />
@@ -4702,6 +4840,10 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
 <article class="story" id="oldcountry">
 <h2>Old Country <button type="button" class="ra-speak" data-ra-id="oldcountry" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
+<figure class="story-photo">
+<img src="../assets/img-b1e64d33e793eff2.svg" alt="The new Commemorative Bridge at the Irish National War Memorial Gardens, Islandbridge." width="900" height="506" />
+<figcaption><span class="cutline">The new Commemorative Bridge at the Irish National War Memorial Gardens, Islandbridge.</span><span class="credit"><a href="https://www.rte.ie/news/dublin/2026/1203/1601627-new-dublin-bridge-lifted-into-place-over-river-liffey/" target="_blank" rel="noopener">Photo: RTÉ</a></span></figcaption>
+</figure>
 <p>DUBLIN — Health Minister Jennifer Carroll MacNeill “got this one wrong,” Tánaiste Simon Harris said, while saying she retains his full confidence, RTÉ reported. She has sent a written apology to Cork University Hospital chief executive Jennifer Kearney, who told the Public Accounts Committee she felt “threatened” in a conversation with the minister about vacancy rates. The minister, backed by Taoiseach Micheál Martin, faces a motion of no confidence next week.</p>
 <p class="source">Source: <a href="https://www.rte.ie/news/politics/2026/1204/1601666-carroll-macneill-health/" target="_blank" rel="noopener">Minister ‘got this one wrong’ says Harris on CUH dealings — RTÉ (Dec. 4, 2026)</a></p>
 
@@ -4760,17 +4902,6 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
 <p class="source">Source: <a href="https://www.farmprogress.com/markets-and-quotes/afternoon-market-recap" target="_blank" rel="noopener">Grains struggle to keep rally in motion — Farm Futures / Farm Progress (Dec. 3, 2026)</a></p>
 
 </article>
-<article class="story" id="agmarkets">
-<h2>Companies: Deere recalls its last laid-off workers; Corteva sees Brazil prices fall <button type="button" class="ra-speak" data-ra-id="agmarkets" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
-
-<p>Deere is bringing back about 100 employees to Des Moines Works, completing callbacks of all eligible laid-off workers, and plans to hire more than 400 people at plants in Iowa, Illinois and Kansas, the company said Friday; its board raised the quarterly dividend 8 cents to $1.70 a share.</p>
-<p>Corteva expects fourth-quarter prices in Brazil to fall 15% from a year earlier before a 2027 recovery, Investing.com reported. Claim forms for Bayer’s Roundup class settlement of up to $7.25 billion open Monday, Dec. 7, Open Class Actions reported.</p>
-<p class="source">Source: <a href="https://www.deere.com/en-us/john-deere-news/des-moines-works-callbacks" target="_blank" rel="noopener">John Deere Completes All Callbacks; Announces Hiring — John Deere (Dec. 4, 2026)</a></p>
-<p class="source">Source: <a href="https://www.prnewswire.com/news-releases/deere--company-announces-quarterly-dividend-302955755.html" target="_blank" rel="noopener">Deere &amp; Company Announces Quarterly Dividend — PR Newswire (Dec. 2, 2026)</a></p>
-<p class="source">Source: <a href="https://www.investing.com/news/stock-market-news/corteva-sees-brazil-price-drop-of-15-expects-2027-recovery-93CH-5062452" target="_blank" rel="noopener">Corteva sees Brazil price drop of 15%, expects 2027 recovery — Investing.com (Dec. 2, 2026)</a></p>
-<p class="source">Source: <a href="https://openclassactions.com/news/roundup-settlement-claim-forms-open-december-7-2026.php" target="_blank" rel="noopener">Roundup Settlement Claim Forms Open Monday, Dec. 7 — Open Class Actions (Dec. 4, 2026)</a></p>
-
-</article>
 <article class="story" id="agtable">
 <h2>Ag futures board <button type="button" class="ra-speak" data-ra-id="agtable" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
@@ -4816,13 +4947,103 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
       </header>        <div class="page-body">
           <div class="page-flow">
 <p class="motto"><i>Ora et labora</i> • Pray and work</p>
-<article class="story" id="liturgy">
-<h2>St. Peter Chrysologus, Friday of Advent I, First Friday <button type="button" class="ra-speak" data-ra-id="liturgy" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
+<article class="story" id="ambassadors">
+<h2>Pope tells new ambassadors that human dignity is “at risk today of being obscured” <button type="button" class="ra-speak" data-ra-id="ambassadors" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
-<p>The Church in the United States keeps Friday of the First Week of Advent, with the optional memorial of St. John Damascene; today is also a First Friday. On the 1962 calendar the day is St. Peter Chrysologus, Bishop, Confessor and Doctor, a third-class feast with commemorations of the feria and St. Barbara, according to the SSPX ordo. The Archbishop of Ravenna’s surname means “golden-worded.” Pope Leo XIV’s December intention is for single-parent families, Vatican News reported.</p>
-<p class="source">Source: <a href="https://bible.usccb.org/bible/readings/120426.cfm" target="_blank" rel="noopener">Daily Readings, December 4, 2026 — USCCB (Dec. 4, 2026)</a></p>
+<figure class="story-photo">
+<img src="../assets/img-f0e05fa647a70315.svg" alt="Pope Leo XIV greets new ambassadors to the Holy See, Dec. 3." width="900" height="593" />
+<figcaption><span class="cutline">Pope Leo XIV greets new ambassadors to the Holy See, Dec. 3.</span><span class="credit"><a href="https://www.vaticannews.va/en/pope/news/2026-12/pope-welcomes-five-new-ambassadors-urging-dialogue.html" target="_blank" rel="noopener">Photo: Vatican Media, via Vatican News</a></span></figcaption>
+</figure>
+<p>Receiving credentials from new ambassadors of Guinea-Bissau, Norway, Estonia, Botswana and the Marshall Islands on Thursday, Pope Leo XIV urged nations to persevere in dialogue and diplomacy amid polarization and war, and cited his encyclical Magnifica Humanitas, Vatican News reported.</p>
+<p class="source">Source: <a href="https://www.vaticannews.va/en/pope/news/2026-12/pope-welcomes-five-new-ambassadors-urging-dialogue.html" target="_blank" rel="noopener">Pope: Dignity of every man and woman ‘at risk today of being obscured’ — Vatican News (Dec. 3, 2026)</a></p>
+
+</article>
+<article class="story" id="minors">
+<h2>Child-protection commission presents its third annual report <button type="button" class="ra-speak" data-ra-id="minors" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
+
+<p>The Pontifical Commission for the Protection of Minors presented its Third Annual Report on Thursday; president Archbishop Thibault Verny called it an “exercise in truth and accountability,” Vatican News reported. Under statutes approved May 20, the commission may forward its assessments to the dicasteries where serious or repeated failings persist in a local Church.</p>
+<p class="source">Source: <a href="https://www.vaticannews.va/en/vatican-city/news/2026-12/protection-of-minors-annual-report-press-conference-holy-see.html" target="_blank" rel="noopener">Protection of Minors Report is ‘an exercise in truth’ in dialogue with victims — Vatican News (Dec. 3, 2026)</a></p>
+
+</article>
+<article class="story" id="unum">
+<h2>Ut Unum Sint <span class="unum-en">That they may be one</span> <button type="button" class="ra-speak" data-ra-id="unum" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
+<p class="unum-cite">John 17:21</p>
+
+<p>The King inaugurated the Church of England’s 12th General Synod, urging the new members to seek wisdom and graciousness in debate and to strengthen ties between Anglicanism, Roman Catholicism and Orthodoxy, the Church Times reported. He said he was glad to have visited Pope Leo and to have welcomed the Ecumenical Patriarch to Britain. The Archbishop of York, Stephen Cottrell, said “the continuing disunity of the Church blunts its mission.”</p>
+<p class="source">Source: <a href="https://www.churchtimes.co.uk/articles/2026/4-december/news/uk/general-synod-digest-royal-word-put-in-for-unity" target="_blank" rel="noopener">General Synod Digest: Royal word put in for unity — Church Times (Dec. 4, 2026)</a></p>
+
+</article>
+<div class="comic pew-foot pew-cartoon break-out comic-catholic" id="comic-catholic">
+<h3 class="kicker">The Catholic Cartoon</h3>
+<p class="caption">From the artist’s comic archive.</p>
+<img src="../assets/img-55068d4c0279031c.svg" alt="The Catholic Cartoon by Joshua Masterson." width="1440" height="1094" />
+<p class="credit">Joshua Masterson, The Catholic Cartoon, from the artist’s comic archive. <a href="https://www.the-catholic-cartoon.com/comic-archive" target="_blank" rel="noopener">the-catholic-cartoon.com/comic-archive</a></p>
+</div>
+          </div>
+        </div>
+      <footer class="running-foot">
+        <hr class="rf-rule" />
+        <div class="rf-row">
+          <span class="logo"><img class="logo" src="../assets/img-13a15eb191d97e13.svg" alt="Joyce" width="68" height="20" /></span>
+          <span class="rf-private">Private edition</span>
+          <span class="rf-folio">5</span>
+        </div>
+      </footer>
+</div>
+<div class="press-sheet" id="print-6" data-folio="6" data-section="pew">
+      <header class="running-head">
+        <div class="rh-line">
+          <span class="rh-name">The Paperback Writer</span>
+          <span class="rh-date">Fri, Dec 04, 2026</span>
+          <span class="rh-section">The Pew</span>
+        </div>
+        <hr class="rh-rule" />
+        <nav class="section-runner" aria-label="Sections in this edition"><span>Front</span><span>Preview</span><span>Back Home</span><span>The Almanac</span><span class="is-here">The Pew</span><span>Headlines</span><span>Business</span><span>Sports</span><span>Iron & Ink</span><span>Comics</span></nav>
+      </header>        <div class="page-body">
+          <div class="page-flow">
+<div class="pew-divider" id="pew-worship">
+<p class="pew-divider-kicker">The Pew · Page Two</p>
+<h2 class="pew-divider-title">Worship &amp; Parish Life</h2>
+</div>
+<article class="story" id="saint">
+<h2>Saint of the day: St. John Damascene; St. Peter Chrysologus and St. Barbara <button type="button" class="ra-speak" data-ra-id="saint" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
+
+<figure class="story-photo">
+<img src="../assets/img-af72bdf312e5f9d7.svg" alt="Athonite fresco of St. John of Damascus, shown with a halo, a scroll in his left hand and his right hand raised in blessing." width="796" height="1200" />
+<figcaption><span class="cutline">St. John of Damascus, Athonite fresco (public domain).</span><span class="credit"><a href="https://commons.wikimedia.org/wiki/File:Athonite_Fresco_Icon_of_Saint_John_of_Damascus_2.jpg" target="_blank" rel="noopener">Unknown artist, public domain, via Wikimedia Commons</a></span></figcaption>
+</figure>
+<p>The Church in the United States keeps Friday of the First Week of Advent, with the optional memorial of St. John Damascene (John of Damascus), priest and doctor of the Church; today is also a First Friday. On the 1962 calendar the day is St. Peter Chrysologus, Bishop, Confessor and Doctor, a third-class feast, with commemorations of the Advent feria and of St. Barbara, Virgin and Martyr, according to the SSPX ordo. Damascene, an eighth-century monk of the lavra of Mar Saba, is remembered as a defender of the holy icons. Chrysologus, the Archbishop of Ravenna, was called “golden-worded” for his preaching.</p>
+<p class="source">Source: <a href="https://bible.usccb.org/bible/readings/120426.cfm" target="_blank" rel="noopener">St. John of Damascus — USCCB, optional memorial readings (Dec. 4)</a></p>
 <p class="source">Source: <a href="https://ordo.fsspx.org/en/day/2026-12-04" target="_blank" rel="noopener">St. Peter Chrysologus, December 4, 2026 — Ordo SSPX (Dec. 4, 2026)</a></p>
-<p class="source">Source: <a href="https://www.vaticannews.va/en/pope/news/2026-12/pope-december-prayer-intention-for-single-parent-families.html" target="_blank" rel="noopener">Pope’s December prayer intention: ‘For single-parent families’ — Vatican News (Dec. 1, 2026)</a></p>
+
+</article>
+<article class="story" id="readings">
+<h2>Today’s readings <button type="button" class="ra-speak" data-ra-id="readings" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
+
+<p>Novus Ordo — Friday of the First Week of Advent (Lect. 179), violet; optional memorial of St. John Damascene: Isaiah 29:17-24; Psalm 27:1, 4, 13-14; Matthew 9:27-31 (Jesus heals two blind men).</p>
+<p>1962 Missal — St. Peter Chrysologus, III class, white, with commemorations of the Advent feria and of St. Barbara; Mass of a Doctor (In medio Ecclesiae).</p>
+<p class="source">Source: <a href="https://bible.usccb.org/bible/readings/120426.cfm" target="_blank" rel="noopener">Friday of the First Week of Advent, December 4, 2026 — USCCB (Dec. 4, 2026)</a></p>
+<p class="source">Source: <a href="https://www.divinumofficium.com/cgi-bin/missa/missa.pl?date1=12-4-2026&amp;version=Rubrics%201960%20-%201960" target="_blank" rel="noopener">Missa, Dec. 4, 2026 (1960 rubrics) — Divinum Officium (Dec. 4, 2026)</a></p>
+
+</article>
+<article class="story" id="week-ahead">
+<h2>The liturgical week ahead <button type="button" class="ra-speak" data-ra-id="week-ahead" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
+
+<p>Sat., Dec. 5: a Rorate Mass at St. John Cantius, 6 a.m. Sun., Dec. 6: Second Sunday of Advent. Mon., Dec. 7: St. Ambrose, bishop and doctor; evening vigil Masses for the holy day. Tue., Dec. 8: the Immaculate Conception of the Blessed Virgin Mary, a holy day of obligation (I class in 1962). Sat., Dec. 12: Our Lady of Guadalupe, a feast in the U.S. Sun., Dec. 13: Third Sunday of Advent, Gaudete Sunday (rose vestments). Wed. Dec. 16, Fri. Dec. 18 and Sat. Dec. 19: Ember Days of Advent on the 1962 calendar, traditionally days of fasting and abstinence.</p>
+<p class="source">Source: <a href="https://bible.usccb.org/bible/readings/120826.cfm" target="_blank" rel="noopener">Solemnity of the Immaculate Conception readings — USCCB (Dec. 8, 2026)</a></p>
+<p class="source">Source: <a href="https://www.cantius.org/post/ember-days-of-advent-4" target="_blank" rel="noopener">Ember Days of Advent — St. John Cantius (Dec. 2026)</a></p>
+<p class="source">Source: <a href="https://www.cantius.org/post/copy-of-rorate-mass-the-golden-mass-dec-5th" target="_blank" rel="noopener">Rorate Mass, the Golden Mass, Dec. 5 — St. John Cantius (Dec. 2026)</a></p>
+
+</article>
+<article class="story" id="confession">
+<h2>Confession times <button type="button" class="ra-speak" data-ra-id="confession" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
+
+<p>St. Mary of the Angels: 20 minutes before every Mass (English and Spanish); Wed. 4:30–5:20 p.m.; Thu. 10–11:30 a.m. and 4:30–5:20 p.m.; Sat. 10 a.m.–noon and 4–5 p.m.</p>
+<p>St. John Cantius: Sundays before and during all Masses; other times on the parish’s confession page.</p>
+<p>Holy Family, Emmetsburg: Tue. 4:30–5:15 p.m.; Sat. 4–5:15 p.m.; Sun. 7–7:45 a.m. Also Graettinger, Sun. 4–5:15 p.m.; Estherville, Sun. 9:45–10:15 a.m. and Mon. 11 a.m.–noon.</p>
+<p class="source">Source: <a href="https://www.sma.family/church/mass-and-confession-times/" target="_blank" rel="noopener">Mass and Confession Times — St. Mary of the Angels (Dec. 2026)</a></p>
+<p class="source">Source: <a href="https://www.cantius.org/full-liturgy-schedule" target="_blank" rel="noopener">Full Liturgy Schedule — St. John Cantius (Dec. 2026)</a></p>
+<p class="source">Source: <a href="https://files.ecatholic.com/3025/bulletins/20261206.pdf" target="_blank" rel="noopener">Bulletin, Second Sunday of Advent — Holy Family Parish, Emmetsburg (Dec. 6, 2026)</a></p>
 
 </article>
 <article class="story pew-foot" id="mass-times">
@@ -4834,12 +5055,12 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
 <tr><td class="parish">St. Mary of the Angels<div class="where">Chicago</div></td><td class="times"><span class="when">Today</span>7 a.m., 5:30 p.m.; novena 7:15 p.m. <span class="when">Weekend</span>Sat. 8 a.m., 5 p.m. vigil · Sun. 8, 10, noon (Spanish), 7:15 p.m. <span class="when">Holy day</span>Dec. 8: 7, 8:15 a.m., noon, 7:15 p.m.</td></tr>
 <tr><td class="parish">St. John Cantius<div class="where">Chicago</div></td><td class="times"><span class="when">Today</span>6:30 a.m. (1962), 8 a.m. (sung) <span class="when">Weekend</span>Sat. 6 a.m. Rorate, 8:30 (1962), 5 p.m. vigil · Sun. 7:30, 9, 11, 12:30, 5 p.m. (first Sunday: 7:30 and 12:30 in the 2002 Missal) <span class="when">Holy day</span>Dec. 8: 6:30 (1962), 8 (sung), noon, 7:30 p.m. (High Mass, 1962)</td></tr>
 <tr><td class="parish">St. Peter&#x27;s in the Loop<div class="where">Chicago</div></td><td class="times"><span class="when">Today</span>7:30, 11:40 a.m., 1:15 p.m. <span class="when">Weekend</span>Sat. 5 p.m. · Sun. 9, 11 a.m. <span class="when">Holy day</span>Dec. 8: 7:30, 11:40 a.m. (music), 1:15 p.m.</td></tr>
-<tr><td class="parish">Holy Family / Assumption<div class="where">Emmetsburg, Iowa</div></td><td class="times"><span class="when">Today</span>No Mass Friday <span class="when">Weekend</span>Sat. 5:30 p.m. · Sun. 8 a.m. <span class="when">Holy day</span>Dec. 8: 9 a.m. (school Mass), 5:30 p.m.; vigil Dec. 7, 5:30 p.m., Estherville</td></tr>
+<tr><td class="parish">Holy Family / Assumption<div class="where">Emmetsburg, Iowa</div></td><td class="times"><span class="when">Today</span>No Mass Friday <span class="when">Weekend</span>Sat. 5:30 p.m. · Sun. 8 a.m. <span class="when">Holy day</span>Dec. 8: 9 a.m. (ECS Mass), 5:30 p.m.; 7:30 a.m. Graettinger; vigil Dec. 7, 5:30 p.m., Estherville</td></tr>
 </tbody></table>
 <p class="source">Source: <a href="https://container.parishesonline.com/bulletins/01/0510/20261206B.pdf" target="_blank" rel="noopener">Bulletin, Second Sunday of Advent — St. Mary of the Angels (Dec. 6, 2026)</a></p>
 <p class="source">Source: <a href="https://www.cantius.org/post/holy-day-of-obligation-the-immaculate-conception-1" target="_blank" rel="noopener">Holy Day of Obligation: The Immaculate Conception — St. John Cantius (Dec. 2026)</a></p>
 <p class="source">Source: <a href="https://stpetersloop.org/mass-times-1" target="_blank" rel="noopener">Mass Times — St. Peter&#x27;s in the Loop (Dec. 2026)</a></p>
-<p class="source">Source: <a href="https://holyfamilyemmetsburg.org/bulletins" target="_blank" rel="noopener">Bulletins, Nov. 29 and Dec. 6, 2026 — Holy Family Parish, Emmetsburg (Dec. 2026)</a></p>
+<p class="source">Source: <a href="https://files.ecatholic.com/3025/bulletins/20261206.pdf" target="_blank" rel="noopener">Bulletin, Second Sunday of Advent — Holy Family Parish, Emmetsburg (Dec. 6, 2026)</a></p>
 
 </article>
 <article class="story pew-foot" id="parish-events">
@@ -4864,17 +5085,18 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
 <tr><td class="when">Sat., Dec. 12, 12:30 p.m.</td><td class="event"><a href="https://stpetersloop.org/events" target="_blank" rel="noopener">Our Lady of Guadalupe Mass, reception after in St. Clare Auditorium</a></td></tr>
 <tr><td class="when">Dec. 12–13</td><td class="event"><a href="https://stpetersloop.org/events" target="_blank" rel="noopener">Holy Land Goods Sale</a></td></tr>
 <tr class="parish-group"><th colspan="2" scope="colgroup">Holy Family / Assumption</th></tr>
-<tr class="empty"><td class="when"></td><td class="event quiet">Nothing new listed.</td></tr>
+<tr><td class="when">Sun., Dec. 6, 5–7 p.m.</td><td class="event"><a href="https://files.ecatholic.com/3025/bulletins/20261206.pdf" target="_blank" rel="noopener">Chili and cinnamon-roll supper at Sacred Heart, Ruthven, for Christmas charities</a></td></tr>
+<tr><td class="when">Sun., Dec. 6</td><td class="event"><a href="https://files.ecatholic.com/3025/bulletins/20261206.pdf" target="_blank" rel="noopener">Catholic Daughters Court 1710 bake sale before and after the 5:30 p.m. Mass, Immaculate Conception, Graettinger</a></td></tr>
+<tr><td class="when">Mon., Dec. 7–Tue., Dec. 8</td><td class="event"><a href="https://files.ecatholic.com/3025/bulletins/20261206.pdf" target="_blank" rel="noopener">Immaculate Conception (holy day): vigil 5:30 p.m. Estherville; Dec. 8, 7:30 a.m. Graettinger, 9 a.m. (ECS Mass) and 5:30 p.m. Emmetsburg</a></td></tr>
+<tr><td class="when">Tue., Dec. 8, after 5:30 p.m. Mass</td><td class="event"><a href="https://files.ecatholic.com/3025/bulletins/20261206.pdf" target="_blank" rel="noopener">Knights of Columbus Council #936 meeting, Holy Family Parish Center</a></td></tr>
+<tr><td class="when">Sun., Dec. 13, 2 p.m.</td><td class="event"><a href="https://files.ecatholic.com/3025/bulletins/20261206.pdf" target="_blank" rel="noopener">Emmetsburg Catholic School Lessons in Carols, Corrigan Hall; reception follows</a></td></tr>
+<tr><td class="when">Wed., Dec. 16, 6:30 p.m.</td><td class="event"><a href="https://files.ecatholic.com/3025/bulletins/20261206.pdf" target="_blank" rel="noopener">Immaculate Conception choir practice for Christmas Eve Mass</a></td></tr>
+<tr><td class="when">Through Dec. 20</td><td class="event"><a href="https://files.ecatholic.com/3025/bulletins/20261206.pdf" target="_blank" rel="noopener">Catholic Daughters Advent Angel Tree, Holy Family atrium: gifts for care-center residents, returned by Dec. 20</a></td></tr>
+<tr><td class="when">Dec. 24–25</td><td class="event"><a href="https://files.ecatholic.com/3025/bulletins/20261206.pdf" target="_blank" rel="noopener">Christmas Masses: Dec. 24, 4 p.m. Armstrong, 5 p.m. Estherville, 6 p.m. Graettinger, 10 p.m. Emmetsburg; Dec. 25, 9 a.m. Estherville, 10:30 a.m. Emmetsburg</a></td></tr>
 </tbody>
 </table>
 
 </article>
-<div class="comic pew-foot pew-cartoon break-out comic-catholic" id="comic-catholic">
-<h3 class="kicker">The Catholic Cartoon</h3>
-<p class="caption">From the artist’s comic archive.</p>
-<img src="../assets/img-55068d4c0279031c.svg" alt="The Catholic Cartoon by Joshua Masterson." width="1440" height="1094" />
-<p class="credit">Joshua Masterson, The Catholic Cartoon, from the artist’s comic archive. <a href="https://www.the-catholic-cartoon.com/comic-archive" target="_blank" rel="noopener">the-catholic-cartoon.com/comic-archive</a></p>
-</div>
           </div>
         </div>
       <footer class="running-foot">
@@ -4882,11 +5104,11 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
         <div class="rf-row">
           <span class="logo"><img class="logo" src="../assets/img-13a15eb191d97e13.svg" alt="Joyce" width="68" height="20" /></span>
           <span class="rf-private">Private edition</span>
-          <span class="rf-folio">5</span>
+          <span class="rf-folio">6</span>
         </div>
       </footer>
 </div>
-<div class="press-sheet" id="print-6" data-folio="6" data-section="headlines">
+<div class="press-sheet" id="print-7" data-folio="7" data-section="headlines">
       <header class="running-head">
         <div class="rh-line">
           <span class="rh-name">The Paperback Writer</span>
@@ -4967,11 +5189,11 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
         <div class="rf-row">
           <span class="logo"><img class="logo" src="../assets/img-13a15eb191d97e13.svg" alt="Joyce" width="68" height="20" /></span>
           <span class="rf-private">Private edition</span>
-          <span class="rf-folio">6</span>
+          <span class="rf-folio">7</span>
         </div>
       </footer>
 </div>
-<div class="press-sheet" id="print-7" data-folio="7" data-section="business">
+<div class="press-sheet" id="print-8" data-folio="8" data-section="business">
       <header class="running-head">
         <div class="rh-line">
           <span class="rh-name">The Paperback Writer</span>
@@ -4986,6 +5208,10 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
 <article class="story" id="closes">
 <h2>Stocks mixed as Dow ends seven-day rally; jobs report due Friday <button type="button" class="ra-speak" data-ra-id="closes" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
+<figure class="story-photo">
+<img src="../assets/img-3e52213fe4e869f7.svg" alt="Two traders on the New York Stock Exchange floor, one pointing at a tablet." width="1200" height="675" />
+<figcaption><span class="cutline">Traders on the New York Stock Exchange floor.</span><span class="credit"><a href="https://www.cnbc.com/2026/12/02/stock-market-today-live-updates.html" target="_blank" rel="noopener">Photograph published with CNBC’s market report</a></span></figcaption>
+</figure>
 <p>The S&amp;P 500 rose 0.06% to 7,405.98 and the Nasdaq gained 0.34% to 24,773.02 on Thursday, while the Dow fell 100.45 points, or 0.2%, to 51,156.87, ending a seven-day winning streak, CNBC reported. Nvidia shares fell 0.8% as CEO Jensen Huang testified; cybersecurity stocks rose on worries about AI and encryption, Reuters said. The 10-year Treasury yield closed at 5.08%. WTI crude settled $2.63 lower at $84.36 and Brent $2.39 lower at $92.94 on rising U.S. inventories, Channel NewsAsia and DTN reported, and Comex gold settled up 2.52% at $3,743.80.</p>
 <table class="indexes">
 <thead><tr><th data-label="Market">Market</th><th class="num" data-label="Close">Close</th><th class="num" data-label="Change">Change</th></tr></thead>
@@ -5049,11 +5275,11 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
         <div class="rf-row">
           <span class="logo"><img class="logo" src="../assets/img-13a15eb191d97e13.svg" alt="Joyce" width="68" height="20" /></span>
           <span class="rf-private">Private edition</span>
-          <span class="rf-folio">7</span>
+          <span class="rf-folio">8</span>
         </div>
       </footer>
 </div>
-<div class="press-sheet" id="print-8" data-folio="8" data-section="sports">
+<div class="press-sheet" id="print-9" data-folio="9" data-section="sports">
       <header class="running-head">
         <div class="rh-line">
           <span class="rh-name">The Paperback Writer</span>
@@ -5068,6 +5294,10 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
 <article class="story" id="cfb">
 <h2>College football: playoff field revealed Sunday; Iowa at Wake Forest, Notre Dame with a bye in the projection <button type="button" class="ra-speak" data-ra-id="cfb" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
+<figure class="story-photo">
+<img src="../assets/img-c702d73ea06401f6.svg" alt="Georgia football players in red jerseys gathered on the field during a game." width="1023" height="682" />
+<figcaption><span class="cutline">Georgia players on the field, from NCAA.com’s playoff-bracket report.</span><span class="credit"><a href="https://www.ncaa.com/news/football/article/2026-12-01/college-football-playoff-bracket-based-current-committee-rankings" target="_blank" rel="noopener">Photograph published with NCAA.com’s committee-rankings report</a></span></figcaption>
+</figure>
 <p>Iowa: 10-2 and No. 10, the final at-large team in the bracket built from the penultimate rankings, would play at No. 7 Wake Forest; the winner draws No. 2 Utah (NCAA.com, ESPN). Notre Dame: 11-1, projected No. 4 with a first-round bye. Iowa State: finished 6-6, per its schedule page. The field is announced Sunday.</p>
 <p class="source">Source: <a href="https://www.ncaa.com/news/football/article/2026-12-01/college-football-playoff-bracket-based-current-committee-rankings" target="_blank" rel="noopener">College Football Playoff bracket, based on current committee rankings — NCAA.com (Dec. 1, 2026)</a></p>
 <p class="source">Source: <a href="https://cyclones.com/sports/football/schedule?path=football" target="_blank" rel="noopener">2026 Football Schedule — Iowa State Athletics (2026)</a></p>
@@ -5095,14 +5325,6 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
 <p class="source">Source: <a href="https://raiderswire.usatoday.com/story/sports/nfl/raiders/2026/12/03/raiders-mendoza-bowers-return-after-bye/93071174007/" target="_blank" rel="noopener">Fernando Mendoza and Brock Bowers could reunite after Raiders bye — USA Today Raiders Wire (Dec. 3, 2026)</a></p>
 
 </article>
-<article class="story" id="bulls">
-<h2>NBA: Cavaliers end Bulls’ four-game win streak, 116-104 <button type="button" class="ra-speak" data-ra-id="bulls" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
-
-<p>The Bulls (8-13) lost 116-104 to Cleveland at the United Center on Thursday, ending a four-game winning streak, AP reported. Jarrett Allen had 22 points and 12 rebounds and Donovan Mitchell scored 22 for the Cavaliers. Buddy Hield made 5 of 6 3-pointers and scored 17 and Matas Buzelis added 16 for Chicago, which committed 20 turnovers; the Bulls have won seven of 11 since a 1-9 start and again played without Norman Powell (hamstring) and rookie Caleb Wilson (hand fracture).</p>
-<p class="source">Source: <a href="https://www.espn.com/nba/recap/_/gameId/401910087" target="_blank" rel="noopener">Allen and Mitchell each score 22 as the Cavaliers beat the Bulls 116-104 to end their 4-game skid — AP via ESPN (Dec. 3, 2026)</a></p>
-<p class="source">Source: <a href="https://www.nba.com/bulls/game/0022600338-cavaliers-vs-bulls-chicago-il-12-03-2026/box-score" target="_blank" rel="noopener">Cavaliers vs. Bulls, Dec. 3, 2026: box score — NBA.com (Dec. 3, 2026)</a></p>
-
-</article>
 <article class="story" id="iowa-hoops">
 <h2>Iowa men beat Purdue 67-66; Indiana visits Monday <button type="button" class="ra-speak" data-ra-id="iowa-hoops" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
@@ -5124,11 +5346,11 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
         <div class="rf-row">
           <span class="logo"><img class="logo" src="../assets/img-13a15eb191d97e13.svg" alt="Joyce" width="68" height="20" /></span>
           <span class="rf-private">Private edition</span>
-          <span class="rf-folio">8</span>
+          <span class="rf-folio">9</span>
         </div>
       </footer>
 </div>
-<div class="press-sheet" id="print-9" data-folio="9" data-section="iron">
+<div class="press-sheet" id="print-10" data-folio="10" data-section="iron">
       <header class="running-head">
         <div class="rh-line">
           <span class="rh-name">The Paperback Writer</span>
@@ -5142,8 +5364,8 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
 <p class="motto"><i>Corpus et verbum</i> • Body and word</p>
 <article class="story workout break-out" id="gym">
 <div class="kicker">Gym Day</div><h2>Friday · Pull <button type="button" class="ra-speak" data-ra-id="gym" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
-<table class="workout-table"><thead><tr><th class="wk-n">No.</th><th class="wk-ex">Exercise</th><th class="wk-sr">Sets×reps</th><th class="wk-rest">Rest</th><th class="wk-rd">Read</th></tr></thead><tbody><tr><td class="wk-n">1</td><td class="wk-ex"><b>Deadlifts</b><small>Back · Lower</small></td><td class="wk-sr">4×5</td><td class="wk-rest">3–5 min</td><td class="wk-rd"><span class="wk-acts"><button type="button" class="wk-play" data-chapter="front" data-label="Front page" aria-label="Listen to Front page" title="Listen to Front page"><svg class="wk-ic-play" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg><svg class="wk-ic-pause" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button><a href="#print-1" data-go="front" aria-label="Read Front page between sets" title="Front page">read</a></span></td></tr><tr><td class="wk-n">2</td><td class="wk-ex"><b>Barbell Rows</b><small>Back · Middle</small></td><td class="wk-sr">3×8</td><td class="wk-rest">1–2 min</td><td class="wk-rd"><span class="wk-acts"><button type="button" class="wk-play" data-chapter="preview" data-label="Weekend Preview" aria-label="Listen to Weekend Preview" title="Listen to Weekend Preview"><svg class="wk-ic-play" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg><svg class="wk-ic-pause" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button><a href="#print-2" data-go="preview" aria-label="Read Weekend Preview between sets" title="Weekend Preview">read</a></span></td></tr><tr><td class="wk-n">3</td><td class="wk-ex"><b>Pull-Ups/Chin-Ups</b><small>Back · Lats</small></td><td class="wk-sr">3×8</td><td class="wk-rest">1–2 min</td><td class="wk-rd"><span class="wk-acts"><button type="button" class="wk-play" data-chapter="backhome" data-label="Back Home" aria-label="Listen to Back Home" title="Listen to Back Home"><svg class="wk-ic-play" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg><svg class="wk-ic-pause" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button><a href="#print-3" data-go="backhome" aria-label="Read Back Home between sets" title="Back Home">read</a></span></td></tr><tr><td class="wk-n">4</td><td class="wk-ex"><b>Wider Grip</b><small>Bicep · Short</small></td><td class="wk-sr">3×8</td><td class="wk-rest">1–2 min</td><td class="wk-rd"><span class="wk-acts"><button type="button" class="wk-play" data-chapter="almanac" data-label="The Almanac" aria-label="Listen to The Almanac" title="Listen to The Almanac"><svg class="wk-ic-play" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg><svg class="wk-ic-pause" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button><a href="#print-4" data-go="almanac" aria-label="Read The Almanac between sets" title="The Almanac">read</a></span></td></tr><tr><td class="wk-n">5</td><td class="wk-ex"><b>Cable Curls</b><small>Bicep · Long</small></td><td class="wk-sr">3×8</td><td class="wk-rest">1–2 min</td><td class="wk-rd"><span class="wk-acts"><button type="button" class="wk-play" data-chapter="pew" data-label="The Pew" aria-label="Listen to The Pew" title="Listen to The Pew"><svg class="wk-ic-play" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg><svg class="wk-ic-pause" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button><a href="#print-5" data-go="pew" aria-label="Read The Pew between sets" title="The Pew">read</a></span></td></tr><tr><td class="wk-n">6</td><td class="wk-ex"><b>Reverse Grip Curls</b><small>Bicep · Brachialis</small></td><td class="wk-sr">3×8</td><td class="wk-rest">1–2 min</td><td class="wk-rd"><span class="wk-acts"><button type="button" class="wk-play" data-chapter="headlines" data-label="Headlines" aria-label="Listen to Headlines" title="Listen to Headlines"><svg class="wk-ic-play" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg><svg class="wk-ic-pause" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button><a href="#print-6" data-go="headlines" aria-label="Read Headlines between sets" title="Headlines">read</a></span></td></tr></tbody></table>
-<p class="wk-cardio"><span>Optional cardio</span> HIIT · Sprinting <span class="wk-acts"><button type="button" class="wk-play" data-chapter="business" data-label="Business" aria-label="Listen to Business" title="Listen to Business"><svg class="wk-ic-play" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg><svg class="wk-ic-pause" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button><a href="#print-7" data-go="business" aria-label="Read Business between sets" title="Business">read</a></span></p><p class="wk-note">Built on the college PPL sheet.</p>
+<table class="workout-table"><thead><tr><th class="wk-n">No.</th><th class="wk-ex">Exercise</th><th class="wk-sr">Sets×reps</th><th class="wk-rest">Rest</th><th class="wk-rd">Read</th></tr></thead><tbody><tr><td class="wk-n">1</td><td class="wk-ex"><b>Deadlifts</b><small>Back · Lower</small></td><td class="wk-sr">4×5</td><td class="wk-rest">3–5 min</td><td class="wk-rd"><span class="wk-acts"><button type="button" class="wk-play" data-chapter="front" data-label="Front page" aria-label="Listen to Front page" title="Listen to Front page"><svg class="wk-ic-play" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg><svg class="wk-ic-pause" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button><a href="#print-1" data-go="front" aria-label="Read Front page between sets" title="Front page">read</a></span></td></tr><tr><td class="wk-n">2</td><td class="wk-ex"><b>Barbell Rows</b><small>Back · Middle</small></td><td class="wk-sr">3×8</td><td class="wk-rest">1–2 min</td><td class="wk-rd"><span class="wk-acts"><button type="button" class="wk-play" data-chapter="preview" data-label="Weekend Preview" aria-label="Listen to Weekend Preview" title="Listen to Weekend Preview"><svg class="wk-ic-play" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg><svg class="wk-ic-pause" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button><a href="#print-2" data-go="preview" aria-label="Read Weekend Preview between sets" title="Weekend Preview">read</a></span></td></tr><tr><td class="wk-n">3</td><td class="wk-ex"><b>Pull-Ups/Chin-Ups</b><small>Back · Lats</small></td><td class="wk-sr">3×8</td><td class="wk-rest">1–2 min</td><td class="wk-rd"><span class="wk-acts"><button type="button" class="wk-play" data-chapter="backhome" data-label="Back Home" aria-label="Listen to Back Home" title="Listen to Back Home"><svg class="wk-ic-play" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg><svg class="wk-ic-pause" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button><a href="#print-3" data-go="backhome" aria-label="Read Back Home between sets" title="Back Home">read</a></span></td></tr><tr><td class="wk-n">4</td><td class="wk-ex"><b>Wider Grip</b><small>Bicep · Short</small></td><td class="wk-sr">3×8</td><td class="wk-rest">1–2 min</td><td class="wk-rd"><span class="wk-acts"><button type="button" class="wk-play" data-chapter="almanac" data-label="The Almanac" aria-label="Listen to The Almanac" title="Listen to The Almanac"><svg class="wk-ic-play" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg><svg class="wk-ic-pause" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button><a href="#print-4" data-go="almanac" aria-label="Read The Almanac between sets" title="The Almanac">read</a></span></td></tr><tr><td class="wk-n">5</td><td class="wk-ex"><b>Cable Curls</b><small>Bicep · Long</small></td><td class="wk-sr">3×8</td><td class="wk-rest">1–2 min</td><td class="wk-rd"><span class="wk-acts"><button type="button" class="wk-play" data-chapter="pew" data-label="The Pew" aria-label="Listen to The Pew" title="Listen to The Pew"><svg class="wk-ic-play" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg><svg class="wk-ic-pause" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button><a href="#print-5" data-go="pew" aria-label="Read The Pew between sets" title="The Pew">read</a></span></td></tr><tr><td class="wk-n">6</td><td class="wk-ex"><b>Reverse Grip Curls</b><small>Bicep · Brachialis</small></td><td class="wk-sr">3×8</td><td class="wk-rest">1–2 min</td><td class="wk-rd"><span class="wk-acts"><button type="button" class="wk-play" data-chapter="headlines" data-label="Headlines" aria-label="Listen to Headlines" title="Listen to Headlines"><svg class="wk-ic-play" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg><svg class="wk-ic-pause" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button><a href="#print-7" data-go="headlines" aria-label="Read Headlines between sets" title="Headlines">read</a></span></td></tr></tbody></table>
+<p class="wk-cardio"><span>Optional cardio</span> HIIT · Sprinting <span class="wk-acts"><button type="button" class="wk-play" data-chapter="business" data-label="Business" aria-label="Listen to Business" title="Listen to Business"><svg class="wk-ic-play" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg><svg class="wk-ic-pause" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button><a href="#print-8" data-go="business" aria-label="Read Business between sets" title="Business">read</a></span></p><p class="wk-note">Built on the college PPL sheet.</p>
 </article>
 <article class="story word-desk" id="words">
 <h2>Word Desk <button type="button" class="ra-speak" data-ra-id="words" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
@@ -5176,6 +5398,10 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
 <article class="story" id="this-day">
 <h2>This day in history: December 4, 1679 <button type="button" class="ra-speak" data-ra-id="this-day" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
+<figure class="story-photo">
+<img src="../assets/img-6eebd8125849f4c5.svg" alt="Portrait of the English philosopher Thomas Hobbes, white hair and mustache, in a dark coat and white collar, against a dark background." width="960" height="1171" />
+<figcaption><span class="cutline">Thomas Hobbes (1588–1679), portrait by John Michael Wright.</span><span class="credit"><a href="https://commons.wikimedia.org/wiki/File:Thomas_Hobbes_by_John_Michael_Wright.jpg" target="_blank" rel="noopener">John Michael Wright, public domain, via Wikimedia Commons</a></span></figcaption>
+</figure>
 <p>The English philosopher Thomas Hobbes, author of Leviathan, died on Dec. 4, 1679, according to Britannica’s This Day in History.</p>
 <p class="source">Source: <a href="https://www.britannica.com/on-this-day/December-4" target="_blank" rel="noopener">This Day in History: December 4 — Encyclopaedia Britannica</a></p>
 
@@ -5188,10 +5414,10 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
 <li><strong>Barbell Rows — <a href="#print-2" data-go="preview">page 2</a>.</strong> Weekend Preview: Weekend weather: rain Friday morning, dry Saturday, rain Sunday</li>
 <li><strong>Pull-Ups/Chin-Ups — <a href="#print-3" data-go="backhome">page 3</a>.</strong> Back Home: Back Home</li>
 <li><strong>Wider Grip — <a href="#print-4" data-go="almanac">page 4</a>.</strong> The Almanac: Naig: a good harvest despite a wet September; drought ‘basically eliminated’</li>
-<li><strong>Cable Curls — <a href="#print-5" data-go="pew">page 5</a>.</strong> The Pew: St. Peter Chrysologus, Friday of Advent I, First Friday</li>
-<li><strong>Reverse Grip Curls — <a href="#print-6" data-go="headlines">page 6</a>.</strong> Headlines: Illinois lawmakers pass Bears stadium bill; Pritzker says he will sign</li>
-<li><strong>Cardio — <a href="#print-7" data-go="business">page 7</a>.</strong> Business: Stocks mixed as Dow ends seven-day rally; jobs report due Friday</li>
-<li><strong>Extra set — <a href="#print-8" data-go="sports">page 8</a>.</strong> Sports: College football: playoff field revealed Sunday; Iowa at Wake Forest, Notre Dame with a bye in the projection</li>
+<li><strong>Cable Curls — <a href="#print-5" data-go="pew">page 5</a>.</strong> The Pew: Pope tells new ambassadors that human dignity is “at risk today of being obscured”</li>
+<li><strong>Reverse Grip Curls — <a href="#print-7" data-go="headlines">page 7</a>.</strong> Headlines: Illinois lawmakers pass Bears stadium bill; Pritzker says he will sign</li>
+<li><strong>Cardio — <a href="#print-8" data-go="business">page 8</a>.</strong> Business: Stocks mixed as Dow ends seven-day rally; jobs report due Friday</li>
+<li><strong>Extra set — <a href="#print-9" data-go="sports">page 9</a>.</strong> Sports: College football: playoff field revealed Sunday; Iowa at Wake Forest, Notre Dame with a bye in the projection</li>
 </ul>
 </aside>
           </div>
@@ -5201,11 +5427,11 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
         <div class="rf-row">
           <span class="logo"><img class="logo" src="../assets/img-13a15eb191d97e13.svg" alt="Joyce" width="68" height="20" /></span>
           <span class="rf-private">Private edition</span>
-          <span class="rf-folio">9</span>
+          <span class="rf-folio">10</span>
         </div>
       </footer>
 </div>
-<div class="press-sheet" id="print-10" data-folio="10" data-section="comics">
+<div class="press-sheet" id="print-11" data-folio="11" data-section="comics">
       <header class="running-head">
         <div class="rh-line">
           <span class="rh-name">The Paperback Writer</span>
@@ -5251,11 +5477,11 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
         <div class="rf-row">
           <span class="logo"><img class="logo" src="../assets/img-13a15eb191d97e13.svg" alt="Joyce" width="68" height="20" /></span>
           <span class="rf-private">Private edition</span>
-          <span class="rf-folio">10</span>
+          <span class="rf-folio">11</span>
         </div>
       </footer>
 </div>
-<div class="press-sheet" id="print-11" data-folio="11" data-section="comics">
+<div class="press-sheet" id="print-12" data-folio="12" data-section="comics">
       <header class="running-head">
         <div class="rh-line">
           <span class="rh-name">The Paperback Writer</span>
@@ -5284,13 +5510,13 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
         <div class="rf-row">
           <span class="logo"><img class="logo" src="../assets/img-13a15eb191d97e13.svg" alt="Joyce" width="68" height="20" /></span>
           <span class="rf-private">Private edition</span>
-          <span class="rf-folio">11</span>
+          <span class="rf-folio">12</span>
         </div>
       </footer>
 </div>
 </div>
   </div>
-<script type="application/json" id="rr-data">{"voice_label":"Liam (recorded voice)","date_label":"Friday, December 4, 2026","rev":"2026-12-04","chapters":[{"id":"front","title":"Front page","file":"01-front.mp3","start":0.0,"duration":194.93},{"id":"preview","title":"Weekend Preview","file":"02-preview.mp3","start":194.93,"duration":164.71},{"id":"backhome","title":"Back Home","file":"03-backhome.mp3","start":359.64,"duration":277.42},{"id":"almanac","title":"The Almanac","file":"04-almanac.mp3","start":637.06,"duration":221.88},{"id":"pew","title":"The Pew","file":"05-pew.mp3","start":858.94,"duration":202.32},{"id":"headlines","title":"Headlines","file":"06-headlines.mp3","start":1061.26,"duration":248.86},{"id":"business","title":"Business","file":"07-business.mp3","start":1310.11,"duration":203.62},{"id":"sports","title":"Sports","file":"08-sports.mp3","start":1513.73,"duration":195.29},{"id":"iron","title":"Iron and Ink","file":"09-iron.mp3","start":1709.02,"duration":85.97},{"id":"signoff","title":"Sign-off","file":"10-signoff.mp3","start":1794.98,"duration":8.74}]}</script>
+<script type="application/json" id="rr-data">{"voice_label":"Liam (recorded voice)","date_label":"Friday, December 4, 2026","rev":"2026-12-04","chapters":[{"id":"front","title":"Front page","file":"01-front.mp3","start":0.0,"duration":199.73},{"id":"preview","title":"Weekend Preview","file":"02-preview.mp3","start":199.73,"duration":164.71},{"id":"backhome","title":"Back Home","file":"03-backhome.mp3","start":364.44,"duration":277.42},{"id":"almanac","title":"The Almanac","file":"04-almanac.mp3","start":641.86,"duration":221.88},{"id":"pew","title":"The Pew","file":"05-pew.mp3","start":863.74,"duration":433.61},{"id":"headlines","title":"Headlines","file":"06-headlines.mp3","start":1297.34,"duration":248.86},{"id":"business","title":"Business","file":"07-business.mp3","start":1546.2,"duration":203.62},{"id":"sports","title":"Sports","file":"08-sports.mp3","start":1749.82,"duration":195.29},{"id":"iron","title":"Iron and Ink","file":"09-iron.mp3","start":1945.1,"duration":85.97},{"id":"signoff","title":"Sign-off","file":"10-signoff.mp3","start":2031.07,"duration":8.74}]}</script>
 <script>
 (function () {
   "use strict";
