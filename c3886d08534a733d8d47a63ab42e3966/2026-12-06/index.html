@@ -21,12 +21,12 @@
   --ink-soft: #3c342c;
   --rule: #3c3228;
   --ear: #6e5e4e;
-  /* t420u/t425u: front-page ears are a fixed size in every edition.
-     Narrow enough to leave a gap to the nameplate (t425u); tall enough
-     for the left-ear weather lines and the right-ear Liturgical Calendar
-     kicker plus the two calendar lines (t428u). */
-  --ear-width: 118px;
-  --ear-height: 96px;
+  /* t420u/t425u/t429u/t430u: front-page ears are a fixed landscape box
+     (width:height ≈ 5:3) in every edition. Narrow enough to leave a gap
+     to the nameplate; short enough not to crowd the title, but not as
+     flat as the earlier 1.55in × 0.78in strips. */
+  --ear-width: 120px;
+  --ear-height: 72px;
   --ear-gap: 21px;
 
   --violet: #4b3a6a;
@@ -197,7 +197,7 @@ body, body.tpw, .tpw-root, div.paper {
 .banner .masthead { grid-area: mast; justify-self: stretch; text-align: center; }
 .ear {
   border: 1px solid var(--rule);
-  padding: 5px 7px 6px;
+  padding: 3px 4px 3px;
   width: var(--ear-width);
   height: var(--ear-height);
   min-width: var(--ear-width);
@@ -208,7 +208,7 @@ body, body.tpw, .tpw-root, div.paper {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 1px;
+  gap: 0;
   overflow: hidden;
   justify-self: start;
   align-self: center;
@@ -217,11 +217,11 @@ body, body.tpw, .tpw-root, div.paper {
 .ear-right { justify-self: end; }
 .ear .k {
   font-family: "Source Serif Pro", serif; font-size: 8.5px; font-weight: 600;
-  letter-spacing: 0.12em; text-transform: uppercase; color: var(--ear);
-  overflow-wrap: break-word;
+  letter-spacing: 0.04em; text-transform: uppercase; color: var(--ear);
+  line-height: 1.1; white-space: nowrap;
 }
-.ear .v { font-size: 11.5px; line-height: 1.25; color: var(--ink); overflow-wrap: break-word; }
-.ear .trad { font-size: 10.5px; line-height: 1.2; white-space: normal; overflow-wrap: anywhere; }
+.ear .v { font-size: 11.5px; line-height: 1.15; color: var(--ink); overflow-wrap: break-word; }
+.ear .trad { font-size: 10.5px; line-height: 1.1; white-space: normal; overflow-wrap: anywhere; }
 
 .swatch {
   display: inline-block; width: 0.65em; height: 0.65em;
@@ -585,17 +585,22 @@ table.pew-times .where {
   font-size: 11px;
   color: var(--ink-soft);
 }
-table.pew-times .when {
+table.pew-times .times-line {
   display: block;
+}
+table.pew-times .times-line + .times-line {
+  margin-top: 3px;
+}
+table.pew-times .when {
+  display: inline;
   font-family: "Source Serif Pro", serif;
   font-size: 9px;
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--ear);
-  margin: 4px 0 0;
+  margin: 0 0.4em 0 0;
 }
-table.pew-times .when:first-child { margin-top: 0; }
 table.pew-events {
   width: 100%;
   max-width: 100%;
@@ -1019,8 +1024,8 @@ footer.colophon-bar .colophon {
      masthead title to make room. */
   .banner {
     display: grid !important;
-    --ear-width: 1.22in;
-    --ear-height: 0.94in;
+    --ear-width: 1.25in;
+    --ear-height: 0.75in;
     --ear-gap: 0.22in;
     grid-template-columns: var(--ear-width) minmax(0, 1fr) var(--ear-width);
     grid-template-areas: "left mast right";
@@ -1052,7 +1057,7 @@ footer.colophon-bar .colophon {
     white-space: nowrap;
   }
   .ear {
-    padding: 4pt 5pt;
+    padding: 2.5pt 3.5pt;
     width: var(--ear-width);
     height: var(--ear-height);
     min-width: var(--ear-width);
@@ -1066,9 +1071,9 @@ footer.colophon-bar .colophon {
     flex: none;
   }
   .banner .ear-right { justify-self: end; }
-  .ear .k { font-size: 6.5pt; }
-  .ear .v { font-size: 7pt; line-height: 1.15; overflow-wrap: break-word; }
-  .ear .trad { font-size: 6.5pt; line-height: 1.15; white-space: normal; overflow-wrap: anywhere; }
+  .ear .k { font-size: 6.5pt; letter-spacing: 0.04em; line-height: 1.1; white-space: nowrap; }
+  .ear .v { font-size: 7pt; line-height: 1.08; overflow-wrap: break-word; }
+  .ear .trad { font-size: 6.5pt; line-height: 1.08; white-space: normal; overflow-wrap: anywhere; }
 
   .rule-double { margin: 2pt 0 3pt; height: 3px; }
   .dateline { font-size: 7.5pt; margin-bottom: 4pt; gap: 6pt; }
@@ -1563,12 +1568,17 @@ footer.colophon-bar .colophon {
   .press-sheet[data-section="pew"] table.pew-times th { font-size: 6.5pt; }
   .press-sheet[data-section="pew"] table.pew-times td { padding: 1.5pt 2pt; }
   .press-sheet[data-section="pew"] table.pew-times td.parish { width: 22%; }
+  .press-sheet[data-section="pew"] table.pew-times .times-line {
+    display: block;
+  }
+  .press-sheet[data-section="pew"] table.pew-times .times-line + .times-line {
+    margin-top: 1pt;
+  }
   .press-sheet[data-section="pew"] table.pew-times .when {
     display: inline;
     font-size: 6.5pt;
-    margin: 0 0.3em 0 0;
+    margin: 0 0.35em 0 0;
   }
-  .press-sheet[data-section="pew"] table.pew-times .when:not(:first-child) { margin-left: 0.7em; }
   .press-sheet[data-section="pew"] table.pew-events { font-size: 7pt; line-height: 1.15; margin: 0 0 2pt; }
   .press-sheet[data-section="pew"] table.pew-events th,
   .press-sheet[data-section="pew"] table.pew-events td { padding: 0.4pt 2.5pt 0.4pt 0; }
@@ -5114,13 +5124,6 @@ article.item-roundup > p.source { margin-top: 0.35em; }
 <p>Mark 1:1-8 — “The beginning of the gospel of Jesus Christ the Son of God.”</p>
 <p>1962 Missal — Second Sunday of Advent (Populus Sion), I class, violet, no commemoration, according to Divinum Officium and the Manualist Press 1962 calendar: Romans 15:4-13; Matthew 11:2-10.</p>
 <p>Sunday Mass times for the four parishes are listed under Mass Times on The Pew.</p>
-<p class="source">Source: <a href="https://bible.usccb.org/bible/readings/120626.cfm" target="_blank" rel="noopener">Second Sunday of Advent, Lectionary 5 — USCCB (Dec. 6, 2026)</a></p>
-<p class="source">Source: <a href="https://bible.usccb.org/bible/isaiah/40" target="_blank" rel="noopener">Isaiah 40 — USCCB Bible</a></p>
-<p class="source">Source: <a href="https://bible.usccb.org/bible/psalms/85" target="_blank" rel="noopener">Psalm 85 — USCCB Bible</a></p>
-<p class="source">Source: <a href="https://bible.usccb.org/bible/2peter/3" target="_blank" rel="noopener">2 Peter 3 — USCCB Bible</a></p>
-<p class="source">Source: <a href="https://bible.usccb.org/bible/mark/1" target="_blank" rel="noopener">Mark 1 — USCCB Bible</a></p>
-<p class="source">Source: <a href="https://www.divinumofficium.com/cgi-bin/missa/missa.pl?date1=12-6-2026&amp;version=Rubrics%201960%20-%201960" target="_blank" rel="noopener">Missa, Dec. 6, 2026 (1960 rubrics) — Divinum Officium (Dec. 6, 2026)</a></p>
-<p class="source">Source: <a href="https://manualistpress.com/liturgical-calendar/1962-missal/" target="_blank" rel="noopener">1962 Missal calendar, 2026 — Manualist Press (2026)</a></p>
 
 </article>
 <article class="story" id="homily">
@@ -5333,8 +5336,6 @@ article.item-roundup > p.source { margin-top: 0.35em; }
 <p>Novus Ordo — Second Sunday of Advent, Year B (Lectionary 5), violet: Isaiah 40:1-5, 9-11; Psalm 85:9-10, 11-12, 13-14; 2 Peter 3:8-14; Mark 1:1-8.</p>
 <p>1962 Missal — Second Sunday of Advent (Populus Sion), I class, violet: Romans 15:4-13; Matthew 11:2-10.</p>
 <p>In the Novus Ordo, Isaiah 40 opens “Comfort, give comfort to my people,” and Mark 1 begins the gospel with the preaching of John the Baptist. The 1962 epistle, Romans 15:4-13, is read with Matthew 11:2-10, in which John, from prison, sends his disciples to Christ.</p>
-<p class="source">Source: <a href="https://bible.usccb.org/bible/readings/120626.cfm" target="_blank" rel="noopener">Second Sunday of Advent, Lectionary 5 — USCCB (Dec. 6, 2026)</a></p>
-<p class="source">Source: <a href="https://www.divinumofficium.com/cgi-bin/missa/missa.pl?date1=12-6-2026&amp;version=Rubrics%201960%20-%201960" target="_blank" rel="noopener">Missa, Dec. 6, 2026 (1960 rubrics) — Divinum Officium (Dec. 6, 2026)</a></p>
 
 </article>
 <article class="story pew-foot" id="mass-times">
@@ -5343,10 +5344,10 @@ article.item-roundup > p.source { margin-top: 0.35em; }
 <table class="agate pew-times">
 <thead><tr><th>Parish</th><th>Times</th></tr></thead>
 <tbody>
-<tr><td class="parish">St. Mary of the Angels<div class="where">Chicago</div></td><td class="times"><span class="when">Today</span>8 a.m., 10 a.m., noon (Spanish), 7:15 p.m. <span class="when">Holy day</span>Tue., Dec. 8: 7, 8:15 a.m., noon, 7:15 p.m.</td></tr>
-<tr><td class="parish">St. John Cantius<div class="where">Chicago</div></td><td class="times"><span class="when">Today</span>7:30 a.m. and 12:30 p.m. (2002 Missal, first Sunday), 9, 11 a.m., 5 p.m. <span class="when">Holy day</span>Tue., Dec. 8: 6:30 a.m. (1962), 8 a.m., noon, 7:30 p.m. (High Mass, 1962)</td></tr>
-<tr><td class="parish">St. Peter&#x27;s in the Loop<div class="where">Chicago</div></td><td class="times"><span class="when">Today</span>9 a.m., 11 a.m. <span class="when">Holy day</span>Tue., Dec. 8: 7:30, 11:40 a.m. (music), 1:15 p.m.</td></tr>
-<tr><td class="parish">Holy Family / Assumption<div class="where">Emmetsburg, Iowa</div></td><td class="times"><span class="when">Today</span>8 a.m. (Estherville 10:30 a.m.; Graettinger 5:30 p.m.) <span class="when">Holy day</span>Tue., Dec. 8: 9 a.m. (ECS Mass); 7:30 a.m. Graettinger</td></tr>
+<tr><td class="parish">St. Mary of the Angels<div class="where">Chicago</div></td><td class="times"><div class="times-line"><span class="when">Today</span>8 a.m., 10 a.m., noon (Spanish), 7:15 p.m.</div><div class="times-line"><span class="when">Holy day</span>Tue., Dec. 8: 7, 8:15 a.m., noon, 7:15 p.m.</div></td></tr>
+<tr><td class="parish">St. John Cantius<div class="where">Chicago</div></td><td class="times"><div class="times-line"><span class="when">Today</span>7:30 a.m. and 12:30 p.m. (2002 Missal, first Sunday), 9, 11 a.m., 5 p.m.</div><div class="times-line"><span class="when">Holy day</span>Tue., Dec. 8: 6:30 a.m. (1962), 8 a.m., noon, 7:30 p.m. (High Mass, 1962)</div></td></tr>
+<tr><td class="parish">St. Peter&#x27;s in the Loop<div class="where">Chicago</div></td><td class="times"><div class="times-line"><span class="when">Today</span>9 a.m., 11 a.m.</div><div class="times-line"><span class="when">Holy day</span>Tue., Dec. 8: 7:30, 11:40 a.m. (music), 1:15 p.m.</div></td></tr>
+<tr><td class="parish">Holy Family / Assumption<div class="where">Emmetsburg, Iowa</div></td><td class="times"><div class="times-line"><span class="when">Today</span>8 a.m. (Estherville 10:30 a.m.; Graettinger 5:30 p.m.)</div><div class="times-line"><span class="when">Holy day</span>Tue., Dec. 8: 9 a.m. (ECS Mass); 7:30 a.m. Graettinger</div></td></tr>
 </tbody></table>
 <p class="source">Source: <a href="https://www.sma.family/church/mass-and-confession-times/" target="_blank" rel="noopener">Mass and Confession Times — St. Mary of the Angels (Dec. 2026)</a></p>
 <p class="source">Source: <a href="https://www.cantius.org/full-liturgy-schedule" target="_blank" rel="noopener">Full Liturgy Schedule; Immaculate Conception schedule — St. John Cantius (Dec. 2026)</a></p>
@@ -5803,13 +5804,6 @@ article.item-roundup > p.source { margin-top: 0.35em; }
 <p>Mark 1:1-8 — “The beginning of the gospel of Jesus Christ the Son of God.”</p>
 <p>1962 Missal — Second Sunday of Advent (Populus Sion), I class, violet, no commemoration, according to Divinum Officium and the Manualist Press 1962 calendar: Romans 15:4-13; Matthew 11:2-10.</p>
 <p>Sunday Mass times for the four parishes are listed under Mass Times on The Pew.</p>
-<p class="source">Source: <a href="https://bible.usccb.org/bible/readings/120626.cfm" target="_blank" rel="noopener">Second Sunday of Advent, Lectionary 5 — USCCB (Dec. 6, 2026)</a></p>
-<p class="source">Source: <a href="https://bible.usccb.org/bible/isaiah/40" target="_blank" rel="noopener">Isaiah 40 — USCCB Bible</a></p>
-<p class="source">Source: <a href="https://bible.usccb.org/bible/psalms/85" target="_blank" rel="noopener">Psalm 85 — USCCB Bible</a></p>
-<p class="source">Source: <a href="https://bible.usccb.org/bible/2peter/3" target="_blank" rel="noopener">2 Peter 3 — USCCB Bible</a></p>
-<p class="source">Source: <a href="https://bible.usccb.org/bible/mark/1" target="_blank" rel="noopener">Mark 1 — USCCB Bible</a></p>
-<p class="source">Source: <a href="https://www.divinumofficium.com/cgi-bin/missa/missa.pl?date1=12-6-2026&amp;version=Rubrics%201960%20-%201960" target="_blank" rel="noopener">Missa, Dec. 6, 2026 (1960 rubrics) — Divinum Officium (Dec. 6, 2026)</a></p>
-<p class="source">Source: <a href="https://manualistpress.com/liturgical-calendar/1962-missal/" target="_blank" rel="noopener">1962 Missal calendar, 2026 — Manualist Press (2026)</a></p>
 
 </article>
 <article class="story" id="homily">
@@ -6056,8 +6050,6 @@ article.item-roundup > p.source { margin-top: 0.35em; }
 <p>Novus Ordo — Second Sunday of Advent, Year B (Lectionary 5), violet: Isaiah 40:1-5, 9-11; Psalm 85:9-10, 11-12, 13-14; 2 Peter 3:8-14; Mark 1:1-8.</p>
 <p>1962 Missal — Second Sunday of Advent (Populus Sion), I class, violet: Romans 15:4-13; Matthew 11:2-10.</p>
 <p>In the Novus Ordo, Isaiah 40 opens “Comfort, give comfort to my people,” and Mark 1 begins the gospel with the preaching of John the Baptist. The 1962 epistle, Romans 15:4-13, is read with Matthew 11:2-10, in which John, from prison, sends his disciples to Christ.</p>
-<p class="source">Source: <a href="https://bible.usccb.org/bible/readings/120626.cfm" target="_blank" rel="noopener">Second Sunday of Advent, Lectionary 5 — USCCB (Dec. 6, 2026)</a></p>
-<p class="source">Source: <a href="https://www.divinumofficium.com/cgi-bin/missa/missa.pl?date1=12-6-2026&amp;version=Rubrics%201960%20-%201960" target="_blank" rel="noopener">Missa, Dec. 6, 2026 (1960 rubrics) — Divinum Officium (Dec. 6, 2026)</a></p>
 
 </article>
 <article class="story pew-foot" id="mass-times">
@@ -6066,10 +6058,10 @@ article.item-roundup > p.source { margin-top: 0.35em; }
 <table class="agate pew-times">
 <thead><tr><th>Parish</th><th>Times</th></tr></thead>
 <tbody>
-<tr><td class="parish">St. Mary of the Angels<div class="where">Chicago</div></td><td class="times"><span class="when">Today</span>8 a.m., 10 a.m., noon (Spanish), 7:15 p.m. <span class="when">Holy day</span>Tue., Dec. 8: 7, 8:15 a.m., noon, 7:15 p.m.</td></tr>
-<tr><td class="parish">St. John Cantius<div class="where">Chicago</div></td><td class="times"><span class="when">Today</span>7:30 a.m. and 12:30 p.m. (2002 Missal, first Sunday), 9, 11 a.m., 5 p.m. <span class="when">Holy day</span>Tue., Dec. 8: 6:30 a.m. (1962), 8 a.m., noon, 7:30 p.m. (High Mass, 1962)</td></tr>
-<tr><td class="parish">St. Peter&#x27;s in the Loop<div class="where">Chicago</div></td><td class="times"><span class="when">Today</span>9 a.m., 11 a.m. <span class="when">Holy day</span>Tue., Dec. 8: 7:30, 11:40 a.m. (music), 1:15 p.m.</td></tr>
-<tr><td class="parish">Holy Family / Assumption<div class="where">Emmetsburg, Iowa</div></td><td class="times"><span class="when">Today</span>8 a.m. (Estherville 10:30 a.m.; Graettinger 5:30 p.m.) <span class="when">Holy day</span>Tue., Dec. 8: 9 a.m. (ECS Mass); 7:30 a.m. Graettinger</td></tr>
+<tr><td class="parish">St. Mary of the Angels<div class="where">Chicago</div></td><td class="times"><div class="times-line"><span class="when">Today</span>8 a.m., 10 a.m., noon (Spanish), 7:15 p.m.</div><div class="times-line"><span class="when">Holy day</span>Tue., Dec. 8: 7, 8:15 a.m., noon, 7:15 p.m.</div></td></tr>
+<tr><td class="parish">St. John Cantius<div class="where">Chicago</div></td><td class="times"><div class="times-line"><span class="when">Today</span>7:30 a.m. and 12:30 p.m. (2002 Missal, first Sunday), 9, 11 a.m., 5 p.m.</div><div class="times-line"><span class="when">Holy day</span>Tue., Dec. 8: 6:30 a.m. (1962), 8 a.m., noon, 7:30 p.m. (High Mass, 1962)</div></td></tr>
+<tr><td class="parish">St. Peter&#x27;s in the Loop<div class="where">Chicago</div></td><td class="times"><div class="times-line"><span class="when">Today</span>9 a.m., 11 a.m.</div><div class="times-line"><span class="when">Holy day</span>Tue., Dec. 8: 7:30, 11:40 a.m. (music), 1:15 p.m.</div></td></tr>
+<tr><td class="parish">Holy Family / Assumption<div class="where">Emmetsburg, Iowa</div></td><td class="times"><div class="times-line"><span class="when">Today</span>8 a.m. (Estherville 10:30 a.m.; Graettinger 5:30 p.m.)</div><div class="times-line"><span class="when">Holy day</span>Tue., Dec. 8: 9 a.m. (ECS Mass); 7:30 a.m. Graettinger</div></td></tr>
 </tbody></table>
 <p class="source">Source: <a href="https://www.sma.family/church/mass-and-confession-times/" target="_blank" rel="noopener">Mass and Confession Times — St. Mary of the Angels (Dec. 2026)</a></p>
 <p class="source">Source: <a href="https://www.cantius.org/full-liturgy-schedule" target="_blank" rel="noopener">Full Liturgy Schedule; Immaculate Conception schedule — St. John Cantius (Dec. 2026)</a></p>
