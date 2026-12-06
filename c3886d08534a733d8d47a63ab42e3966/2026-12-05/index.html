@@ -3826,38 +3826,53 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
    corner and inked the same way. If neither band passes, the build fails; never add a fade. */
 .front-cover { margin: 0 0 4px; }
 .sat-cover { margin: 0; padding: 0; }
-.sat-cover-frame { position: relative; margin: 0; background: transparent; overflow: hidden; }
-.sat-cover-frame img { display: block; width: 100%; height: auto; vertical-align: top; }
+.sat-cover-frame {
+  position: relative; margin: 0; background: transparent; overflow: hidden;
+  container-type: inline-size; container-name: satcover;
+  aspect-ratio: 8.5 / 11; width: 100%;
+}
+.sat-cover-frame img {
+  display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%;
+  vertical-align: top;
+}
 .sat-cover-mast {
   position: absolute; left: 0; right: 0;
-  padding: 8px 14px 14px; text-align: center; pointer-events: none;
+  /* Match print: 0.24in 0.5in 0.34in on an 8.5in leaf. */
+  padding: 2.8235cqw 5.8824cqw 4cqw; text-align: center; pointer-events: none;
   background: none;
 }
 .sat-cover-frame[data-mast-band="top"] .sat-cover-mast { top: 0; bottom: auto; }
 .sat-cover-frame[data-mast-band="bottom"] .sat-cover-mast { top: auto; bottom: 0; }
 .sat-cover-kicker {
-  margin: 0 0 2px; font-family: "Source Serif Pro", serif; font-size: 9px; font-weight: 600;
-  letter-spacing: 0.16em; text-transform: uppercase;
+  margin: 0 0 0.3268cqw; font-family: "Source Serif Pro", serif;
+  font-size: 1.2255cqw; font-weight: 600;
+  letter-spacing: 0.18em; text-transform: uppercase;
 }
 .sat-cover-title {
   margin: 0; font-family: "Manuskript Gothisch", serif; font-weight: normal;
-  font-size: clamp(24px, 7vw, 40px); line-height: 0.95; text-shadow: none;
+  font-size: 4.902cqw; line-height: 0.95; text-shadow: none; letter-spacing: normal;
 }
 .sat-cover-date {
-  margin: 4px 0 0; font-family: "Source Serif Pro", serif; font-size: 10px; font-weight: 600;
+  margin: 0.4902cqw 0 0; font-family: "Source Serif Pro", serif;
+  font-size: 1.3889cqw; font-weight: 600;
   letter-spacing: 0.08em; text-transform: uppercase;
 }
 .sat-cover-caption {
-  margin: 8px 0 0; padding: 0 12px; font-family: "Crimson Text", serif; font-size: 16px; font-style: italic;
+  margin: 0.8170cqw 0 0; padding: 0; font-family: "Crimson Text", serif;
+  font-size: 1.7974cqw; font-style: italic;
   line-height: 1.25; text-align: center;
 }
 .sat-cover-credit {
-  position: absolute; margin: 0; padding: 0 2px; font-family: "Source Serif Pro", serif;
-  font-size: 9px; letter-spacing: 0.02em; text-align: right; background: none; opacity: 1;
+  position: absolute; margin: 0; padding: 0 0.327cqw; font-family: "Source Serif Pro", serif;
+  font-size: 1.0621cqw; letter-spacing: 0.02em; text-align: right; background: none; opacity: 1;
   pointer-events: none;
 }
-.sat-cover-frame[data-credit-band="bottom"] .sat-cover-credit { right: 10px; bottom: 8px; top: auto; left: auto; }
-.sat-cover-frame[data-credit-band="top"] .sat-cover-credit { right: 10px; top: 8px; bottom: auto; left: auto; }
+.sat-cover-frame[data-credit-band="bottom"] .sat-cover-credit {
+  right: 2.1176cqw; bottom: 1.6471cqw; top: auto; left: auto;
+}
+.sat-cover-frame[data-credit-band="top"] .sat-cover-credit {
+  right: 2.1176cqw; top: 1.6471cqw; bottom: auto; left: auto;
+}
 .sat-cover-frame[data-mast-ink="black"] .sat-cover-kicker,
 .sat-cover-frame[data-mast-ink="black"] .sat-cover-title,
 .sat-cover-frame[data-mast-ink="black"] .sat-cover-date,
@@ -3875,12 +3890,10 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
 }
 .front-cover-next a:hover { text-decoration: underline; }
 .front-divider { margin-top: 12px; }
-@media (min-width: 700px) {
-  .sat-cover--screen { max-width: 560px; margin: 4px auto 0; }
-  .sat-cover-mast { padding: 10px 18px 18px; }
-  .sat-cover-kicker { font-size: 10px; }
-  .sat-cover-date { font-size: 11px; }
-}
+/* Online cover is a scaled copy of the PDF leaf: full width of the Front tab,
+   8.5/11 aspect, type in cqw so it is never larger relative to the image than print. */
+.sat-cover--screen { width: 100%; max-width: none; margin: 0; }
+.front-cover { margin: 0 0 8px; }
 @media print {
   .front-cover, .front-divider { display: none !important; }
   .press-sheet.is-cover {
@@ -4253,15 +4266,16 @@ blockquote.quote {
   .press-sheet .gym p { font-size: revert !important; line-height: revert !important; }
 }
 
-/* ===== The Pew page count (Dec. 5, 2026) =====
-   Saturday: two pages; the last column of page two holds Mass Times and Parish Events.
-   Sunday-Friday: one page; Mass Times sits in a box in the bottom-right corner; no Parish Events.
+/* ===== The Pew page count (Dec. 6, 2026) =====
+   One page every day, Saturday included. Column 2 ends with Mass Times then The Catholic Cartoon.
+   Saturday Confession times and Parish Events live on The Vigil, not here.
    Story body and headlines stay on the standard type scale; only tables, Mass Times,
    liturgy boxes and photos may use their own sizes. */
 @media print {
   .press-sheet[data-section="pew"][data-pew="two"] .page-flow:has(.pew-col),
   .press-sheet[data-section="pew"][data-pew="two"]:has(.pew-divider) .page-flow,
-  .press-sheet[data-section="pew"][data-pew="single"] .page-flow:has(.pew-col) {
+  .press-sheet[data-section="pew"][data-pew="single"] .page-flow:has(.pew-col),
+  .press-sheet[data-section="pew"][data-pew="sat"] .page-flow:has(.pew-col) {
     display: grid;
     grid-template-columns: 1fr 1fr;
     column-gap: 12pt;
@@ -4276,6 +4290,29 @@ blockquote.quote {
   }
   .press-sheet[data-section="pew"] .pew-col-main { grid-column: 1; min-width: 0; }
   .press-sheet[data-section="pew"] .pew-col-rail { grid-column: 2; min-width: 0; display: flex; flex-direction: column; }
+
+  /* The Vigil: left column Sunday-readings article; right column Confession + Parish Events. */
+  .press-sheet[data-section="saturday"] .page-flow:has(.vigil-col) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 12pt;
+    align-items: stretch;
+    column-count: auto;
+    column-rule: none;
+  }
+  .press-sheet[data-section="saturday"] .page-flag,
+  .press-sheet[data-section="saturday"] .motto { grid-column: 1 / -1; }
+  .press-sheet[data-section="saturday"] .vigil-col-main { grid-column: 1; min-width: 0; }
+  .press-sheet[data-section="saturday"] .vigil-col-rail { grid-column: 2; min-width: 0; display: flex; flex-direction: column; }
+  .press-sheet[data-section="saturday"] #confession,
+  .press-sheet[data-section="saturday"] #parish-events,
+  .press-sheet[data-section="saturday"] #mass-times {
+    border: 0.6pt solid var(--rule, #c4b9a8);
+    padding: 5pt 7pt 4pt;
+    background: var(--paper, #fff);
+    break-inside: avoid;
+  }
+
   .press-sheet[data-section="pew"][data-pew="two"] #saint figure.story-photo {
     float: none !important; width: 100% !important; margin: 0 0 4pt !important;
   }
@@ -4289,17 +4326,20 @@ blockquote.quote {
   }
   .press-sheet[data-section="pew"][data-pew="two"] #mass-times,
   .press-sheet[data-section="pew"][data-pew="single"] #mass-times,
+  .press-sheet[data-section="pew"][data-pew="sat"] #mass-times,
   .press-sheet[data-section="pew"][data-pew="two"] #parish-events {
     border: 0.6pt solid var(--rule, #c4b9a8);
     padding: 5pt 7pt 4pt;
     background: var(--paper, #fff);
     break-inside: avoid;
   }
-  .press-sheet[data-section="pew"][data-pew="single"] .page-flow {
+  .press-sheet[data-section="pew"][data-pew="single"] .page-flow,
+  .press-sheet[data-section="pew"][data-pew="sat"] .page-flow {
     position: relative;
     padding-bottom: 0;
   }
-  .press-sheet[data-section="pew"][data-pew="single"] #mass-times {
+  .press-sheet[data-section="pew"][data-pew="single"] #mass-times,
+  .press-sheet[data-section="pew"][data-pew="sat"] #mass-times {
     position: static;
     width: auto;
     margin-top: 8pt;
@@ -4349,19 +4389,39 @@ blockquote.quote {
     align-self: start;
   }
   /* Mass Times is an allowed typescale exception; tighten the weekday box so it fits under Today's readings. */
-  .press-sheet[data-section="pew"][data-pew="single"] table.pew-times {
+  .press-sheet[data-section="pew"][data-pew="single"] table.pew-times,
+  .press-sheet[data-section="pew"][data-pew="sat"] table.pew-times {
     font-size: 6.6pt;
     line-height: 1.12;
   }
   .press-sheet[data-section="pew"][data-pew="single"] table.pew-times td,
-  .press-sheet[data-section="pew"][data-pew="single"] table.pew-times th {
+  .press-sheet[data-section="pew"][data-pew="single"] table.pew-times th,
+  .press-sheet[data-section="pew"][data-pew="sat"] table.pew-times td,
+  .press-sheet[data-section="pew"][data-pew="sat"] table.pew-times th {
     padding-top: 0.4pt;
     padding-bottom: 0.4pt;
   }
-  .press-sheet[data-section="pew"][data-pew="single"] #mass-times p.source {
+  .press-sheet[data-section="pew"][data-pew="single"] #mass-times p.source,
+  .press-sheet[data-section="pew"][data-pew="sat"] #mass-times p.source {
     font-size: 6pt;
     line-height: 1.12;
     margin: 1pt 0 0;
+  }
+
+  /* Saturday one-page Pew: full typescale; photos and The Catholic Cartoon
+     are full column width at natural aspect, with no height cap. */
+  .press-sheet[data-section="pew"][data-pew="sat"] #saint figure.story-photo {
+    float: none !important; width: 100% !important; margin: 0 0 4pt !important;
+  }
+  .press-sheet[data-section="pew"][data-pew="sat"] figure.story-photo img,
+  .press-sheet[data-section="pew"][data-pew="sat"] #saint figure.story-photo img,
+  .press-sheet[data-section="pew"][data-pew="sat"] #comic-catholic img,
+  .press-sheet[data-section="pew"][data-pew="sat"] .pew-cartoon img {
+    max-height: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    object-fit: contain !important;
   }
 }
 @media screen and (min-width: 700px) {
@@ -4377,17 +4437,36 @@ blockquote.quote {
   .panel[data-view="pew"][data-pew="two"] .flow .motto { grid-column: 1 / -1; }
   .panel[data-view="pew"][data-pew="two"] .pew-col-main { grid-column: 1; min-width: 0; }
   .panel[data-view="pew"][data-pew="two"] .pew-col-rail { grid-column: 2; min-width: 0; }
-  .panel[data-view="pew"][data-pew="single"] .flow:has(.pew-col) {
+  .panel[data-view="pew"][data-pew="single"] .flow:has(.pew-col),
+  .panel[data-view="pew"][data-pew="sat"] .flow:has(.pew-col) {
     display: grid;
     grid-template-columns: 1fr 1fr;
     column-gap: 18px;
     align-items: stretch;
   }
   .panel[data-view="pew"][data-pew="single"] .flow .page-flag,
-  .panel[data-view="pew"][data-pew="single"] .flow .motto { grid-column: 1 / -1; }
-  .panel[data-view="pew"][data-pew="single"] .pew-col-main { grid-column: 1; min-width: 0; }
-  .panel[data-view="pew"][data-pew="single"] .pew-col-rail { grid-column: 2; min-width: 0; display: flex; flex-direction: column; }
-  .panel[data-view="pew"][data-pew="single"] #mass-times {
+  .panel[data-view="pew"][data-pew="single"] .flow .motto,
+  .panel[data-view="pew"][data-pew="sat"] .flow .page-flag,
+  .panel[data-view="pew"][data-pew="sat"] .flow .motto { grid-column: 1 / -1; }
+  .panel[data-view="pew"][data-pew="single"] .pew-col-main,
+  .panel[data-view="pew"][data-pew="sat"] .pew-col-main { grid-column: 1; min-width: 0; }
+  .panel[data-view="pew"][data-pew="single"] .pew-col-rail,
+  .panel[data-view="pew"][data-pew="sat"] .pew-col-rail { grid-column: 2; min-width: 0; display: flex; flex-direction: column; }
+  .panel[data-view="saturday"] .flow:has(.vigil-col) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 16px;
+    align-items: start;
+  }
+  .panel[data-view="saturday"] .flow .page-flag,
+  .panel[data-view="saturday"] .flow .motto { grid-column: 1 / -1; }
+  .panel[data-view="saturday"] .vigil-col-main { grid-column: 1; min-width: 0; }
+  .panel[data-view="saturday"] .vigil-col-rail { grid-column: 2; min-width: 0; display: flex; flex-direction: column; }
+  .panel[data-view="saturday"] #confession,
+  .panel[data-view="saturday"] #parish-events { border: 1px solid var(--rule, #c4b9a8); padding: 8px 10px; }
+
+  .panel[data-view="pew"][data-pew="single"] #mass-times,
+  .panel[data-view="pew"][data-pew="sat"] #mass-times {
     margin-top: auto;
     border: 1px solid var(--rule, #c4b9a8);
     padding: 8px 10px;
@@ -4500,9 +4579,44 @@ blockquote.quote {
   }
 }
 
+
+/* Weekend Viewing / The Week Ahead in Sports: one-column agate table (special content). */
+article#weekend-view, article#week-view { break-inside: avoid; }
+table.sports-viewing {
+  width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums;
+}
+table.sports-viewing th, table.sports-viewing td {
+  text-align: left; vertical-align: top; padding: 1px 4px 1px 0;
+}
+table.sports-viewing thead th {
+  font-family: "Source Serif Pro", serif; font-weight: 700; letter-spacing: 0.06em;
+  text-transform: uppercase; border-bottom: 0.6pt solid var(--rule, #c4b9a8);
+}
+@media screen {
+  table.sports-viewing { font-size: 12px; line-height: 1.3; }
+  table.sports-viewing thead th { font-size: 10px; }
+}
+@media print {
+  table.sports-viewing { font-size: 7.5pt !important; line-height: 1.22 !important; }
+  table.sports-viewing thead th { font-size: 6.5pt !important; }
+}
+
+@media print {
+  .press-sheet[data-section="saturday"] table.pew-events,
+  .press-sheet[data-section="saturday"] table.pew-events td,
+  .press-sheet[data-section="saturday"] table.pew-events th {
+    font-size: 6.8pt !important; line-height: 1.15 !important;
+  }
+  .press-sheet[data-section="saturday"] table.pew-events td,
+  .press-sheet[data-section="saturday"] table.pew-events th { padding: 0.5pt 3pt 0.5pt 0 !important; }
+  .press-sheet[data-section="saturday"] #confession p:not(.source) {
+    font-size: 8pt !important; line-height: 1.2 !important;
+  }
+}
+
 </style>
 <noscript><style>@supports not selector(:has(*)){.panel{display:none!important}.panel[data-view=front],.panel.is-on{display:block!important}}</style></noscript>
-<style>@media print{.press-sheet[data-section=comics] .dilbert-strip img{max-height:1.92in!important}}@media print{.press-sheet[data-section=pew] .comic-catholic img{max-height:1.4in!important;max-width:1.4in!important}}@media print{.press-sheet[data-section=front] .story-photo img{max-height:2.2in}}@media print{.press-sheet[data-section=artarch] .story-photo img{max-height:1.55in;object-position:50% 36%}}@media print{.press-sheet[data-section=comics] .comic img{max-height:1.36in;width:auto;max-width:100%;margin:0 auto;display:block}.press-sheet[data-section=comics] .comic.strip-square img{max-height:1.75in}.press-sheet[data-section=comics] .dilbert-strip img{max-height:0.88in}.press-sheet[data-section=comics] .dilbert-strip.is-sunday img{max-height:1.35in}}</style>
+<style>@media print{.press-sheet[data-section=comics] .dilbert-strip img{max-height:1.92in!important}}@media print{.press-sheet[data-section=front] .story-photo img{max-height:2.2in}}@media print{.press-sheet[data-section=artarch] .story-photo img{max-height:1.55in;object-position:50% 36%}}@media print{.press-sheet[data-section=comics] .comic img{max-height:1.36in;width:auto;max-width:100%;margin:0 auto;display:block}.press-sheet[data-section=comics] .comic.strip-square img{max-height:1.75in}.press-sheet[data-section=comics] .dilbert-strip img{max-height:0.88in}.press-sheet[data-section=comics] .dilbert-strip.is-sunday img{max-height:1.35in}}</style>
 </head>
 <body class="tpw">
   <div class="paper" id="paper" data-layout="single" data-theme="system">
@@ -4616,7 +4730,7 @@ blockquote.quote {
               <div class="about-day"><p class="about-day-head"><span class="about-dow-ed"><span class="about-dow-cross"><span class="about-dow">Wednesday</span><span class="about-cross" aria-hidden="true"><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg></span></span><span class="about-ed">World&#x27;s Fair Wednesday</span></span><span class="about-gym">Legs and Core</span></p><p class="about-secs">AI &amp; Computing; Science &amp; Medicine; Space</p><p class="about-blurb">AI and computing, science and medicine, and spaceflight.</p></div>
               <div class="about-day"><p class="about-day-head"><span class="about-dow-ed"><span class="about-dow-cross"><span class="about-dow">Thursday</span><span class="about-cross" aria-hidden="true"><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg></span></span><span class="about-ed">Theology Thursday</span></span><span class="about-gym">Push</span></p><p class="about-secs">Theology; Art &amp; Architecture; Letters &amp; Philosophy</p><p class="about-blurb">A theological reading for the week, art and architecture, and letters and philosophy.</p></div>
               <div class="about-day"><p class="about-day-head"><span class="about-dow-ed"><span class="about-dow-cross"><span class="about-dow">Friday</span><span class="about-cross" aria-hidden="true"><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg></span></span><span class="about-ed">Frontier Friday</span></span><span class="about-gym">Pull</span></p><p class="about-secs">Weekend Preview; Back Home; The Almanac</p><p class="about-blurb">The weekend ahead, with a few things to do and a date-night pick; Emmetsburg and Iowa news with one Ireland story; and Iowa and U.S. agriculture.</p></div>
-              <div class="about-day"><p class="about-day-head"><span class="about-dow-ed"><span class="about-dow-cross"><span class="about-dow">Saturday</span><span class="about-cross" aria-hidden="true"><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg></span></span><span class="about-ed">The Vigil</span></span><span class="about-gym">Legs and Core</span></p><p class="about-secs">The Vigil; The Long Read; Field &amp; Fairway</p><p class="about-blurb">The Vigil Edition. The Vigil keeps the CFP slate and lines, Recipe from the Old Country, and Sunday Mass Prep. The Long Read is its own tab (&#x27;If You Only Read Three&#x27;). Field &amp; Fairway is hunting and fishing first (IA/IL/MN/WI), tournament golf results (including Wartburg women&#x27;s golf, Calista Joyce&#x27;s scores highlighted) and the weekly Course of the Week.</p></div>
+              <div class="about-day"><p class="about-day-head"><span class="about-dow-ed"><span class="about-dow-cross"><span class="about-dow">Saturday</span><span class="about-cross" aria-hidden="true"><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg></span></span><span class="about-ed">The Vigil</span></span><span class="about-gym">Legs and Core</span></p><p class="about-secs">The Vigil; The Long Read; Field &amp; Fairway</p><p class="about-blurb">The Vigil Edition. Sunday readings at left, confession and parish events at right; the Long Read; Field &amp; Fairway; Weekend Viewing in Sports.</p></div>
               <div class="about-day"><p class="about-day-head"><span class="about-dow-ed"><span class="about-dow-cross"><span class="about-dow">Sunday</span><span class="about-cross" aria-hidden="true"><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg></span></span><span class="about-ed">The Lord&#x27;s Day</span></span><span class="about-gym">Rest</span></p><p class="about-secs">The Lord&#x27;s Day; The Week Ahead; The Archive</p><p class="about-blurb">Mass readings and the week in one page, the week to come, and this week in history.</p></div>
             </div>
             <details class="about-lifts"><summary>Staple lifts</summary><p><span>Push</span> Flat Bench; Over Head Press; Chest Dips</p><p><span>Pull</span> Deadlifts; Barbell Rows; Pull-Ups/Chin-Ups</p><p><span>Legs and Core</span> Squats; Romanian Deadlift; Lunges</p></details>
@@ -4673,9 +4787,9 @@ blockquote.quote {
 <p class="source">Source: <a href="https://www.cnbc.com/2026/12/04/jobs-report-november-2026-.html" target="_blank" rel="noopener">Jobs report November 2026 — CNBC (Dec. 4, 2026)</a></p>
 
 </article>
-<section class="gym break-out" aria-label="Gym Day"><div class="kicker">Today</div><h2>Gym Day: Saturday is Legs and Core</h2><p>Squats, Romanian Deadlift, Lunges, Glute Kickback, Single Leg Calf Raise, Planks. Optional cardio: HIIT · Sprinting. Built on the college PPL sheet. <a href="#print-11" data-go="iron" data-id="gym">Open Iron &amp; Ink →</a></p></section>
-<section class="quad"><div class="section-flag"><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg><span>What’s News</span><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg></div><div class="quad-body"><div class="quad-col"><div class="quad-cell"><a href="#print-3" data-go="saturday" data-id="cfbslate"><div class="sec">The Vigil</div><p>Championship Saturday: Texas–Georgia at 3 p.m., UCLA–Indiana at 7 p.m.; a 1940 Irish Christmas table; Mass prep for Advent II.</p></a></div><div class="quad-cell"><a href="#print-6" data-go="pew" data-id="patriarchs"><div class="sec">The Pew</div><p>Pope Leo XIV assents to the removal of two Eastern Catholic patriarchs; page two: St. Sabbas, the week to the Immaculate Conception, and confession times.</p></a></div></div><div class="quad-col"><div class="quad-cell"><a href="#print-8" data-go="headlines" data-id="f16"><div class="sec">Headlines</div><p>U.S. F-16 down near Hormuz, pilot rescued; Bolton sentenced; a challenge to Mayor Johnson’s petitions moves to phase two.</p></a></div><div class="quad-cell"><a href="#print-9" data-go="business" data-id="closes"><div class="sec">Business</div><p>Stocks slide on the jobs report; Nvidia delays its quarterly filing.</p></a></div></div></div></section>
-<section class="quad"><div class="section-flag"><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg><span>In the sections</span><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg></div><div class="quad-body"><div class="quad-col"><div class="quad-cell"><a href="#print-4" data-go="longread" data-id="readlead"><div class="sec">The Long Read</div><p>If You Only Read Three: a Sun-Times investigation of Chicago grocery access, Advent with Ruth, and wartime Christmas fare.</p></a></div><div class="quad-cell"><a href="#print-5" data-go="field" data-id="hero"><div class="sec">Field &amp; Fairway</div><p>Iowa’s first gun deer season opens today; Whistling Straits is Course of the Week.</p></a></div></div><div class="quad-col"><div class="quad-cell"><a href="#print-10" data-go="sports" data-id="nfl"><div class="sec">Sports</div><p>Bears host Jacksonville Sunday; Blackhawks shut out 3-0 in St. Louis.</p></a></div><div class="quad-cell"><a href="#print-11" data-go="iron" data-id="gym"><div class="sec">Iron &amp; Ink</div><p>Saturday is legs; the Word Desk keeps vigil.</p></a></div></div></div></section>
+<section class="gym break-out" aria-label="Gym Day"><div class="kicker">Today</div><h2>Gym Day: Saturday is Legs and Core</h2><p>Squats, Romanian Deadlift, Lunges, Glute Kickback, Single Leg Calf Raise, Planks. Optional cardio: HIIT · Sprinting. Built on the college PPL sheet. <a href="#print-10" data-go="iron" data-id="gym">Open Iron &amp; Ink →</a></p></section>
+<section class="quad"><div class="section-flag"><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg><span>What’s News</span><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg></div><div class="quad-body"><div class="quad-col"><div class="quad-cell"><a href="#print-3" data-go="saturday" data-id="massprep"><div class="sec">The Vigil</div><p>Sunday Mass Prep for the Second Sunday of Advent: Isaiah’s comfort, John in the desert, and a Register guide; confession times and parish events.</p></a></div><div class="quad-cell"><a href="#print-6" data-go="pew" data-id="patriarchs"><div class="sec">The Pew</div><p>Pope Leo XIV assents to the removal of two Eastern Catholic patriarchs; St. Sabbas and today’s Advent readings.</p></a></div></div><div class="quad-col"><div class="quad-cell"><a href="#print-7" data-go="headlines" data-id="f16"><div class="sec">Headlines</div><p>U.S. F-16 down near Hormuz, pilot rescued; Bolton sentenced; a challenge to Mayor Johnson’s petitions moves to phase two.</p></a></div><div class="quad-cell"><a href="#print-8" data-go="business" data-id="closes"><div class="sec">Business</div><p>Stocks slide on the jobs report; Nvidia delays its quarterly filing.</p></a></div></div></div></section>
+<section class="quad"><div class="section-flag"><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg><span>In the sections</span><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg></div><div class="quad-body"><div class="quad-col"><div class="quad-cell"><a href="#print-4" data-go="longread" data-id="readlead"><div class="sec">The Long Read</div><p>If You Only Read Three: a Sun-Times investigation of Chicago grocery access, Advent with Ruth, and wartime Christmas fare.</p></a></div><div class="quad-cell"><a href="#print-5" data-go="field" data-id="hero"><div class="sec">Field &amp; Fairway</div><p>Iowa’s first gun deer season opens today; Whistling Straits is Course of the Week.</p></a></div></div><div class="quad-col"><div class="quad-cell"><a href="#print-9" data-go="sports" data-id="weekend-view"><div class="sec">Sports</div><p>Weekend Viewing: championship Saturday and the Bears at noon Sunday; Blackhawks shut out in St. Louis.</p></a></div><div class="quad-cell"><a href="#print-10" data-go="iron" data-id="gym"><div class="sec">Iron &amp; Ink</div><p>Saturday is legs; the Word Desk keeps vigil.</p></a></div></div></div></section>
 </div>
 <section class="front-glance" aria-label="Today at a glance"><div class="glance-col" data-glance="weather">
 <h3>Weather</h3>
@@ -4708,62 +4822,66 @@ blockquote.quote {
 <div class="panel" data-view="saturday"><div class="flow">
 <div class="page-flag break-out">The Vigil</div>
 <p class="motto"><i>Vigilate et orate</i> • Watch and pray</p>
-<article class="story" id="cfbslate">
-<h2>Conference championship Saturday <button type="button" class="ra-speak" data-ra-id="cfbslate" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
-
-<p>Five title games, kickoffs Central, with TV and the favorite’s line as listed by CBS Sports. The College Football Playoff field is announced Sunday.</p>
-<figure class="story-photo">
-<img src="../assets/img-0667ad2b57774d77.svg" alt="Players celebrate on a confetti-covered stage with an SEC championship trophy." width="1200" height="675" />
-<figcaption><span class="cutline">A team celebrates with an SEC championship trophy.</span><span class="credit"><a href="https://www.cbssports.com/college-football/news/conference-championship-schedule-2026-tv-channels-streaming-saturday-kickoff-times/" target="_blank" rel="noopener">Photograph published with CBS Sports’ championship schedule</a></span></figcaption>
-</figure>
-<table class="indexes">
-<thead><tr><th data-label="Kickoff (CT)">Kickoff (CT)</th><th data-label="Game">Game</th><th data-label="TV">TV</th><th data-label="Line">Line</th></tr></thead>
-<tbody>
-<tr><td class="name" data-label="Kickoff (CT)">11 a.m.</td><td data-label="Game">ACC: Wake Forest vs. Miami</td><td data-label="TV">ABC</td><td data-label="Line">Miami −2.5</td></tr>
-<tr><td class="name" data-label="Kickoff (CT)">11 a.m.</td><td data-label="Game">MAC: Toledo vs. Buffalo</td><td data-label="TV">ESPN</td><td data-label="Line">Toledo −7.5</td></tr>
-<tr><td class="name" data-label="Kickoff (CT)">3 p.m.</td><td data-label="Game">SEC: Texas vs. Georgia</td><td data-label="TV">ABC</td><td data-label="Line">Georgia −7.5</td></tr>
-<tr><td class="name" data-label="Kickoff (CT)">7 p.m.</td><td data-label="Game">Big Ten: UCLA vs. Indiana</td><td data-label="TV">FOX</td><td data-label="Line">Indiana −14.5</td></tr>
-<tr><td class="name" data-label="Kickoff (CT)">7 p.m.</td><td data-label="Game">AAC: North Texas vs. UTSA</td><td data-label="TV">ABC</td><td data-label="Line">UTSA −4.5</td></tr>
-</tbody></table>
-<p class="source">Source: <a href="https://www.cbssports.com/college-football/news/conference-championship-schedule-2026-tv-channels-streaming-saturday-kickoff-times/" target="_blank" rel="noopener">Conference championship schedule 2026: TV channels, streaming, Saturday kickoff times — CBS Sports (Dec. 2026)</a></p>
-
-</article>
-<article class="story" id="recipe">
-<h2>Recipe from the Old Country: Christmas cake buns <button type="button" class="ra-speak" data-ra-id="recipe" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
-
-<p>From Irish chef Eunice Power, published by RTÉ on Dec. 3: makes 24 small buns or 12 muffins. Soak 215g sultanas overnight in 100ml whiskey or brandy. Sieve 215g self-raising flour with 1 tsp mixed spice. Cream 215g room-temperature butter with 215g dark brown sugar; add 4 eggs one at a time, each with a tablespoon of the flour, then the rest of the flour. Stir in the sultanas, divide among lined tins and bake 20 minutes at 170°C fan (about 340°F). Dust with icing sugar while warm.</p>
-<p class="source">Source: <a href="https://www.rte.ie/lifestyle/recipes/2026/1203/1601618-eunice-powers-christmas-cake-buns/" target="_blank" rel="noopener">Eunice Power’s Christmas cake buns — RTÉ (Dec. 3, 2026)</a></p>
-
-</article>
-<article class="story" id="concert">
-<h2>Pope Leo XIV at the seventh Concert with the Poor <button type="button" class="ra-speak" data-ra-id="concert" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
-
-<p>Pope Leo XIV took part Saturday evening in the seventh Concert with the Poor, an annual Advent gathering in the Paul VI Audience Hall, Vatican News reported. The concert, begun in 2015 and organized by the Nova Opera ETS Foundation under the artistic direction of Monsignor Marco Frisina, seated 3,000 guests of honor experiencing poverty or hardship in the front rows, accompanied by the Dicastery for the Service of Charity and charitable organizations in Rome.</p>
-<p>In a greeting delivered in Italian, with a word in English for the special guest, the singer Jennifer Hudson, whom he welcomed as a fellow Chicagoan, the Pope said, “Our encounter with the beauty of the Word made flesh transforms our eyes and our hearts.” Earlier in the day, receiving the promoters and artists at the Vatican Apostolic Palace, he called the concert “a concrete way of celebrating Christmas, reaching out to those whom God himself came first to seek.”</p>
-<p class="source">Source: <a href="https://www.vaticannews.va/en/pope/news/2026-12/pope-concert-with-the-poor-beauty-music-jennifer-hudson-rome.html" target="_blank" rel="noopener">Pope at Concert with Poor: Let us recognize God in the least and serve them — Vatican News (Dec. 5, 2026)</a></p>
-<p class="source">Source: <a href="https://press.vatican.va/content/salastampa/en/bollettino/pubblico/2026/12/05/261205b.html" target="_blank" rel="noopener">Audience with the Promoters and Artists of the “Concert with the Poor” — Holy See Press Office (Dec. 5, 2026)</a></p>
-
-</article>
+<div class="vigil-col vigil-col-main">
 <article class="story" id="massprep">
 <h2>Sunday Mass Prep: Second Sunday of Advent <button type="button" class="ra-speak" data-ra-id="massprep" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
-<p>Novus Ordo (Lectionary 5): Isaiah 40:1-5, 9-11; Psalm 85; 2 Peter 3:8-14; Mark 1:1-8 — John the Baptist in the desert, “Prepare the way of the Lord.” 1962 Missal (Populus Sion): Romans 15:4-13; Matthew 11:2-10.</p>
-<table class="indexes parish-prep">
-<thead><tr><th data-label="Parish">Parish</th><th data-label="Vigil (Sat.)">Vigil (Sat.)</th><th data-label="Sunday">Sunday</th></tr></thead>
-<tbody>
-<tr><td class="name" data-label="Parish">St. Mary of the Angels</td><td data-label="Vigil (Sat.)">5 p.m.</td><td data-label="Sunday">8, 10 a.m., noon (Spanish), 7:15 p.m.</td></tr>
-<tr><td class="name" data-label="Parish">St. John Cantius</td><td data-label="Vigil (Sat.)">5 p.m.</td><td data-label="Sunday">7:30, 9, 11 a.m., 12:30, 5 p.m. (first Sunday: 7:30 and 12:30 in the 2002 Missal)</td></tr>
-<tr><td class="name" data-label="Parish">St. Peter’s in the Loop</td><td data-label="Vigil (Sat.)">5 p.m.</td><td data-label="Sunday">9, 11 a.m.</td></tr>
-<tr><td class="name" data-label="Parish">Holy Family, Emmetsburg</td><td data-label="Vigil (Sat.)">5:30 p.m.</td><td data-label="Sunday">8 a.m.; 10:30 a.m. Estherville; 5:30 p.m. Graettinger</td></tr>
-</tbody></table>
+<p>Tomorrow is the Second Sunday of Advent, Year B (Lectionary 5). The United States Conference of Catholic Bishops lists Isaiah 40:1-5, 9-11; Psalm 85:9-10, 11-12, 13-14; 2 Peter 3:8-14; and Mark 1:1-8. In the 1962 Missal, the Second Sunday of Advent (Populus Sion) reads Romans 15:4-13 and Matthew 11:2-10, according to Divinum Officium.</p>
+<p>Isaiah opens, “Comfort, give comfort to my people, says your God,” and a voice cries, “In the desert prepare the way of the LORD!” Mark’s Gospel, the beginning of the account of Jesus Christ, answers with John the Baptist in the desert: “Prepare the way of the Lord, make straight his paths.” Of the one who comes after him, John says, “I am not worthy to stoop and loosen the thongs of his sandals.”</p>
+<p>The second reading, from 2 Peter, says the Lord “is patient with you, not wishing that any should perish but that all should come to repentance,” and warns that “the day of the Lord will come like a thief.” In his Sunday Guide dated Dec. 5 for the Dec. 6 Mass, Msgr. Charles Pope, writing in the National Catholic Register, said the apparent delay is “so that as many souls as possible can be saved,” and that “This is no time to be saying, ‘Later.’” He took up the apostle’s question, “what sort of persons ought you to be, conducting yourselves in holiness and devotion,” and the promise of “new heavens and a new earth in which righteousness dwells.”</p>
 <p class="source">Source: <a href="https://bible.usccb.org/bible/readings/120626.cfm" target="_blank" rel="noopener">Second Sunday of Advent, Lectionary 5 — USCCB (Dec. 6, 2026)</a></p>
 <p class="source">Source: <a href="https://www.divinumofficium.com/cgi-bin/missa/missa.pl?date1=12-6-2026&amp;version=Rubrics%201960%20-%201960" target="_blank" rel="noopener">Missa: Dominica II Adventus, 1960 rubrics — Divinum Officium (Dec. 6, 2026)</a></p>
+<p class="source">Source: <a href="https://www.ncregister.com/features/120626-sunday-guide" target="_blank" rel="noopener">Advent: Be Ready for the Lord’s Arrival — National Catholic Register (Dec. 5, 2026)</a></p>
+
+</article>
+</div>
+<div class="vigil-col vigil-col-rail">
+<article class="story" id="confession">
+<h2>Confession times <button type="button" class="ra-speak" data-ra-id="confession" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
+
+<p>St. Mary of the Angels: 20 minutes before every Mass; Wed. and Thu. 4:30–5:20 p.m.; Thu. also 10–11:30 a.m.; Sat. 10 a.m.–noon and 4–5 p.m.</p>
+<p>St. John Cantius: Sundays before and during all Masses.</p>
+<p>Holy Family, Emmetsburg: Tue. 4:30–5:15 p.m.; Sat. 4–5:15 p.m.; Sun. 7–7:45 a.m. Also Graettinger, Sun. 4–5:15 p.m.; Estherville, Sun. 9:45–10:15 a.m. and Mon. 11 a.m.–noon.</p>
 <p class="source">Source: <a href="https://www.sma.family/church/mass-and-confession-times/" target="_blank" rel="noopener">Mass and Confession Times — St. Mary of the Angels (Dec. 2026)</a></p>
 <p class="source">Source: <a href="https://www.cantius.org/full-liturgy-schedule" target="_blank" rel="noopener">Full Liturgy Schedule — St. John Cantius (Dec. 2026)</a></p>
-<p class="source">Source: <a href="https://stpetersloop.org/mass-times-1" target="_blank" rel="noopener">Mass Times — St. Peter’s in the Loop (Dec. 2026)</a></p>
 <p class="source">Source: <a href="https://files.ecatholic.com/3025/bulletins/20261206.pdf" target="_blank" rel="noopener">Bulletin, Second Sunday of Advent — Holy Family Parish, Emmetsburg (Dec. 6, 2026)</a></p>
 
 </article>
+<article class="story pew-foot" id="parish-events">
+<h2>Parish Events <button type="button" class="ra-speak" data-ra-id="parish-events" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
+
+<table class="pew-events">
+<colgroup><col class="when" /><col class="event" /></colgroup>
+<thead><tr><th class="when" scope="col">When</th><th class="event" scope="col">Event</th></tr></thead>
+<tbody>
+<tr class="parish-group"><th colspan="2" scope="colgroup">St. Mary of the Angels</th></tr>
+<tr><td class="when">Through Dec. 8</td><td class="event"><a href="https://container.parishesonline.com/bulletins/01/0510/20261206B.pdf" target="_blank" rel="noopener">Novena to the Immaculate Conception: Mass each evening at 7:15 p.m., Rosary 25 minutes before</a></td></tr>
+<tr><td class="when">Fri., Dec. 11, 7 p.m.</td><td class="event"><a href="https://www.sma.family/handel-messiah-tickets-on-sale-now/" target="_blank" rel="noopener">Handel’s Messiah, Stefano Flavoni conducting; church and school fundraiser, tickets on sale</a></td></tr>
+<tr><td class="when">Sat., Dec. 12</td><td class="event"><a href="https://container.parishesonline.com/bulletins/01/0510/20261206B.pdf" target="_blank" rel="noopener">Our Lady of Guadalupe: 6 a.m. Mañanitas, Rosary and Mexican chocolate; 7:15 p.m. Solemn Mass with mariachi</a></td></tr>
+<tr><td class="when">Sun., Dec. 13, 3 p.m.</td><td class="event"><a href="https://container.parishesonline.com/bulletins/01/0510/20261206B.pdf" target="_blank" rel="noopener">Women’s retreat (Spanish) in the St. Josemaría chapel</a></td></tr>
+<tr class="parish-group"><th colspan="2" scope="colgroup">St. John Cantius</th></tr>
+<tr><td class="when">Sat., Dec. 5, 6 a.m.</td><td class="event"><a href="https://www.cantius.org/post/copy-of-rorate-mass-the-golden-mass-dec-5th" target="_blank" rel="noopener">Rorate High Mass, the “Golden Mass,” by candlelight</a></td></tr>
+<tr><td class="when">Sat., Dec. 5, 10 a.m.</td><td class="event"><a href="https://www.cantius.org/news" target="_blank" rel="noopener">Presentation on Our Lady of Laus by Père Michel Desplanches, rector of the French shrine</a></td></tr>
+<tr><td class="when">Sat., Dec. 12, 7 p.m.</td><td class="event"><a href="https://www.cantius.org/news" target="_blank" rel="noopener">22nd annual Festival of Nine Lessons and Carols</a></td></tr>
+<tr><td class="when">Dec. 16, 18, 19</td><td class="event"><a href="https://www.cantius.org/post/ember-days-of-advent-4" target="_blank" rel="noopener">Ember Days of Advent, with fasting and abstinence; the Christmas schedule is posted</a></td></tr>
+<tr class="parish-group"><th colspan="2" scope="colgroup">St. Peter&#x27;s in the Loop</th></tr>
+<tr><td class="when">Tue., Dec. 8, 12:15 p.m.</td><td class="event"><a href="https://stpetersloop.org/events" target="_blank" rel="noopener">Faith sharing with Fr. Tom Ess, “Jesus Among Us”</a></td></tr>
+<tr><td class="when">Sat., Dec. 12, 12:30 p.m.</td><td class="event"><a href="https://stpetersloop.org/events" target="_blank" rel="noopener">Our Lady of Guadalupe Mass, reception after in St. Clare Auditorium</a></td></tr>
+<tr><td class="when">Dec. 12–13</td><td class="event"><a href="https://stpetersloop.org/events" target="_blank" rel="noopener">Holy Land Goods Sale</a></td></tr>
+<tr class="parish-group"><th colspan="2" scope="colgroup">Holy Family / Assumption</th></tr>
+<tr><td class="when">Sun., Dec. 6, 5–7 p.m.</td><td class="event"><a href="https://files.ecatholic.com/3025/bulletins/20261206.pdf" target="_blank" rel="noopener">Chili and cinnamon-roll supper, Sacred Heart, Ruthven, for Christmas charities</a></td></tr>
+<tr><td class="when">Sun., Dec. 6</td><td class="event"><a href="https://files.ecatholic.com/3025/bulletins/20261206.pdf" target="_blank" rel="noopener">Catholic Daughters Court 1710 bake sale before and after the 5:30 p.m. Mass, Immaculate Conception, Graettinger</a></td></tr>
+<tr><td class="when">Mon., Dec. 7–Tue., Dec. 8</td><td class="event"><a href="https://files.ecatholic.com/3025/bulletins/20261206.pdf" target="_blank" rel="noopener">Immaculate Conception (holy day): vigil 5:30 p.m. Estherville; Dec. 8, 7:30 a.m. Graettinger, 9 a.m. (ECS Mass) and 5:30 p.m. Emmetsburg</a></td></tr>
+<tr><td class="when">Tue., Dec. 8, after 5:30 p.m. Mass</td><td class="event"><a href="https://files.ecatholic.com/3025/bulletins/20261206.pdf" target="_blank" rel="noopener">Knights of Columbus Council #936 meeting, Holy Family Parish Center</a></td></tr>
+<tr><td class="when">Sun., Dec. 13, 2 p.m.</td><td class="event"><a href="https://files.ecatholic.com/3025/bulletins/20261206.pdf" target="_blank" rel="noopener">Emmetsburg Catholic School Lessons in Carols, Corrigan Hall; reception follows</a></td></tr>
+<tr><td class="when">Wed., Dec. 16, 6:30 p.m.</td><td class="event"><a href="https://files.ecatholic.com/3025/bulletins/20261206.pdf" target="_blank" rel="noopener">Immaculate Conception choir practice for Christmas Eve Mass</a></td></tr>
+<tr><td class="when">Through Dec. 20</td><td class="event"><a href="https://files.ecatholic.com/3025/bulletins/20261206.pdf" target="_blank" rel="noopener">Catholic Daughters Advent Angel Tree, Holy Family atrium: gifts for care-center residents, returned by Dec. 20</a></td></tr>
+<tr><td class="when">Dec. 24–25</td><td class="event"><a href="https://files.ecatholic.com/3025/bulletins/20261206.pdf" target="_blank" rel="noopener">Christmas Masses: Dec. 24, 4 p.m. Armstrong, 5 p.m. Estherville, 6 p.m. Graettinger, 10 p.m. Emmetsburg; Dec. 25, 9 a.m. Estherville, 10:30 a.m. Emmetsburg</a></td></tr>
+</tbody>
+</table>
+
+</article>
+</div>
 </div>
       <footer class="colophon-bar print-footer break-out">
         <div class="rf-row">
@@ -4888,7 +5006,7 @@ blockquote.quote {
         <div class="colophon">Not for distribution. Weather: <a href="https://forecast.weather.gov/MapClick.php?lat=41.8847&amp;lon=-87.6354" target="_blank" rel="noopener">NWS</a> (downtown Chicago). Sun: <a href="https://www.timeanddate.com/sun/usa/chicago" target="_blank" rel="noopener">timeanddate.com</a>. Liturgical day: <a href="https://bible.usccb.org/bible/readings/120126.cfm" target="_blank" rel="noopener">USCCB</a>. 1962 ordo: FSSP; Divinum Officium via <a href="https://ordo.fsspx.org" target="_blank" rel="noopener">ordo.fsspx.org</a> and <a href="https://divinumofficium.com" target="_blank" rel="noopener">divinumofficium.com</a>.</div>
       </footer>
 </div>
-<div class="panel" data-view="pew" data-pew="two"><div class="flow">
+<div class="panel" data-view="pew" data-pew="sat"><div class="flow">
 <div class="page-flag break-out">The Pew</div>
 <p class="motto"><i>Ora et labora</i> • Pray and work</p>
 <div class="pew-col pew-col-main">
@@ -4896,36 +5014,9 @@ blockquote.quote {
 <h2>Pope Leo XIV assents to removal of two Eastern Catholic patriarchs <button type="button" class="ra-speak" data-ra-id="patriarchs" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
 <p>Pope Leo XIV gave his assent to decisions of the synods of the Syriac Catholic and Armenian Catholic Churches removing Patriarch Ignace Youssif III Younan, Syriac Catholic Patriarch of Antioch since 2009, and Patriarch Raphaël Bedros XXI Minassian, Armenian Catholic Patriarch of Cilicia since 2021, Vatican News reported Friday. The decisions were taken under the motu proprio Mutua concordia of Aug. 29, 2026. Cardinal Claudio Gugerotti, prefect of the Dicastery for the Eastern Churches, said, “Even in the most difficult circumstances, the unity of the Church and fidelity to her mission must guide our actions.”</p>
-<figure class="story-photo">
-<img src="../assets/img-811e36f456768a46.svg" alt="A cross atop a church bell tower." width="1200" height="675" />
-<figcaption><span class="cutline">A cross atop a church bell tower.</span><span class="credit"><a href="https://www.vaticannews.va/en/pope/news/2026-12/pope-leo-xiv-affirms-removal-patriarchs-antioch-armenians.html" target="_blank" rel="noopener">Photograph published with Vatican News’ report</a></span></figcaption>
-</figure>
 <p class="source">Source: <a href="https://www.vaticannews.va/en/pope/news/2026-12/pope-leo-xiv-affirms-removal-patriarchs-antioch-armenians.html" target="_blank" rel="noopener">Pope Leo XIV affirms removal of patriarchs of Antioch and of the Armenians — Vatican News (Dec. 4, 2026)</a></p>
 
 </article>
-<article class="story" id="unum">
-<h2>Ut Unum Sint <span class="unum-en">That they may be one</span> <button type="button" class="ra-speak" data-ra-id="unum" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
-<p class="unum-cite">John 17:21</p>
-
-<p>Orthodox in America: the chancellor of the Greek Orthodox Archdiocese of America called for dialogue after four jurisdictions — the Antiochian, Serbian (New Gracanica-Midwestern), Romanian and OCA — said in a Dec. 1 letter they were suspending participation in the Assembly of Canonical Orthodox Bishops, the Union of Orthodox Journalists reported. Anglicans: Secretary General Anthony Poggo issued the Anglican Communion’s Advent message.</p>
-<p class="source">Source: <a href="https://uoj.news/news/goarch-chancellor-calls-for-dialogue-after-four-jurisdictions-suspend-assembly-participation/" target="_blank" rel="noopener">GOARCH chancellor calls for dialogue after four jurisdictions suspend Assembly participation — Union of Orthodox Journalists (Dec. 4, 2026)</a></p>
-<p class="source">Source: <a href="https://www.anglicannews.org/news/2026/12/the-secretary-general-of-the-anglican-communions-advent-message.aspx" target="_blank" rel="noopener">The Secretary General of the Anglican Communion’s Advent message — Anglican Communion News Service (Dec. 2026)</a></p>
-
-</article>
-</div>
-<div class="pew-col pew-col-rail">
-<div class="comic pew-foot pew-cartoon comic-catholic" id="comic-catholic">
-<h3 class="kicker">The Catholic Cartoon</h3>
-<p class="caption">From the artist’s comic archive.</p>
-<img src="../assets/img-2d6ca5cf7f2552c4.svg" alt="The Catholic Cartoon by Joshua Masterson." width="1440" height="1155" />
-<p class="credit">Joshua Masterson, The Catholic Cartoon, from the artist’s comic archive. <a href="https://www.the-catholic-cartoon.com/comic-archive" target="_blank" rel="noopener">the-catholic-cartoon.com/comic-archive</a></p>
-</div>
-</div>
-<div class="pew-divider" id="pew-worship">
-<p class="pew-divider-kicker">The Pew · Page Two</p>
-<h2 class="pew-divider-title">Worship &amp; Parish Life</h2>
-</div>
-<div class="pew-col pew-col-main">
 <article class="story" id="saint">
 <h2>Saint of the day: St. Sabbas the Sanctified (439–532) <button type="button" class="ra-speak" data-ra-id="saint" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
@@ -4937,6 +5028,15 @@ blockquote.quote {
 <p class="source">Source: <a href="https://en.wikipedia.org/wiki/Sabbas_the_Sanctified" target="_blank" rel="noopener">Sabbas the Sanctified — Wikipedia</a></p>
 
 </article>
+<article class="story" id="unum">
+<h2>Ut Unum Sint <span class="unum-en">That they may be one</span> <button type="button" class="ra-speak" data-ra-id="unum" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
+<p class="unum-cite">John 17:21</p>
+
+
+
+</article>
+</div>
+<div class="pew-col pew-col-rail">
 <article class="story" id="readings">
 <h2>Today’s readings <button type="button" class="ra-speak" data-ra-id="readings" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
@@ -4946,44 +5046,6 @@ blockquote.quote {
 <p class="source">Source: <a href="https://www.divinumofficium.com/cgi-bin/missa/missa.pl?date1=12-5-2026&amp;version=Rubrics%201960%20-%201960" target="_blank" rel="noopener">Missa, Dec. 5, 2026 (1960 rubrics) — Divinum Officium (Dec. 5, 2026)</a></p>
 
 </article>
-<article class="story" id="week-ahead">
-<h2>The liturgical week ahead <button type="button" class="ra-speak" data-ra-id="week-ahead" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
-
-<p>Sun., Dec. 6: Second Sunday of Advent. Mon., Dec. 7: St. Ambrose, bishop and doctor; evening vigil Masses for the holy day. Tue., Dec. 8: the Immaculate Conception of the Blessed Virgin Mary, a holy day of obligation (I class in 1962). Sat., Dec. 12: Our Lady of Guadalupe, a feast in the U.S. Sun., Dec. 13: Third Sunday of Advent, Gaudete Sunday (rose vestments). Wed. Dec. 16, Fri. Dec. 18 and Sat. Dec. 19: Ember Days of Advent on the 1962 calendar, traditionally days of fasting and abstinence.</p>
-<p class="source">Source: <a href="https://bible.usccb.org/bible/readings/120826.cfm" target="_blank" rel="noopener">Solemnity of the Immaculate Conception readings — USCCB (Dec. 8, 2026)</a></p>
-<p class="source">Source: <a href="https://www.cantius.org/post/ember-days-of-advent-4" target="_blank" rel="noopener">Ember Days of Advent — St. John Cantius (Dec. 2026)</a></p>
-
-</article>
-<article class="story" id="pope-week">
-<h2>Pope Leo XIV’s week, in his words <button type="button" class="ra-speak" data-ra-id="pope-week" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
-
-<p>Angelus, Nov. 29: “To be watchful means training ourselves to hear his voice and welcome his presence.” And: “the Lord — respectful of our freedom — does not shout or break down doors, but knocks.”</p>
-<p>General audience, Dec. 2, continuing his catechesis on the Council’s decree Unitatis Redintegratio: “the Catholic Church recognizes the ecumenical movement as the fruit of the Holy Spirit (cf. UR, 1), not as a mere ecclesial strategy.”</p>
-<p class="source">Source: <a href="https://press.vatican.va/content/salastampa/en/bollettino/pubblico/2026/11/29/261129a.html" target="_blank" rel="noopener">Angelus, First Sunday of Advent — Holy See Press Office (Nov. 29, 2026)</a></p>
-<p class="source">Source: <a href="https://www.vatican.va/content/leo-xiv/en/audiences/2026/documents/20261202-udienza-generale.html" target="_blank" rel="noopener">General Audience — vatican.va (Dec. 2, 2026)</a></p>
-
-</article>
-<article class="story" id="confession">
-<h2>Confession times <button type="button" class="ra-speak" data-ra-id="confession" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
-
-<p>St. Mary of the Angels: 20 minutes before every Mass; Wed. and Thu. 4:30–5:20 p.m.; Thu. also 10–11:30 a.m.; Sat. 10 a.m.–noon and 4–5 p.m.</p>
-<p>St. John Cantius: Sundays before and during all Masses.</p>
-<p>Holy Family, Emmetsburg: Tue. 4:30–5:15 p.m.; Sat. 4–5:15 p.m.; Sun. 7–7:45 a.m. Also Graettinger, Sun. 4–5:15 p.m.; Estherville, Sun. 9:45–10:15 a.m. and Mon. 11 a.m.–noon.</p>
-<p class="source">Source: <a href="https://www.sma.family/church/mass-and-confession-times/" target="_blank" rel="noopener">Mass and Confession Times — St. Mary of the Angels (Dec. 2026)</a></p>
-<p class="source">Source: <a href="https://www.cantius.org/full-liturgy-schedule" target="_blank" rel="noopener">Full Liturgy Schedule — St. John Cantius (Dec. 2026)</a></p>
-<p class="source">Source: <a href="https://files.ecatholic.com/3025/bulletins/20261206.pdf" target="_blank" rel="noopener">Bulletin, Second Sunday of Advent — Holy Family Parish, Emmetsburg (Dec. 6, 2026)</a></p>
-
-</article>
-<article class="story" id="archdiocese">
-<h2>Archdiocese of Chicago <button type="button" class="ra-speak" data-ra-id="archdiocese" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
-
-<p>Cardinal Blase Cupich, explaining the archdiocese’s lawsuit over Illinois’ assisted-suicide law, told Angelus News: “Once you begin to normalize suicide as a valid option, that sends a very chilling effect in society, especially for young people.” The Cardinal’s Christmas Concert is Sunday at 2 p.m. at Holy Family Church, 1080 W. Roosevelt Rd.; no tickets are required.</p>
-<p class="source">Source: <a href="https://angelusnews.com/news/euthanasia-bishops-cupich-hicks" target="_blank" rel="noopener">Bishops on euthanasia: Cupich, Hicks — Angelus News (Dec. 1, 2026)</a></p>
-<p class="source">Source: <a href="https://saintmike.com/event-category/archdiocesan-events/cardinals-christmas-concert/" target="_blank" rel="noopener">Cardinal’s Christmas Concert — St. Michael’s Church (Old Town) (Dec. 2026)</a></p>
-
-</article>
-</div>
-<div class="pew-col pew-col-rail">
 <article class="story pew-foot" id="mass-times">
 <h2>Mass Times <button type="button" class="ra-speak" data-ra-id="mass-times" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
@@ -5001,40 +5063,12 @@ blockquote.quote {
 <p class="source">Source: <a href="https://files.ecatholic.com/3025/bulletins/20261206.pdf" target="_blank" rel="noopener">Bulletin, Second Sunday of Advent — Holy Family Parish, Emmetsburg (Dec. 6, 2026)</a></p>
 
 </article>
-<article class="story pew-foot" id="parish-events">
-<h2>Parish Events <button type="button" class="ra-speak" data-ra-id="parish-events" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
-
-<table class="pew-events">
-<colgroup><col class="when" /><col class="event" /></colgroup>
-<thead><tr><th class="when" scope="col">When</th><th class="event" scope="col">Event</th></tr></thead>
-<tbody>
-<tr class="parish-group"><th colspan="2" scope="colgroup">St. Mary of the Angels</th></tr>
-<tr><td class="when">Through Dec. 8</td><td class="event"><a href="https://container.parishesonline.com/bulletins/01/0510/20261206B.pdf" target="_blank" rel="noopener">Novena to the Immaculate Conception: Mass each evening at 7:15 p.m., Rosary 25 minutes before</a></td></tr>
-<tr><td class="when">Fri., Dec. 11, 7 p.m.</td><td class="event"><a href="https://www.sma.family/handel-messiah-tickets-on-sale-now/" target="_blank" rel="noopener">Handel’s Messiah, Stefano Flavoni conducting; church and school fundraiser, tickets on sale</a></td></tr>
-<tr><td class="when">Sat., Dec. 12</td><td class="event"><a href="https://container.parishesonline.com/bulletins/01/0510/20261206B.pdf" target="_blank" rel="noopener">Our Lady of Guadalupe: 6 a.m. Mañanitas, Rosary and Mexican chocolate; 7:15 p.m. Solemn Mass with mariachi</a></td></tr>
-<tr><td class="when">Sun., Dec. 13, 3 p.m.</td><td class="event"><a href="https://container.parishesonline.com/bulletins/01/0510/20261206B.pdf" target="_blank" rel="noopener">Women’s retreat (Spanish) in the St. Josemaría chapel</a></td></tr>
-<tr class="parish-group"><th colspan="2" scope="colgroup">St. John Cantius</th></tr>
-<tr><td class="when">Sat., Dec. 5, 6 a.m.</td><td class="event"><a href="https://www.cantius.org/post/copy-of-rorate-mass-the-golden-mass-dec-5th" target="_blank" rel="noopener">Rorate High Mass, the “Golden Mass,” by candlelight</a></td></tr>
-<tr><td class="when">Sat., Dec. 5, 10 a.m.</td><td class="event"><a href="https://www.cantius.org/news" target="_blank" rel="noopener">Presentation on Our Lady of Laus by Père Michel Desplanches, rector of the French shrine</a></td></tr>
-<tr><td class="when">Sat., Dec. 12, 7 p.m.</td><td class="event"><a href="https://www.cantius.org/news" target="_blank" rel="noopener">22nd annual Festival of Nine Lessons and Carols</a></td></tr>
-<tr><td class="when">Dec. 16, 18, 19</td><td class="event"><a href="https://www.cantius.org/post/ember-days-of-advent-4" target="_blank" rel="noopener">Ember Days of Advent, with fasting and abstinence; the Christmas schedule is posted</a></td></tr>
-<tr class="parish-group"><th colspan="2" scope="colgroup">St. Peter&#x27;s in the Loop</th></tr>
-<tr><td class="when">Tue., Dec. 8, 12:15 p.m.</td><td class="event"><a href="https://stpetersloop.org/events" target="_blank" rel="noopener">Faith sharing with Fr. Tom Ess, “Jesus Among Us”</a></td></tr>
-<tr><td class="when">Sat., Dec. 12, 12:30 p.m.</td><td class="event"><a href="https://stpetersloop.org/events" target="_blank" rel="noopener">Our Lady of Guadalupe Mass, reception after in St. Clare Auditorium</a></td></tr>
-<tr><td class="when">Dec. 12–13</td><td class="event"><a href="https://stpetersloop.org/events" target="_blank" rel="noopener">Holy Land Goods Sale</a></td></tr>
-<tr class="parish-group"><th colspan="2" scope="colgroup">Holy Family / Assumption</th></tr>
-<tr><td class="when">Sun., Dec. 6, 5–7 p.m.</td><td class="event"><a href="https://files.ecatholic.com/3025/bulletins/20261206.pdf" target="_blank" rel="noopener">Chili and cinnamon-roll supper, Sacred Heart, Ruthven, for Christmas charities</a></td></tr>
-<tr><td class="when">Sun., Dec. 6</td><td class="event"><a href="https://files.ecatholic.com/3025/bulletins/20261206.pdf" target="_blank" rel="noopener">Catholic Daughters Court 1710 bake sale before and after the 5:30 p.m. Mass, Immaculate Conception, Graettinger</a></td></tr>
-<tr><td class="when">Mon., Dec. 7–Tue., Dec. 8</td><td class="event"><a href="https://files.ecatholic.com/3025/bulletins/20261206.pdf" target="_blank" rel="noopener">Immaculate Conception (holy day): vigil 5:30 p.m. Estherville; Dec. 8, 7:30 a.m. Graettinger, 9 a.m. (ECS Mass) and 5:30 p.m. Emmetsburg</a></td></tr>
-<tr><td class="when">Tue., Dec. 8, after 5:30 p.m. Mass</td><td class="event"><a href="https://files.ecatholic.com/3025/bulletins/20261206.pdf" target="_blank" rel="noopener">Knights of Columbus Council #936 meeting, Holy Family Parish Center</a></td></tr>
-<tr><td class="when">Sun., Dec. 13, 2 p.m.</td><td class="event"><a href="https://files.ecatholic.com/3025/bulletins/20261206.pdf" target="_blank" rel="noopener">Emmetsburg Catholic School Lessons in Carols, Corrigan Hall; reception follows</a></td></tr>
-<tr><td class="when">Wed., Dec. 16, 6:30 p.m.</td><td class="event"><a href="https://files.ecatholic.com/3025/bulletins/20261206.pdf" target="_blank" rel="noopener">Immaculate Conception choir practice for Christmas Eve Mass</a></td></tr>
-<tr><td class="when">Through Dec. 20</td><td class="event"><a href="https://files.ecatholic.com/3025/bulletins/20261206.pdf" target="_blank" rel="noopener">Catholic Daughters Advent Angel Tree, Holy Family atrium: gifts for care-center residents, returned by Dec. 20</a></td></tr>
-<tr><td class="when">Dec. 24–25</td><td class="event"><a href="https://files.ecatholic.com/3025/bulletins/20261206.pdf" target="_blank" rel="noopener">Christmas Masses: Dec. 24, 4 p.m. Armstrong, 5 p.m. Estherville, 6 p.m. Graettinger, 10 p.m. Emmetsburg; Dec. 25, 9 a.m. Estherville, 10:30 a.m. Emmetsburg</a></td></tr>
-</tbody>
-</table>
-
-</article>
+<div class="comic pew-foot pew-cartoon comic-catholic" id="comic-catholic">
+<h3 class="kicker">The Catholic Cartoon</h3>
+<p class="caption">From the artist’s comic archive.</p>
+<img src="../assets/img-2d6ca5cf7f2552c4.svg" alt="The Catholic Cartoon by Joshua Masterson." width="1440" height="1155" />
+<p class="credit">Joshua Masterson, The Catholic Cartoon, from the artist’s comic archive. <a href="https://www.the-catholic-cartoon.com/comic-archive" target="_blank" rel="noopener">the-catholic-cartoon.com/comic-archive</a></p>
+</div>
 </div>
 </div>
       <footer class="colophon-bar print-footer break-out">
@@ -5179,6 +5213,27 @@ blockquote.quote {
 <div class="panel" data-view="sports"><div class="flow">
 <div class="page-flag break-out">Sports</div>
 <p class="motto"><i>Citius, altius, fortius</i> • Faster, higher, stronger</p>
+<article class="story" id="weekend-view">
+<h2>Weekend Viewing <button type="button" class="ra-speak" data-ra-id="weekend-view" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
+
+<p>Times are Central. Championship kickoffs, television and lines are from CBS Sports; the Bears’ kickoff and broadcast are from the club’s Week 13 guide; other Sunday NFL windows are from NFL.com.</p>
+<table class="indexes">
+<thead><tr><th data-label="When (CT)">When (CT)</th><th data-label="Game">Game</th><th data-label="TV">TV</th><th data-label="Line / note">Line / note</th></tr></thead>
+<tbody>
+<tr><td class="name" data-label="When (CT)">Sat. 11 a.m.</td><td data-label="Game">ACC: Wake Forest vs. Miami</td><td data-label="TV">ABC</td><td data-label="Line / note">Miami −2.5</td></tr>
+<tr><td class="name" data-label="When (CT)">Sat. 11 a.m.</td><td data-label="Game">MAC: Toledo vs. Buffalo</td><td data-label="TV">ESPN</td><td data-label="Line / note">Toledo −7.5</td></tr>
+<tr><td class="name" data-label="When (CT)">Sat. 3 p.m.</td><td data-label="Game">SEC: Texas vs. Georgia</td><td data-label="TV">ABC</td><td data-label="Line / note">Georgia −7.5</td></tr>
+<tr><td class="name" data-label="When (CT)">Sat. 7 p.m.</td><td data-label="Game">Big Ten: No. 10 Indiana vs. No. 15 UCLA</td><td data-label="TV">FOX</td><td data-label="Line / note">Indiana −14.5</td></tr>
+<tr><td class="name" data-label="When (CT)">Sat. 7 p.m.</td><td data-label="Game">AAC: North Texas vs. UTSA</td><td data-label="TV">ABC</td><td data-label="Line / note">UTSA −4.5</td></tr>
+<tr><td class="name" data-label="When (CT)">Sun. noon</td><td data-label="Game">Jacksonville at Chicago</td><td data-label="TV">FOX</td><td data-label="Line / note">Bears 9-2, Soldier Field</td></tr>
+<tr><td class="name" data-label="When (CT)">Sun. noon</td><td data-label="Game">Detroit at Atlanta, and the other early-window games</td><td data-label="TV">CBS / FOX</td><td data-label="Line / note">local markets</td></tr>
+<tr><td class="name" data-label="When (CT)">Sun. 7:20 p.m.</td><td data-label="Game">Houston at Pittsburgh</td><td data-label="TV">NBC</td><td data-label="Line / note">Sunday night</td></tr>
+</tbody></table>
+<p class="source">Source: <a href="https://www.cbssports.com/college-football/news/conference-championship-schedule-2026-tv-channels-streaming-saturday-kickoff-times/" target="_blank" rel="noopener">Conference championship schedule 2026: TV channels, streaming, Saturday kickoff times — CBS Sports (Dec. 2026)</a></p>
+<p class="source">Source: <a href="https://www.chicagobears.com/news/how-to-watch-chicago-bears-jacksonville-jaguars-football-2026-week-13-listen-stream-tv-radio-football-online-nfl" target="_blank" rel="noopener">How to Watch Chicago Bears Week 13 Game vs. Jacksonville Jaguars — Chicago Bears (Dec. 2, 2026)</a></p>
+<p class="source">Source: <a href="https://www.nfl.com/news/nfl-how-to-watch-week-13-nfl-games-schedule-key-matchups-and-more" target="_blank" rel="noopener">NFL+: How to watch Week 13 NFL games — NFL.com (2026)</a></p>
+
+</article>
 <article class="story" id="hawks">
 <h2>Blackhawks shut out 3-0 in St. Louis <button type="button" class="ra-speak" data-ra-id="hawks" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
@@ -5208,7 +5263,7 @@ blockquote.quote {
 <article class="story" id="cfb">
 <h2>College football: title games today, playoff field Sunday <button type="button" class="ra-speak" data-ra-id="cfb" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
-<p>Five conference championships are played Saturday, led by Texas–Georgia for the SEC at 3 p.m. and UCLA–Indiana for the Big Ten at 7 p.m. Central; the full slate is in The Vigil. The playoff field is revealed Sunday.</p>
+<p>Five conference championships are played Saturday, led by Texas–Georgia for the SEC at 3 p.m. and UCLA–Indiana for the Big Ten at 7 p.m. Central; the full slate, with television and lines, is in Weekend Viewing on this page. The playoff field is revealed Sunday.</p>
 <p class="source">Source: <a href="https://www.cbssports.com/college-football/news/conference-championship-schedule-2026-tv-channels-streaming-saturday-kickoff-times/" target="_blank" rel="noopener">Conference championship schedule 2026 — CBS Sports (Dec. 2026)</a></p>
 
 </article>
@@ -5227,14 +5282,6 @@ blockquote.quote {
 <p class="source">Source: <a href="https://www.espn.com/nfl/recap/_/gameId/401873096" target="_blank" rel="noopener">Kenneth Walker’s 4th-quarter TD run and a strong defense send Chiefs to 17-10 win over Rams — AP via ESPN (Dec. 4, 2026)</a></p>
 
 </article>
-<article class="story" id="hoops">
-<h2>College hoops: Loyola routs Augustana; how Coleman closed out Purdue <button type="button" class="ra-speak" data-ra-id="hoops" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
-
-<p>Loyola beat Augustana (Ill.) 86-46 on Friday; Ryan Agarwal scored 13, and Elias Rapieque and Chris Jeffrey had 11 apiece, per Loyola athletics. At Iowa, the Des Moines Register broke down Ty’Reek Coleman’s second half in the Hawkeyes’ 67-66 win at Purdue on Dec. 1: all 19 of his points came after halftime, including Iowa’s final eight, as Ben McCollum went to small lineups and hunted switches.</p>
-<p class="source">Source: <a href="https://loyolaramblers.com/news/2026/12/4/mens-basketball-team-effort-leads-ramblers-past-vikings.aspx" target="_blank" rel="noopener">Team effort leads Ramblers past Vikings — Loyola Athletics (Dec. 4, 2026)</a></p>
-<p class="source">Source: <a href="https://www.desmoinesregister.com/story/sports/college/iowa/basketball-men/2026/12/04/iowa-mens-basketball-tyreek-coleman-ben-mccollum-hawkeyes-purdue/93020464007/" target="_blank" rel="noopener">A closer look at Ty’Reek Coleman’s takeover in Iowa’s win at Purdue — Des Moines Register (Dec. 4, 2026)</a></p>
-
-</article>
 </div>
       <footer class="colophon-bar print-footer break-out">
         <div class="rf-row">
@@ -5250,8 +5297,8 @@ blockquote.quote {
 <p class="motto"><i>Corpus et verbum</i> • Body and word</p>
 <article class="story workout break-out" id="gym">
 <div class="kicker">Gym Day</div><h2>Saturday · Legs and Core <button type="button" class="ra-speak" data-ra-id="gym" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
-<table class="workout-table"><thead><tr><th class="wk-n">No.</th><th class="wk-ex">Exercise</th><th class="wk-sr">Sets×reps</th><th class="wk-rest">Rest</th><th class="wk-rd">Read</th></tr></thead><tbody><tr><td class="wk-n">1</td><td class="wk-ex"><b>Squats</b><small>Quads</small></td><td class="wk-sr">4×5</td><td class="wk-rest">3–5 min</td><td class="wk-rd"><span class="wk-acts"><button type="button" class="wk-play" data-chapter="front" data-label="Front page" aria-label="Listen to Front page" title="Listen to Front page"><svg class="wk-ic-play" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg><svg class="wk-ic-pause" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button><a href="#print-2" data-go="front" aria-label="Read Front page between sets" title="Front page">read</a></span></td></tr><tr><td class="wk-n">2</td><td class="wk-ex"><b>Romanian Deadlift</b><small>Hamstrings</small></td><td class="wk-sr">3×8</td><td class="wk-rest">1–2 min</td><td class="wk-rd"><span class="wk-acts"><button type="button" class="wk-play" data-chapter="saturday" data-label="The Vigil" aria-label="Listen to The Vigil" title="Listen to The Vigil"><svg class="wk-ic-play" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg><svg class="wk-ic-pause" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button><a href="#print-3" data-go="saturday" aria-label="Read The Vigil between sets" title="The Vigil">read</a></span></td></tr><tr><td class="wk-n">3</td><td class="wk-ex"><b>Lunges</b><small>Quads</small></td><td class="wk-sr">3×8</td><td class="wk-rest">1–2 min</td><td class="wk-rd"><span class="wk-acts"><button type="button" class="wk-play" data-chapter="longread" data-label="The Long Read" aria-label="Listen to The Long Read" title="Listen to The Long Read"><svg class="wk-ic-play" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg><svg class="wk-ic-pause" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button><a href="#print-4" data-go="longread" aria-label="Read The Long Read between sets" title="The Long Read">read</a></span></td></tr><tr><td class="wk-n">4</td><td class="wk-ex"><b>Glute Kickback</b><small>Glutes</small></td><td class="wk-sr">3×8</td><td class="wk-rest">1–2 min</td><td class="wk-rd"><span class="wk-acts"><button type="button" class="wk-play" data-chapter="field" data-label="Field &amp; Fairway" aria-label="Listen to Field &amp; Fairway" title="Listen to Field &amp; Fairway"><svg class="wk-ic-play" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg><svg class="wk-ic-pause" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button><a href="#print-5" data-go="field" aria-label="Read Field &amp; Fairway between sets" title="Field &amp; Fairway">read</a></span></td></tr><tr><td class="wk-n">5</td><td class="wk-ex"><b>Single Leg Calf Raise</b><small>Calves</small></td><td class="wk-sr">3×8</td><td class="wk-rest">1–2 min</td><td class="wk-rd"><span class="wk-acts"><button type="button" class="wk-play" data-chapter="pew" data-label="The Pew" aria-label="Listen to The Pew" title="Listen to The Pew"><svg class="wk-ic-play" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg><svg class="wk-ic-pause" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button><a href="#print-6" data-go="pew" aria-label="Read The Pew between sets" title="The Pew">read</a></span></td></tr><tr><td class="wk-n">6</td><td class="wk-ex"><b>Planks</b><small>Abs · Upper</small></td><td class="wk-sr">3×8</td><td class="wk-rest">1–2 min</td><td class="wk-rd"><span class="wk-acts"><button type="button" class="wk-play" data-chapter="headlines" data-label="Headlines" aria-label="Listen to Headlines" title="Listen to Headlines"><svg class="wk-ic-play" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg><svg class="wk-ic-pause" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button><a href="#print-8" data-go="headlines" aria-label="Read Headlines between sets" title="Headlines">read</a></span></td></tr></tbody></table>
-<p class="wk-cardio"><span>Optional cardio</span> HIIT · Sprinting <span class="wk-acts"><button type="button" class="wk-play" data-chapter="business" data-label="Business" aria-label="Listen to Business" title="Listen to Business"><svg class="wk-ic-play" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg><svg class="wk-ic-pause" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button><a href="#print-9" data-go="business" aria-label="Read Business between sets" title="Business">read</a></span></p><p class="wk-note">Built on the college PPL sheet.</p>
+<table class="workout-table"><thead><tr><th class="wk-n">No.</th><th class="wk-ex">Exercise</th><th class="wk-sr">Sets×reps</th><th class="wk-rest">Rest</th><th class="wk-rd">Read</th></tr></thead><tbody><tr><td class="wk-n">1</td><td class="wk-ex"><b>Squats</b><small>Quads</small></td><td class="wk-sr">4×5</td><td class="wk-rest">3–5 min</td><td class="wk-rd"><span class="wk-acts"><button type="button" class="wk-play" data-chapter="front" data-label="Front page" aria-label="Listen to Front page" title="Listen to Front page"><svg class="wk-ic-play" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg><svg class="wk-ic-pause" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button><a href="#print-2" data-go="front" aria-label="Read Front page between sets" title="Front page">read</a></span></td></tr><tr><td class="wk-n">2</td><td class="wk-ex"><b>Romanian Deadlift</b><small>Hamstrings</small></td><td class="wk-sr">3×8</td><td class="wk-rest">1–2 min</td><td class="wk-rd"><span class="wk-acts"><button type="button" class="wk-play" data-chapter="saturday" data-label="The Vigil" aria-label="Listen to The Vigil" title="Listen to The Vigil"><svg class="wk-ic-play" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg><svg class="wk-ic-pause" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button><a href="#print-3" data-go="saturday" aria-label="Read The Vigil between sets" title="The Vigil">read</a></span></td></tr><tr><td class="wk-n">3</td><td class="wk-ex"><b>Lunges</b><small>Quads</small></td><td class="wk-sr">3×8</td><td class="wk-rest">1–2 min</td><td class="wk-rd"><span class="wk-acts"><button type="button" class="wk-play" data-chapter="longread" data-label="The Long Read" aria-label="Listen to The Long Read" title="Listen to The Long Read"><svg class="wk-ic-play" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg><svg class="wk-ic-pause" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button><a href="#print-4" data-go="longread" aria-label="Read The Long Read between sets" title="The Long Read">read</a></span></td></tr><tr><td class="wk-n">4</td><td class="wk-ex"><b>Glute Kickback</b><small>Glutes</small></td><td class="wk-sr">3×8</td><td class="wk-rest">1–2 min</td><td class="wk-rd"><span class="wk-acts"><button type="button" class="wk-play" data-chapter="field" data-label="Field &amp; Fairway" aria-label="Listen to Field &amp; Fairway" title="Listen to Field &amp; Fairway"><svg class="wk-ic-play" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg><svg class="wk-ic-pause" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button><a href="#print-5" data-go="field" aria-label="Read Field &amp; Fairway between sets" title="Field &amp; Fairway">read</a></span></td></tr><tr><td class="wk-n">5</td><td class="wk-ex"><b>Single Leg Calf Raise</b><small>Calves</small></td><td class="wk-sr">3×8</td><td class="wk-rest">1–2 min</td><td class="wk-rd"><span class="wk-acts"><button type="button" class="wk-play" data-chapter="pew" data-label="The Pew" aria-label="Listen to The Pew" title="Listen to The Pew"><svg class="wk-ic-play" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg><svg class="wk-ic-pause" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button><a href="#print-6" data-go="pew" aria-label="Read The Pew between sets" title="The Pew">read</a></span></td></tr><tr><td class="wk-n">6</td><td class="wk-ex"><b>Planks</b><small>Abs · Upper</small></td><td class="wk-sr">3×8</td><td class="wk-rest">1–2 min</td><td class="wk-rd"><span class="wk-acts"><button type="button" class="wk-play" data-chapter="headlines" data-label="Headlines" aria-label="Listen to Headlines" title="Listen to Headlines"><svg class="wk-ic-play" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg><svg class="wk-ic-pause" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button><a href="#print-7" data-go="headlines" aria-label="Read Headlines between sets" title="Headlines">read</a></span></td></tr></tbody></table>
+<p class="wk-cardio"><span>Optional cardio</span> HIIT · Sprinting <span class="wk-acts"><button type="button" class="wk-play" data-chapter="business" data-label="Business" aria-label="Listen to Business" title="Listen to Business"><svg class="wk-ic-play" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg><svg class="wk-ic-pause" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button><a href="#print-8" data-go="business" aria-label="Read Business between sets" title="Business">read</a></span></p><p class="wk-note">Built on the college PPL sheet.</p>
 </article>
 <article class="story word-desk" id="words">
 <h2>Word Desk <button type="button" class="ra-speak" data-ra-id="words" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
@@ -5401,9 +5448,9 @@ blockquote.quote {
 <p class="source">Source: <a href="https://www.cnbc.com/2026/12/04/jobs-report-november-2026-.html" target="_blank" rel="noopener">Jobs report November 2026 — CNBC (Dec. 4, 2026)</a></p>
 
 </article>
-<section class="gym break-out" aria-label="Gym Day"><div class="kicker">Today</div><h2>Gym Day: Saturday is Legs and Core</h2><p>Squats, Romanian Deadlift, Lunges, Glute Kickback, Single Leg Calf Raise, Planks. Optional cardio: HIIT · Sprinting. Built on the college PPL sheet. <a href="#print-11" data-go="iron" data-id="gym">Open Iron &amp; Ink →</a></p></section>
-<section class="quad"><div class="section-flag"><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg><span>What’s News</span><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg></div><div class="quad-body"><div class="quad-col"><div class="quad-cell"><a href="#print-3" data-go="saturday" data-id="cfbslate"><div class="sec">The Vigil</div><p>Championship Saturday: Texas–Georgia at 3 p.m., UCLA–Indiana at 7 p.m.; a 1940 Irish Christmas table; Mass prep for Advent II.</p></a></div><div class="quad-cell"><a href="#print-6" data-go="pew" data-id="patriarchs"><div class="sec">The Pew</div><p>Pope Leo XIV assents to the removal of two Eastern Catholic patriarchs; page two: St. Sabbas, the week to the Immaculate Conception, and confession times.</p></a></div></div><div class="quad-col"><div class="quad-cell"><a href="#print-8" data-go="headlines" data-id="f16"><div class="sec">Headlines</div><p>U.S. F-16 down near Hormuz, pilot rescued; Bolton sentenced; a challenge to Mayor Johnson’s petitions moves to phase two.</p></a></div><div class="quad-cell"><a href="#print-9" data-go="business" data-id="closes"><div class="sec">Business</div><p>Stocks slide on the jobs report; Nvidia delays its quarterly filing.</p></a></div></div></div></section>
-<section class="quad"><div class="section-flag"><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg><span>In the sections</span><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg></div><div class="quad-body"><div class="quad-col"><div class="quad-cell"><a href="#print-4" data-go="longread" data-id="readlead"><div class="sec">The Long Read</div><p>If You Only Read Three: a Sun-Times investigation of Chicago grocery access, Advent with Ruth, and wartime Christmas fare.</p></a></div><div class="quad-cell"><a href="#print-5" data-go="field" data-id="hero"><div class="sec">Field &amp; Fairway</div><p>Iowa’s first gun deer season opens today; Whistling Straits is Course of the Week.</p></a></div></div><div class="quad-col"><div class="quad-cell"><a href="#print-10" data-go="sports" data-id="nfl"><div class="sec">Sports</div><p>Bears host Jacksonville Sunday; Blackhawks shut out 3-0 in St. Louis.</p></a></div><div class="quad-cell"><a href="#print-11" data-go="iron" data-id="gym"><div class="sec">Iron &amp; Ink</div><p>Saturday is legs; the Word Desk keeps vigil.</p></a></div></div></div></section>
+<section class="gym break-out" aria-label="Gym Day"><div class="kicker">Today</div><h2>Gym Day: Saturday is Legs and Core</h2><p>Squats, Romanian Deadlift, Lunges, Glute Kickback, Single Leg Calf Raise, Planks. Optional cardio: HIIT · Sprinting. Built on the college PPL sheet. <a href="#print-10" data-go="iron" data-id="gym">Open Iron &amp; Ink →</a></p></section>
+<section class="quad"><div class="section-flag"><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg><span>What’s News</span><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg></div><div class="quad-body"><div class="quad-col"><div class="quad-cell"><a href="#print-3" data-go="saturday" data-id="massprep"><div class="sec">The Vigil</div><p>Sunday Mass Prep for the Second Sunday of Advent: Isaiah’s comfort, John in the desert, and a Register guide; confession times and parish events.</p></a></div><div class="quad-cell"><a href="#print-6" data-go="pew" data-id="patriarchs"><div class="sec">The Pew</div><p>Pope Leo XIV assents to the removal of two Eastern Catholic patriarchs; St. Sabbas and today’s Advent readings.</p></a></div></div><div class="quad-col"><div class="quad-cell"><a href="#print-7" data-go="headlines" data-id="f16"><div class="sec">Headlines</div><p>U.S. F-16 down near Hormuz, pilot rescued; Bolton sentenced; a challenge to Mayor Johnson’s petitions moves to phase two.</p></a></div><div class="quad-cell"><a href="#print-8" data-go="business" data-id="closes"><div class="sec">Business</div><p>Stocks slide on the jobs report; Nvidia delays its quarterly filing.</p></a></div></div></div></section>
+<section class="quad"><div class="section-flag"><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg><span>In the sections</span><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg></div><div class="quad-body"><div class="quad-col"><div class="quad-cell"><a href="#print-4" data-go="longread" data-id="readlead"><div class="sec">The Long Read</div><p>If You Only Read Three: a Sun-Times investigation of Chicago grocery access, Advent with Ruth, and wartime Christmas fare.</p></a></div><div class="quad-cell"><a href="#print-5" data-go="field" data-id="hero"><div class="sec">Field &amp; Fairway</div><p>Iowa’s first gun deer season opens today; Whistling Straits is Course of the Week.</p></a></div></div><div class="quad-col"><div class="quad-cell"><a href="#print-9" data-go="sports" data-id="weekend-view"><div class="sec">Sports</div><p>Weekend Viewing: championship Saturday and the Bears at noon Sunday; Blackhawks shut out in St. Louis.</p></a></div><div class="quad-cell"><a href="#print-10" data-go="iron" data-id="gym"><div class="sec">Iron &amp; Ink</div><p>Saturday is legs; the Word Desk keeps vigil.</p></a></div></div></div></section>
           </div>
 <section class="front-glance" aria-label="Today at a glance"><div class="glance-col" data-glance="weather">
 <h3>Weather</h3>
@@ -5445,62 +5492,66 @@ blockquote.quote {
       </header>        <div class="page-body">
           <div class="page-flow">
 <p class="motto"><i>Vigilate et orate</i> • Watch and pray</p>
-<article class="story" id="cfbslate">
-<h2>Conference championship Saturday <button type="button" class="ra-speak" data-ra-id="cfbslate" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
-
-<p>Five title games, kickoffs Central, with TV and the favorite’s line as listed by CBS Sports. The College Football Playoff field is announced Sunday.</p>
-<figure class="story-photo">
-<img src="../assets/img-0667ad2b57774d77.svg" alt="Players celebrate on a confetti-covered stage with an SEC championship trophy." width="1200" height="675" />
-<figcaption><span class="cutline">A team celebrates with an SEC championship trophy.</span><span class="credit"><a href="https://www.cbssports.com/college-football/news/conference-championship-schedule-2026-tv-channels-streaming-saturday-kickoff-times/" target="_blank" rel="noopener">Photograph published with CBS Sports’ championship schedule</a></span></figcaption>
-</figure>
-<table class="indexes">
-<thead><tr><th data-label="Kickoff (CT)">Kickoff (CT)</th><th data-label="Game">Game</th><th data-label="TV">TV</th><th data-label="Line">Line</th></tr></thead>
-<tbody>
-<tr><td class="name" data-label="Kickoff (CT)">11 a.m.</td><td data-label="Game">ACC: Wake Forest vs. Miami</td><td data-label="TV">ABC</td><td data-label="Line">Miami −2.5</td></tr>
-<tr><td class="name" data-label="Kickoff (CT)">11 a.m.</td><td data-label="Game">MAC: Toledo vs. Buffalo</td><td data-label="TV">ESPN</td><td data-label="Line">Toledo −7.5</td></tr>
-<tr><td class="name" data-label="Kickoff (CT)">3 p.m.</td><td data-label="Game">SEC: Texas vs. Georgia</td><td data-label="TV">ABC</td><td data-label="Line">Georgia −7.5</td></tr>
-<tr><td class="name" data-label="Kickoff (CT)">7 p.m.</td><td data-label="Game">Big Ten: UCLA vs. Indiana</td><td data-label="TV">FOX</td><td data-label="Line">Indiana −14.5</td></tr>
-<tr><td class="name" data-label="Kickoff (CT)">7 p.m.</td><td data-label="Game">AAC: North Texas vs. UTSA</td><td data-label="TV">ABC</td><td data-label="Line">UTSA −4.5</td></tr>
-</tbody></table>
-<p class="source">Source: <a href="https://www.cbssports.com/college-football/news/conference-championship-schedule-2026-tv-channels-streaming-saturday-kickoff-times/" target="_blank" rel="noopener">Conference championship schedule 2026: TV channels, streaming, Saturday kickoff times — CBS Sports (Dec. 2026)</a></p>
-
-</article>
-<article class="story" id="recipe">
-<h2>Recipe from the Old Country: Christmas cake buns <button type="button" class="ra-speak" data-ra-id="recipe" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
-
-<p>From Irish chef Eunice Power, published by RTÉ on Dec. 3: makes 24 small buns or 12 muffins. Soak 215g sultanas overnight in 100ml whiskey or brandy. Sieve 215g self-raising flour with 1 tsp mixed spice. Cream 215g room-temperature butter with 215g dark brown sugar; add 4 eggs one at a time, each with a tablespoon of the flour, then the rest of the flour. Stir in the sultanas, divide among lined tins and bake 20 minutes at 170°C fan (about 340°F). Dust with icing sugar while warm.</p>
-<p class="source">Source: <a href="https://www.rte.ie/lifestyle/recipes/2026/1203/1601618-eunice-powers-christmas-cake-buns/" target="_blank" rel="noopener">Eunice Power’s Christmas cake buns — RTÉ (Dec. 3, 2026)</a></p>
-
-</article>
-<article class="story" id="concert">
-<h2>Pope Leo XIV at the seventh Concert with the Poor <button type="button" class="ra-speak" data-ra-id="concert" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
-
-<p>Pope Leo XIV took part Saturday evening in the seventh Concert with the Poor, an annual Advent gathering in the Paul VI Audience Hall, Vatican News reported. The concert, begun in 2015 and organized by the Nova Opera ETS Foundation under the artistic direction of Monsignor Marco Frisina, seated 3,000 guests of honor experiencing poverty or hardship in the front rows, accompanied by the Dicastery for the Service of Charity and charitable organizations in Rome.</p>
-<p>In a greeting delivered in Italian, with a word in English for the special guest, the singer Jennifer Hudson, whom he welcomed as a fellow Chicagoan, the Pope said, “Our encounter with the beauty of the Word made flesh transforms our eyes and our hearts.” Earlier in the day, receiving the promoters and artists at the Vatican Apostolic Palace, he called the concert “a concrete way of celebrating Christmas, reaching out to those whom God himself came first to seek.”</p>
-<p class="source">Source: <a href="https://www.vaticannews.va/en/pope/news/2026-12/pope-concert-with-the-poor-beauty-music-jennifer-hudson-rome.html" target="_blank" rel="noopener">Pope at Concert with Poor: Let us recognize God in the least and serve them — Vatican News (Dec. 5, 2026)</a></p>
-<p class="source">Source: <a href="https://press.vatican.va/content/salastampa/en/bollettino/pubblico/2026/12/05/261205b.html" target="_blank" rel="noopener">Audience with the Promoters and Artists of the “Concert with the Poor” — Holy See Press Office (Dec. 5, 2026)</a></p>
-
-</article>
+<div class="vigil-col vigil-col-main">
 <article class="story" id="massprep">
 <h2>Sunday Mass Prep: Second Sunday of Advent <button type="button" class="ra-speak" data-ra-id="massprep" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
-<p>Novus Ordo (Lectionary 5): Isaiah 40:1-5, 9-11; Psalm 85; 2 Peter 3:8-14; Mark 1:1-8 — John the Baptist in the desert, “Prepare the way of the Lord.” 1962 Missal (Populus Sion): Romans 15:4-13; Matthew 11:2-10.</p>
-<table class="indexes parish-prep">
-<thead><tr><th data-label="Parish">Parish</th><th data-label="Vigil (Sat.)">Vigil (Sat.)</th><th data-label="Sunday">Sunday</th></tr></thead>
-<tbody>
-<tr><td class="name" data-label="Parish">St. Mary of the Angels</td><td data-label="Vigil (Sat.)">5 p.m.</td><td data-label="Sunday">8, 10 a.m., noon (Spanish), 7:15 p.m.</td></tr>
-<tr><td class="name" data-label="Parish">St. John Cantius</td><td data-label="Vigil (Sat.)">5 p.m.</td><td data-label="Sunday">7:30, 9, 11 a.m., 12:30, 5 p.m. (first Sunday: 7:30 and 12:30 in the 2002 Missal)</td></tr>
-<tr><td class="name" data-label="Parish">St. Peter’s in the Loop</td><td data-label="Vigil (Sat.)">5 p.m.</td><td data-label="Sunday">9, 11 a.m.</td></tr>
-<tr><td class="name" data-label="Parish">Holy Family, Emmetsburg</td><td data-label="Vigil (Sat.)">5:30 p.m.</td><td data-label="Sunday">8 a.m.; 10:30 a.m. Estherville; 5:30 p.m. Graettinger</td></tr>
-</tbody></table>
+<p>Tomorrow is the Second Sunday of Advent, Year B (Lectionary 5). The United States Conference of Catholic Bishops lists Isaiah 40:1-5, 9-11; Psalm 85:9-10, 11-12, 13-14; 2 Peter 3:8-14; and Mark 1:1-8. In the 1962 Missal, the Second Sunday of Advent (Populus Sion) reads Romans 15:4-13 and Matthew 11:2-10, according to Divinum Officium.</p>
+<p>Isaiah opens, “Comfort, give comfort to my people, says your God,” and a voice cries, “In the desert prepare the way of the LORD!” Mark’s Gospel, the beginning of the account of Jesus Christ, answers with John the Baptist in the desert: “Prepare the way of the Lord, make straight his paths.” Of the one who comes after him, John says, “I am not worthy to stoop and loosen the thongs of his sandals.”</p>
+<p>The second reading, from 2 Peter, says the Lord “is patient with you, not wishing that any should perish but that all should come to repentance,” and warns that “the day of the Lord will come like a thief.” In his Sunday Guide dated Dec. 5 for the Dec. 6 Mass, Msgr. Charles Pope, writing in the National Catholic Register, said the apparent delay is “so that as many souls as possible can be saved,” and that “This is no time to be saying, ‘Later.’” He took up the apostle’s question, “what sort of persons ought you to be, conducting yourselves in holiness and devotion,” and the promise of “new heavens and a new earth in which righteousness dwells.”</p>
 <p class="source">Source: <a href="https://bible.usccb.org/bible/readings/120626.cfm" target="_blank" rel="noopener">Second Sunday of Advent, Lectionary 5 — USCCB (Dec. 6, 2026)</a></p>
 <p class="source">Source: <a href="https://www.divinumofficium.com/cgi-bin/missa/missa.pl?date1=12-6-2026&amp;version=Rubrics%201960%20-%201960" target="_blank" rel="noopener">Missa: Dominica II Adventus, 1960 rubrics — Divinum Officium (Dec. 6, 2026)</a></p>
+<p class="source">Source: <a href="https://www.ncregister.com/features/120626-sunday-guide" target="_blank" rel="noopener">Advent: Be Ready for the Lord’s Arrival — National Catholic Register (Dec. 5, 2026)</a></p>
+
+</article>
+</div>
+<div class="vigil-col vigil-col-rail">
+<article class="story" id="confession">
+<h2>Confession times <button type="button" class="ra-speak" data-ra-id="confession" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
+
+<p>St. Mary of the Angels: 20 minutes before every Mass; Wed. and Thu. 4:30–5:20 p.m.; Thu. also 10–11:30 a.m.; Sat. 10 a.m.–noon and 4–5 p.m.</p>
+<p>St. John Cantius: Sundays before and during all Masses.</p>
+<p>Holy Family, Emmetsburg: Tue. 4:30–5:15 p.m.; Sat. 4–5:15 p.m.; Sun. 7–7:45 a.m. Also Graettinger, Sun. 4–5:15 p.m.; Estherville, Sun. 9:45–10:15 a.m. and Mon. 11 a.m.–noon.</p>
 <p class="source">Source: <a href="https://www.sma.family/church/mass-and-confession-times/" target="_blank" rel="noopener">Mass and Confession Times — St. Mary of the Angels (Dec. 2026)</a></p>
 <p class="source">Source: <a href="https://www.cantius.org/full-liturgy-schedule" target="_blank" rel="noopener">Full Liturgy Schedule — St. John Cantius (Dec. 2026)</a></p>
-<p class="source">Source: <a href="https://stpetersloop.org/mass-times-1" target="_blank" rel="noopener">Mass Times — St. Peter’s in the Loop (Dec. 2026)</a></p>
 <p class="source">Source: <a href="https://files.ecatholic.com/3025/bulletins/20261206.pdf" target="_blank" rel="noopener">Bulletin, Second Sunday of Advent — Holy Family Parish, Emmetsburg (Dec. 6, 2026)</a></p>
 
 </article>
+<article class="story pew-foot" id="parish-events">
+<h2>Parish Events <button type="button" class="ra-speak" data-ra-id="parish-events" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
+
+<table class="pew-events">
+<colgroup><col class="when" /><col class="event" /></colgroup>
+<thead><tr><th class="when" scope="col">When</th><th class="event" scope="col">Event</th></tr></thead>
+<tbody>
+<tr class="parish-group"><th colspan="2" scope="colgroup">St. Mary of the Angels</th></tr>
+<tr><td class="when">Through Dec. 8</td><td class="event"><a href="https://container.parishesonline.com/bulletins/01/0510/20261206B.pdf" target="_blank" rel="noopener">Novena to the Immaculate Conception: Mass each evening at 7:15 p.m., Rosary 25 minutes before</a></td></tr>
+<tr><td class="when">Fri., Dec. 11, 7 p.m.</td><td class="event"><a href="https://www.sma.family/handel-messiah-tickets-on-sale-now/" target="_blank" rel="noopener">Handel’s Messiah, Stefano Flavoni conducting; church and school fundraiser, tickets on sale</a></td></tr>
+<tr><td class="when">Sat., Dec. 12</td><td class="event"><a href="https://container.parishesonline.com/bulletins/01/0510/20261206B.pdf" target="_blank" rel="noopener">Our Lady of Guadalupe: 6 a.m. Mañanitas, Rosary and Mexican chocolate; 7:15 p.m. Solemn Mass with mariachi</a></td></tr>
+<tr><td class="when">Sun., Dec. 13, 3 p.m.</td><td class="event"><a href="https://container.parishesonline.com/bulletins/01/0510/20261206B.pdf" target="_blank" rel="noopener">Women’s retreat (Spanish) in the St. Josemaría chapel</a></td></tr>
+<tr class="parish-group"><th colspan="2" scope="colgroup">St. John Cantius</th></tr>
+<tr><td class="when">Sat., Dec. 5, 6 a.m.</td><td class="event"><a href="https://www.cantius.org/post/copy-of-rorate-mass-the-golden-mass-dec-5th" target="_blank" rel="noopener">Rorate High Mass, the “Golden Mass,” by candlelight</a></td></tr>
+<tr><td class="when">Sat., Dec. 5, 10 a.m.</td><td class="event"><a href="https://www.cantius.org/news" target="_blank" rel="noopener">Presentation on Our Lady of Laus by Père Michel Desplanches, rector of the French shrine</a></td></tr>
+<tr><td class="when">Sat., Dec. 12, 7 p.m.</td><td class="event"><a href="https://www.cantius.org/news" target="_blank" rel="noopener">22nd annual Festival of Nine Lessons and Carols</a></td></tr>
+<tr><td class="when">Dec. 16, 18, 19</td><td class="event"><a href="https://www.cantius.org/post/ember-days-of-advent-4" target="_blank" rel="noopener">Ember Days of Advent, with fasting and abstinence; the Christmas schedule is posted</a></td></tr>
+<tr class="parish-group"><th colspan="2" scope="colgroup">St. Peter&#x27;s in the Loop</th></tr>
+<tr><td class="when">Tue., Dec. 8, 12:15 p.m.</td><td class="event"><a href="https://stpetersloop.org/events" target="_blank" rel="noopener">Faith sharing with Fr. Tom Ess, “Jesus Among Us”</a></td></tr>
+<tr><td class="when">Sat., Dec. 12, 12:30 p.m.</td><td class="event"><a href="https://stpetersloop.org/events" target="_blank" rel="noopener">Our Lady of Guadalupe Mass, reception after in St. Clare Auditorium</a></td></tr>
+<tr><td class="when">Dec. 12–13</td><td class="event"><a href="https://stpetersloop.org/events" target="_blank" rel="noopener">Holy Land Goods Sale</a></td></tr>
+<tr class="parish-group"><th colspan="2" scope="colgroup">Holy Family / Assumption</th></tr>
+<tr><td class="when">Sun., Dec. 6, 5–7 p.m.</td><td class="event"><a href="https://files.ecatholic.com/3025/bulletins/20261206.pdf" target="_blank" rel="noopener">Chili and cinnamon-roll supper, Sacred Heart, Ruthven, for Christmas charities</a></td></tr>
+<tr><td class="when">Sun., Dec. 6</td><td class="event"><a href="https://files.ecatholic.com/3025/bulletins/20261206.pdf" target="_blank" rel="noopener">Catholic Daughters Court 1710 bake sale before and after the 5:30 p.m. Mass, Immaculate Conception, Graettinger</a></td></tr>
+<tr><td class="when">Mon., Dec. 7–Tue., Dec. 8</td><td class="event"><a href="https://files.ecatholic.com/3025/bulletins/20261206.pdf" target="_blank" rel="noopener">Immaculate Conception (holy day): vigil 5:30 p.m. Estherville; Dec. 8, 7:30 a.m. Graettinger, 9 a.m. (ECS Mass) and 5:30 p.m. Emmetsburg</a></td></tr>
+<tr><td class="when">Tue., Dec. 8, after 5:30 p.m. Mass</td><td class="event"><a href="https://files.ecatholic.com/3025/bulletins/20261206.pdf" target="_blank" rel="noopener">Knights of Columbus Council #936 meeting, Holy Family Parish Center</a></td></tr>
+<tr><td class="when">Sun., Dec. 13, 2 p.m.</td><td class="event"><a href="https://files.ecatholic.com/3025/bulletins/20261206.pdf" target="_blank" rel="noopener">Emmetsburg Catholic School Lessons in Carols, Corrigan Hall; reception follows</a></td></tr>
+<tr><td class="when">Wed., Dec. 16, 6:30 p.m.</td><td class="event"><a href="https://files.ecatholic.com/3025/bulletins/20261206.pdf" target="_blank" rel="noopener">Immaculate Conception choir practice for Christmas Eve Mass</a></td></tr>
+<tr><td class="when">Through Dec. 20</td><td class="event"><a href="https://files.ecatholic.com/3025/bulletins/20261206.pdf" target="_blank" rel="noopener">Catholic Daughters Advent Angel Tree, Holy Family atrium: gifts for care-center residents, returned by Dec. 20</a></td></tr>
+<tr><td class="when">Dec. 24–25</td><td class="event"><a href="https://files.ecatholic.com/3025/bulletins/20261206.pdf" target="_blank" rel="noopener">Christmas Masses: Dec. 24, 4 p.m. Armstrong, 5 p.m. Estherville, 6 p.m. Graettinger, 10 p.m. Emmetsburg; Dec. 25, 9 a.m. Estherville, 10:30 a.m. Emmetsburg</a></td></tr>
+</tbody>
+</table>
+
+</article>
+</div>
           </div>
         </div>
       <footer class="running-foot">
@@ -5646,7 +5697,7 @@ blockquote.quote {
         </div>
       </footer>
 </div>
-<div class="press-sheet" id="print-6" data-folio="6" data-section="pew" data-pew="two">
+<div class="press-sheet" id="print-6" data-folio="6" data-section="pew" data-pew="sat">
       <header class="running-head">
         <div class="rh-line">
           <span class="rh-name">The Paperback Writer</span>
@@ -5663,47 +5714,53 @@ blockquote.quote {
 <h2>Pope Leo XIV assents to removal of two Eastern Catholic patriarchs <button type="button" class="ra-speak" data-ra-id="patriarchs" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
 <p>Pope Leo XIV gave his assent to decisions of the synods of the Syriac Catholic and Armenian Catholic Churches removing Patriarch Ignace Youssif III Younan, Syriac Catholic Patriarch of Antioch since 2009, and Patriarch Raphaël Bedros XXI Minassian, Armenian Catholic Patriarch of Cilicia since 2021, Vatican News reported Friday. The decisions were taken under the motu proprio Mutua concordia of Aug. 29, 2026. Cardinal Claudio Gugerotti, prefect of the Dicastery for the Eastern Churches, said, “Even in the most difficult circumstances, the unity of the Church and fidelity to her mission must guide our actions.”</p>
-<figure class="story-photo">
-<img src="../assets/img-811e36f456768a46.svg" alt="A cross atop a church bell tower." width="1200" height="675" />
-<figcaption><span class="cutline">A cross atop a church bell tower.</span><span class="credit"><a href="https://www.vaticannews.va/en/pope/news/2026-12/pope-leo-xiv-affirms-removal-patriarchs-antioch-armenians.html" target="_blank" rel="noopener">Photograph published with Vatican News’ report</a></span></figcaption>
-</figure>
 <p class="source">Source: <a href="https://www.vaticannews.va/en/pope/news/2026-12/pope-leo-xiv-affirms-removal-patriarchs-antioch-armenians.html" target="_blank" rel="noopener">Pope Leo XIV affirms removal of patriarchs of Antioch and of the Armenians — Vatican News (Dec. 4, 2026)</a></p>
 
 </article>
-<article class="story" id="week-ahead">
-<h2>The liturgical week ahead <button type="button" class="ra-speak" data-ra-id="week-ahead" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
+<article class="story" id="saint">
+<h2>Saint of the day: St. Sabbas the Sanctified (439–532) <button type="button" class="ra-speak" data-ra-id="saint" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
-<p>Sun., Dec. 6: Second Sunday of Advent. Mon., Dec. 7: St. Ambrose, bishop and doctor; evening vigil Masses for the holy day. Tue., Dec. 8: the Immaculate Conception of the Blessed Virgin Mary, a holy day of obligation (I class in 1962). Sat., Dec. 12: Our Lady of Guadalupe, a feast in the U.S. Sun., Dec. 13: Third Sunday of Advent, Gaudete Sunday (rose vestments). Wed. Dec. 16, Fri. Dec. 18 and Sat. Dec. 19: Ember Days of Advent on the 1962 calendar, traditionally days of fasting and abstinence.</p>
-<p class="source">Source: <a href="https://bible.usccb.org/bible/readings/120826.cfm" target="_blank" rel="noopener">Solemnity of the Immaculate Conception readings — USCCB (Dec. 8, 2026)</a></p>
-<p class="source">Source: <a href="https://www.cantius.org/post/ember-days-of-advent-4" target="_blank" rel="noopener">Ember Days of Advent — St. John Cantius (Dec. 2026)</a></p>
-
-</article>
-<article class="story" id="pope-week">
-<h2>Pope Leo XIV’s week, in his words <button type="button" class="ra-speak" data-ra-id="pope-week" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
-
-<p>Angelus, Nov. 29: “To be watchful means training ourselves to hear his voice and welcome his presence.” And: “the Lord — respectful of our freedom — does not shout or break down doors, but knocks.”</p>
-<p>General audience, Dec. 2, continuing his catechesis on the Council’s decree Unitatis Redintegratio: “the Catholic Church recognizes the ecumenical movement as the fruit of the Holy Spirit (cf. UR, 1), not as a mere ecclesial strategy.”</p>
-<p class="source">Source: <a href="https://press.vatican.va/content/salastampa/en/bollettino/pubblico/2026/11/29/261129a.html" target="_blank" rel="noopener">Angelus, First Sunday of Advent — Holy See Press Office (Nov. 29, 2026)</a></p>
-<p class="source">Source: <a href="https://www.vatican.va/content/leo-xiv/en/audiences/2026/documents/20261202-udienza-generale.html" target="_blank" rel="noopener">General Audience — vatican.va (Dec. 2, 2026)</a></p>
-
-</article>
-</div>
-<div class="pew-col pew-col-rail">
-<article class="story" id="archdiocese">
-<h2>Archdiocese of Chicago <button type="button" class="ra-speak" data-ra-id="archdiocese" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
-
-<p>Cardinal Blase Cupich, explaining the archdiocese’s lawsuit over Illinois’ assisted-suicide law, told Angelus News: “Once you begin to normalize suicide as a valid option, that sends a very chilling effect in society, especially for young people.” The Cardinal’s Christmas Concert is Sunday at 2 p.m. at Holy Family Church, 1080 W. Roosevelt Rd.; no tickets are required.</p>
-<p class="source">Source: <a href="https://angelusnews.com/news/euthanasia-bishops-cupich-hicks" target="_blank" rel="noopener">Bishops on euthanasia: Cupich, Hicks — Angelus News (Dec. 1, 2026)</a></p>
-<p class="source">Source: <a href="https://saintmike.com/event-category/archdiocesan-events/cardinals-christmas-concert/" target="_blank" rel="noopener">Cardinal’s Christmas Concert — St. Michael’s Church (Old Town) (Dec. 2026)</a></p>
+<p>The 1962 calendar commemorates St. Sabbas (Sabas) today. A monk and priest from Cappadocia, he founded Mar Saba in the Judean desert.</p>
+<figure class="story-photo">
+<img src="../assets/img-e809b9e3c707d4e4.svg" alt="Icon of the Dormition of St. Sabbas the Sanctified by Philotheos Skoufos: monks gather around the saint&#x27;s bier before the monastery." width="960" height="848" />
+<figcaption><span class="cutline">The Dormition of Sabbas the Sanctified, icon by Philotheos Skoufos (c. 1656).</span><span class="credit"><a href="https://commons.wikimedia.org/wiki/File:The_Dormition_of_Sabbas_the_Sanctified.png" target="_blank" rel="noopener">Philotheos Skoufos, public domain, via Wikimedia Commons</a></span></figcaption>
+</figure>
+<p class="source">Source: <a href="https://en.wikipedia.org/wiki/Sabbas_the_Sanctified" target="_blank" rel="noopener">Sabbas the Sanctified — Wikipedia</a></p>
 
 </article>
 <article class="story" id="unum">
 <h2>Ut Unum Sint <span class="unum-en">That they may be one</span> <button type="button" class="ra-speak" data-ra-id="unum" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 <p class="unum-cite">John 17:21</p>
 
-<p>Orthodox in America: the chancellor of the Greek Orthodox Archdiocese of America called for dialogue after four jurisdictions — the Antiochian, Serbian (New Gracanica-Midwestern), Romanian and OCA — said in a Dec. 1 letter they were suspending participation in the Assembly of Canonical Orthodox Bishops, the Union of Orthodox Journalists reported. Anglicans: Secretary General Anthony Poggo issued the Anglican Communion’s Advent message.</p>
-<p class="source">Source: <a href="https://uoj.news/news/goarch-chancellor-calls-for-dialogue-after-four-jurisdictions-suspend-assembly-participation/" target="_blank" rel="noopener">GOARCH chancellor calls for dialogue after four jurisdictions suspend Assembly participation — Union of Orthodox Journalists (Dec. 4, 2026)</a></p>
-<p class="source">Source: <a href="https://www.anglicannews.org/news/2026/12/the-secretary-general-of-the-anglican-communions-advent-message.aspx" target="_blank" rel="noopener">The Secretary General of the Anglican Communion’s Advent message — Anglican Communion News Service (Dec. 2026)</a></p>
+
+
+</article>
+</div>
+<div class="pew-col pew-col-rail">
+<article class="story" id="readings">
+<h2>Today’s readings <button type="button" class="ra-speak" data-ra-id="readings" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
+
+<p>Novus Ordo — Saturday of the First Week of Advent (Lect. 180), violet: Isaiah 30:19-21, 23-26; Psalm 147:1-2, 3-4, 5-6; Matthew 9:35–10:1, 5a, 6-8.</p>
+<p>1962 Missal — Feria of Advent, III class, violet, with a commemoration of St. Sabbas, Abbot; the Mass of the First Sunday of Advent (Ad te levavi): Romans 13:11-14; Luke 21:25-33.</p>
+<p class="source">Source: <a href="https://bible.usccb.org/bible/readings/120526.cfm" target="_blank" rel="noopener">Saturday of the First Week of Advent, Lectionary 180 — USCCB (Dec. 5, 2026)</a></p>
+<p class="source">Source: <a href="https://www.divinumofficium.com/cgi-bin/missa/missa.pl?date1=12-5-2026&amp;version=Rubrics%201960%20-%201960" target="_blank" rel="noopener">Missa, Dec. 5, 2026 (1960 rubrics) — Divinum Officium (Dec. 5, 2026)</a></p>
+
+</article>
+<article class="story pew-foot" id="mass-times">
+<h2>Mass Times <button type="button" class="ra-speak" data-ra-id="mass-times" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
+
+<table class="agate pew-times">
+<thead><tr><th>Parish</th><th>Times</th></tr></thead>
+<tbody>
+<tr><td class="parish">St. Mary of the Angels<div class="where">Chicago</div></td><td class="times"><span class="when">Today</span>8 a.m.; 5 p.m. vigil; novena Mass 7:15 p.m. <span class="when">Weekend</span>Sat. 8 a.m., 5 p.m. vigil · Sun. 8, 10, noon (Spanish), 7:15 p.m. <span class="when">Holy day</span>Dec. 8: 7, 8:15 a.m., noon, 7:15 p.m.</td></tr>
+<tr><td class="parish">St. John Cantius<div class="where">Chicago</div></td><td class="times"><span class="when">Today</span>6 a.m. Rorate (1962), 8:30 a.m. (1962), 5 p.m. vigil <span class="when">Weekend</span>Sat. 6 a.m. Rorate, 8:30 (1962), 5 p.m. vigil · Sun. 7:30, 9, 11, 12:30, 5 p.m. (first Sunday: 7:30 and 12:30 in the 2002 Missal) <span class="when">Holy day</span>Dec. 8: 6:30 (1962), 8 (sung), noon, 7:30 p.m. (High Mass, 1962)</td></tr>
+<tr><td class="parish">St. Peter&#x27;s in the Loop<div class="where">Chicago</div></td><td class="times"><span class="when">Today</span>5 p.m. vigil <span class="when">Weekend</span>Sat. 5 p.m. · Sun. 9, 11 a.m. <span class="when">Holy day</span>Dec. 8: 7:30, 11:40 a.m. (music), 1:15 p.m.</td></tr>
+<tr><td class="parish">Holy Family / Assumption<div class="where">Emmetsburg, Iowa</div></td><td class="times"><span class="when">Today</span>5:30 p.m. vigil <span class="when">Weekend</span>Sat. 5:30 p.m. · Sun. 8 a.m. <span class="when">Holy day</span>Dec. 8: 9 a.m. (ECS Mass), 5:30 p.m.; 7:30 a.m. Graettinger; vigil Dec. 7, 5:30 p.m., Estherville</td></tr>
+</tbody></table>
+<p class="source">Source: <a href="https://container.parishesonline.com/bulletins/01/0510/20261206B.pdf" target="_blank" rel="noopener">Bulletin, Second Sunday of Advent — St. Mary of the Angels (Dec. 6, 2026)</a></p>
+<p class="source">Source: <a href="https://www.cantius.org/post/holy-day-of-obligation-the-immaculate-conception-1" target="_blank" rel="noopener">Holy Day of Obligation: The Immaculate Conception — St. John Cantius (Dec. 2026)</a></p>
+<p class="source">Source: <a href="https://stpetersloop.org/mass-times-1" target="_blank" rel="noopener">Mass Times — St. Peter&#x27;s in the Loop (Dec. 2026)</a></p>
+<p class="source">Source: <a href="https://files.ecatholic.com/3025/bulletins/20261206.pdf" target="_blank" rel="noopener">Bulletin, Second Sunday of Advent — Holy Family Parish, Emmetsburg (Dec. 6, 2026)</a></p>
 
 </article>
 <div class="comic pew-foot pew-cartoon comic-catholic" id="comic-catholic">
@@ -5724,119 +5781,7 @@ blockquote.quote {
         </div>
       </footer>
 </div>
-<div class="press-sheet" id="print-7" data-folio="7" data-section="pew" data-pew="two">
-      <header class="running-head">
-        <div class="rh-line">
-          <span class="rh-name">The Paperback Writer</span>
-          <span class="rh-date">Sat, Dec 05, 2026</span>
-          <span class="rh-section">The Pew</span>
-        </div>
-        <hr class="rh-rule" />
-        <nav class="section-runner" aria-label="Sections in this edition"><span>Front</span><span>The Vigil</span><span>The Long Read</span><span>Field & Fairway</span><span class="is-here">The Pew</span><span>Headlines</span><span>Business</span><span>Sports</span><span>Iron & Ink</span><span>Comics</span></nav>
-      </header>        <div class="page-body">
-          <div class="page-flow">
-<div class="pew-divider" id="pew-worship">
-<p class="pew-divider-kicker">The Pew · Page Two</p>
-<h2 class="pew-divider-title">Worship &amp; Parish Life</h2>
-</div>
-<div class="pew-col pew-col-main">
-<article class="story" id="saint">
-<h2>Saint of the day: St. Sabbas the Sanctified (439–532) <button type="button" class="ra-speak" data-ra-id="saint" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
-
-<p>The 1962 calendar commemorates St. Sabbas (Sabas) today. A monk and priest from Cappadocia, he founded Mar Saba in the Judean desert.</p>
-<figure class="story-photo">
-<img src="../assets/img-e809b9e3c707d4e4.svg" alt="Icon of the Dormition of St. Sabbas the Sanctified by Philotheos Skoufos: monks gather around the saint&#x27;s bier before the monastery." width="960" height="848" />
-<figcaption><span class="cutline">The Dormition of Sabbas the Sanctified, icon by Philotheos Skoufos (c. 1656).</span><span class="credit"><a href="https://commons.wikimedia.org/wiki/File:The_Dormition_of_Sabbas_the_Sanctified.png" target="_blank" rel="noopener">Philotheos Skoufos, public domain, via Wikimedia Commons</a></span></figcaption>
-</figure>
-<p class="source">Source: <a href="https://en.wikipedia.org/wiki/Sabbas_the_Sanctified" target="_blank" rel="noopener">Sabbas the Sanctified — Wikipedia</a></p>
-
-</article>
-<article class="story" id="readings">
-<h2>Today’s readings <button type="button" class="ra-speak" data-ra-id="readings" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
-
-<p>Novus Ordo — Saturday of the First Week of Advent (Lect. 180), violet: Isaiah 30:19-21, 23-26; Psalm 147:1-2, 3-4, 5-6; Matthew 9:35–10:1, 5a, 6-8.</p>
-<p>1962 Missal — Feria of Advent, III class, violet, with a commemoration of St. Sabbas, Abbot; the Mass of the First Sunday of Advent (Ad te levavi): Romans 13:11-14; Luke 21:25-33.</p>
-<p class="source">Source: <a href="https://bible.usccb.org/bible/readings/120526.cfm" target="_blank" rel="noopener">Saturday of the First Week of Advent, Lectionary 180 — USCCB (Dec. 5, 2026)</a></p>
-<p class="source">Source: <a href="https://www.divinumofficium.com/cgi-bin/missa/missa.pl?date1=12-5-2026&amp;version=Rubrics%201960%20-%201960" target="_blank" rel="noopener">Missa, Dec. 5, 2026 (1960 rubrics) — Divinum Officium (Dec. 5, 2026)</a></p>
-
-</article>
-<article class="story" id="confession">
-<h2>Confession times <button type="button" class="ra-speak" data-ra-id="confession" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
-
-<p>St. Mary of the Angels: 20 minutes before every Mass; Wed. and Thu. 4:30–5:20 p.m.; Thu. also 10–11:30 a.m.; Sat. 10 a.m.–noon and 4–5 p.m.</p>
-<p>St. John Cantius: Sundays before and during all Masses.</p>
-<p>Holy Family, Emmetsburg: Tue. 4:30–5:15 p.m.; Sat. 4–5:15 p.m.; Sun. 7–7:45 a.m. Also Graettinger, Sun. 4–5:15 p.m.; Estherville, Sun. 9:45–10:15 a.m. and Mon. 11 a.m.–noon.</p>
-<p class="source">Source: <a href="https://www.sma.family/church/mass-and-confession-times/" target="_blank" rel="noopener">Mass and Confession Times — St. Mary of the Angels (Dec. 2026)</a></p>
-<p class="source">Source: <a href="https://www.cantius.org/full-liturgy-schedule" target="_blank" rel="noopener">Full Liturgy Schedule — St. John Cantius (Dec. 2026)</a></p>
-<p class="source">Source: <a href="https://files.ecatholic.com/3025/bulletins/20261206.pdf" target="_blank" rel="noopener">Bulletin, Second Sunday of Advent — Holy Family Parish, Emmetsburg (Dec. 6, 2026)</a></p>
-
-</article>
-</div>
-<div class="pew-col pew-col-rail">
-<article class="story pew-foot" id="mass-times">
-<h2>Mass Times <button type="button" class="ra-speak" data-ra-id="mass-times" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
-
-<table class="agate pew-times">
-<thead><tr><th>Parish</th><th>Times</th></tr></thead>
-<tbody>
-<tr><td class="parish">St. Mary of the Angels<div class="where">Chicago</div></td><td class="times"><span class="when">Today</span>8 a.m.; 5 p.m. vigil; novena Mass 7:15 p.m. <span class="when">Weekend</span>Sat. 8 a.m., 5 p.m. vigil · Sun. 8, 10, noon (Spanish), 7:15 p.m. <span class="when">Holy day</span>Dec. 8: 7, 8:15 a.m., noon, 7:15 p.m.</td></tr>
-<tr><td class="parish">St. John Cantius<div class="where">Chicago</div></td><td class="times"><span class="when">Today</span>6 a.m. Rorate (1962), 8:30 a.m. (1962), 5 p.m. vigil <span class="when">Weekend</span>Sat. 6 a.m. Rorate, 8:30 (1962), 5 p.m. vigil · Sun. 7:30, 9, 11, 12:30, 5 p.m. (first Sunday: 7:30 and 12:30 in the 2002 Missal) <span class="when">Holy day</span>Dec. 8: 6:30 (1962), 8 (sung), noon, 7:30 p.m. (High Mass, 1962)</td></tr>
-<tr><td class="parish">St. Peter&#x27;s in the Loop<div class="where">Chicago</div></td><td class="times"><span class="when">Today</span>5 p.m. vigil <span class="when">Weekend</span>Sat. 5 p.m. · Sun. 9, 11 a.m. <span class="when">Holy day</span>Dec. 8: 7:30, 11:40 a.m. (music), 1:15 p.m.</td></tr>
-<tr><td class="parish">Holy Family / Assumption<div class="where">Emmetsburg, Iowa</div></td><td class="times"><span class="when">Today</span>5:30 p.m. vigil <span class="when">Weekend</span>Sat. 5:30 p.m. · Sun. 8 a.m. <span class="when">Holy day</span>Dec. 8: 9 a.m. (ECS Mass), 5:30 p.m.; 7:30 a.m. Graettinger; vigil Dec. 7, 5:30 p.m., Estherville</td></tr>
-</tbody></table>
-<p class="source">Source: <a href="https://container.parishesonline.com/bulletins/01/0510/20261206B.pdf" target="_blank" rel="noopener">Bulletin, Second Sunday of Advent — St. Mary of the Angels (Dec. 6, 2026)</a></p>
-<p class="source">Source: <a href="https://www.cantius.org/post/holy-day-of-obligation-the-immaculate-conception-1" target="_blank" rel="noopener">Holy Day of Obligation: The Immaculate Conception — St. John Cantius (Dec. 2026)</a></p>
-<p class="source">Source: <a href="https://stpetersloop.org/mass-times-1" target="_blank" rel="noopener">Mass Times — St. Peter&#x27;s in the Loop (Dec. 2026)</a></p>
-<p class="source">Source: <a href="https://files.ecatholic.com/3025/bulletins/20261206.pdf" target="_blank" rel="noopener">Bulletin, Second Sunday of Advent — Holy Family Parish, Emmetsburg (Dec. 6, 2026)</a></p>
-
-</article>
-<article class="story pew-foot" id="parish-events">
-<h2>Parish Events <button type="button" class="ra-speak" data-ra-id="parish-events" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
-
-<table class="pew-events">
-<colgroup><col class="when" /><col class="event" /></colgroup>
-<thead><tr><th class="when" scope="col">When</th><th class="event" scope="col">Event</th></tr></thead>
-<tbody>
-<tr class="parish-group"><th colspan="2" scope="colgroup">St. Mary of the Angels</th></tr>
-<tr><td class="when">Through Dec. 8</td><td class="event"><a href="https://container.parishesonline.com/bulletins/01/0510/20261206B.pdf" target="_blank" rel="noopener">Novena to the Immaculate Conception: Mass each evening at 7:15 p.m., Rosary 25 minutes before</a></td></tr>
-<tr><td class="when">Fri., Dec. 11, 7 p.m.</td><td class="event"><a href="https://www.sma.family/handel-messiah-tickets-on-sale-now/" target="_blank" rel="noopener">Handel’s Messiah, Stefano Flavoni conducting; church and school fundraiser, tickets on sale</a></td></tr>
-<tr><td class="when">Sat., Dec. 12</td><td class="event"><a href="https://container.parishesonline.com/bulletins/01/0510/20261206B.pdf" target="_blank" rel="noopener">Our Lady of Guadalupe: 6 a.m. Mañanitas, Rosary and Mexican chocolate; 7:15 p.m. Solemn Mass with mariachi</a></td></tr>
-<tr><td class="when">Sun., Dec. 13, 3 p.m.</td><td class="event"><a href="https://container.parishesonline.com/bulletins/01/0510/20261206B.pdf" target="_blank" rel="noopener">Women’s retreat (Spanish) in the St. Josemaría chapel</a></td></tr>
-<tr class="parish-group"><th colspan="2" scope="colgroup">St. John Cantius</th></tr>
-<tr><td class="when">Sat., Dec. 5, 6 a.m.</td><td class="event"><a href="https://www.cantius.org/post/copy-of-rorate-mass-the-golden-mass-dec-5th" target="_blank" rel="noopener">Rorate High Mass, the “Golden Mass,” by candlelight</a></td></tr>
-<tr><td class="when">Sat., Dec. 5, 10 a.m.</td><td class="event"><a href="https://www.cantius.org/news" target="_blank" rel="noopener">Presentation on Our Lady of Laus by Père Michel Desplanches, rector of the French shrine</a></td></tr>
-<tr><td class="when">Sat., Dec. 12, 7 p.m.</td><td class="event"><a href="https://www.cantius.org/news" target="_blank" rel="noopener">22nd annual Festival of Nine Lessons and Carols</a></td></tr>
-<tr><td class="when">Dec. 16, 18, 19</td><td class="event"><a href="https://www.cantius.org/post/ember-days-of-advent-4" target="_blank" rel="noopener">Ember Days of Advent, with fasting and abstinence; the Christmas schedule is posted</a></td></tr>
-<tr class="parish-group"><th colspan="2" scope="colgroup">St. Peter&#x27;s in the Loop</th></tr>
-<tr><td class="when">Tue., Dec. 8, 12:15 p.m.</td><td class="event"><a href="https://stpetersloop.org/events" target="_blank" rel="noopener">Faith sharing with Fr. Tom Ess, “Jesus Among Us”</a></td></tr>
-<tr><td class="when">Sat., Dec. 12, 12:30 p.m.</td><td class="event"><a href="https://stpetersloop.org/events" target="_blank" rel="noopener">Our Lady of Guadalupe Mass, reception after in St. Clare Auditorium</a></td></tr>
-<tr><td class="when">Dec. 12–13</td><td class="event"><a href="https://stpetersloop.org/events" target="_blank" rel="noopener">Holy Land Goods Sale</a></td></tr>
-<tr class="parish-group"><th colspan="2" scope="colgroup">Holy Family / Assumption</th></tr>
-<tr><td class="when">Sun., Dec. 6, 5–7 p.m.</td><td class="event"><a href="https://files.ecatholic.com/3025/bulletins/20261206.pdf" target="_blank" rel="noopener">Chili and cinnamon-roll supper, Sacred Heart, Ruthven, for Christmas charities</a></td></tr>
-<tr><td class="when">Sun., Dec. 6</td><td class="event"><a href="https://files.ecatholic.com/3025/bulletins/20261206.pdf" target="_blank" rel="noopener">Catholic Daughters Court 1710 bake sale before and after the 5:30 p.m. Mass, Immaculate Conception, Graettinger</a></td></tr>
-<tr><td class="when">Mon., Dec. 7–Tue., Dec. 8</td><td class="event"><a href="https://files.ecatholic.com/3025/bulletins/20261206.pdf" target="_blank" rel="noopener">Immaculate Conception (holy day): vigil 5:30 p.m. Estherville; Dec. 8, 7:30 a.m. Graettinger, 9 a.m. (ECS Mass) and 5:30 p.m. Emmetsburg</a></td></tr>
-<tr><td class="when">Tue., Dec. 8, after 5:30 p.m. Mass</td><td class="event"><a href="https://files.ecatholic.com/3025/bulletins/20261206.pdf" target="_blank" rel="noopener">Knights of Columbus Council #936 meeting, Holy Family Parish Center</a></td></tr>
-<tr><td class="when">Sun., Dec. 13, 2 p.m.</td><td class="event"><a href="https://files.ecatholic.com/3025/bulletins/20261206.pdf" target="_blank" rel="noopener">Emmetsburg Catholic School Lessons in Carols, Corrigan Hall; reception follows</a></td></tr>
-<tr><td class="when">Wed., Dec. 16, 6:30 p.m.</td><td class="event"><a href="https://files.ecatholic.com/3025/bulletins/20261206.pdf" target="_blank" rel="noopener">Immaculate Conception choir practice for Christmas Eve Mass</a></td></tr>
-<tr><td class="when">Through Dec. 20</td><td class="event"><a href="https://files.ecatholic.com/3025/bulletins/20261206.pdf" target="_blank" rel="noopener">Catholic Daughters Advent Angel Tree, Holy Family atrium: gifts for care-center residents, returned by Dec. 20</a></td></tr>
-<tr><td class="when">Dec. 24–25</td><td class="event"><a href="https://files.ecatholic.com/3025/bulletins/20261206.pdf" target="_blank" rel="noopener">Christmas Masses: Dec. 24, 4 p.m. Armstrong, 5 p.m. Estherville, 6 p.m. Graettinger, 10 p.m. Emmetsburg; Dec. 25, 9 a.m. Estherville, 10:30 a.m. Emmetsburg</a></td></tr>
-</tbody>
-</table>
-
-</article>
-</div>
-          </div>
-        </div>
-      <footer class="running-foot">
-        <hr class="rf-rule" />
-        <div class="rf-row">
-          <span class="logo"><img class="logo" src="../assets/img-13a15eb191d97e13.svg" alt="Joyce" width="68" height="20" /></span>
-          <span class="rf-private">Private edition</span>
-          <span class="rf-folio">7</span>
-        </div>
-      </footer>
-</div>
-<div class="press-sheet" id="print-8" data-folio="8" data-section="headlines">
+<div class="press-sheet" id="print-7" data-folio="7" data-section="headlines">
       <header class="running-head">
         <div class="rh-line">
           <span class="rh-name">The Paperback Writer</span>
@@ -5913,11 +5858,11 @@ blockquote.quote {
         <div class="rf-row">
           <span class="logo"><img class="logo" src="../assets/img-13a15eb191d97e13.svg" alt="Joyce" width="68" height="20" /></span>
           <span class="rf-private">Private edition</span>
-          <span class="rf-folio">8</span>
+          <span class="rf-folio">7</span>
         </div>
       </footer>
 </div>
-<div class="press-sheet" id="print-9" data-folio="9" data-section="business">
+<div class="press-sheet" id="print-8" data-folio="8" data-section="business">
       <header class="running-head">
         <div class="rh-line">
           <span class="rh-name">The Paperback Writer</span>
@@ -5982,11 +5927,11 @@ blockquote.quote {
         <div class="rf-row">
           <span class="logo"><img class="logo" src="../assets/img-13a15eb191d97e13.svg" alt="Joyce" width="68" height="20" /></span>
           <span class="rf-private">Private edition</span>
-          <span class="rf-folio">9</span>
+          <span class="rf-folio">8</span>
         </div>
       </footer>
 </div>
-<div class="press-sheet" id="print-10" data-folio="10" data-section="sports">
+<div class="press-sheet" id="print-9" data-folio="9" data-section="sports">
       <header class="running-head">
         <div class="rh-line">
           <span class="rh-name">The Paperback Writer</span>
@@ -5998,6 +5943,27 @@ blockquote.quote {
       </header>        <div class="page-body">
           <div class="page-flow">
 <p class="motto"><i>Citius, altius, fortius</i> • Faster, higher, stronger</p>
+<article class="story" id="weekend-view">
+<h2>Weekend Viewing <button type="button" class="ra-speak" data-ra-id="weekend-view" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
+
+<p>Times are Central. Championship kickoffs, television and lines are from CBS Sports; the Bears’ kickoff and broadcast are from the club’s Week 13 guide; other Sunday NFL windows are from NFL.com.</p>
+<table class="indexes">
+<thead><tr><th data-label="When (CT)">When (CT)</th><th data-label="Game">Game</th><th data-label="TV">TV</th><th data-label="Line / note">Line / note</th></tr></thead>
+<tbody>
+<tr><td class="name" data-label="When (CT)">Sat. 11 a.m.</td><td data-label="Game">ACC: Wake Forest vs. Miami</td><td data-label="TV">ABC</td><td data-label="Line / note">Miami −2.5</td></tr>
+<tr><td class="name" data-label="When (CT)">Sat. 11 a.m.</td><td data-label="Game">MAC: Toledo vs. Buffalo</td><td data-label="TV">ESPN</td><td data-label="Line / note">Toledo −7.5</td></tr>
+<tr><td class="name" data-label="When (CT)">Sat. 3 p.m.</td><td data-label="Game">SEC: Texas vs. Georgia</td><td data-label="TV">ABC</td><td data-label="Line / note">Georgia −7.5</td></tr>
+<tr><td class="name" data-label="When (CT)">Sat. 7 p.m.</td><td data-label="Game">Big Ten: No. 10 Indiana vs. No. 15 UCLA</td><td data-label="TV">FOX</td><td data-label="Line / note">Indiana −14.5</td></tr>
+<tr><td class="name" data-label="When (CT)">Sat. 7 p.m.</td><td data-label="Game">AAC: North Texas vs. UTSA</td><td data-label="TV">ABC</td><td data-label="Line / note">UTSA −4.5</td></tr>
+<tr><td class="name" data-label="When (CT)">Sun. noon</td><td data-label="Game">Jacksonville at Chicago</td><td data-label="TV">FOX</td><td data-label="Line / note">Bears 9-2, Soldier Field</td></tr>
+<tr><td class="name" data-label="When (CT)">Sun. noon</td><td data-label="Game">Detroit at Atlanta, and the other early-window games</td><td data-label="TV">CBS / FOX</td><td data-label="Line / note">local markets</td></tr>
+<tr><td class="name" data-label="When (CT)">Sun. 7:20 p.m.</td><td data-label="Game">Houston at Pittsburgh</td><td data-label="TV">NBC</td><td data-label="Line / note">Sunday night</td></tr>
+</tbody></table>
+<p class="source">Source: <a href="https://www.cbssports.com/college-football/news/conference-championship-schedule-2026-tv-channels-streaming-saturday-kickoff-times/" target="_blank" rel="noopener">Conference championship schedule 2026: TV channels, streaming, Saturday kickoff times — CBS Sports (Dec. 2026)</a></p>
+<p class="source">Source: <a href="https://www.chicagobears.com/news/how-to-watch-chicago-bears-jacksonville-jaguars-football-2026-week-13-listen-stream-tv-radio-football-online-nfl" target="_blank" rel="noopener">How to Watch Chicago Bears Week 13 Game vs. Jacksonville Jaguars — Chicago Bears (Dec. 2, 2026)</a></p>
+<p class="source">Source: <a href="https://www.nfl.com/news/nfl-how-to-watch-week-13-nfl-games-schedule-key-matchups-and-more" target="_blank" rel="noopener">NFL+: How to watch Week 13 NFL games — NFL.com (2026)</a></p>
+
+</article>
 <article class="story" id="hawks">
 <h2>Blackhawks shut out 3-0 in St. Louis <button type="button" class="ra-speak" data-ra-id="hawks" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
@@ -6027,7 +5993,7 @@ blockquote.quote {
 <article class="story" id="cfb">
 <h2>College football: title games today, playoff field Sunday <button type="button" class="ra-speak" data-ra-id="cfb" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
-<p>Five conference championships are played Saturday, led by Texas–Georgia for the SEC at 3 p.m. and UCLA–Indiana for the Big Ten at 7 p.m. Central; the full slate is in The Vigil. The playoff field is revealed Sunday.</p>
+<p>Five conference championships are played Saturday, led by Texas–Georgia for the SEC at 3 p.m. and UCLA–Indiana for the Big Ten at 7 p.m. Central; the full slate, with television and lines, is in Weekend Viewing on this page. The playoff field is revealed Sunday.</p>
 <p class="source">Source: <a href="https://www.cbssports.com/college-football/news/conference-championship-schedule-2026-tv-channels-streaming-saturday-kickoff-times/" target="_blank" rel="noopener">Conference championship schedule 2026 — CBS Sports (Dec. 2026)</a></p>
 
 </article>
@@ -6046,14 +6012,6 @@ blockquote.quote {
 <p class="source">Source: <a href="https://www.espn.com/nfl/recap/_/gameId/401873096" target="_blank" rel="noopener">Kenneth Walker’s 4th-quarter TD run and a strong defense send Chiefs to 17-10 win over Rams — AP via ESPN (Dec. 4, 2026)</a></p>
 
 </article>
-<article class="story" id="hoops">
-<h2>College hoops: Loyola routs Augustana; how Coleman closed out Purdue <button type="button" class="ra-speak" data-ra-id="hoops" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
-
-<p>Loyola beat Augustana (Ill.) 86-46 on Friday; Ryan Agarwal scored 13, and Elias Rapieque and Chris Jeffrey had 11 apiece, per Loyola athletics. At Iowa, the Des Moines Register broke down Ty’Reek Coleman’s second half in the Hawkeyes’ 67-66 win at Purdue on Dec. 1: all 19 of his points came after halftime, including Iowa’s final eight, as Ben McCollum went to small lineups and hunted switches.</p>
-<p class="source">Source: <a href="https://loyolaramblers.com/news/2026/12/4/mens-basketball-team-effort-leads-ramblers-past-vikings.aspx" target="_blank" rel="noopener">Team effort leads Ramblers past Vikings — Loyola Athletics (Dec. 4, 2026)</a></p>
-<p class="source">Source: <a href="https://www.desmoinesregister.com/story/sports/college/iowa/basketball-men/2026/12/04/iowa-mens-basketball-tyreek-coleman-ben-mccollum-hawkeyes-purdue/93020464007/" target="_blank" rel="noopener">A closer look at Ty’Reek Coleman’s takeover in Iowa’s win at Purdue — Des Moines Register (Dec. 4, 2026)</a></p>
-
-</article>
           </div>
         </div>
       <footer class="running-foot">
@@ -6061,11 +6019,11 @@ blockquote.quote {
         <div class="rf-row">
           <span class="logo"><img class="logo" src="../assets/img-13a15eb191d97e13.svg" alt="Joyce" width="68" height="20" /></span>
           <span class="rf-private">Private edition</span>
-          <span class="rf-folio">10</span>
+          <span class="rf-folio">9</span>
         </div>
       </footer>
 </div>
-<div class="press-sheet" id="print-11" data-folio="11" data-section="iron">
+<div class="press-sheet" id="print-10" data-folio="10" data-section="iron">
       <header class="running-head">
         <div class="rh-line">
           <span class="rh-name">The Paperback Writer</span>
@@ -6079,8 +6037,8 @@ blockquote.quote {
 <p class="motto"><i>Corpus et verbum</i> • Body and word</p>
 <article class="story workout break-out" id="gym">
 <div class="kicker">Gym Day</div><h2>Saturday · Legs and Core <button type="button" class="ra-speak" data-ra-id="gym" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
-<table class="workout-table"><thead><tr><th class="wk-n">No.</th><th class="wk-ex">Exercise</th><th class="wk-sr">Sets×reps</th><th class="wk-rest">Rest</th><th class="wk-rd">Read</th></tr></thead><tbody><tr><td class="wk-n">1</td><td class="wk-ex"><b>Squats</b><small>Quads</small></td><td class="wk-sr">4×5</td><td class="wk-rest">3–5 min</td><td class="wk-rd"><span class="wk-acts"><button type="button" class="wk-play" data-chapter="front" data-label="Front page" aria-label="Listen to Front page" title="Listen to Front page"><svg class="wk-ic-play" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg><svg class="wk-ic-pause" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button><a href="#print-2" data-go="front" aria-label="Read Front page between sets" title="Front page">read</a></span></td></tr><tr><td class="wk-n">2</td><td class="wk-ex"><b>Romanian Deadlift</b><small>Hamstrings</small></td><td class="wk-sr">3×8</td><td class="wk-rest">1–2 min</td><td class="wk-rd"><span class="wk-acts"><button type="button" class="wk-play" data-chapter="saturday" data-label="The Vigil" aria-label="Listen to The Vigil" title="Listen to The Vigil"><svg class="wk-ic-play" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg><svg class="wk-ic-pause" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button><a href="#print-3" data-go="saturday" aria-label="Read The Vigil between sets" title="The Vigil">read</a></span></td></tr><tr><td class="wk-n">3</td><td class="wk-ex"><b>Lunges</b><small>Quads</small></td><td class="wk-sr">3×8</td><td class="wk-rest">1–2 min</td><td class="wk-rd"><span class="wk-acts"><button type="button" class="wk-play" data-chapter="longread" data-label="The Long Read" aria-label="Listen to The Long Read" title="Listen to The Long Read"><svg class="wk-ic-play" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg><svg class="wk-ic-pause" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button><a href="#print-4" data-go="longread" aria-label="Read The Long Read between sets" title="The Long Read">read</a></span></td></tr><tr><td class="wk-n">4</td><td class="wk-ex"><b>Glute Kickback</b><small>Glutes</small></td><td class="wk-sr">3×8</td><td class="wk-rest">1–2 min</td><td class="wk-rd"><span class="wk-acts"><button type="button" class="wk-play" data-chapter="field" data-label="Field &amp; Fairway" aria-label="Listen to Field &amp; Fairway" title="Listen to Field &amp; Fairway"><svg class="wk-ic-play" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg><svg class="wk-ic-pause" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button><a href="#print-5" data-go="field" aria-label="Read Field &amp; Fairway between sets" title="Field &amp; Fairway">read</a></span></td></tr><tr><td class="wk-n">5</td><td class="wk-ex"><b>Single Leg Calf Raise</b><small>Calves</small></td><td class="wk-sr">3×8</td><td class="wk-rest">1–2 min</td><td class="wk-rd"><span class="wk-acts"><button type="button" class="wk-play" data-chapter="pew" data-label="The Pew" aria-label="Listen to The Pew" title="Listen to The Pew"><svg class="wk-ic-play" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg><svg class="wk-ic-pause" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button><a href="#print-6" data-go="pew" aria-label="Read The Pew between sets" title="The Pew">read</a></span></td></tr><tr><td class="wk-n">6</td><td class="wk-ex"><b>Planks</b><small>Abs · Upper</small></td><td class="wk-sr">3×8</td><td class="wk-rest">1–2 min</td><td class="wk-rd"><span class="wk-acts"><button type="button" class="wk-play" data-chapter="headlines" data-label="Headlines" aria-label="Listen to Headlines" title="Listen to Headlines"><svg class="wk-ic-play" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg><svg class="wk-ic-pause" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button><a href="#print-8" data-go="headlines" aria-label="Read Headlines between sets" title="Headlines">read</a></span></td></tr></tbody></table>
-<p class="wk-cardio"><span>Optional cardio</span> HIIT · Sprinting <span class="wk-acts"><button type="button" class="wk-play" data-chapter="business" data-label="Business" aria-label="Listen to Business" title="Listen to Business"><svg class="wk-ic-play" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg><svg class="wk-ic-pause" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button><a href="#print-9" data-go="business" aria-label="Read Business between sets" title="Business">read</a></span></p><p class="wk-note">Built on the college PPL sheet.</p>
+<table class="workout-table"><thead><tr><th class="wk-n">No.</th><th class="wk-ex">Exercise</th><th class="wk-sr">Sets×reps</th><th class="wk-rest">Rest</th><th class="wk-rd">Read</th></tr></thead><tbody><tr><td class="wk-n">1</td><td class="wk-ex"><b>Squats</b><small>Quads</small></td><td class="wk-sr">4×5</td><td class="wk-rest">3–5 min</td><td class="wk-rd"><span class="wk-acts"><button type="button" class="wk-play" data-chapter="front" data-label="Front page" aria-label="Listen to Front page" title="Listen to Front page"><svg class="wk-ic-play" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg><svg class="wk-ic-pause" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button><a href="#print-2" data-go="front" aria-label="Read Front page between sets" title="Front page">read</a></span></td></tr><tr><td class="wk-n">2</td><td class="wk-ex"><b>Romanian Deadlift</b><small>Hamstrings</small></td><td class="wk-sr">3×8</td><td class="wk-rest">1–2 min</td><td class="wk-rd"><span class="wk-acts"><button type="button" class="wk-play" data-chapter="saturday" data-label="The Vigil" aria-label="Listen to The Vigil" title="Listen to The Vigil"><svg class="wk-ic-play" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg><svg class="wk-ic-pause" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button><a href="#print-3" data-go="saturday" aria-label="Read The Vigil between sets" title="The Vigil">read</a></span></td></tr><tr><td class="wk-n">3</td><td class="wk-ex"><b>Lunges</b><small>Quads</small></td><td class="wk-sr">3×8</td><td class="wk-rest">1–2 min</td><td class="wk-rd"><span class="wk-acts"><button type="button" class="wk-play" data-chapter="longread" data-label="The Long Read" aria-label="Listen to The Long Read" title="Listen to The Long Read"><svg class="wk-ic-play" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg><svg class="wk-ic-pause" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button><a href="#print-4" data-go="longread" aria-label="Read The Long Read between sets" title="The Long Read">read</a></span></td></tr><tr><td class="wk-n">4</td><td class="wk-ex"><b>Glute Kickback</b><small>Glutes</small></td><td class="wk-sr">3×8</td><td class="wk-rest">1–2 min</td><td class="wk-rd"><span class="wk-acts"><button type="button" class="wk-play" data-chapter="field" data-label="Field &amp; Fairway" aria-label="Listen to Field &amp; Fairway" title="Listen to Field &amp; Fairway"><svg class="wk-ic-play" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg><svg class="wk-ic-pause" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button><a href="#print-5" data-go="field" aria-label="Read Field &amp; Fairway between sets" title="Field &amp; Fairway">read</a></span></td></tr><tr><td class="wk-n">5</td><td class="wk-ex"><b>Single Leg Calf Raise</b><small>Calves</small></td><td class="wk-sr">3×8</td><td class="wk-rest">1–2 min</td><td class="wk-rd"><span class="wk-acts"><button type="button" class="wk-play" data-chapter="pew" data-label="The Pew" aria-label="Listen to The Pew" title="Listen to The Pew"><svg class="wk-ic-play" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg><svg class="wk-ic-pause" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button><a href="#print-6" data-go="pew" aria-label="Read The Pew between sets" title="The Pew">read</a></span></td></tr><tr><td class="wk-n">6</td><td class="wk-ex"><b>Planks</b><small>Abs · Upper</small></td><td class="wk-sr">3×8</td><td class="wk-rest">1–2 min</td><td class="wk-rd"><span class="wk-acts"><button type="button" class="wk-play" data-chapter="headlines" data-label="Headlines" aria-label="Listen to Headlines" title="Listen to Headlines"><svg class="wk-ic-play" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg><svg class="wk-ic-pause" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button><a href="#print-7" data-go="headlines" aria-label="Read Headlines between sets" title="Headlines">read</a></span></td></tr></tbody></table>
+<p class="wk-cardio"><span>Optional cardio</span> HIIT · Sprinting <span class="wk-acts"><button type="button" class="wk-play" data-chapter="business" data-label="Business" aria-label="Listen to Business" title="Listen to Business"><svg class="wk-ic-play" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg><svg class="wk-ic-pause" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button><a href="#print-8" data-go="business" aria-label="Read Business between sets" title="Business">read</a></span></p><p class="wk-note">Built on the college PPL sheet.</p>
 </article>
 <article class="story word-desk" id="words">
 <h2>Word Desk <button type="button" class="ra-speak" data-ra-id="words" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
@@ -6129,11 +6087,11 @@ blockquote.quote {
         <div class="rf-row">
           <span class="logo"><img class="logo" src="../assets/img-13a15eb191d97e13.svg" alt="Joyce" width="68" height="20" /></span>
           <span class="rf-private">Private edition</span>
-          <span class="rf-folio">11</span>
+          <span class="rf-folio">10</span>
         </div>
       </footer>
 </div>
-<div class="press-sheet" id="print-12" data-folio="12" data-section="comics">
+<div class="press-sheet" id="print-11" data-folio="11" data-section="comics">
       <header class="running-head">
         <div class="rh-line">
           <span class="rh-name">The Paperback Writer</span>
@@ -6169,11 +6127,11 @@ blockquote.quote {
         <div class="rf-row">
           <span class="logo"><img class="logo" src="../assets/img-13a15eb191d97e13.svg" alt="Joyce" width="68" height="20" /></span>
           <span class="rf-private">Private edition</span>
-          <span class="rf-folio">12</span>
+          <span class="rf-folio">11</span>
         </div>
       </footer>
 </div>
-<div class="press-sheet" id="print-13" data-folio="13" data-section="comics">
+<div class="press-sheet" id="print-12" data-folio="12" data-section="comics">
       <header class="running-head">
         <div class="rh-line">
           <span class="rh-name">The Paperback Writer</span>
@@ -6212,13 +6170,13 @@ blockquote.quote {
         <div class="rf-row">
           <span class="logo"><img class="logo" src="../assets/img-13a15eb191d97e13.svg" alt="Joyce" width="68" height="20" /></span>
           <span class="rf-private">Private edition</span>
-          <span class="rf-folio">13</span>
+          <span class="rf-folio">12</span>
         </div>
       </footer>
 </div>
 </div>
   </div>
-<script type="application/json" id="rr-data">{"voice_label":"Liam (recorded voice)","date_label":"Saturday, December 5, 2026","rev":"2026-12-05","chapters":[{"id":"front","title":"Front page","file":"01-front.mp3","start":0.0,"duration":93.34},{"id":"saturday","title":"The Vigil","file":"02-saturday.mp3","start":93.34,"duration":132.94},{"id":"longread","title":"The Long Read","file":"03-longread.mp3","start":226.27,"duration":240.5},{"id":"field","title":"Field and Fairway","file":"04-field.mp3","start":466.78,"duration":58.68},{"id":"pew","title":"The Pew","file":"05-pew.mp3","start":525.46,"duration":164.5},{"id":"headlines","title":"Headlines","file":"06-headlines.mp3","start":689.95,"duration":48.89},{"id":"business","title":"Business","file":"07-business.mp3","start":738.84,"duration":106.42},{"id":"sports","title":"Sports","file":"08-sports.mp3","start":845.26,"duration":30.58},{"id":"iron","title":"Iron and Ink","file":"09-iron.mp3","start":875.83,"duration":41.16},{"id":"signoff","title":"Sign-off","file":"10-signoff.mp3","start":916.99,"duration":8.38}]}</script>
+<script type="application/json" id="rr-data">{"voice_label":"Liam (recorded voice)","date_label":"Saturday, December 5, 2026","rev":"2026-12-05","chapters":[{"id":"front","title":"Front page","file":"01-front.mp3","start":0.0,"duration":93.34},{"id":"saturday","title":"The Vigil","file":"02-saturday.mp3","start":93.34,"duration":187.9},{"id":"longread","title":"The Long Read","file":"03-longread.mp3","start":281.23,"duration":240.5},{"id":"field","title":"Field and Fairway","file":"04-field.mp3","start":521.74,"duration":58.68},{"id":"pew","title":"The Pew","file":"05-pew.mp3","start":580.42,"duration":98.09},{"id":"headlines","title":"Headlines","file":"06-headlines.mp3","start":678.5,"duration":48.89},{"id":"business","title":"Business","file":"07-business.mp3","start":727.39,"duration":106.42},{"id":"sports","title":"Sports","file":"08-sports.mp3","start":833.81,"duration":97.46},{"id":"iron","title":"Iron and Ink","file":"09-iron.mp3","start":931.27,"duration":41.16},{"id":"signoff","title":"Sign-off","file":"10-signoff.mp3","start":972.43,"duration":8.38}]}</script>
 <script>
 (function () {
   "use strict";
