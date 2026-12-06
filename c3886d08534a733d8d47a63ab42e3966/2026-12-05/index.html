@@ -283,7 +283,7 @@ body, body.tpw, .tpw-root, div.paper {
   font-family: "Source Serif Pro", serif; font-weight: 700;
   font-size: 22px; line-height: 1.15; margin: 12px 0 8px; letter-spacing: -0.01em;
 }
-.lead h2 { font-size: 26px; margin-top: 0; }
+.lead h2 { margin-top: 0; } /* same 22px story headline size as every other story */
 .dek { font-size: 14.5px; font-style: italic; color: var(--ink-soft); margin: -4px 0 8px; }
 .caption, .table-note {
   font-size: 11px; font-style: italic; color: var(--ink-soft); margin: 0 0 8px;
@@ -1062,19 +1062,19 @@ footer.colophon-bar .colophon {
   .gym p { font-size: 8.5pt; }
 
   .lead h2, article h2, .story h2 {
-    font-size: 13pt;
-    line-height: 1.1;
+    font-size: 16pt;
+    line-height: 1.12;
     margin: 6pt 0 4pt;
     column-span: all;
   }
-  .lead h2 { font-size: 15pt; margin-top: 0; margin-bottom: 3pt; }
+  .lead h2 { margin-top: 0; margin-bottom: 3pt; }
   .dek { font-size: 9pt; margin: 0 0 4pt; }
 
-  .lead p, .story p, article p { font-size: 9pt; line-height: 1.22; margin: 0 0 3.5pt; }
+  .lead p, .story p, article p { font-size: 10.5pt; line-height: 1.28; margin: 0 0 3.5pt; }
   .caption, .table-note { font-size: 7.5pt; margin: 0 0 4pt; }
   .source, .credit { font-size: 7.5pt; margin: 0 0 4pt; }
 
-  blockquote.quote { font-size: 9pt; line-height: 1.22; margin: 3pt 0 4pt; padding: 0 0 0 8pt; }
+  blockquote.quote { font-size: 10.5pt; line-height: 1.28; margin: 3pt 0 4pt; padding: 0 0 0 8pt; }
   blockquote.quote cite { font-size: 7.5pt; margin-top: 1pt; }
 
   .section-flag, .page-flag {
@@ -3781,7 +3781,7 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
   /* Pew leaf two (Worship & Parish Life): denser type so worship sections, Mass Times
      and Parish Events share one letter leaf. */
   .press-sheet:has(.pew-divider) .page-flow { font-size: 7.6pt; line-height: 1.17; }
-  .press-sheet:has(.pew-divider) article.story h2 { font-size: 10.5pt; margin: 3pt 0 1.5pt; }
+  .press-sheet:has(.pew-divider) article.story h2 { margin: 3pt 0 1.5pt; }
   .press-sheet:has(.pew-divider) article.story p { margin: 0 0 2pt; }
   .press-sheet:has(.pew-divider) .source, .press-sheet:has(.pew-divider) .sources,
   .press-sheet:has(.pew-divider) .src { font-size: 6pt; line-height: 1.1; margin: 0; }
@@ -3794,9 +3794,9 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
 }
 @media print {
   .press-sheet:has(.pew-divider) article.story p,
-  .press-sheet:has(.pew-divider) article.story li { font-size: 7.1pt; line-height: 1.15; }
+  .press-sheet:has(.pew-divider) article.story li { line-height: 1.28; }
   .press-sheet:has(.pew-divider) article.story p.source { font-size: 5.8pt; }
-  .press-sheet:has(.pew-divider) article.story h2 { font-size: 9.5pt; }
+  .press-sheet:has(.pew-divider) article.story h2 { }
   .press-sheet:has(.pew-divider) .pew-divider { margin: 0 0 2pt; padding: 1pt 0 1pt; }
   .press-sheet:has(.pew-divider) .pew-divider-title { font-size: 11pt; }
   .press-sheet:has(.pew-divider) table.pew-times .where { display: inline; font-size: 6pt; margin-left: 3pt; }
@@ -4049,12 +4049,10 @@ figure.story-photo img { width: 100%; max-width: 100%; height: auto; max-height:
   .press-sheet[data-section="iron"] .page-flow { grid-template-rows: auto auto 1fr; }
   .press-sheet[data-section="iron"] #words { font-size: 9.5pt; }
   .press-sheet[data-section="iron"] #words .word-blocks { font-size: 9.5pt; line-height: 1.3; }
-  .press-sheet[data-section="iron"] :is(#this-day, #thisday) p { font-size: 9.5pt; line-height: 1.3; }
-}
+  }
 @media print {
   .press-sheet[data-section="iron"] #words, .press-sheet[data-section="iron"] #words .word-blocks { font-size: 10.5pt; line-height: 1.35; }
-  .press-sheet[data-section="iron"] #thisday p, .press-sheet[data-section="iron"] #this-day p { font-size: 10.5pt; line-height: 1.35; }
-  .press-sheet[data-section="iron"] .workout-table td { padding-top: 9px; padding-bottom: 9px; }
+    .press-sheet[data-section="iron"] .workout-table td { padding-top: 9px; padding-bottom: 9px; }
 }
 
 /* Field & Fairway leaf (t366u): one continuous two-column flow (headlines do not span), so short outdoor items
@@ -4093,14 +4091,8 @@ figure.story-photo img { width: 100%; max-width: 100%; height: auto; max-height:
   .press-sheet:not(.is-front):not(.is-cover):not([data-section="comics"]):not([data-section="iron"]) .page-flow table.indexes th:not(:first-child) { white-space: normal; }
   .press-sheet:not(.is-front):not(.is-cover) .page-flow table.indexes td.num, .press-sheet:not(.is-front):not(.is-cover) .page-flow table.indexes td:nth-child(n+2):nth-last-child(-n+2) { white-space: nowrap; }
 }
-/* Autofit (fit_sheets.py): --fs / --lh set per leaf so type is sized to fill the two balanced columns. */
-@media print {
-  .press-sheet .page-flow[data-fit] article.story p, .press-sheet .page-flow[data-fit] article.story li { font-size: var(--fs); line-height: var(--lh); }
-  .press-sheet .page-flow[data-fit] article.story p.source, .press-sheet .page-flow[data-fit] article.story .source, .press-sheet .page-flow[data-fit] .credit { font-size: calc(var(--fs) * 0.78); line-height: 1.22; }
-  .press-sheet .page-flow[data-fit] figure.story-photo .cutline { font-size: calc(var(--fs) * 0.85); }
-  .press-sheet .page-flow[data-fit] article.story h2 { font-size: calc(var(--fs) * 1.5); line-height: 1.12; }
-  .press-sheet .page-flow[data-fit] table.indexes { font-size: calc(var(--fs) * 0.85); }
-}
+/* Autofit of story body and headlines was retired Dec. 5, 2026 (standard type scale). */
+
 
 /* Iron & Ink, online (>=700px): same three-column plan as the print leaf. The gym card and Word Desk take columns 1-2;
    This Day in History takes column 3 as one stack: headline, the photo at its natural aspect (never cropped) and its
@@ -4131,9 +4123,103 @@ figure.story-photo img { width: 100%; max-width: 100%; height: auto; max-height:
   .press-sheet[data-section="iron"] .page-flow:has(.no-photo) #words .word-blocks h3 { font-size: 9pt; }
 }
 
+/* Headlines never split across a column or a page, and a headline is never left floating at
+   the bottom of a column without its body. The body may continue in the next column, but the
+   headline keeps at least the first two or three lines of story TEXT with it in the same
+   column. Pictures, captions and credits do not count as body: a headline followed only by a
+   photo, with the text starting in the next column, is a violation. If the headline plus those
+   opening lines will not fit, the whole headline moves to the top of the next column. */
+.press-sheet .page-flow article.story > h2,
+.press-sheet .page-flow article.lead > h2,
+.panel .flow article.story > h2,
+.panel .flow article.lead > h2 {
+  break-inside: avoid;
+  page-break-inside: avoid;
+  -webkit-column-break-inside: avoid;
+  break-after: avoid;
+  page-break-after: avoid;
+  -webkit-column-break-after: avoid;
+  orphans: 3;
+  widows: 3;
+}
+.press-sheet .page-flow article.story > h2 + p,
+.press-sheet .page-flow article.lead > h2 + p,
+.panel .flow article.story > h2 + p,
+.panel .flow article.lead > h2 + p {
+  break-before: avoid;
+  page-break-before: avoid;
+  -webkit-column-break-before: avoid;
+  orphans: 3;
+  widows: 3;
+}
+h2.hed-col-break,
+.press-sheet .page-flow h2.hed-col-break,
+.panel .flow h2.hed-col-break {
+  break-before: column;
+  page-break-before: always;
+  -webkit-column-break-before: always;
+}
+
+/* ===== Standard type scale (Dec. 5, 2026) =====
+   Story body is 10.5pt / 1.28 in print and 15px online; story headlines are 16pt / 1.12
+   in print and 22px online, one size each across the whole paper. Autofit no longer
+   scales body or headlines. Exceptions keep their own fixed styles: tables and scores,
+   Mass times, liturgy and glance boxes, mastheads, tabs, captions, credits, source
+   lines, comics, the gym card and the Word Desk. */
+:root {
+  --story-body: 10.5pt;
+  --story-body-lh: 1.28;
+  --story-hed: 16pt;
+  --story-hed-lh: 1.12;
+  --story-body-screen: 15px;
+  --story-hed-screen: 22px;
+}
+.lead p, .story p, article.story p, article.lead p, article.story li, article.lead li,
+blockquote.quote {
+  font-size: var(--story-body-screen);
+}
+.lead h2, article h2, .story h2, article.story > h2, article.lead > h2 {
+  font-size: var(--story-hed-screen);
+}
+@media print {
+  .press-sheet article.story > h2,
+  .press-sheet article.lead > h2,
+  .press-sheet .page-flow article.story h2,
+  .press-sheet .page-flow article.lead h2 {
+    font-size: var(--story-hed) !important;
+    line-height: var(--story-hed-lh) !important;
+  }
+  .press-sheet article.story > p:not(.source):not(.caption):not(.credit):not(.unum-cite):not(.cutline),
+  .press-sheet article.lead > p:not(.source):not(.caption):not(.credit):not(.unum-cite):not(.cutline),
+  .press-sheet article.story li,
+  .press-sheet article.lead li,
+  .press-sheet article.story blockquote.quote,
+  .press-sheet article.lead blockquote.quote {
+    font-size: var(--story-body) !important;
+    line-height: var(--story-body-lh) !important;
+  }
+  /* Exceptions: source lines, captions, credits stay at their fixed agate size. */
+  .press-sheet article.story p.source,
+  .press-sheet article.lead p.source,
+  .press-sheet .source,
+  .press-sheet .credit,
+  .press-sheet .caption,
+  .press-sheet .cutline,
+  .press-sheet figure.story-photo .credit,
+  .press-sheet figure.story-photo .cutline { font-size: 7.5pt !important; line-height: 1.22 !important; }
+  /* Mass Times / Parish Events headings and gym / Word Desk keep their own styles. */
+  .press-sheet article.pew-foot > h2,
+  .press-sheet article.workout > h2,
+  .press-sheet article.word-desk > h2,
+  .press-sheet .gym h2 { font-size: revert !important; line-height: revert !important; }
+  .press-sheet article.workout p,
+  .press-sheet article.word-desk p,
+  .press-sheet .gym p { font-size: revert !important; line-height: revert !important; }
+}
+
 </style>
 <noscript><style>@supports not selector(:has(*)){.panel{display:none!important}.panel[data-view=front],.panel.is-on{display:block!important}}</style></noscript>
-<style>@media print{.press-sheet[data-section=comics] .dilbert-strip img{max-height:1.92in!important}}@media print{.press-sheet[data-section=pew] .comic-catholic img{max-height:1.4in!important;max-width:1.4in!important}}@media print{.press-sheet[data-section=front] .story-photo img{max-height:2.2in}}@media print{.press-sheet[data-section=artarch] .story-photo img{max-height:1.55in;object-position:50% 36%}}@media print{.press-sheet[data-section=comics] .comic img{max-height:1.36in;width:auto;max-width:100%;margin:0 auto;display:block}.press-sheet[data-section=comics] .comic.strip-square img{max-height:1.75in}.press-sheet[data-section=comics] .dilbert-strip img{max-height:0.88in}.press-sheet[data-section=comics] .dilbert-strip.is-sunday img{max-height:1.35in}}@media print{.press-sheet:has(.pew-divider) .page-flow{font-size:8.3pt;line-height:1.2}.press-sheet:has(.pew-divider) .page-flow .source{font-size:6.4pt}}</style>
+<style>@media print{.press-sheet[data-section=comics] .dilbert-strip img{max-height:1.92in!important}}@media print{.press-sheet[data-section=pew] .comic-catholic img{max-height:1.4in!important;max-width:1.4in!important}}@media print{.press-sheet[data-section=front] .story-photo img{max-height:2.2in}}@media print{.press-sheet[data-section=artarch] .story-photo img{max-height:1.55in;object-position:50% 36%}}@media print{.press-sheet[data-section=comics] .comic img{max-height:1.36in;width:auto;max-width:100%;margin:0 auto;display:block}.press-sheet[data-section=comics] .comic.strip-square img{max-height:1.75in}.press-sheet[data-section=comics] .dilbert-strip img{max-height:0.88in}.press-sheet[data-section=comics] .dilbert-strip.is-sunday img{max-height:1.35in}}</style>
 </head>
 <body class="tpw">
   <div class="paper" id="paper" data-layout="single" data-theme="system">
@@ -4299,14 +4385,14 @@ figure.story-photo img { width: 100%; max-width: 100%; height: auto; max-height:
 </figure></div>
 <article class="lead" id="lead">
 <h2>Employers cut 6,000 jobs in November; unemployment slips to 4.0% <button type="button" class="ra-speak" data-ra-id="lead" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
-<p>U.S. payrolls fell by 6,000 in November, against economists’ expectations of a gain of roughly 86,000 to 90,000, the Labor Department reported Friday, CNBC said. The unemployment rate fell to 4.0% from 4.1% as 178,000 people left the labor force, and job gains for September and October were revised down by a combined 78,000.</p>
+<p>U.S. payrolls fell by 6,000 in November, against economists’ expectations of a gain of roughly 86,000 to 90,000, the Labor Department reported Friday, CNBC said. The unemployment rate fell to 4.0% from 4.1%, and job gains for September and October were revised down by a combined 78,000.</p>
 <p>Stocks fell after the report: the S&amp;P 500 lost 1.47% and the Nasdaq 2.37%, while the 10-year Treasury yield eased to 5.02%, AP and market data showed.</p>
 <p class="source">Source: <a href="https://www.cnbc.com/2026/12/04/jobs-report-november-2026-.html" target="_blank" rel="noopener">Jobs report November 2026 — CNBC (Dec. 4, 2026)</a></p>
 
 </article>
 <section class="gym break-out" aria-label="Gym Day"><div class="kicker">Today</div><h2>Gym Day: Saturday is Legs and Core</h2><p>Squats, Romanian Deadlift, Lunges, Glute Kickback, Single Leg Calf Raise, Planks. Optional cardio: HIIT · Sprinting. Built on the college PPL sheet. <a href="#print-11" data-go="iron" data-id="gym">Open Iron &amp; Ink →</a></p></section>
-<section class="quad"><div class="section-flag"><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg><span>What’s News</span><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg></div><div class="quad-body"><div class="quad-col"><div class="quad-cell"><a href="#print-3" data-go="saturday" data-id="cfbslate"><div class="sec">The Vigil</div><p>Championship Saturday: Texas–Georgia at 3 p.m., UCLA–Indiana at 7 p.m.; a 1940 Irish Christmas table; Mass prep for Advent II.</p></a></div><div class="quad-cell"><a href="#print-6" data-go="pew" data-id="patriarchs"><div class="sec">The Pew</div><p>Pope Leo XIV assents to the removal of two Eastern Catholic patriarchs; page two: St. Sabbas, the week to the Immaculate Conception, and confession times.</p></a></div></div><div class="quad-col"><div class="quad-cell"><a href="#print-8" data-go="headlines" data-id="f16"><div class="sec">Headlines</div><p>U.S. F-16 down near Hormuz, pilot rescued; Bolton sentenced; a challenge to Mayor Johnson’s petitions moves to phase two.</p></a></div><div class="quad-cell"><a href="#print-9" data-go="business" data-id="closes"><div class="sec">Business</div><p>Stocks slide on the jobs report; Nvidia delays its quarterly filing; PE adds to aerospace; Anduril opens in Tel Aviv.</p></a></div></div></div></section>
-<section class="quad"><div class="section-flag"><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg><span>In the sections</span><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg></div><div class="quad-body"><div class="quad-col"><div class="quad-cell"><a href="#print-4" data-go="longread" data-id="readlead"><div class="sec">The Long Read</div><p>If You Only Read Three: a Sun-Times investigation of Chicago grocery access, Advent with Ruth, and wartime Christmas fare.</p></a></div><div class="quad-cell"><a href="#print-5" data-go="field" data-id="hero"><div class="sec">Field &amp; Fairway</div><p>Iowa’s first gun deer season opens today; Whistling Straits is Course of the Week; Scheffler leads the Hero World Challenge.</p></a></div></div><div class="quad-col"><div class="quad-cell"><a href="#print-10" data-go="sports" data-id="nfl"><div class="sec">Sports</div><p>Bears host Jacksonville Sunday; Blackhawks shut out 3-0 in St. Louis.</p></a></div><div class="quad-cell"><a href="#print-11" data-go="iron" data-id="gym"><div class="sec">Iron &amp; Ink</div><p>Saturday is legs; the Word Desk keeps vigil.</p></a></div></div></div></section>
+<section class="quad"><div class="section-flag"><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg><span>What’s News</span><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg></div><div class="quad-body"><div class="quad-col"><div class="quad-cell"><a href="#print-3" data-go="saturday" data-id="cfbslate"><div class="sec">The Vigil</div><p>Championship Saturday: Texas–Georgia at 3 p.m., UCLA–Indiana at 7 p.m.; a 1940 Irish Christmas table; Mass prep for Advent II.</p></a></div><div class="quad-cell"><a href="#print-6" data-go="pew" data-id="patriarchs"><div class="sec">The Pew</div><p>Pope Leo XIV assents to the removal of two Eastern Catholic patriarchs; page two: St. Sabbas, the week to the Immaculate Conception, and confession times.</p></a></div></div><div class="quad-col"><div class="quad-cell"><a href="#print-8" data-go="headlines" data-id="f16"><div class="sec">Headlines</div><p>U.S. F-16 down near Hormuz, pilot rescued; Bolton sentenced; a challenge to Mayor Johnson’s petitions moves to phase two.</p></a></div><div class="quad-cell"><a href="#print-9" data-go="business" data-id="closes"><div class="sec">Business</div><p>Stocks slide on the jobs report; Nvidia delays its quarterly filing.</p></a></div></div></div></section>
+<section class="quad"><div class="section-flag"><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg><span>In the sections</span><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg></div><div class="quad-body"><div class="quad-col"><div class="quad-cell"><a href="#print-4" data-go="longread" data-id="readlead"><div class="sec">The Long Read</div><p>If You Only Read Three: a Sun-Times investigation of Chicago grocery access, Advent with Ruth, and wartime Christmas fare.</p></a></div><div class="quad-cell"><a href="#print-5" data-go="field" data-id="hero"><div class="sec">Field &amp; Fairway</div><p>Iowa’s first gun deer season opens today; Whistling Straits is Course of the Week.</p></a></div></div><div class="quad-col"><div class="quad-cell"><a href="#print-10" data-go="sports" data-id="nfl"><div class="sec">Sports</div><p>Bears host Jacksonville Sunday; Blackhawks shut out 3-0 in St. Louis.</p></a></div><div class="quad-cell"><a href="#print-11" data-go="iron" data-id="gym"><div class="sec">Iron &amp; Ink</div><p>Saturday is legs; the Word Desk keeps vigil.</p></a></div></div></div></section>
 </div>
 <section class="front-glance" aria-label="Today at a glance"><div class="glance-col" data-glance="weather">
 <h3>Weather</h3>
@@ -4342,11 +4428,11 @@ figure.story-photo img { width: 100%; max-width: 100%; height: auto; max-height:
 <article class="story" id="cfbslate">
 <h2>Conference championship Saturday <button type="button" class="ra-speak" data-ra-id="cfbslate" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
+<p>Five title games, kickoffs Central, with TV and the favorite’s line as listed by CBS Sports. The College Football Playoff field is announced Sunday.</p>
 <figure class="story-photo">
 <img src="../assets/img-0667ad2b57774d77.svg" alt="Players celebrate on a confetti-covered stage with an SEC championship trophy." width="1200" height="675" />
 <figcaption><span class="cutline">A team celebrates with an SEC championship trophy.</span><span class="credit"><a href="https://www.cbssports.com/college-football/news/conference-championship-schedule-2026-tv-channels-streaming-saturday-kickoff-times/" target="_blank" rel="noopener">Photograph published with CBS Sports’ championship schedule</a></span></figcaption>
 </figure>
-<p>Five title games, kickoffs Central, with TV and the favorite’s line as listed by CBS Sports. The College Football Playoff field is announced Sunday.</p>
 <table class="indexes">
 <thead><tr><th data-label="Kickoff (CT)">Kickoff (CT)</th><th data-label="Game">Game</th><th data-label="TV">TV</th><th data-label="Line">Line</th></tr></thead>
 <tbody>
@@ -4417,11 +4503,11 @@ figure.story-photo img { width: 100%; max-width: 100%; height: auto; max-height:
 <article class="story" id="read1">
 <h2>Three years ago, Chicago’s South Side and West Side had few full-service grocers. It’s gotten even worse now <button type="button" class="ra-speak" data-ra-id="read1" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
+<p>By Mariah Rush and Alden Loury, Chicago Sun-Times and WBEZ, Dec. 4, 2026. After Yellow Banana closed seven Save A Lot stores in late July, the number of Chicagoans living more than a mile from a major grocer rose by 31,300, or nearly 43%, to nearly 105,000 across 30 community areas, about three in four of them Black. For Black Chicagoans, low food access rose 57%, more than for any other racial group, and the impact fell mainly on six South Side community areas. The stores had been backed by $13.5 million in city funding.</p>
 <figure class="story-photo">
 <img src="../assets/img-42dfcbe81d192a01.svg" alt="A woman in a white knit cap and tan coat reaches into a refrigerated grocery case; bottles of hot sauce stand on a rack in the foreground." width="1200" height="685" />
 <figcaption><span class="cutline">A shopper reaches into a grocery case for packaged fish.</span><span class="credit"><a href="https://chicago.suntimes.com/the-watchdogs/2026/12/04/south-west-sides-full-service-grocers-supermarkets-food-desert-worse" target="_blank" rel="noopener">Photograph published with the Chicago Sun-Times / WBEZ investigation</a></span></figcaption>
 </figure>
-<p>By Mariah Rush and Alden Loury, Chicago Sun-Times and WBEZ, Dec. 4, 2026. After Yellow Banana closed seven Save A Lot stores in late July, the number of Chicagoans living more than a mile from a major grocer rose by 31,300, or nearly 43%, to nearly 105,000 across 30 community areas, about three in four of them Black. For Black Chicagoans, low food access rose 57%, more than for any other racial group, and the impact fell mainly on six South Side community areas. The stores had been backed by $13.5 million in city funding.</p>
 <p class="source">Source: <a href="https://chicago.suntimes.com/the-watchdogs/2026/12/04/south-west-sides-full-service-grocers-supermarkets-food-desert-worse" target="_blank" rel="noopener">Three years ago, Chicago’s South Side and West Side had few full-service grocers. It’s gotten even worse now — Chicago Sun-Times / WBEZ (Dec. 4, 2026)</a></p>
 
 </article>
@@ -4435,11 +4521,11 @@ figure.story-photo img { width: 100%; max-width: 100%; height: auto; max-height:
 <article class="story" id="read3">
 <h2>‘Of interest to women’ in 1940: the ‘sacred’ Christmas dinner <button type="button" class="ra-speak" data-ra-id="read3" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
+<p>Unsigned archive column (first published Dec. 20, 1940), resurfaced in The Irish Times’ Times Past series, Dec. 2, 2026. War in Europe had stripped Irish tables of pineapples, figs and bananas, but the writer advises a cold Christmas luncheon of spiced beef, ham boiled with a pint of beer and studded with cloves, and a turkey at 15 minutes a pound.</p>
 <figure class="story-photo">
 <img src="../assets/img-335054327c6358a9.svg" alt="Illustration for The Irish Times’ Times Past series: a family at a Christmas table." width="1200" height="630" />
 <figcaption><span class="cutline">Illustration for The Irish Times’ Times Past series: a family at a Christmas table.</span><span class="credit"><a href="https://www.irishtimes.com/food/2026/12/02/of-interest-to-women-in-1940-the-sacred-christmas-dinner/" target="_blank" rel="noopener">Illustration published with The Irish Times’ Times Past article</a></span></figcaption>
 </figure>
-<p>Unsigned archive column (first published Dec. 20, 1940), resurfaced in The Irish Times’ Times Past series, Dec. 2, 2026. War in Europe had stripped Irish tables of pineapples, figs and bananas, but the writer advises a cold Christmas luncheon of spiced beef, ham boiled with a pint of beer and studded with cloves, and a turkey at 15 minutes a pound.</p>
 <p class="source">Source: <a href="https://www.irishtimes.com/food/2026/12/02/of-interest-to-women-in-1940-the-sacred-christmas-dinner/" target="_blank" rel="noopener">‘Of interest to women’ in 1940: the ‘sacred’ Christmas dinner — The Irish Times (Dec. 2, 2026)</a></p>
 
 </article>
@@ -4459,11 +4545,11 @@ figure.story-photo img { width: 100%; max-width: 100%; height: auto; max-height:
 <article class="story" id="hero">
 <h2>Scheffler leads Hero World Challenge at 10 under <button type="button" class="ra-speak" data-ra-id="hero" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
+<p>Scottie Scheffler shot to the top after two rounds at the Hero World Challenge in the Bahamas at 10 under par (134), one ahead of Xander Schauffele (135), with J.J. Spaun at 8 under and Matt Fitzpatrick at 7 under; host Tiger Woods was last in the 20-man field at 8 over (152) after a 75, AP and CBS Sports reported.</p>
 <figure class="story-photo">
 <img src="../assets/img-66a4cf3970844581.svg" alt="A golfer at the Hero World Challenge." width="1200" height="675" />
 <figcaption><span class="cutline">A golfer at the Hero World Challenge.</span><span class="credit"><a href="https://www.cbssports.com/golf/news/hero-world-challenge-leaderboard-2026-live-updates-tiger-woods-round-2/live/" target="_blank" rel="noopener">Photograph published with CBS Sports’ leaderboard report</a></span></figcaption>
 </figure>
-<p>Scottie Scheffler shot to the top after two rounds at the Hero World Challenge in the Bahamas at 10 under par (134), one ahead of Xander Schauffele (135), with J.J. Spaun at 8 under and Matt Fitzpatrick at 7 under; host Tiger Woods was last in the 20-man field at 8 over (152) after a 75, AP and CBS Sports reported.</p>
 <p class="source">Source: <a href="https://apnews.com/article/scheffler-tiger-woods-schauffele-hero-world-challenge-75147dc733324c21ea0f8333b2f9ff6a" target="_blank" rel="noopener">Scheffler builds a 1-shot lead at Hero World Challenge. Tiger Woods remains in last after a 75 — AP (Dec. 4, 2026)</a></p>
 <p class="source">Source: <a href="https://www.cbssports.com/golf/news/hero-world-challenge-leaderboard-2026-live-updates-tiger-woods-round-2/live/" target="_blank" rel="noopener">2026 Hero World Challenge leaderboard: Scottie Scheffler grabs lead — CBS Sports (Dec. 4, 2026)</a></p>
 
@@ -4485,11 +4571,11 @@ figure.story-photo img { width: 100%; max-width: 100%; height: auto; max-height:
 <article class="story" id="course">
 <h2>Course of the Week: Whistling Straits (Straits Course), Kohler, Wis. <button type="button" class="ra-speak" data-ra-id="course" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
+<p>Where: Lake Michigan shore near Sheboygan, Wis.; Kohler places the village about two hours north of Chicago, 142 miles from O’Hare (Golf in CHI). Architect and style: Pete Dye, opened 1998; a walking-only, links-style course along two miles of shoreline, with about 1,000 bunkers and no rakes (Golf Digest). Highlights: PGA Championships in 2004, 2010 and 2015, and the 2021 Ryder Cup. Signature hole: No. 17, “Pinched Nerve,” a 223-yard par 3 whose green is guarded left by a 20-foot drop and, beyond it, Lake Michigan (Kohler). Rankings: Golf Digest 2025–26 puts it No. 26 among America’s 100 Greatest, No. 4 among the 100 Greatest Public and No. 1 in Wisconsin. Access: a public course; Kohler says non-resort guests may face booking restrictions on the Straits. Season: Wisconsin resorts run roughly May through October (Golf in CHI).</p>
 <figure class="story-photo">
 <img src="../assets/img-50fadf7af200ebce.svg" alt="A green on a bluff above Lake Michigan at Whistling Straits, with bunkers, dunes and the lake beyond." width="1280" height="852" />
 <figcaption><span class="cutline">A green above Lake Michigan at Whistling Straits, Kohler, Wis.</span><span class="credit"><a href="https://commons.wikimedia.org/wiki/File:Whistling_Straits_golf_course,_far_shot.jpg" target="_blank" rel="noopener">Specialkboyle, public domain, via Wikimedia Commons</a></span></figcaption>
 </figure>
-<p>Where: Lake Michigan shore near Sheboygan, Wis.; Kohler places the village about two hours north of Chicago, 142 miles from O’Hare (Golf in CHI). Architect and style: Pete Dye, opened 1998; a walking-only, links-style course along two miles of shoreline, with about 1,000 bunkers and no rakes (Golf Digest). Highlights: PGA Championships in 2004, 2010 and 2015, and the 2021 Ryder Cup. Signature hole: No. 17, “Pinched Nerve,” a 223-yard par 3 whose green is guarded left by a 20-foot drop and, beyond it, Lake Michigan (Kohler). Rankings: Golf Digest 2025–26 puts it No. 26 among America’s 100 Greatest, No. 4 among the 100 Greatest Public and No. 1 in Wisconsin. Access: a public course; Kohler says non-resort guests may face booking restrictions on the Straits. Season: Wisconsin resorts run roughly May through October (Golf in CHI).</p>
 <p class="source">Source: <a href="https://www.golfdigest.com/courses/wi/whistling-straits-straits-course" target="_blank" rel="noopener">Whistling Straits: Straits Course — Golf Digest (2025–26 ranking)</a></p>
 <p class="source">Source: <a href="https://www.kohlerwisconsin.com/golf/whistling-straits/the-straits/the-straits-hole-by-hole/no-17-pinched-nerve" target="_blank" rel="noopener">No. 17 Pinched Nerve, The Straits hole by hole — Kohler Wisconsin (accessed Dec. 5, 2026)</a></p>
 <p class="source">Source: <a href="https://www.kohlerwisconsin.com/faq" target="_blank" rel="noopener">Golf: Frequently Asked Questions — Kohler Wisconsin (accessed Dec. 5, 2026)</a></p>
@@ -4503,26 +4589,12 @@ figure.story-photo img { width: 100%; max-width: 100%; height: auto; max-height:
 <p class="source">Source: <a href="https://www.iowadnr.gov/news-release/2026-11-17/iowas-most-popular-deer-seasons-are-right-around-corner" target="_blank" rel="noopener">Iowa’s most popular deer seasons are right around the corner — Iowa DNR (Nov. 17, 2026)</a></p>
 
 </article>
-<article class="story" id="ildeer">
-<h2>Illinois: second firearm deer season runs through Sunday <button type="button" class="ra-speak" data-ra-id="ildeer" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
-
-<p>Illinois’ second firearm deer season is Dec. 3–6, followed by a muzzleloader-only season Dec. 11–13, Illinois DNR says. In the 15 CWD-surveillance counties, including Kane, DeKalb, McHenry and Will, deer must be checked in person the same day, 8 a.m. to 8 p.m..</p>
-<p class="source">Source: <a href="https://dnr.illinois.gov/hunting/deerfirearmmuzzleloader.html" target="_blank" rel="noopener">Deer Firearm and Muzzleloader Hunting Information — Illinois DNR (2026 season)</a></p>
-
-</article>
 <article class="story" id="wideer">
 <h2>Wisconsin: late-season deer options; DNR warns on early ice <button type="button" class="ra-speak" data-ra-id="wideer" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
 <p>With Wisconsin’s nine-day gun season closed, muzzleloader hunting runs through Dec. 9, a statewide antlerless-only hunt Dec. 10–13 and an antlerless-only holiday hunt Dec. 24–Jan. 1 in select Farmland Zone units, the Wisconsin DNR said Friday. The DNR also urged anglers to stay off early ice.</p>
 <p class="source">Source: <a href="https://dnr.wisconsin.gov/newsroom/release/132536" target="_blank" rel="noopener">Hunters Are Encouraged To Take Advantage Of Late-Season Opportunities — Wisconsin DNR (Dec. 4, 2026)</a></p>
 <p class="source">Source: <a href="https://dnr.wisconsin.gov/newsroom/release/132551" target="_blank" rel="noopener">DNR Urges Caution On Early Ice Covers — Wisconsin DNR (Dec. 4, 2026)</a></p>
-
-</article>
-<article class="story" id="mnfish">
-<h2>Minnesota: Mille Lacs winter walleye limit cut to two; ice still thin <button type="button" class="ra-speak" data-ra-id="mnfish" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
-
-<p>Anglers on Mille Lacs may keep two walleyes longer than 17 inches this winter, only one over 20 inches, from Dec. 1 through Feb. 28, 2027, the Minnesota DNR said. Few northeastern lakes have safe ice, officers report. Pheasant and grouse seasons run through Jan. 3.</p>
-<p class="source">Source: <a href="https://www.dnr.state.mn.us/news/2026/11/23/minnesota-dnr-sets-two-walleye-limit-winter-fishing-mille-lacs-lake" target="_blank" rel="noopener">Minnesota DNR sets two-walleye limit for winter fishing on Mille Lacs Lake — Minnesota DNR (Nov. 23, 2026)</a></p>
 
 </article>
 </div>
@@ -4541,11 +4613,11 @@ figure.story-photo img { width: 100%; max-width: 100%; height: auto; max-height:
 <article class="story" id="patriarchs">
 <h2>Pope Leo XIV assents to removal of two Eastern Catholic patriarchs <button type="button" class="ra-speak" data-ra-id="patriarchs" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
+<p>Pope Leo XIV gave his assent to decisions of the synods of the Syriac Catholic and Armenian Catholic Churches removing Patriarch Ignace Youssif III Younan, Syriac Catholic Patriarch of Antioch since 2009, and Patriarch Raphaël Bedros XXI Minassian, Armenian Catholic Patriarch of Cilicia since 2021, Vatican News reported Friday. The decisions were taken under the motu proprio Mutua concordia of Aug. 29, 2026. Cardinal Claudio Gugerotti, prefect of the Dicastery for the Eastern Churches, said, “Even in the most difficult circumstances, the unity of the Church and fidelity to her mission must guide our actions.”</p>
 <figure class="story-photo">
 <img src="../assets/img-811e36f456768a46.svg" alt="A cross atop a church bell tower." width="1200" height="675" />
 <figcaption><span class="cutline">A cross atop a church bell tower.</span><span class="credit"><a href="https://www.vaticannews.va/en/pope/news/2026-12/pope-leo-xiv-affirms-removal-patriarchs-antioch-armenians.html" target="_blank" rel="noopener">Photograph published with Vatican News’ report</a></span></figcaption>
 </figure>
-<p>Pope Leo XIV gave his assent to decisions of the synods of the Syriac Catholic and Armenian Catholic Churches removing Patriarch Ignace Youssif III Younan, Syriac Catholic Patriarch of Antioch since 2009, and Patriarch Raphaël Bedros XXI Minassian, Armenian Catholic Patriarch of Cilicia since 2021, Vatican News reported Friday. The decisions were taken under the motu proprio Mutua concordia of Aug. 29, 2026. Cardinal Claudio Gugerotti, prefect of the Dicastery for the Eastern Churches, said, “Even in the most difficult circumstances, the unity of the Church and fidelity to her mission must guide our actions.”</p>
 <p class="source">Source: <a href="https://www.vaticannews.va/en/pope/news/2026-12/pope-leo-xiv-affirms-removal-patriarchs-antioch-armenians.html" target="_blank" rel="noopener">Pope Leo XIV affirms removal of patriarchs of Antioch and of the Armenians — Vatican News (Dec. 4, 2026)</a></p>
 
 </article>
@@ -4553,7 +4625,7 @@ figure.story-photo img { width: 100%; max-width: 100%; height: auto; max-height:
 <h2>Ut Unum Sint <span class="unum-en">That they may be one</span> <button type="button" class="ra-speak" data-ra-id="unum" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 <p class="unum-cite">John 17:21</p>
 
-<p>Orthodox in America: The chancellor of the Greek Orthodox Archdiocese of America called for dialogue after four jurisdictions — the Antiochian, Serbian (New Gracanica-Midwestern), Romanian and OCA — said in a Dec. 1 letter they were suspending participation in the Assembly of Canonical Orthodox Bishops, citing the ordination of Alexander Belya, the Union of Orthodox Journalists reported. Anglicans: Secretary General Anthony Poggo issued the Anglican Communion’s Advent message.</p>
+<p>Orthodox in America: the chancellor of the Greek Orthodox Archdiocese of America called for dialogue after four jurisdictions — the Antiochian, Serbian (New Gracanica-Midwestern), Romanian and OCA — said in a Dec. 1 letter they were suspending participation in the Assembly of Canonical Orthodox Bishops, the Union of Orthodox Journalists reported. Anglicans: Secretary General Anthony Poggo issued the Anglican Communion’s Advent message.</p>
 <p class="source">Source: <a href="https://uoj.news/news/goarch-chancellor-calls-for-dialogue-after-four-jurisdictions-suspend-assembly-participation/" target="_blank" rel="noopener">GOARCH chancellor calls for dialogue after four jurisdictions suspend Assembly participation — Union of Orthodox Journalists (Dec. 4, 2026)</a></p>
 <p class="source">Source: <a href="https://www.anglicannews.org/news/2026/12/the-secretary-general-of-the-anglican-communions-advent-message.aspx" target="_blank" rel="noopener">The Secretary General of the Anglican Communion’s Advent message — Anglican Communion News Service (Dec. 2026)</a></p>
 
@@ -4571,11 +4643,11 @@ figure.story-photo img { width: 100%; max-width: 100%; height: auto; max-height:
 <article class="story" id="saint">
 <h2>Saint of the day: St. Sabbas the Sanctified (439–532) <button type="button" class="ra-speak" data-ra-id="saint" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
+<p>The 1962 calendar commemorates St. Sabbas (Sabas) today within the Advent feria; the current Roman calendar keeps the Saturday of the First Week of Advent. Born in Cappadocia, Sabbas lived mainly in Palestine as a monk and priest and founded several monasteries, most notably Mar Saba, in the Judean desert.</p>
 <figure class="story-photo">
 <img src="../assets/img-e809b9e3c707d4e4.svg" alt="Icon of the Dormition of St. Sabbas the Sanctified by Philotheos Skoufos: monks gather around the saint&#x27;s bier before the monastery." width="960" height="848" />
 <figcaption><span class="cutline">The Dormition of Sabbas the Sanctified, icon by Philotheos Skoufos (c. 1656).</span><span class="credit"><a href="https://commons.wikimedia.org/wiki/File:The_Dormition_of_Sabbas_the_Sanctified.png" target="_blank" rel="noopener">Philotheos Skoufos, public domain, via Wikimedia Commons</a></span></figcaption>
 </figure>
-<p>The 1962 calendar commemorates St. Sabbas (Sabas) today within the Advent feria; the current Roman calendar keeps the Saturday of the First Week of Advent. Born in Cappadocia, Sabbas lived mainly in Palestine as a monk and priest and founded several monasteries, most notably Mar Saba, in the Judean desert.</p>
 <p class="source">Source: <a href="https://en.wikipedia.org/wiki/Sabbas_the_Sanctified" target="_blank" rel="noopener">Sabbas the Sanctified — Wikipedia</a></p>
 
 </article>
@@ -4699,11 +4771,11 @@ figure.story-photo img { width: 100%; max-width: 100%; height: auto; max-height:
 <article class="story" id="johnson">
 <h2>Challenge to Mayor Johnson’s petitions heads to phase two <button type="button" class="ra-speak" data-ra-id="johnson" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
+<p>Mayor Brandon Johnson’s nominating petitions cleared the 12,500-signature minimum by a few thousand after the first round of review of a challenge filed by Rickey Hendon on behalf of Willie Wilson, the Chicago Sun-Times reported; a second phase follows, with a status hearing Monday, and the Feb. 23 ballot is to be set in two weeks. Johnson called the challenge “silly.”</p>
 <figure class="story-photo">
 <img src="../assets/img-fce425aac9c5d993.svg" alt="People examine paperwork at a table." width="1200" height="685" />
 <figcaption><span class="cutline">From the Sun-Times report on the petition challenge.</span><span class="credit"><a href="https://chicago.suntimes.com/elections/2026/12/04/mayor-brandon-johnson-petition-signature-challenges-chicago-mayoral-campaign" target="_blank" rel="noopener">Photograph published with the Chicago Sun-Times’ report</a></span></figcaption>
 </figure>
-<p>Mayor Brandon Johnson’s nominating petitions cleared the 12,500-signature minimum by a few thousand after the first round of review of a challenge filed by Rickey Hendon on behalf of Willie Wilson, the Chicago Sun-Times reported; a second phase follows, with a status hearing Monday, and the Feb. 23 ballot is to be set in two weeks. Johnson called the challenge “silly.”</p>
 <p class="source">Source: <a href="https://chicago.suntimes.com/elections/2026/12/04/mayor-brandon-johnson-petition-signature-challenges-chicago-mayoral-campaign" target="_blank" rel="noopener">Mayor Brandon Johnson petition signature challenges — Chicago Sun-Times (Dec. 4, 2026)</a></p>
 
 </article>
@@ -4785,11 +4857,11 @@ figure.story-photo img { width: 100%; max-width: 100%; height: auto; max-height:
 <article class="story" id="oil">
 <h2>Oil snaps a four-week losing streak, but supply pressure stays <button type="button" class="ra-speak" data-ra-id="oil" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
+<p>Brent for February delivery settled at $91.63 a barrel on Friday, down 1.4% on the day and up 0.9% on the week, and January WTI at $83.15, MarketWatch reported; DTN noted the benchmarks snapped a four-week decline. U.S. commercial crude stocks rose 3.3 million barrels, a fourth straight weekly build, with output at a record 14.1 million barrels a day, according to the Energy Information Administration as cited by DTN. ICIS expects a surplus of more than 2 million barrels a day in 2027.</p>
 <figure class="story-photo">
 <img src="../assets/img-ddb0b8b48746d872.svg" alt="Oil pump jacks at sunset." width="1200" height="675" />
 <figcaption><span class="cutline">Oil pump jacks at sunset.</span><span class="credit"><a href="https://www.cnbc.com/2026/12/04/oil-prices-brent-wti.html" target="_blank" rel="noopener">Photograph published with CNBC’s oil-price report</a></span></figcaption>
 </figure>
-<p>Brent for February delivery settled at $91.63 a barrel on Friday, down 1.4% on the day and up 0.9% on the week, and January WTI at $83.15, MarketWatch reported; DTN noted the benchmarks snapped a four-week decline. U.S. commercial crude stocks rose 3.3 million barrels, a fourth straight weekly build, with output at a record 14.1 million barrels a day, according to the Energy Information Administration as cited by DTN. ICIS expects a surplus of more than 2 million barrels a day in 2027.</p>
 <p class="source">Source: <a href="https://www.marketwatch.com/story/oil-posts-back-to-back-losses-on-abundant-supply-outlook-2nd-update-be8af1e6" target="_blank" rel="noopener">Oil Posts Back-to-Back Losses on Abundant Supply Outlook — MarketWatch (Dec. 4, 2026)</a></p>
 <p class="source">Source: <a href="https://www.dtnpf.com/agriculture/web/AG/news/world-policy/article/2026/12/04/oil-snaps-4-week-decline-supply-stay" target="_blank" rel="noopener">Oil Snaps 4-Week Decline; Supply Pressures Stay — DTN (Dec. 4, 2026)</a></p>
 
@@ -4797,30 +4869,13 @@ figure.story-photo img { width: 100%; max-width: 100%; height: auto; max-height:
 <article class="story" id="nvidia">
 <h2>Nvidia delays its 10-Q, citing material weaknesses <button type="button" class="ra-speak" data-ra-id="nvidia" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
+<p>Nvidia said Friday it could not file its Form 10-Q for the quarter ended Oct. 25 by the prescribed due date, according to an SEC notice of late filing and a report by CNBC. The company said its board opened an investigation on Nov. 8 into Chief Executive Jensen Huang’s relationship with a former executive of Megaspeed International and whether it violated U.S. law or company policy; the inquiry also covers relationships involving Huang and Nvidia employees, former executive vice president Ajay K. Puri and a former sales leader at Super Micro Computer, and a review of export-control rules. Nvidia identified material weaknesses in internal control, including that “senior management failed to set an appropriate tone at the top.” It said it intends to file within the five-day extension, by Wednesday. Shares fell almost 8% on Friday and slipped further after the close, CNBC reported.</p>
 <figure class="story-photo">
 <img src="../assets/img-6f08a061c6bb2e67.svg" alt="Nvidia chief executive Jensen Huang, in a navy suit, standing in a wood-paneled hallway among other men and holding a water bottle." width="1200" height="675" />
 <figcaption><span class="cutline">Nvidia chief executive Jensen Huang after a Senate Banking Committee hearing on Dec. 3.</span><span class="credit"><a href="https://www.cnbc.com/2026/12/04/nvidia-says-quarterly-earnings-filing-will-be-delayed.html" target="_blank" rel="noopener">Anna Moneymaker / Getty Images, published with CNBC’s report</a></span></figcaption>
 </figure>
-<p>Nvidia said Friday it could not file its Form 10-Q for the quarter ended Oct. 25 by the prescribed due date, according to an SEC notice of late filing and a report by CNBC. The company said its board opened an investigation on Nov. 8 into Chief Executive Jensen Huang’s relationship with a former executive of Megaspeed International and whether it violated U.S. law or company policy; the inquiry also covers relationships involving Huang and Nvidia employees, former executive vice president Ajay K. Puri and a former sales leader at Super Micro Computer, and a review of export-control rules. Nvidia identified material weaknesses in internal control, including that “senior management failed to set an appropriate tone at the top.” It said it intends to file within the five-day extension, by Wednesday. Shares fell almost 8% on Friday and slipped further after the close, CNBC reported.</p>
 <p class="source">Source: <a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm" target="_blank" rel="noopener">Notification of Late Filing, Form 12b-25, period ended Oct. 25, 2026 — U.S. Securities and Exchange Commission (Dec. 4, 2026)</a></p>
 <p class="source">Source: <a href="https://www.cnbc.com/2026/12/04/nvidia-says-quarterly-earnings-filing-will-be-delayed.html" target="_blank" rel="noopener">Nvidia delays 10-Q report, investigates ex-sales chief relationship — CNBC (Dec. 4, 2026)</a></p>
-
-</article>
-<article class="story" id="dealdesk">
-<h2>Deal Desk: private equity adds to aerospace, packaging and climate-control platforms <button type="button" class="ra-speak" data-ra-id="dealdesk" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
-
-<p>JLL Partners’ Talica bought Apex Anodizing &amp; Metal Finishing of Portland, Ore., and Sparks, Nev., a surface-treatment provider to aerospace and defense customers, PE International reported. Investindustrial agreed to buy Italian packaging-machinery makers Colimatic and Saccardo; closing awaits regulatory approvals. Gimv Anchor completed its investment in Dutch industrial technology company Batenburg Techniek, which installs electrical, mechanical and climate-control systems; terms were not disclosed, Buyout Desk reported.</p>
-<p class="source">Source: <a href="https://www.privateequityinternational.com/jll-partners-backed-talica-adds-apex-anodizing-in-aerospace-and-defense-push/" target="_blank" rel="noopener">JLL Partners-backed Talica adds Apex Anodizing in aerospace and defense push — PE International (Dec. 4, 2026)</a></p>
-<p class="source">Source: <a href="https://www.privateequityinternational.com/investindustrial-agrees-to-acquire-italian-packaging-machinery-makers-colimatic-and-saccardo/" target="_blank" rel="noopener">Investindustrial agrees to acquire Italian packaging machinery makers Colimatic and Saccardo — PE International (Dec. 4, 2026)</a></p>
-<p class="source">Source: <a href="https://www.buyoutdesk.com/deals/gimv-anchor-and-vp-capital-acquires-batenburg-techniek-2026-12-04" target="_blank" rel="noopener">Gimv Anchor and VP Capital take joint control of Batenburg Techniek — Buyout Desk (Dec. 4, 2026)</a></p>
-
-</article>
-<article class="story" id="anduril">
-<h2>Defense tech: Anduril opens a Tel Aviv office <button type="button" class="ra-speak" data-ra-id="anduril" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
-
-<p>Anduril president Matthew Steckman announced at DefenseTech Week in Tel Aviv that the company is opening an Israeli office, with former Israeli Air Force commander Maj. Gen. (res.) Amikam Norkin leading local operations, Globes and The Jerusalem Post reported.</p>
-<p class="source">Source: <a href="https://en.globes.co.il/en/article-us-defensetech-giant-anduril-opens-tel-aviv-office-1001566144" target="_blank" rel="noopener">US defense-tech giant Anduril opens Tel Aviv office — Globes (Dec. 3, 2026)</a></p>
-<p class="source">Source: <a href="https://www.jpost.com/defense-and-tech/article-917003" target="_blank" rel="noopener">Anduril opens Tel Aviv office to tap Israeli defense tech for global market — The Jerusalem Post (Dec. 3, 2026)</a></p>
 
 </article>
 </div>
@@ -4839,11 +4894,11 @@ figure.story-photo img { width: 100%; max-width: 100%; height: auto; max-height:
 <article class="story" id="hawks">
 <h2>Blackhawks shut out 3-0 in St. Louis <button type="button" class="ra-speak" data-ra-id="hawks" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
+<p>The Blackhawks lost 3-0 to the Blues in St. Louis on Friday; Joel Hofer made 19 saves for St. Louis, according to the NHL.com recap. It followed Thursday’s 6-0 loss at Nashville.</p>
 <figure class="story-photo">
 <img src="../assets/img-d082fe595da6d673.svg" alt="A Blackhawks player skates past the Blues’ goaltender." width="1200" height="675" />
 <figcaption><span class="cutline">A Blackhawks player skates past the Blues’ goaltender.</span><span class="credit"><a href="https://www.nhl.com/news/chicago-blackhawks-st-louis-blues-game-recap-december-4-2026" target="_blank" rel="noopener">Photograph published with the NHL.com recap</a></span></figcaption>
 </figure>
-<p>The Blackhawks lost 3-0 to the Blues in St. Louis on Friday; Joel Hofer made 19 saves for St. Louis, according to the NHL.com recap. It followed Thursday’s 6-0 loss at Nashville.</p>
 <p class="source">Source: <a href="https://www.nhl.com/news/chicago-blackhawks-st-louis-blues-game-recap-december-4-2026" target="_blank" rel="noopener">Blackhawks at Blues: game recap — NHL.com (Dec. 4, 2026)</a></p>
 
 </article>
@@ -4941,11 +4996,11 @@ figure.story-photo img { width: 100%; max-width: 100%; height: auto; max-height:
 <article class="story" id="thisday">
 <h2>This day in history: December 5, 1933 <button type="button" class="ra-speak" data-ra-id="thisday" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
+<p>Utah became the 36th state to ratify the Twenty-first Amendment on Dec. 5, 1933, repealing the Eighteenth Amendment and ending national Prohibition — the only amendment to repeal another and the only one ratified by state conventions. President Franklin D. Roosevelt announced the repeal the same day in Proclamation 2065.</p>
 <figure class="story-photo">
 <img src="../assets/img-2bdcfcb605194312.svg" alt="First page of Presidential Proclamation 2065, typed, announcing the repeal of Prohibition." width="714" height="1200" />
 <figcaption><span class="cutline">First page of Proclamation 2065, Dec. 5, 1933, in which President Roosevelt announced the repeal of Prohibition.</span><span class="credit"><a href="https://commons.wikimedia.org/wiki/File:Presidential_Proclamation_2065_of_December_5,_1933,_in_which_President_Franklin_D._Roosevelt_announces_the_Repeal_of_Prohibition._-_DPLA_-_5dd923e49dc0181d2abc5699b7b00ac1_(page_1).jpg" target="_blank" rel="noopener">U.S. National Archives, public domain, via Wikimedia Commons</a></span></figcaption>
 </figure>
-<p>Utah became the 36th state to ratify the Twenty-first Amendment on Dec. 5, 1933, repealing the Eighteenth Amendment and ending national Prohibition — the only amendment to repeal another and the only one ratified by state conventions. President Franklin D. Roosevelt announced the repeal the same day in Proclamation 2065.</p>
 <p class="source">Source: <a href="https://en.wikipedia.org/wiki/Twenty-first_Amendment_to_the_United_States_Constitution" target="_blank" rel="noopener">Twenty-first Amendment to the United States Constitution — Wikipedia</a></p>
 <p class="source">Source: <a href="https://commons.wikimedia.org/wiki/File:Presidential_Proclamation_2065_of_December_5,_1933,_in_which_President_Franklin_D._Roosevelt_announces_the_Repeal_of_Prohibition._-_DPLA_-_5dd923e49dc0181d2abc5699b7b00ac1_(page_1).jpg" target="_blank" rel="noopener">Presidential Proclamation 2065 of December 5, 1933 — U.S. National Archives via Wikimedia Commons (Dec. 5, 1933)</a></p>
 
@@ -5053,14 +5108,14 @@ figure.story-photo img { width: 100%; max-width: 100%; height: auto; max-height:
 </figure></div>
 <article class="lead" id="lead">
 <h2>Employers cut 6,000 jobs in November; unemployment slips to 4.0% <button type="button" class="ra-speak" data-ra-id="lead" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
-<p>U.S. payrolls fell by 6,000 in November, against economists’ expectations of a gain of roughly 86,000 to 90,000, the Labor Department reported Friday, CNBC said. The unemployment rate fell to 4.0% from 4.1% as 178,000 people left the labor force, and job gains for September and October were revised down by a combined 78,000.</p>
+<p>U.S. payrolls fell by 6,000 in November, against economists’ expectations of a gain of roughly 86,000 to 90,000, the Labor Department reported Friday, CNBC said. The unemployment rate fell to 4.0% from 4.1%, and job gains for September and October were revised down by a combined 78,000.</p>
 <p>Stocks fell after the report: the S&amp;P 500 lost 1.47% and the Nasdaq 2.37%, while the 10-year Treasury yield eased to 5.02%, AP and market data showed.</p>
 <p class="source">Source: <a href="https://www.cnbc.com/2026/12/04/jobs-report-november-2026-.html" target="_blank" rel="noopener">Jobs report November 2026 — CNBC (Dec. 4, 2026)</a></p>
 
 </article>
 <section class="gym break-out" aria-label="Gym Day"><div class="kicker">Today</div><h2>Gym Day: Saturday is Legs and Core</h2><p>Squats, Romanian Deadlift, Lunges, Glute Kickback, Single Leg Calf Raise, Planks. Optional cardio: HIIT · Sprinting. Built on the college PPL sheet. <a href="#print-11" data-go="iron" data-id="gym">Open Iron &amp; Ink →</a></p></section>
-<section class="quad"><div class="section-flag"><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg><span>What’s News</span><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg></div><div class="quad-body"><div class="quad-col"><div class="quad-cell"><a href="#print-3" data-go="saturday" data-id="cfbslate"><div class="sec">The Vigil</div><p>Championship Saturday: Texas–Georgia at 3 p.m., UCLA–Indiana at 7 p.m.; a 1940 Irish Christmas table; Mass prep for Advent II.</p></a></div><div class="quad-cell"><a href="#print-6" data-go="pew" data-id="patriarchs"><div class="sec">The Pew</div><p>Pope Leo XIV assents to the removal of two Eastern Catholic patriarchs; page two: St. Sabbas, the week to the Immaculate Conception, and confession times.</p></a></div></div><div class="quad-col"><div class="quad-cell"><a href="#print-8" data-go="headlines" data-id="f16"><div class="sec">Headlines</div><p>U.S. F-16 down near Hormuz, pilot rescued; Bolton sentenced; a challenge to Mayor Johnson’s petitions moves to phase two.</p></a></div><div class="quad-cell"><a href="#print-9" data-go="business" data-id="closes"><div class="sec">Business</div><p>Stocks slide on the jobs report; Nvidia delays its quarterly filing; PE adds to aerospace; Anduril opens in Tel Aviv.</p></a></div></div></div></section>
-<section class="quad"><div class="section-flag"><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg><span>In the sections</span><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg></div><div class="quad-body"><div class="quad-col"><div class="quad-cell"><a href="#print-4" data-go="longread" data-id="readlead"><div class="sec">The Long Read</div><p>If You Only Read Three: a Sun-Times investigation of Chicago grocery access, Advent with Ruth, and wartime Christmas fare.</p></a></div><div class="quad-cell"><a href="#print-5" data-go="field" data-id="hero"><div class="sec">Field &amp; Fairway</div><p>Iowa’s first gun deer season opens today; Whistling Straits is Course of the Week; Scheffler leads the Hero World Challenge.</p></a></div></div><div class="quad-col"><div class="quad-cell"><a href="#print-10" data-go="sports" data-id="nfl"><div class="sec">Sports</div><p>Bears host Jacksonville Sunday; Blackhawks shut out 3-0 in St. Louis.</p></a></div><div class="quad-cell"><a href="#print-11" data-go="iron" data-id="gym"><div class="sec">Iron &amp; Ink</div><p>Saturday is legs; the Word Desk keeps vigil.</p></a></div></div></div></section>
+<section class="quad"><div class="section-flag"><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg><span>What’s News</span><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg></div><div class="quad-body"><div class="quad-col"><div class="quad-cell"><a href="#print-3" data-go="saturday" data-id="cfbslate"><div class="sec">The Vigil</div><p>Championship Saturday: Texas–Georgia at 3 p.m., UCLA–Indiana at 7 p.m.; a 1940 Irish Christmas table; Mass prep for Advent II.</p></a></div><div class="quad-cell"><a href="#print-6" data-go="pew" data-id="patriarchs"><div class="sec">The Pew</div><p>Pope Leo XIV assents to the removal of two Eastern Catholic patriarchs; page two: St. Sabbas, the week to the Immaculate Conception, and confession times.</p></a></div></div><div class="quad-col"><div class="quad-cell"><a href="#print-8" data-go="headlines" data-id="f16"><div class="sec">Headlines</div><p>U.S. F-16 down near Hormuz, pilot rescued; Bolton sentenced; a challenge to Mayor Johnson’s petitions moves to phase two.</p></a></div><div class="quad-cell"><a href="#print-9" data-go="business" data-id="closes"><div class="sec">Business</div><p>Stocks slide on the jobs report; Nvidia delays its quarterly filing.</p></a></div></div></div></section>
+<section class="quad"><div class="section-flag"><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg><span>In the sections</span><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg></div><div class="quad-body"><div class="quad-col"><div class="quad-cell"><a href="#print-4" data-go="longread" data-id="readlead"><div class="sec">The Long Read</div><p>If You Only Read Three: a Sun-Times investigation of Chicago grocery access, Advent with Ruth, and wartime Christmas fare.</p></a></div><div class="quad-cell"><a href="#print-5" data-go="field" data-id="hero"><div class="sec">Field &amp; Fairway</div><p>Iowa’s first gun deer season opens today; Whistling Straits is Course of the Week.</p></a></div></div><div class="quad-col"><div class="quad-cell"><a href="#print-10" data-go="sports" data-id="nfl"><div class="sec">Sports</div><p>Bears host Jacksonville Sunday; Blackhawks shut out 3-0 in St. Louis.</p></a></div><div class="quad-cell"><a href="#print-11" data-go="iron" data-id="gym"><div class="sec">Iron &amp; Ink</div><p>Saturday is legs; the Word Desk keeps vigil.</p></a></div></div></div></section>
           </div>
 <section class="front-glance" aria-label="Today at a glance"><div class="glance-col" data-glance="weather">
 <h3>Weather</h3>
@@ -5100,16 +5155,16 @@ figure.story-photo img { width: 100%; max-width: 100%; height: auto; max-height:
         <hr class="rh-rule" />
         <nav class="section-runner" aria-label="Sections in this edition"><span>Front</span><span class="is-here">The Vigil</span><span>The Long Read</span><span>Field & Fairway</span><span>The Pew</span><span>Headlines</span><span>Business</span><span>Sports</span><span>Iron & Ink</span><span>Comics</span></nav>
       </header>        <div class="page-body">
-          <div class="page-flow" style="--fs:11.6pt;--lh:1.337" data-fit="1">
+          <div class="page-flow">
 <p class="motto"><i>Vigilate et orate</i> • Watch and pray</p>
 <article class="story" id="cfbslate">
 <h2>Conference championship Saturday <button type="button" class="ra-speak" data-ra-id="cfbslate" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
+<p>Five title games, kickoffs Central, with TV and the favorite’s line as listed by CBS Sports. The College Football Playoff field is announced Sunday.</p>
 <figure class="story-photo">
 <img src="../assets/img-0667ad2b57774d77.svg" alt="Players celebrate on a confetti-covered stage with an SEC championship trophy." width="1200" height="675" />
 <figcaption><span class="cutline">A team celebrates with an SEC championship trophy.</span><span class="credit"><a href="https://www.cbssports.com/college-football/news/conference-championship-schedule-2026-tv-channels-streaming-saturday-kickoff-times/" target="_blank" rel="noopener">Photograph published with CBS Sports’ championship schedule</a></span></figcaption>
 </figure>
-<p>Five title games, kickoffs Central, with TV and the favorite’s line as listed by CBS Sports. The College Football Playoff field is announced Sunday.</p>
 <table class="indexes">
 <thead><tr><th data-label="Kickoff (CT)">Kickoff (CT)</th><th data-label="Game">Game</th><th data-label="TV">TV</th><th data-label="Line">Line</th></tr></thead>
 <tbody>
@@ -5179,7 +5234,7 @@ figure.story-photo img { width: 100%; max-width: 100%; height: auto; max-height:
         <hr class="rh-rule" />
         <nav class="section-runner" aria-label="Sections in this edition"><span>Front</span><span>The Vigil</span><span class="is-here">The Long Read</span><span>Field & Fairway</span><span>The Pew</span><span>Headlines</span><span>Business</span><span>Sports</span><span>Iron & Ink</span><span>Comics</span></nav>
       </header>        <div class="page-body">
-          <div class="page-flow" style="--fs:11.81pt;--lh:1.346" data-fit="1">
+          <div class="page-flow">
 <p class="motto"><i>Festina lente</i> • Make haste slowly</p>
 <article class="story" id="readlead">
 <h2>If You Only Read Three <button type="button" class="ra-speak" data-ra-id="readlead" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
@@ -5190,11 +5245,11 @@ figure.story-photo img { width: 100%; max-width: 100%; height: auto; max-height:
 <article class="story" id="read1">
 <h2>Three years ago, Chicago’s South Side and West Side had few full-service grocers. It’s gotten even worse now <button type="button" class="ra-speak" data-ra-id="read1" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
+<p>By Mariah Rush and Alden Loury, Chicago Sun-Times and WBEZ, Dec. 4, 2026. After Yellow Banana closed seven Save A Lot stores in late July, the number of Chicagoans living more than a mile from a major grocer rose by 31,300, or nearly 43%, to nearly 105,000 across 30 community areas, about three in four of them Black. For Black Chicagoans, low food access rose 57%, more than for any other racial group, and the impact fell mainly on six South Side community areas. The stores had been backed by $13.5 million in city funding.</p>
 <figure class="story-photo">
 <img src="../assets/img-42dfcbe81d192a01.svg" alt="A woman in a white knit cap and tan coat reaches into a refrigerated grocery case; bottles of hot sauce stand on a rack in the foreground." width="1200" height="685" />
 <figcaption><span class="cutline">A shopper reaches into a grocery case for packaged fish.</span><span class="credit"><a href="https://chicago.suntimes.com/the-watchdogs/2026/12/04/south-west-sides-full-service-grocers-supermarkets-food-desert-worse" target="_blank" rel="noopener">Photograph published with the Chicago Sun-Times / WBEZ investigation</a></span></figcaption>
 </figure>
-<p>By Mariah Rush and Alden Loury, Chicago Sun-Times and WBEZ, Dec. 4, 2026. After Yellow Banana closed seven Save A Lot stores in late July, the number of Chicagoans living more than a mile from a major grocer rose by 31,300, or nearly 43%, to nearly 105,000 across 30 community areas, about three in four of them Black. For Black Chicagoans, low food access rose 57%, more than for any other racial group, and the impact fell mainly on six South Side community areas. The stores had been backed by $13.5 million in city funding.</p>
 <p class="source">Source: <a href="https://chicago.suntimes.com/the-watchdogs/2026/12/04/south-west-sides-full-service-grocers-supermarkets-food-desert-worse" target="_blank" rel="noopener">Three years ago, Chicago’s South Side and West Side had few full-service grocers. It’s gotten even worse now — Chicago Sun-Times / WBEZ (Dec. 4, 2026)</a></p>
 
 </article>
@@ -5208,11 +5263,11 @@ figure.story-photo img { width: 100%; max-width: 100%; height: auto; max-height:
 <article class="story" id="read3">
 <h2>‘Of interest to women’ in 1940: the ‘sacred’ Christmas dinner <button type="button" class="ra-speak" data-ra-id="read3" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
+<p>Unsigned archive column (first published Dec. 20, 1940), resurfaced in The Irish Times’ Times Past series, Dec. 2, 2026. War in Europe had stripped Irish tables of pineapples, figs and bananas, but the writer advises a cold Christmas luncheon of spiced beef, ham boiled with a pint of beer and studded with cloves, and a turkey at 15 minutes a pound.</p>
 <figure class="story-photo">
 <img src="../assets/img-335054327c6358a9.svg" alt="Illustration for The Irish Times’ Times Past series: a family at a Christmas table." width="1200" height="630" />
 <figcaption><span class="cutline">Illustration for The Irish Times’ Times Past series: a family at a Christmas table.</span><span class="credit"><a href="https://www.irishtimes.com/food/2026/12/02/of-interest-to-women-in-1940-the-sacred-christmas-dinner/" target="_blank" rel="noopener">Illustration published with The Irish Times’ Times Past article</a></span></figcaption>
 </figure>
-<p>Unsigned archive column (first published Dec. 20, 1940), resurfaced in The Irish Times’ Times Past series, Dec. 2, 2026. War in Europe had stripped Irish tables of pineapples, figs and bananas, but the writer advises a cold Christmas luncheon of spiced beef, ham boiled with a pint of beer and studded with cloves, and a turkey at 15 minutes a pound.</p>
 <p class="source">Source: <a href="https://www.irishtimes.com/food/2026/12/02/of-interest-to-women-in-1940-the-sacred-christmas-dinner/" target="_blank" rel="noopener">‘Of interest to women’ in 1940: the ‘sacred’ Christmas dinner — The Irish Times (Dec. 2, 2026)</a></p>
 
 </article>
@@ -5237,16 +5292,16 @@ figure.story-photo img { width: 100%; max-width: 100%; height: auto; max-height:
         <hr class="rh-rule" />
         <nav class="section-runner" aria-label="Sections in this edition"><span>Front</span><span>The Vigil</span><span>The Long Read</span><span class="is-here">Field & Fairway</span><span>The Pew</span><span>Headlines</span><span>Business</span><span>Sports</span><span>Iron & Ink</span><span>Comics</span></nav>
       </header>        <div class="page-body">
-          <div class="page-flow" style="--fs:8.95pt;--lh:1.218" data-fit="1">
+          <div class="page-flow">
 <p class="motto"><i>Mens sana in corpore sano</i> • A sound mind in a sound body</p>
 <article class="story" id="hero">
 <h2>Scheffler leads Hero World Challenge at 10 under <button type="button" class="ra-speak" data-ra-id="hero" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
+<p>Scottie Scheffler shot to the top after two rounds at the Hero World Challenge in the Bahamas at 10 under par (134), one ahead of Xander Schauffele (135), with J.J. Spaun at 8 under and Matt Fitzpatrick at 7 under; host Tiger Woods was last in the 20-man field at 8 over (152) after a 75, AP and CBS Sports reported.</p>
 <figure class="story-photo">
 <img src="../assets/img-66a4cf3970844581.svg" alt="A golfer at the Hero World Challenge." width="1200" height="675" />
 <figcaption><span class="cutline">A golfer at the Hero World Challenge.</span><span class="credit"><a href="https://www.cbssports.com/golf/news/hero-world-challenge-leaderboard-2026-live-updates-tiger-woods-round-2/live/" target="_blank" rel="noopener">Photograph published with CBS Sports’ leaderboard report</a></span></figcaption>
 </figure>
-<p>Scottie Scheffler shot to the top after two rounds at the Hero World Challenge in the Bahamas at 10 under par (134), one ahead of Xander Schauffele (135), with J.J. Spaun at 8 under and Matt Fitzpatrick at 7 under; host Tiger Woods was last in the 20-man field at 8 over (152) after a 75, AP and CBS Sports reported.</p>
 <p class="source">Source: <a href="https://apnews.com/article/scheffler-tiger-woods-schauffele-hero-world-challenge-75147dc733324c21ea0f8333b2f9ff6a" target="_blank" rel="noopener">Scheffler builds a 1-shot lead at Hero World Challenge. Tiger Woods remains in last after a 75 — AP (Dec. 4, 2026)</a></p>
 <p class="source">Source: <a href="https://www.cbssports.com/golf/news/hero-world-challenge-leaderboard-2026-live-updates-tiger-woods-round-2/live/" target="_blank" rel="noopener">2026 Hero World Challenge leaderboard: Scottie Scheffler grabs lead — CBS Sports (Dec. 4, 2026)</a></p>
 
@@ -5268,11 +5323,11 @@ figure.story-photo img { width: 100%; max-width: 100%; height: auto; max-height:
 <article class="story" id="course">
 <h2>Course of the Week: Whistling Straits (Straits Course), Kohler, Wis. <button type="button" class="ra-speak" data-ra-id="course" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
+<p>Where: Lake Michigan shore near Sheboygan, Wis.; Kohler places the village about two hours north of Chicago, 142 miles from O’Hare (Golf in CHI). Architect and style: Pete Dye, opened 1998; a walking-only, links-style course along two miles of shoreline, with about 1,000 bunkers and no rakes (Golf Digest). Highlights: PGA Championships in 2004, 2010 and 2015, and the 2021 Ryder Cup. Signature hole: No. 17, “Pinched Nerve,” a 223-yard par 3 whose green is guarded left by a 20-foot drop and, beyond it, Lake Michigan (Kohler). Rankings: Golf Digest 2025–26 puts it No. 26 among America’s 100 Greatest, No. 4 among the 100 Greatest Public and No. 1 in Wisconsin. Access: a public course; Kohler says non-resort guests may face booking restrictions on the Straits. Season: Wisconsin resorts run roughly May through October (Golf in CHI).</p>
 <figure class="story-photo">
 <img src="../assets/img-50fadf7af200ebce.svg" alt="A green on a bluff above Lake Michigan at Whistling Straits, with bunkers, dunes and the lake beyond." width="1280" height="852" />
 <figcaption><span class="cutline">A green above Lake Michigan at Whistling Straits, Kohler, Wis.</span><span class="credit"><a href="https://commons.wikimedia.org/wiki/File:Whistling_Straits_golf_course,_far_shot.jpg" target="_blank" rel="noopener">Specialkboyle, public domain, via Wikimedia Commons</a></span></figcaption>
 </figure>
-<p>Where: Lake Michigan shore near Sheboygan, Wis.; Kohler places the village about two hours north of Chicago, 142 miles from O’Hare (Golf in CHI). Architect and style: Pete Dye, opened 1998; a walking-only, links-style course along two miles of shoreline, with about 1,000 bunkers and no rakes (Golf Digest). Highlights: PGA Championships in 2004, 2010 and 2015, and the 2021 Ryder Cup. Signature hole: No. 17, “Pinched Nerve,” a 223-yard par 3 whose green is guarded left by a 20-foot drop and, beyond it, Lake Michigan (Kohler). Rankings: Golf Digest 2025–26 puts it No. 26 among America’s 100 Greatest, No. 4 among the 100 Greatest Public and No. 1 in Wisconsin. Access: a public course; Kohler says non-resort guests may face booking restrictions on the Straits. Season: Wisconsin resorts run roughly May through October (Golf in CHI).</p>
 <p class="source">Source: <a href="https://www.golfdigest.com/courses/wi/whistling-straits-straits-course" target="_blank" rel="noopener">Whistling Straits: Straits Course — Golf Digest (2025–26 ranking)</a></p>
 <p class="source">Source: <a href="https://www.kohlerwisconsin.com/golf/whistling-straits/the-straits/the-straits-hole-by-hole/no-17-pinched-nerve" target="_blank" rel="noopener">No. 17 Pinched Nerve, The Straits hole by hole — Kohler Wisconsin (accessed Dec. 5, 2026)</a></p>
 <p class="source">Source: <a href="https://www.kohlerwisconsin.com/faq" target="_blank" rel="noopener">Golf: Frequently Asked Questions — Kohler Wisconsin (accessed Dec. 5, 2026)</a></p>
@@ -5286,26 +5341,12 @@ figure.story-photo img { width: 100%; max-width: 100%; height: auto; max-height:
 <p class="source">Source: <a href="https://www.iowadnr.gov/news-release/2026-11-17/iowas-most-popular-deer-seasons-are-right-around-corner" target="_blank" rel="noopener">Iowa’s most popular deer seasons are right around the corner — Iowa DNR (Nov. 17, 2026)</a></p>
 
 </article>
-<article class="story" id="ildeer">
-<h2>Illinois: second firearm deer season runs through Sunday <button type="button" class="ra-speak" data-ra-id="ildeer" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
-
-<p>Illinois’ second firearm deer season is Dec. 3–6, followed by a muzzleloader-only season Dec. 11–13, Illinois DNR says. In the 15 CWD-surveillance counties, including Kane, DeKalb, McHenry and Will, deer must be checked in person the same day, 8 a.m. to 8 p.m..</p>
-<p class="source">Source: <a href="https://dnr.illinois.gov/hunting/deerfirearmmuzzleloader.html" target="_blank" rel="noopener">Deer Firearm and Muzzleloader Hunting Information — Illinois DNR (2026 season)</a></p>
-
-</article>
 <article class="story" id="wideer">
 <h2>Wisconsin: late-season deer options; DNR warns on early ice <button type="button" class="ra-speak" data-ra-id="wideer" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
 <p>With Wisconsin’s nine-day gun season closed, muzzleloader hunting runs through Dec. 9, a statewide antlerless-only hunt Dec. 10–13 and an antlerless-only holiday hunt Dec. 24–Jan. 1 in select Farmland Zone units, the Wisconsin DNR said Friday. The DNR also urged anglers to stay off early ice.</p>
 <p class="source">Source: <a href="https://dnr.wisconsin.gov/newsroom/release/132536" target="_blank" rel="noopener">Hunters Are Encouraged To Take Advantage Of Late-Season Opportunities — Wisconsin DNR (Dec. 4, 2026)</a></p>
 <p class="source">Source: <a href="https://dnr.wisconsin.gov/newsroom/release/132551" target="_blank" rel="noopener">DNR Urges Caution On Early Ice Covers — Wisconsin DNR (Dec. 4, 2026)</a></p>
-
-</article>
-<article class="story" id="mnfish">
-<h2>Minnesota: Mille Lacs winter walleye limit cut to two; ice still thin <button type="button" class="ra-speak" data-ra-id="mnfish" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
-
-<p>Anglers on Mille Lacs may keep two walleyes longer than 17 inches this winter, only one over 20 inches, from Dec. 1 through Feb. 28, 2027, the Minnesota DNR said. Few northeastern lakes have safe ice, officers report. Pheasant and grouse seasons run through Jan. 3.</p>
-<p class="source">Source: <a href="https://www.dnr.state.mn.us/news/2026/11/23/minnesota-dnr-sets-two-walleye-limit-winter-fishing-mille-lacs-lake" target="_blank" rel="noopener">Minnesota DNR sets two-walleye limit for winter fishing on Mille Lacs Lake — Minnesota DNR (Nov. 23, 2026)</a></p>
 
 </article>
           </div>
@@ -5329,16 +5370,16 @@ figure.story-photo img { width: 100%; max-width: 100%; height: auto; max-height:
         <hr class="rh-rule" />
         <nav class="section-runner" aria-label="Sections in this edition"><span>Front</span><span>The Vigil</span><span>The Long Read</span><span>Field & Fairway</span><span class="is-here">The Pew</span><span>Headlines</span><span>Business</span><span>Sports</span><span>Iron & Ink</span><span>Comics</span></nav>
       </header>        <div class="page-body">
-          <div class="page-flow" style="--fs:10.12pt;--lh:1.27" data-fit="1">
+          <div class="page-flow">
 <p class="motto"><i>Ora et labora</i> • Pray and work</p>
 <article class="story" id="patriarchs">
 <h2>Pope Leo XIV assents to removal of two Eastern Catholic patriarchs <button type="button" class="ra-speak" data-ra-id="patriarchs" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
+<p>Pope Leo XIV gave his assent to decisions of the synods of the Syriac Catholic and Armenian Catholic Churches removing Patriarch Ignace Youssif III Younan, Syriac Catholic Patriarch of Antioch since 2009, and Patriarch Raphaël Bedros XXI Minassian, Armenian Catholic Patriarch of Cilicia since 2021, Vatican News reported Friday. The decisions were taken under the motu proprio Mutua concordia of Aug. 29, 2026. Cardinal Claudio Gugerotti, prefect of the Dicastery for the Eastern Churches, said, “Even in the most difficult circumstances, the unity of the Church and fidelity to her mission must guide our actions.”</p>
 <figure class="story-photo">
 <img src="../assets/img-811e36f456768a46.svg" alt="A cross atop a church bell tower." width="1200" height="675" />
 <figcaption><span class="cutline">A cross atop a church bell tower.</span><span class="credit"><a href="https://www.vaticannews.va/en/pope/news/2026-12/pope-leo-xiv-affirms-removal-patriarchs-antioch-armenians.html" target="_blank" rel="noopener">Photograph published with Vatican News’ report</a></span></figcaption>
 </figure>
-<p>Pope Leo XIV gave his assent to decisions of the synods of the Syriac Catholic and Armenian Catholic Churches removing Patriarch Ignace Youssif III Younan, Syriac Catholic Patriarch of Antioch since 2009, and Patriarch Raphaël Bedros XXI Minassian, Armenian Catholic Patriarch of Cilicia since 2021, Vatican News reported Friday. The decisions were taken under the motu proprio Mutua concordia of Aug. 29, 2026. Cardinal Claudio Gugerotti, prefect of the Dicastery for the Eastern Churches, said, “Even in the most difficult circumstances, the unity of the Church and fidelity to her mission must guide our actions.”</p>
 <p class="source">Source: <a href="https://www.vaticannews.va/en/pope/news/2026-12/pope-leo-xiv-affirms-removal-patriarchs-antioch-armenians.html" target="_blank" rel="noopener">Pope Leo XIV affirms removal of patriarchs of Antioch and of the Armenians — Vatican News (Dec. 4, 2026)</a></p>
 
 </article>
@@ -5372,7 +5413,7 @@ figure.story-photo img { width: 100%; max-width: 100%; height: auto; max-height:
 <h2>Ut Unum Sint <span class="unum-en">That they may be one</span> <button type="button" class="ra-speak" data-ra-id="unum" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 <p class="unum-cite">John 17:21</p>
 
-<p>Orthodox in America: The chancellor of the Greek Orthodox Archdiocese of America called for dialogue after four jurisdictions — the Antiochian, Serbian (New Gracanica-Midwestern), Romanian and OCA — said in a Dec. 1 letter they were suspending participation in the Assembly of Canonical Orthodox Bishops, citing the ordination of Alexander Belya, the Union of Orthodox Journalists reported. Anglicans: Secretary General Anthony Poggo issued the Anglican Communion’s Advent message.</p>
+<p>Orthodox in America: the chancellor of the Greek Orthodox Archdiocese of America called for dialogue after four jurisdictions — the Antiochian, Serbian (New Gracanica-Midwestern), Romanian and OCA — said in a Dec. 1 letter they were suspending participation in the Assembly of Canonical Orthodox Bishops, the Union of Orthodox Journalists reported. Anglicans: Secretary General Anthony Poggo issued the Anglican Communion’s Advent message.</p>
 <p class="source">Source: <a href="https://uoj.news/news/goarch-chancellor-calls-for-dialogue-after-four-jurisdictions-suspend-assembly-participation/" target="_blank" rel="noopener">GOARCH chancellor calls for dialogue after four jurisdictions suspend Assembly participation — Union of Orthodox Journalists (Dec. 4, 2026)</a></p>
 <p class="source">Source: <a href="https://www.anglicannews.org/news/2026/12/the-secretary-general-of-the-anglican-communions-advent-message.aspx" target="_blank" rel="noopener">The Secretary General of the Anglican Communion’s Advent message — Anglican Communion News Service (Dec. 2026)</a></p>
 
@@ -5412,11 +5453,11 @@ figure.story-photo img { width: 100%; max-width: 100%; height: auto; max-height:
 <article class="story" id="saint">
 <h2>Saint of the day: St. Sabbas the Sanctified (439–532) <button type="button" class="ra-speak" data-ra-id="saint" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
+<p>The 1962 calendar commemorates St. Sabbas (Sabas) today within the Advent feria; the current Roman calendar keeps the Saturday of the First Week of Advent. Born in Cappadocia, Sabbas lived mainly in Palestine as a monk and priest and founded several monasteries, most notably Mar Saba, in the Judean desert.</p>
 <figure class="story-photo">
 <img src="../assets/img-e809b9e3c707d4e4.svg" alt="Icon of the Dormition of St. Sabbas the Sanctified by Philotheos Skoufos: monks gather around the saint&#x27;s bier before the monastery." width="960" height="848" />
 <figcaption><span class="cutline">The Dormition of Sabbas the Sanctified, icon by Philotheos Skoufos (c. 1656).</span><span class="credit"><a href="https://commons.wikimedia.org/wiki/File:The_Dormition_of_Sabbas_the_Sanctified.png" target="_blank" rel="noopener">Philotheos Skoufos, public domain, via Wikimedia Commons</a></span></figcaption>
 </figure>
-<p>The 1962 calendar commemorates St. Sabbas (Sabas) today within the Advent feria; the current Roman calendar keeps the Saturday of the First Week of Advent. Born in Cappadocia, Sabbas lived mainly in Palestine as a monk and priest and founded several monasteries, most notably Mar Saba, in the Judean desert.</p>
 <p class="source">Source: <a href="https://en.wikipedia.org/wiki/Sabbas_the_Sanctified" target="_blank" rel="noopener">Sabbas the Sanctified — Wikipedia</a></p>
 
 </article>
@@ -5512,7 +5553,7 @@ figure.story-photo img { width: 100%; max-width: 100%; height: auto; max-height:
         <hr class="rh-rule" />
         <nav class="section-runner" aria-label="Sections in this edition"><span>Front</span><span>The Vigil</span><span>The Long Read</span><span>Field & Fairway</span><span>The Pew</span><span class="is-here">Headlines</span><span>Business</span><span>Sports</span><span>Iron & Ink</span><span>Comics</span></nav>
       </header>        <div class="page-body">
-          <div class="page-flow" style="--fs:10.67pt;--lh:1.295" data-fit="1">
+          <div class="page-flow">
 <p class="motto"><i>Semper aliquid novi</i> • Always something new</p>
 <article class="story" id="f16">
 <h2>U.S. F-16 goes down near Strait of Hormuz; pilot rescued <button type="button" class="ra-speak" data-ra-id="f16" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
@@ -5524,11 +5565,11 @@ figure.story-photo img { width: 100%; max-width: 100%; height: auto; max-height:
 <article class="story" id="johnson">
 <h2>Challenge to Mayor Johnson’s petitions heads to phase two <button type="button" class="ra-speak" data-ra-id="johnson" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
+<p>Mayor Brandon Johnson’s nominating petitions cleared the 12,500-signature minimum by a few thousand after the first round of review of a challenge filed by Rickey Hendon on behalf of Willie Wilson, the Chicago Sun-Times reported; a second phase follows, with a status hearing Monday, and the Feb. 23 ballot is to be set in two weeks. Johnson called the challenge “silly.”</p>
 <figure class="story-photo">
 <img src="../assets/img-fce425aac9c5d993.svg" alt="People examine paperwork at a table." width="1200" height="685" />
 <figcaption><span class="cutline">From the Sun-Times report on the petition challenge.</span><span class="credit"><a href="https://chicago.suntimes.com/elections/2026/12/04/mayor-brandon-johnson-petition-signature-challenges-chicago-mayoral-campaign" target="_blank" rel="noopener">Photograph published with the Chicago Sun-Times’ report</a></span></figcaption>
 </figure>
-<p>Mayor Brandon Johnson’s nominating petitions cleared the 12,500-signature minimum by a few thousand after the first round of review of a challenge filed by Rickey Hendon on behalf of Willie Wilson, the Chicago Sun-Times reported; a second phase follows, with a status hearing Monday, and the Feb. 23 ballot is to be set in two weeks. Johnson called the challenge “silly.”</p>
 <p class="source">Source: <a href="https://chicago.suntimes.com/elections/2026/12/04/mayor-brandon-johnson-petition-signature-challenges-chicago-mayoral-campaign" target="_blank" rel="noopener">Mayor Brandon Johnson petition signature challenges — Chicago Sun-Times (Dec. 4, 2026)</a></p>
 
 </article>
@@ -5593,7 +5634,7 @@ figure.story-photo img { width: 100%; max-width: 100%; height: auto; max-height:
         <hr class="rh-rule" />
         <nav class="section-runner" aria-label="Sections in this edition"><span>Front</span><span>The Vigil</span><span>The Long Read</span><span>Field & Fairway</span><span>The Pew</span><span>Headlines</span><span class="is-here">Business</span><span>Sports</span><span>Iron & Ink</span><span>Comics</span></nav>
       </header>        <div class="page-body">
-          <div class="page-flow" style="--fs:8.57pt;--lh:1.201" data-fit="1">
+          <div class="page-flow">
 <p class="motto"><i>Fide et fiducia</i> • By faith and trust</p>
 <article class="story" id="closes">
 <h2>Stocks slide after weak jobs report <button type="button" class="ra-speak" data-ra-id="closes" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
@@ -5620,11 +5661,11 @@ figure.story-photo img { width: 100%; max-width: 100%; height: auto; max-height:
 <article class="story" id="oil">
 <h2>Oil snaps a four-week losing streak, but supply pressure stays <button type="button" class="ra-speak" data-ra-id="oil" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
+<p>Brent for February delivery settled at $91.63 a barrel on Friday, down 1.4% on the day and up 0.9% on the week, and January WTI at $83.15, MarketWatch reported; DTN noted the benchmarks snapped a four-week decline. U.S. commercial crude stocks rose 3.3 million barrels, a fourth straight weekly build, with output at a record 14.1 million barrels a day, according to the Energy Information Administration as cited by DTN. ICIS expects a surplus of more than 2 million barrels a day in 2027.</p>
 <figure class="story-photo">
 <img src="../assets/img-ddb0b8b48746d872.svg" alt="Oil pump jacks at sunset." width="1200" height="675" />
 <figcaption><span class="cutline">Oil pump jacks at sunset.</span><span class="credit"><a href="https://www.cnbc.com/2026/12/04/oil-prices-brent-wti.html" target="_blank" rel="noopener">Photograph published with CNBC’s oil-price report</a></span></figcaption>
 </figure>
-<p>Brent for February delivery settled at $91.63 a barrel on Friday, down 1.4% on the day and up 0.9% on the week, and January WTI at $83.15, MarketWatch reported; DTN noted the benchmarks snapped a four-week decline. U.S. commercial crude stocks rose 3.3 million barrels, a fourth straight weekly build, with output at a record 14.1 million barrels a day, according to the Energy Information Administration as cited by DTN. ICIS expects a surplus of more than 2 million barrels a day in 2027.</p>
 <p class="source">Source: <a href="https://www.marketwatch.com/story/oil-posts-back-to-back-losses-on-abundant-supply-outlook-2nd-update-be8af1e6" target="_blank" rel="noopener">Oil Posts Back-to-Back Losses on Abundant Supply Outlook — MarketWatch (Dec. 4, 2026)</a></p>
 <p class="source">Source: <a href="https://www.dtnpf.com/agriculture/web/AG/news/world-policy/article/2026/12/04/oil-snaps-4-week-decline-supply-stay" target="_blank" rel="noopener">Oil Snaps 4-Week Decline; Supply Pressures Stay — DTN (Dec. 4, 2026)</a></p>
 
@@ -5632,30 +5673,13 @@ figure.story-photo img { width: 100%; max-width: 100%; height: auto; max-height:
 <article class="story" id="nvidia">
 <h2>Nvidia delays its 10-Q, citing material weaknesses <button type="button" class="ra-speak" data-ra-id="nvidia" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
+<p>Nvidia said Friday it could not file its Form 10-Q for the quarter ended Oct. 25 by the prescribed due date, according to an SEC notice of late filing and a report by CNBC. The company said its board opened an investigation on Nov. 8 into Chief Executive Jensen Huang’s relationship with a former executive of Megaspeed International and whether it violated U.S. law or company policy; the inquiry also covers relationships involving Huang and Nvidia employees, former executive vice president Ajay K. Puri and a former sales leader at Super Micro Computer, and a review of export-control rules. Nvidia identified material weaknesses in internal control, including that “senior management failed to set an appropriate tone at the top.” It said it intends to file within the five-day extension, by Wednesday. Shares fell almost 8% on Friday and slipped further after the close, CNBC reported.</p>
 <figure class="story-photo">
 <img src="../assets/img-6f08a061c6bb2e67.svg" alt="Nvidia chief executive Jensen Huang, in a navy suit, standing in a wood-paneled hallway among other men and holding a water bottle." width="1200" height="675" />
 <figcaption><span class="cutline">Nvidia chief executive Jensen Huang after a Senate Banking Committee hearing on Dec. 3.</span><span class="credit"><a href="https://www.cnbc.com/2026/12/04/nvidia-says-quarterly-earnings-filing-will-be-delayed.html" target="_blank" rel="noopener">Anna Moneymaker / Getty Images, published with CNBC’s report</a></span></figcaption>
 </figure>
-<p>Nvidia said Friday it could not file its Form 10-Q for the quarter ended Oct. 25 by the prescribed due date, according to an SEC notice of late filing and a report by CNBC. The company said its board opened an investigation on Nov. 8 into Chief Executive Jensen Huang’s relationship with a former executive of Megaspeed International and whether it violated U.S. law or company policy; the inquiry also covers relationships involving Huang and Nvidia employees, former executive vice president Ajay K. Puri and a former sales leader at Super Micro Computer, and a review of export-control rules. Nvidia identified material weaknesses in internal control, including that “senior management failed to set an appropriate tone at the top.” It said it intends to file within the five-day extension, by Wednesday. Shares fell almost 8% on Friday and slipped further after the close, CNBC reported.</p>
 <p class="source">Source: <a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm" target="_blank" rel="noopener">Notification of Late Filing, Form 12b-25, period ended Oct. 25, 2026 — U.S. Securities and Exchange Commission (Dec. 4, 2026)</a></p>
 <p class="source">Source: <a href="https://www.cnbc.com/2026/12/04/nvidia-says-quarterly-earnings-filing-will-be-delayed.html" target="_blank" rel="noopener">Nvidia delays 10-Q report, investigates ex-sales chief relationship — CNBC (Dec. 4, 2026)</a></p>
-
-</article>
-<article class="story" id="dealdesk">
-<h2>Deal Desk: private equity adds to aerospace, packaging and climate-control platforms <button type="button" class="ra-speak" data-ra-id="dealdesk" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
-
-<p>JLL Partners’ Talica bought Apex Anodizing &amp; Metal Finishing of Portland, Ore., and Sparks, Nev., a surface-treatment provider to aerospace and defense customers, PE International reported. Investindustrial agreed to buy Italian packaging-machinery makers Colimatic and Saccardo; closing awaits regulatory approvals. Gimv Anchor completed its investment in Dutch industrial technology company Batenburg Techniek, which installs electrical, mechanical and climate-control systems; terms were not disclosed, Buyout Desk reported.</p>
-<p class="source">Source: <a href="https://www.privateequityinternational.com/jll-partners-backed-talica-adds-apex-anodizing-in-aerospace-and-defense-push/" target="_blank" rel="noopener">JLL Partners-backed Talica adds Apex Anodizing in aerospace and defense push — PE International (Dec. 4, 2026)</a></p>
-<p class="source">Source: <a href="https://www.privateequityinternational.com/investindustrial-agrees-to-acquire-italian-packaging-machinery-makers-colimatic-and-saccardo/" target="_blank" rel="noopener">Investindustrial agrees to acquire Italian packaging machinery makers Colimatic and Saccardo — PE International (Dec. 4, 2026)</a></p>
-<p class="source">Source: <a href="https://www.buyoutdesk.com/deals/gimv-anchor-and-vp-capital-acquires-batenburg-techniek-2026-12-04" target="_blank" rel="noopener">Gimv Anchor and VP Capital take joint control of Batenburg Techniek — Buyout Desk (Dec. 4, 2026)</a></p>
-
-</article>
-<article class="story" id="anduril">
-<h2>Defense tech: Anduril opens a Tel Aviv office <button type="button" class="ra-speak" data-ra-id="anduril" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
-
-<p>Anduril president Matthew Steckman announced at DefenseTech Week in Tel Aviv that the company is opening an Israeli office, with former Israeli Air Force commander Maj. Gen. (res.) Amikam Norkin leading local operations, Globes and The Jerusalem Post reported.</p>
-<p class="source">Source: <a href="https://en.globes.co.il/en/article-us-defensetech-giant-anduril-opens-tel-aviv-office-1001566144" target="_blank" rel="noopener">US defense-tech giant Anduril opens Tel Aviv office — Globes (Dec. 3, 2026)</a></p>
-<p class="source">Source: <a href="https://www.jpost.com/defense-and-tech/article-917003" target="_blank" rel="noopener">Anduril opens Tel Aviv office to tap Israeli defense tech for global market — The Jerusalem Post (Dec. 3, 2026)</a></p>
 
 </article>
           </div>
@@ -5679,16 +5703,16 @@ figure.story-photo img { width: 100%; max-width: 100%; height: auto; max-height:
         <hr class="rh-rule" />
         <nav class="section-runner" aria-label="Sections in this edition"><span>Front</span><span>The Vigil</span><span>The Long Read</span><span>Field & Fairway</span><span>The Pew</span><span>Headlines</span><span>Business</span><span class="is-here">Sports</span><span>Iron & Ink</span><span>Comics</span></nav>
       </header>        <div class="page-body">
-          <div class="page-flow" style="--fs:11.63pt;--lh:1.338" data-fit="1">
+          <div class="page-flow">
 <p class="motto"><i>Citius, altius, fortius</i> • Faster, higher, stronger</p>
 <article class="story" id="hawks">
 <h2>Blackhawks shut out 3-0 in St. Louis <button type="button" class="ra-speak" data-ra-id="hawks" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
+<p>The Blackhawks lost 3-0 to the Blues in St. Louis on Friday; Joel Hofer made 19 saves for St. Louis, according to the NHL.com recap. It followed Thursday’s 6-0 loss at Nashville.</p>
 <figure class="story-photo">
 <img src="../assets/img-d082fe595da6d673.svg" alt="A Blackhawks player skates past the Blues’ goaltender." width="1200" height="675" />
 <figcaption><span class="cutline">A Blackhawks player skates past the Blues’ goaltender.</span><span class="credit"><a href="https://www.nhl.com/news/chicago-blackhawks-st-louis-blues-game-recap-december-4-2026" target="_blank" rel="noopener">Photograph published with the NHL.com recap</a></span></figcaption>
 </figure>
-<p>The Blackhawks lost 3-0 to the Blues in St. Louis on Friday; Joel Hofer made 19 saves for St. Louis, according to the NHL.com recap. It followed Thursday’s 6-0 loss at Nashville.</p>
 <p class="source">Source: <a href="https://www.nhl.com/news/chicago-blackhawks-st-louis-blues-game-recap-december-4-2026" target="_blank" rel="noopener">Blackhawks at Blues: game recap — NHL.com (Dec. 4, 2026)</a></p>
 
 </article>
@@ -5796,11 +5820,11 @@ figure.story-photo img { width: 100%; max-width: 100%; height: auto; max-height:
 <article class="story" id="thisday">
 <h2>This day in history: December 5, 1933 <button type="button" class="ra-speak" data-ra-id="thisday" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
+<p>Utah became the 36th state to ratify the Twenty-first Amendment on Dec. 5, 1933, repealing the Eighteenth Amendment and ending national Prohibition — the only amendment to repeal another and the only one ratified by state conventions. President Franklin D. Roosevelt announced the repeal the same day in Proclamation 2065.</p>
 <figure class="story-photo">
 <img src="../assets/img-2bdcfcb605194312.svg" alt="First page of Presidential Proclamation 2065, typed, announcing the repeal of Prohibition." width="714" height="1200" />
 <figcaption><span class="cutline">First page of Proclamation 2065, Dec. 5, 1933, in which President Roosevelt announced the repeal of Prohibition.</span><span class="credit"><a href="https://commons.wikimedia.org/wiki/File:Presidential_Proclamation_2065_of_December_5,_1933,_in_which_President_Franklin_D._Roosevelt_announces_the_Repeal_of_Prohibition._-_DPLA_-_5dd923e49dc0181d2abc5699b7b00ac1_(page_1).jpg" target="_blank" rel="noopener">U.S. National Archives, public domain, via Wikimedia Commons</a></span></figcaption>
 </figure>
-<p>Utah became the 36th state to ratify the Twenty-first Amendment on Dec. 5, 1933, repealing the Eighteenth Amendment and ending national Prohibition — the only amendment to repeal another and the only one ratified by state conventions. President Franklin D. Roosevelt announced the repeal the same day in Proclamation 2065.</p>
 <p class="source">Source: <a href="https://en.wikipedia.org/wiki/Twenty-first_Amendment_to_the_United_States_Constitution" target="_blank" rel="noopener">Twenty-first Amendment to the United States Constitution — Wikipedia</a></p>
 <p class="source">Source: <a href="https://commons.wikimedia.org/wiki/File:Presidential_Proclamation_2065_of_December_5,_1933,_in_which_President_Franklin_D._Roosevelt_announces_the_Repeal_of_Prohibition._-_DPLA_-_5dd923e49dc0181d2abc5699b7b00ac1_(page_1).jpg" target="_blank" rel="noopener">Presidential Proclamation 2065 of December 5, 1933 — U.S. National Archives via Wikimedia Commons (Dec. 5, 1933)</a></p>
 
