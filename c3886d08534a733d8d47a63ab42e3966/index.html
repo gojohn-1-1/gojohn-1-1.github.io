@@ -21,6 +21,10 @@
   --ink-soft: #3c342c;
   --rule: #3c3228;
   --ear: #6e5e4e;
+  /* t420u/t421u: front-page ears are a fixed size in every edition. */
+  --ear-width: 160px;
+  --ear-height: 78px;
+
   --violet: #4b3a6a;
   --photo: #cfc6b8;
   --photo-ink: #5a5248;
@@ -162,20 +166,21 @@ body, body.tpw, .tpw-root, div.paper {
 @media screen { .front-leaf { display: contents; } }
 
 
-/* Symmetric ears of equal width and height, complete 1px borders on all
-   four sides, and the nameplate on the TRUE center of the page.
-   minmax(0, 1fr) lets the tracks shrink so nowrap ear text cannot blow the
-   grid and clip the right/bottom borders (the previous defect). */
+/* Symmetric ears of a fixed size (t420u/t421u), complete 1px borders on all
+   four sides, and the nameplate on the TRUE center of the page. Width and
+   height do not change with the day’s copy; they must fit the three-line
+   ears (city / weather / sun, and date / Novus Ordo / 1962). */
 .banner {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: var(--ear-width) var(--ear-width);
   grid-template-areas:
     "left right"
     "mast mast";
+  justify-content: space-between;
   gap: 8px;
   margin: 0 0 6px;
-  align-items: stretch;
-  justify-items: stretch;
+  align-items: center;
+  justify-items: center;
   width: 100%;
   max-width: 100%;
   min-width: 0;
@@ -187,19 +192,23 @@ body, body.tpw, .tpw-root, div.paper {
 .ear {
   border: 1px solid var(--rule);
   padding: 5px 7px 6px;
-  min-height: 46px;
-  min-width: 0;
-  width: 100%;
-  height: 100%;
+  width: var(--ear-width);
+  height: var(--ear-height);
+  min-width: var(--ear-width);
+  min-height: var(--ear-height);
+  max-width: var(--ear-width);
+  max-height: var(--ear-height);
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
   justify-content: center;
   gap: 1px;
   overflow: hidden;
-  justify-self: stretch;
-  align-self: stretch;
+  justify-self: start;
+  align-self: center;
+  flex: none;
 }
+.ear-right { justify-self: end; }
 .ear .k {
   font-family: "Source Serif Pro", serif; font-size: 8.5px; font-weight: 600;
   letter-spacing: 0.12em; text-transform: uppercase; color: var(--ear);
@@ -220,9 +229,9 @@ body, body.tpw, .tpw-root, div.paper {
 }
 @media (min-width: 700px) {
   .banner {
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    grid-template-columns: var(--ear-width) minmax(0, 1fr) var(--ear-width);
     grid-template-areas: "left mast right";
-    align-items: stretch;
+    align-items: center;
     justify-items: stretch;
     gap: 10px;
     margin: 8px 0 4px;
@@ -995,13 +1004,15 @@ footer.colophon-bar .colophon {
 
   .sheet { padding: 0; }
 
-  /* Symmetric equal-width ears; nameplate in the auto middle column so its
-     midline is the true center of the letter sheet. */
+  /* Symmetric fixed-size ears (t420u/t421u); nameplate in the middle column
+     so its midline is the true center of the letter sheet. */
   .banner {
     display: grid !important;
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    --ear-width: 1.55in;
+    --ear-height: 0.78in;
+    grid-template-columns: var(--ear-width) minmax(0, 1fr) var(--ear-width);
     grid-template-areas: "left mast right";
-    align-items: stretch;
+    align-items: center;
     justify-items: stretch;
     column-span: all;
     gap: 8pt;
@@ -1029,16 +1040,20 @@ footer.colophon-bar .colophon {
     white-space: nowrap;
   }
   .ear {
-    padding: 2.5pt 4pt;
-    min-height: 0;
-    min-width: 0;
-    width: 100%;
-    height: 100%;
+    padding: 4pt 5pt;
+    width: var(--ear-width);
+    height: var(--ear-height);
+    min-width: var(--ear-width);
+    min-height: var(--ear-height);
+    max-width: var(--ear-width);
+    max-height: var(--ear-height);
     box-sizing: border-box;
     overflow: hidden;
-    justify-self: stretch;
-    align-self: stretch;
+    justify-self: start;
+    align-self: center;
+    flex: none;
   }
+  .banner .ear-right { justify-self: end; }
   .ear .k { font-size: 6.5pt; }
   .ear .v { font-size: 7pt; line-height: 1.15; overflow-wrap: break-word; }
   .ear .trad { font-size: 6.5pt; line-height: 1.15; white-space: normal; overflow-wrap: anywhere; }
@@ -4086,6 +4101,21 @@ table.indexes.ag-futures th:not(:first-child) {
   word-break: normal;
 }
 
+/* t410u: stock/market tables stay one column wide (never span the print leaf).
+   Close / Chg. (and other .num columns) stay right-aligned. */
+table.indexes.stock {
+  width: 100%;
+  max-width: 100%;
+  column-span: none;
+}
+@media print {
+  .press-sheet table.indexes.stock {
+    column-span: none !important;
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
 /* This Week on the Calendar (Week Ahead tab and Monday Markets). */
 table.indexes.calendar {
   width: 100%;
@@ -4110,6 +4140,51 @@ table.indexes.calendar td:not(:first-child) {
   overflow-wrap: break-word;
   word-break: normal;
   hyphens: none;
+}
+
+/* t411u / t419u: This Week on the Calendar, styled like the Week Ahead in Sports
+   table. A rule sits just BELOW the Date / Event header (never above the title
+   or the header); thin hairlines between days; a matching rule under the last
+   day row, above the sources. Scoped to the calendar table only. Print, PDF
+   and online (including the phone). */
+table.indexes.calendar,
+table.indexes.calendar thead th,
+table.indexes.calendar thead td {
+  border-top: none;
+}
+table.indexes.calendar th,
+table.indexes.calendar td {
+  vertical-align: top;
+  border-bottom: none;
+}
+table.indexes.calendar thead th {
+  border-bottom: 0.6pt solid var(--rule, #c4b9a8);
+  padding-bottom: 0.28em;
+}
+table.indexes.calendar tbody td,
+table.indexes.calendar tbody th {
+  padding-top: 0.38em;
+  padding-bottom: 0.38em;
+}
+table.indexes.calendar tbody tr + tr > * {
+  border-top: 0.5px solid color-mix(in srgb, var(--rule, #c4b9a8) 48%, transparent);
+}
+table.indexes.calendar tbody tr:last-child > * {
+  border-bottom: 0.6pt solid var(--rule, #c4b9a8);
+}
+@media print {
+  .press-sheet table.indexes.calendar tbody td,
+  .press-sheet table.indexes.calendar tbody th {
+    padding-top: 2.5pt;
+    padding-bottom: 2.5pt;
+    vertical-align: top;
+  }
+  .press-sheet table.indexes.calendar tbody tr + tr > * {
+    border-top: 0.35pt solid color-mix(in srgb, var(--rule, #c4b9a8) 48%, transparent);
+  }
+  .press-sheet table.indexes.calendar tbody tr:last-child > * {
+    border-bottom: 0.6pt solid var(--rule, #c4b9a8);
+  }
 }
 
 /* Weekend Viewing / Week Ahead in Sports: left, wrapping text. */
@@ -4692,9 +4767,34 @@ table.sports-viewing {
 table.sports-viewing th, table.sports-viewing td {
   text-align: left; vertical-align: top; padding: 1px 4px 1px 0;
 }
+/* t415u / t416u: rule just below the header (When / Game / TV / Line / Note),
+   not above the title or header; hairlines between games; rule under the last
+   game row, above the sources. Print and online. */
+table.indexes.sports-viewing,
+table.sports-viewing,
+table.indexes.sports-viewing thead th,
 table.sports-viewing thead th {
+  border-top: none;
+}
+table.sports-viewing thead th,
+table.indexes.sports-viewing thead th {
   font-family: "Source Serif Pro", serif; font-weight: 700; letter-spacing: 0.06em;
   text-transform: uppercase; border-bottom: 0.6pt solid var(--rule, #c4b9a8);
+}
+table.indexes.sports-viewing tbody td,
+table.indexes.sports-viewing tbody th,
+table.sports-viewing tbody td,
+table.sports-viewing tbody th {
+  border-bottom: none;
+  vertical-align: top;
+}
+table.indexes.sports-viewing tbody tr + tr > *,
+table.sports-viewing tbody tr + tr > * {
+  border-top: 0.5px solid color-mix(in srgb, var(--rule, #c4b9a8) 48%, transparent);
+}
+table.indexes.sports-viewing tbody tr:last-child > *,
+table.sports-viewing tbody tr:last-child > * {
+  border-bottom: 0.6pt solid var(--rule, #c4b9a8);
 }
 @media screen {
   table.sports-viewing { font-size: 12px; line-height: 1.3; }
@@ -4703,6 +4803,14 @@ table.sports-viewing thead th {
 @media print {
   table.sports-viewing { font-size: 7.5pt !important; line-height: 1.22 !important; }
   table.sports-viewing thead th { font-size: 6.5pt !important; }
+  .press-sheet table.indexes.sports-viewing tbody tr + tr > *,
+  .press-sheet table.sports-viewing tbody tr + tr > * {
+    border-top: 0.35pt solid color-mix(in srgb, var(--rule, #c4b9a8) 48%, transparent);
+  }
+  .press-sheet table.indexes.sports-viewing tbody tr:last-child > *,
+  .press-sheet table.sports-viewing tbody tr:last-child > * {
+    border-bottom: 0.6pt solid var(--rule, #c4b9a8);
+  }
 }
 
 @media print {
@@ -4907,6 +5015,7 @@ article.item-roundup > p.source { margin-top: 0.35em; }
           <h1>The Paperback Writer</h1>
         </header>
         <div class="ear ear-right">
+          <div class="k">Sun., Dec. 6, 2026</div>
           <div class="v"><span class="swatch" title="Violet"></span>Second Sunday of Advent</div>
           <div class="v trad">I: Second Sunday of Advent</div>
         </div>
@@ -4923,8 +5032,8 @@ article.item-roundup > p.source { margin-top: 0.35em; }
 </figure></div>
 <article class="lead" id="lead">
 <h2>Iran says five tankers exploded in Hormuz; U.S. investigates F-16 crash near the strait <button type="button" class="ra-speak" data-ra-id="lead" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
-<p>Iran’s Revolutionary Guard naval forces said five oil tankers were struck by explosions and fires in the eastern Strait of Hormuz on Saturday, a claim not independently verified, AP and Al Jazeera reported. The Guard accused the vessels of violations including “the use of unauthorised routes.”</p>
-<p>Separately, the UK Maritime Trade Operations center reported a tanker fire east of Fujairah after a projectile strike; the fire was put out and the crew was safe. U.S. Central Command said the pilot of an F-16 that went down near the strait was rescued; ABC News, citing sources, reported initial indications of friendly fire, which Central Command has not confirmed.</p>
+<p>Iran’s Revolutionary Guard naval forces said five oil tankers were struck by explosions and fires in the eastern Strait of Hormuz on Saturday, a claim not independently verified, AP and Al Jazeera reported.</p>
+<p>The UK Maritime Trade Operations center also reported a tanker fire east of Fujairah; the crew was safe. U.S. Central Command said the pilot of an F-16 that went down near the strait was rescued; ABC News, citing sources, reported initial indications of friendly fire, which Central Command has not confirmed.</p>
 <p class="source">Source: <a href="https://apnews.com/article/saudi-houthis-f16-doha-forum-gaza-december-5-2026-9e75a295d3fb01036a73ab0c8fd96e6c" target="_blank" rel="noopener">Iran claims 5 oil tankers have exploded, and other Mideast news — AP (Dec. 5, 2026)</a></p>
 <p class="source">Source: <a href="https://www.aljazeera.com/news/2026/12/5/five-oil-tankers-catch-fire-in-strait-of-hormuz-irgc-navy-says" target="_blank" rel="noopener">Five oil tankers catch fire in Strait of Hormuz, Iran says — Al Jazeera (Dec. 5, 2026)</a></p>
 
@@ -5025,7 +5134,7 @@ article.item-roundup > p.source { margin-top: 0.35em; }
 <article class="story" id="calendar">
 <h2>This Week on the Calendar <button type="button" class="ra-speak" data-ra-id="calendar" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
-<table class="indexescalendar">
+<table class="indexes calendar">
 <thead><tr><th data-label="Date">Date</th><th data-label="Event">Event</th></tr></thead>
 <tbody>
 <tr><td class="name" data-label="Date">Mon., Dec. 7</td><td data-label="Event">Vatican Nativity scene and Christmas tree ceremony, St. Peter’s Square, 5:30 p.m. Rome (10:30 a.m. Central); Cowboys at Seahawks, 7:15 p.m. Central, ESPN</td></tr>
@@ -5074,8 +5183,7 @@ article.item-roundup > p.source { margin-top: 0.35em; }
 <article class="story" id="prior-week">
 <h2>The Prior Week in Review <button type="button" class="ra-speak" data-ra-id="prior-week" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
-<p>U.S. payrolls fell by 6,000 in November against an expected gain of about 90,000, while unemployment slipped to 4.0%, and stocks fell Friday, AP reported. Iran and the U.S. traded claims in the Strait of Hormuz. The Army executed Nidal Hasan by firing squad Saturday, the first U.S. military execution since 1961, after the Supreme Court denied a stay, AP reported. In Illinois, the General Assembly passed a municipal stadium-authority bill backed by the Bears, and Chicago Public Schools notified 283 employees, including 105 teachers and 26 assistant principals, of layoffs effective Jan. 4, WTTW and the Sun-Times reported. Pope Leo XIV assented to the removal of two Eastern Catholic patriarchs, Vatican News reported Dec. 4, and four Orthodox hierarchs suspended their role in the U.S. Assembly of Bishops. Major League Baseball owners locked out the players on Dec. 1 as the labor agreement expired, AP reported.</p>
-<p class="source">Source: <a href="https://apnews.com/article/stocks-dow-nasdaq-wall-street-3bc4ddd96bd53fd0f3b81dafae86ad06" target="_blank" rel="noopener">Stocks fall on Wall Street after jobs report — AP (Dec. 4, 2026)</a></p>
+<p>U.S. payrolls fell by 6,000 in November against an expected gain of about 90,000, while unemployment slipped to 4.0%, and stocks fell Friday, AP reported. Iran and the U.S. traded claims in the Strait of Hormuz. The Army executed Nidal Hasan by firing squad Saturday, the first U.S. military execution since 1961, after the Supreme Court denied a stay, AP reported. In Illinois, the General Assembly passed a municipal stadium-authority bill backed by the Bears, and Chicago Public Schools notified 283 employees, including 105 teachers and 26 assistant principals, of layoffs effective Jan. 4, WTTW and the Sun-Times reported. Pope Leo XIV assented to the removal of two Eastern Catholic patriarchs, Vatican News reported Dec. 4, and four Orthodox hierarchs suspended their role in the U.S. Assembly of Bishops. MLB owners locked out the players on Dec. 1, AP reported.</p>
 
 </article>
 </div>
@@ -5094,21 +5202,21 @@ article.item-roundup > p.source { margin-top: 0.35em; }
 <article class="story" id="halifax">
 <h2>Dec. 6, 1917: Halifax Explosion <button type="button" class="ra-speak" data-ra-id="halifax" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
-<p>On the morning of Dec. 6, 1917, the French cargo ship SS Mont-Blanc and the Norwegian vessel SS Imo collided in Halifax harbour; about 20 minutes later, at 9:04 a.m., the Mont-Blanc exploded, obliterating nearly all structures within about half a mile. Wikipedia’s account lists 1,782 confirmed deaths and about 9,000 injuries.</p>
+<p>On the morning of Dec. 6, 1917, the French cargo ship SS Mont-Blanc and the Norwegian vessel SS Imo collided in Halifax harbour; about 20 minutes later, at 9:04 a.m., the Mont-Blanc exploded, obliterating nearly all structures within about half a mile. Wikipedia’s account lists 1,782 confirmed deaths and about 9,000 injuries. A Massachusetts relief train reached Halifax on Dec. 8, and the province’s annual Tree for Boston, begun in 1918 and revived in 1971, commemorates that aid, the Government of Nova Scotia records.</p>
 <p class="source">Source: <a href="https://en.wikipedia.org/wiki/Halifax_Explosion" target="_blank" rel="noopener">Halifax Explosion — Wikipedia</a></p>
 
 </article>
 <article class="story" id="amend13">
 <h2>Dec. 6, 1865: Thirteenth Amendment ratified <button type="button" class="ra-speak" data-ra-id="amend13" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
-<p>The National Archives records that the Thirteenth Amendment, passed by Congress on Jan. 31, 1865, was ratified by the necessary three-fourths of the states by Dec. 6, 1865, and abolished slavery in the United States.</p>
+<p>The National Archives records that the Thirteenth Amendment, passed by Congress on Jan. 31, 1865, was ratified by the necessary three-fourths of the states by Dec. 6, 1865, and abolished slavery in the United States. Georgia was the 27th state to ratify, and Secretary of State William H. Seward certified the amendment on Dec. 18, 1865, the Library of Congress records.</p>
 <p class="source">Source: <a href="https://www.archives.gov/milestone-documents/13th-amendment" target="_blank" rel="noopener">13th Amendment to the U.S. Constitution — National Archives</a></p>
 
 </article>
 <article class="story" id="pearl">
 <h2>Dec. 7, 1941: Pearl Harbor <button type="button" class="ra-speak" data-ra-id="pearl" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
-<p>Japanese aircraft attacked the U.S. Pacific Fleet at Pearl Harbor on Dec. 7, 1941; 2,403 military personnel and civilians were killed and 1,178 wounded, according to the figures Wikipedia cites from the U.S. Census Bureau’s Pearl Harbor fact sheet and Navy sources.</p>
+<p>Japanese aircraft attacked the U.S. Pacific Fleet at Pearl Harbor on Dec. 7, 1941; 2,403 military personnel and civilians were killed and 1,178 wounded, according to the figures Wikipedia cites from the U.S. Census Bureau’s Pearl Harbor fact sheet and Navy sources. The next day President Roosevelt called Dec. 7 “a date which will live in infamy,” and Congress declared war on Japan, 82–0 in the Senate and 388–1 in the House, the National Archives records.</p>
 <figure class="story-photo">
 <img src="assets/img-12ab71c0437dc2ed.svg" alt="A black-and-white aerial photograph of Pearl Harbor with smoke rising over Battleship Row." width="1280" height="908" />
 <figcaption><span class="cutline">Pearl Harbor during the attack of Dec. 7, 1941.</span><span class="credit"><a href="https://en.wikipedia.org/wiki/Attack_on_Pearl_Harbor" target="_blank" rel="noopener">Wikipedia, “Attack on Pearl Harbor” (image from Wikimedia Commons)</a></span></figcaption>
@@ -5119,23 +5227,19 @@ article.item-roundup > p.source { margin-top: 0.35em; }
 <article class="story" id="ineff">
 <h2>Dec. 8, 1854: Ineffabilis Deus <button type="button" class="ra-speak" data-ra-id="ineff" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
-<p>Pope Pius IX issued the apostolic constitution Ineffabilis Deus on Dec. 8, 1854, defining the Immaculate Conception: that the Virgin Mary was, “in the very first moment of her conception,” preserved free from all stain of original sin by a unique grace of God, in view of the merits of Jesus Christ, words that St. John Cantius’s page on the feast also quotes.</p>
-<p class="source">Source: <a href="https://www.papalencyclicals.net/pius09/p9ineff.htm" target="_blank" rel="noopener">Ineffabilis Deus, The Immaculate Conception — Papal Encyclicals Online (1854)</a></p>
+<p>Pope Pius IX issued the apostolic constitution Ineffabilis Deus on Dec. 8, 1854, defining the Immaculate Conception: that the Virgin Mary was preserved free from original sin from the first moment of her conception, in view of the merits of Jesus Christ, the text at Papal Encyclicals Online records. Four years later, at Lourdes on March 25, 1858, Bernadette Soubirous reported the words “I am the Immaculate Conception,” the Sanctuary of Our Lady of Lourdes records.</p>
 
 </article>
 <article class="story" id="vatican2">
 <h2>Dec. 8, 1965: Vatican II closes <button type="button" class="ra-speak" data-ra-id="vatican2" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
-<p>The Second Vatican Council, convoked by John XXIII and presided over in its last three sessions by Paul VI, met in St. Peter’s Basilica between Oct. 11, 1962, and Dec. 8, 1965, and promulgated sixteen documents, according to the Vatican’s council archive and Wikipedia.</p>
-<p class="source">Source: <a href="https://www.vatican.va/archive/hist_councils/ii_vatican_council/index.htm" target="_blank" rel="noopener">Second Vatican Council — Vatican.va</a></p>
+<p>The Second Vatican Council, convoked by John XXIII and completed under Paul VI, met from Oct. 11, 1962, to Dec. 8, 1965, and promulgated sixteen documents, the Vatican’s council archive records. At the close, Paul VI delivered concluding messages to rulers, women, workers, the poor and the young, texts at Vatican.va.</p>
 
 </article>
 <article class="story" id="dec10">
 <h2>Dec. 10, 1901 and 1948: Nobel Prizes and the Universal Declaration <button type="button" class="ra-speak" data-ra-id="dec10" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
-<p>The first Nobel Prizes were awarded on Dec. 10, 1901, the anniversary of Alfred Nobel’s death in 1896, according to the Nobel Foundation’s timeline. On Dec. 10, 1948, the United Nations General Assembly proclaimed the Universal Declaration of Human Rights in Paris as General Assembly resolution 217 A.</p>
-<p class="source">Source: <a href="https://www.nobelprize.org/alfred-nobel/" target="_blank" rel="noopener">Alfred Nobel timeline — NobelPrize.org</a></p>
-<p class="source">Source: <a href="https://www.un.org/en/about-us/universal-declaration-of-human-rights" target="_blank" rel="noopener">Universal Declaration of Human Rights — United Nations</a></p>
+<p>The first Nobel Prizes were awarded on Dec. 10, 1901, the Nobel Foundation’s timeline records. On the same date in 1948, the United Nations General Assembly proclaimed the Universal Declaration of Human Rights in Paris (resolution 217 A); the United Nations observes Human Rights Day on Dec. 10.</p>
 
 </article>
 <article class="story" id="marconi">
@@ -5163,27 +5267,45 @@ article.item-roundup > p.source { margin-top: 0.35em; }
 <div class="page-flag break-out">The Pew</div>
 <p class="motto"><i>Ora et labora</i> • Pray and work</p>
 <div class="pew-col pew-col-main">
-<article class="story" id="saint">
-<h2>Saint of the day: St. Nicholas of Myra <button type="button" class="ra-speak" data-ra-id="saint" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
+<article class="story" id="concert">
+<h2>Pope Leo XIV at the Concert with the Poor <button type="button" class="ra-speak" data-ra-id="concert" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
-<p>The optional memorial of St. Nicholas, bishop of Myra in Lycia (in today’s Turkey), falls on Dec. 6; this year the Second Sunday of Advent takes liturgical precedence. Historically certain facts are few. The Catholic Encyclopedia says there is “scarcely anything historically certain about him except that he was Bishop of Myra in the fourth century,” and gives his death as Dec. 6, 345 or 352. The U.S. bishops’ Advent note dates him about 270–343 and treats imprisonment under Diocletian, and attendance at the Council of Nicaea in 325, as uncertain: his name is absent from the old lists of bishops at that council.</p>
-<p>Later tradition — Metaphrastes in the tenth century, Alban Butler, and the Vatican’s saint notice — recounts a life at Patara, a pilgrimage, and the dowry gift to three young women, which remains legend or late hagiography. Other miracle stories are, in the Encyclopedia’s words, “outgrowths of a long tradition.” The later cult is firmer: Justinian I built a church in his honor at Constantinople in the sixth century; in 1087 merchants of Bari took his relics from Myra, landing on May 9, Butler says, and Pope Urban II placed them under the altar of San Nicola two years later, Vatican News adds. He is patron of mariners, merchants and children; in the Low Countries the Dec. 6 feast (Dutch “Sinterklaas”) is the day children leave shoes for gifts, and in the United States that figure has been identified with Santa Claus. The Collect from the Roman Missal: “We humbly implore your mercy, Lord: protect us in all dangers through the prayers of the Bishop Saint Nicholas, that the way of salvation may lie open before us.”</p>
-<p class="source">Source: <a href="https://www.newadvent.org/cathen/11063b.htm" target="_blank" rel="noopener">St. Nicholas of Myra — Catholic Encyclopedia (1911)</a></p>
-<p class="source">Source: <a href="https://www.usccb.org/resources/twim-advent-st-nicholas.pdf" target="_blank" rel="noopener">Nicholas — USCCB, Advent resources</a></p>
-<p class="source">Source: <a href="https://www.vaticannews.va/en/saints/12/06/saint-nicholas-of-bari--bishop-of-myra.html" target="_blank" rel="noopener">St. Nicholas of Bari, Bishop of Myra — Vatican News</a></p>
+<p>Pope Leo XIV thanked the artists and organizers of the seventh Concert with the Poor on Saturday, Vatican News reported; that evening he told those at the concert to recognize God in the poorest and serve them.</p>
+<p class="source">Source: <a href="https://www.vaticannews.va/en/pope/news/2026-12/concert-with-the-poor-pope-leo-thanks-artists-for-gift-of-time.html" target="_blank" rel="noopener">Concert with the Poor: Pope Leo thanks artists for gift of time — Vatican News (Dec. 5, 2026)</a></p>
+
+</article>
+<article class="story" id="pope-week">
+<h2>Pope’s December prayer intention: for single-parent families <button type="button" class="ra-speak" data-ra-id="pope-week" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
+
+<p>Pope Leo XIV asks prayers that single-parent families receive strength, support and accompaniment from the Church, and that their children receive love, care and dignity, according to Vatican News.</p>
+<p class="source">Source: <a href="https://www.vaticannews.va/en/pope/news/2026-12/pope-december-prayer-intention-for-single-parent-families.html" target="_blank" rel="noopener">Pope’s December prayer intention: For single-parent families — Vatican News (Dec. 2026)</a></p>
 
 </article>
 <article class="story" id="unum">
 <h2>Ut Unum Sint <span class="unum-en">That they may be one</span> <button type="button" class="ra-speak" data-ra-id="unum" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 <p class="unum-cite">John 17:21</p>
 
-<p>The presiding hierarchs of four Orthodox jurisdictions in the United States (Antiochian, Serbian, Romanian and the Orthodox Church in America) announced Dec. 1 they are suspending participation in the Assembly of Canonical Orthodox Bishops, after Archbishop Elpidophoros attended the November consecration in Argentina of Alexander Belya, whom they say was deposed. They asked Constantinople for written assurance that Belya will not return to the U.S. in any ecclesiastical capacity, the Union of Orthodox Journalists reported. The Greek Orthodox Archdiocese’s chancellor called for dialogue.</p>
-<p class="source">Source: <a href="https://uoj.news/news/orthodox-hierarchs-suspend-participation-in-assembly-of-bishops-over-belya-consecration/" target="_blank" rel="noopener">Orthodox Hierarchs Suspend Participation in Assembly of Bishops Over Belya Consecration — Union of Orthodox Journalists (Dec. 1, 2026)</a></p>
-<p class="source">Source: <a href="https://uoj.news/news/goarch-chancellor-calls-for-dialogue-after-four-jurisdictions-suspend-assembly-participation/" target="_blank" rel="noopener">GOARCH Chancellor Calls for Dialogue After Four Jurisdictions Suspend Assembly Participation — Union of Orthodox Journalists (Dec. 4, 2026)</a></p>
+<p>The presiding hierarchs of four Orthodox jurisdictions in the United States — Metropolitans Saba (Antiochian), Longin (Serbian), Nicolae (Romanian) and Tikhon of the Orthodox Church in America — announced Dec. 1 they are suspending participation in the Assembly of Canonical Orthodox Bishops, the Union of Orthodox Journalists reported. They said Archbishop Elpidophoros attended the November consecration in Argentina of Alexander Belya, whom they say was deposed, and asked Constantinople for written assurance that Belya will not return to the U.S. in any ecclesiastical capacity. On Dec. 4, Bishop Nektarios of Diokleia, the Greek archdiocese’s chancellor, called for “patient and fraternal dialogue” and said the four jurisdictions remain in full communion, the Union of Orthodox Journalists reported.</p>
+
+</article>
+<article class="story" id="saint">
+<h2>Saint of the day: St. Nicholas of Myra <button type="button" class="ra-speak" data-ra-id="saint" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
+
+<p>The optional memorial of St. Nicholas, bishop of Myra in Lycia, falls on Dec. 6; this year the Second Sunday of Advent takes liturgical precedence. The Catholic Encyclopedia says there is “scarcely anything historically certain about him except that he was Bishop of Myra in the fourth century,” and gives his death as Dec. 6, 345 or 352. Later tradition of the dowry gift remains legend or late hagiography; other miracle stories are, in the Encyclopedia’s words, “outgrowths of a long tradition.” Justinian I built a church in his honor at Constantinople in the sixth century, and in 1087 merchants of Bari took his relics from Myra. He is patron of mariners, merchants and children, later identified in the United States with Santa Claus.</p>
 
 </article>
 </div>
 <div class="pew-col pew-col-rail">
+<article class="story" id="readings">
+<h2>Today’s readings <button type="button" class="ra-speak" data-ra-id="readings" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
+
+<p>Novus Ordo — Second Sunday of Advent, Year B (Lectionary 5), violet: Isaiah 40:1-5, 9-11; Psalm 85:9-10, 11-12, 13-14; 2 Peter 3:8-14; Mark 1:1-8.</p>
+<p>1962 Missal — Second Sunday of Advent (Populus Sion), I class, violet: Romans 15:4-13; Matthew 11:2-10.</p>
+<p>In the Novus Ordo, Isaiah 40 opens “Comfort, give comfort to my people,” and Mark 1 begins the gospel with the preaching of John the Baptist. The 1962 epistle, Romans 15:4-13, is read with Matthew 11:2-10, in which John, from prison, sends his disciples to Christ.</p>
+<p class="source">Source: <a href="https://bible.usccb.org/bible/readings/120626.cfm" target="_blank" rel="noopener">Second Sunday of Advent, Lectionary 5 — USCCB (Dec. 6, 2026)</a></p>
+<p class="source">Source: <a href="https://www.divinumofficium.com/cgi-bin/missa/missa.pl?date1=12-6-2026&amp;version=Rubrics%201960%20-%201960" target="_blank" rel="noopener">Missa, Dec. 6, 2026 (1960 rubrics) — Divinum Officium (Dec. 6, 2026)</a></p>
+
+</article>
 <article class="story pew-foot" id="mass-times">
 <h2>Mass Times <button type="button" class="ra-speak" data-ra-id="mass-times" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
@@ -5307,7 +5429,7 @@ article.item-roundup > p.source { margin-top: 0.35em; }
 <img src="assets/img-43d14487db8e5930.svg" alt="The New York Stock Exchange trading floor, seen from above, with traders and post screens; a photograph by Carol M. Highsmith from a color transparency." width="1800" height="1226" />
 <figcaption><span class="cutline">The New York Stock Exchange trading floor, photographed by Carol M. Highsmith between 1980 and 2006. U.S. stocks last traded Friday; the Federal Reserve meets this week.</span><span class="credit"><a href="https://www.loc.gov/item/2015646000/" target="_blank" rel="noopener">Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Public domain.</a></span></figcaption>
 </figure>
-<table class="indexesstock">
+<table class="indexes stock">
 <thead><tr><th data-label="Market">Market</th><th class="num" data-label="Close">Close</th><th class="num" data-label="Chg.">Chg.</th></tr></thead>
 <tbody>
 <tr><td class="name" data-label="Market">Dow</td><td class="num" data-label="Close">50,760.79</td><td class="num" data-label="Chg.">−0.77%</td></tr>
@@ -5364,24 +5486,28 @@ article.item-roundup > p.source { margin-top: 0.35em; }
 <article class="story" id="weekview">
 <h2>The Week Ahead in Sports <button type="button" class="ra-speak" data-ra-id="weekview" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
-<p>Times are Central. Hockey times are converted from the NHL’s Eastern times; football lines are from ESPN.</p>
-<table class="indexessports-viewing is-wide">
-<thead><tr><th data-label="When (CT)">When (CT)</th><th data-label="Game">Game</th><th data-label="TV">TV</th><th data-label="Note">Note</th></tr></thead>
+<p>Times are Central. Hockey times are converted from the NHL’s Eastern times. The Line column shows a verified point spread, puck line or moneyline where one has been posted, as of Dec. 6, 2026; an em dash marks a game with no posted line.</p>
+<table class="indexes is-wide sports-viewing">
+<thead><tr><th data-label="When (CT)">When (CT)</th><th data-label="Game">Game</th><th data-label="TV">TV</th><th class="num" data-label="Line">Line</th><th data-label="Note">Note</th></tr></thead>
 <tbody>
-<tr><td class="name" data-label="When (CT)">Today 11 a.m.</td><td data-label="Game">CFP Selection Show</td><td data-label="TV">ESPN</td><td data-label="Note">Field revealed in first half hour</td></tr>
-<tr><td class="name" data-label="When (CT)">Today noon</td><td data-label="Game">Jacksonville at Chicago</td><td data-label="TV">FOX</td><td data-label="Note">Bears −3</td></tr>
-<tr><td class="name" data-label="When (CT)">Today 6 p.m.</td><td data-label="Game">Oilers at Blackhawks</td><td data-label="TV">—</td><td data-label="Note"><a href="#">Chicago</a></td></tr>
-<tr><td class="name" data-label="When (CT)">Mon. 6 p.m.</td><td data-label="Game">No. 19 Indiana at Iowa</td><td data-label="TV">FS1</td><td data-label="Note">Gold Out, Carver-Hawkeye</td></tr>
-<tr><td class="name" data-label="When (CT)">Mon. 7:15 p.m.</td><td data-label="Game">Cowboys at Seahawks</td><td data-label="TV">ESPN</td><td data-label="Note">Seattle −6.5</td></tr>
-<tr><td class="name" data-label="When (CT)">Tue. 6:30 p.m.</td><td data-label="Game">Blackhawks at Penguins</td><td data-label="TV">—</td><td data-label="Note">Pittsburgh</td></tr>
-<tr><td class="name" data-label="When (CT)">Tue. 7 p.m.</td><td data-label="Game">Oilers at Wild</td><td data-label="TV">—</td><td data-label="Note">Minnesota</td></tr>
-<tr><td class="name" data-label="When (CT)">Thu. 6 p.m.</td><td data-label="Game">Iowa State at Iowa</td><td data-label="TV">FS1</td><td data-label="Note">Carver-Hawkeye</td></tr>
-<tr><td class="name" data-label="When (CT)">Thu. 6 p.m.</td><td data-label="Game">Blackhawks at Jets</td><td data-label="TV">—</td><td data-label="Note">Winnipeg</td></tr>
-<tr><td class="name" data-label="When (CT)">Sat. 2 p.m.</td><td data-label="Game">Army vs. Navy</td><td data-label="TV">CBS</td><td data-label="Note">MetLife Stadium</td></tr>
-<tr><td class="name" data-label="When (CT)">Sat. 6 p.m.</td><td data-label="Game">Utah at Blackhawks</td><td data-label="TV">—</td><td data-label="Note"><a href="#">Chicago</a></td></tr>
+<tr><td class="name" data-label="When (CT)">Today 11 a.m.</td><td data-label="Game">CFP Selection Show</td><td data-label="TV">ESPN</td><td class="num" data-label="Line">—</td><td data-label="Note">Field revealed in first half hour</td></tr>
+<tr><td class="name" data-label="When (CT)">Today noon</td><td data-label="Game">Jacksonville at Chicago</td><td data-label="TV">FOX</td><td class="num" data-label="Line">Bears −3</td><td data-label="Note">Soldier Field</td></tr>
+<tr><td class="name" data-label="When (CT)">Today 6 p.m.</td><td data-label="Game">Oilers at Blackhawks</td><td data-label="TV">—</td><td class="num" data-label="Line">Oilers −1.5</td><td data-label="Note"><a href="#">Chicago</a></td></tr>
+<tr><td class="name" data-label="When (CT)">Mon. 6 p.m.</td><td data-label="Game">No. 19 Indiana at Iowa</td><td data-label="TV">FS1</td><td class="num" data-label="Line">—</td><td data-label="Note">Gold Out, Carver-Hawkeye</td></tr>
+<tr><td class="name" data-label="When (CT)">Mon. 7:15 p.m.</td><td data-label="Game">Cowboys at Seahawks</td><td data-label="TV">ESPN</td><td class="num" data-label="Line">Seahawks −7</td><td data-label="Note">Seattle</td></tr>
+<tr><td class="name" data-label="When (CT)">Tue. 6:30 p.m.</td><td data-label="Game">Blackhawks at Penguins</td><td data-label="TV">—</td><td class="num" data-label="Line">—</td><td data-label="Note">Pittsburgh</td></tr>
+<tr><td class="name" data-label="When (CT)">Tue. 7 p.m.</td><td data-label="Game">Oilers at Wild</td><td data-label="TV">—</td><td class="num" data-label="Line">—</td><td data-label="Note">Minnesota</td></tr>
+<tr><td class="name" data-label="When (CT)">Thu. 6 p.m.</td><td data-label="Game">Iowa State at Iowa</td><td data-label="TV">FS1</td><td class="num" data-label="Line">—</td><td data-label="Note">Carver-Hawkeye</td></tr>
+<tr><td class="name" data-label="When (CT)">Thu. 6 p.m.</td><td data-label="Game">Blackhawks at Jets</td><td data-label="TV">—</td><td class="num" data-label="Line">—</td><td data-label="Note">Winnipeg</td></tr>
+<tr><td class="name" data-label="When (CT)">Sat. 2 p.m.</td><td data-label="Game">Army vs. Navy</td><td data-label="TV">CBS</td><td class="num" data-label="Line">Army −1.5</td><td data-label="Note">MetLife Stadium</td></tr>
+<tr><td class="name" data-label="When (CT)">Sat. 6 p.m.</td><td data-label="Game">Utah at Blackhawks</td><td data-label="TV">—</td><td class="num" data-label="Line">—</td><td data-label="Note"><a href="#">Chicago</a></td></tr>
 </tbody></table>
 <p class="source">Source: <a href="https://espnpressroom.com/press-release/cfp-selection-day-starts-on-espn-rankings-and-reactions-all-day-sunday-dec-6-with-the-exclusive-12-team-bracket-reveal-at-noon-et/" target="_blank" rel="noopener">CFP Selection Day schedule — ESPN Press Room (Dec. 4, 2026)</a></p>
-<p class="source">Source: <a href="https://www.espn.com/nfl/story/_/id/50664784/week-13-picks-predictions-schedule-fantasy-odds-2026" target="_blank" rel="noopener">NFL Week 13 preview: picks, schedule, odds — ESPN (Dec. 4, 2026)</a></p>
+<p class="source">Source: <a href="https://www.espn.com/nfl/story/_/id/50664784/week-13-picks-predictions-schedule-fantasy-odds-2026" target="_blank" rel="noopener">NFL Week 13 preview: picks, schedule, odds — ESPN (odds via DraftKings) (Dec. 4, 2026)</a></p>
+<p class="source">Source: <a href="https://www.espn.com/nfl/odds/_/gameId/401873108" target="_blank" rel="noopener">Cowboys vs. Seahawks odds and spread — ESPN (Dec. 6, 2026)</a></p>
+<p class="source">Source: <a href="https://www.espn.com/nhl/odds/_/gameId/401892874" target="_blank" rel="noopener">Oilers vs. Blackhawks odds and spread — ESPN (Dec. 6, 2026)</a></p>
+<p class="source">Source: <a href="https://www.espn.com/college-football/schedule/_/week/15/year/2026/seasontype/2" target="_blank" rel="noopener">College football schedule, Week 15, 2026 — ESPN (Dec. 6, 2026)</a></p>
+<p class="source">Source: <a href="https://www.vegasinsider.com/college-football/matchups/army-vs-navy/" target="_blank" rel="noopener">Navy vs Army odds — VegasInsider (Dec. 6, 2026)</a></p>
 <p class="source">Source: <a href="https://hawkeyesports.com/news/2026/12/04/mbb-notes-hawkeyes-host-no-19-indiana-in-monday-gold-out" target="_blank" rel="noopener">MBB Notes: Hawkeyes Host No. 19 Indiana in Monday Gold Out — Iowa Athletics (Dec. 4, 2026)</a></p>
 <p class="source">Source: <a href="https://thehockeywriters.com/blackhawks-week-ahead-schedule-storylines-kantserov-rookie-of-the-month-special-teams-improvement-more/" target="_blank" rel="noopener">Blackhawks week ahead: schedule and storylines — The Hockey Writers (Dec. 2026)</a></p>
 
@@ -5405,14 +5531,11 @@ article.item-roundup > p.source { margin-top: 0.35em; }
 <article class="story" id="nfl">
 <h2>NFL: Bears (9-2) host Jaguars at noon; Vikings, Giants and Mendoza <button type="button" class="ra-speak" data-ra-id="nfl" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
-<p>The Bears seek a seventh straight win against the AFC South-leading Jaguars (8-3) at Soldier Field, favored by 3 with rain and wind forecast; tight end Colston Loveland is out, the Bears said. The Vikings (8-3) host the Panthers at 3:25 p.m. Central on CBS, favored by 7; the 49ers (10-1) are at the Giants (7-3-1) at noon on FOX. Fernando Mendoza and the Raiders are on a bye.</p>
+<p>The Bears seek a seventh straight win against the AFC South-leading Jaguars (8-3) at Soldier Field, favored by 3 with rain and wind forecast; tight end Colston Loveland is out, the Bears’ game preview said. The Vikings (8-3) host the Panthers at 3:25 p.m. Central on CBS, favored by 7; the 49ers (10-1) are at the Giants (7-3-1) at noon on FOX, according to AP and ESPN’s Week 13 preview. Fernando Mendoza and the Raiders are on a bye.</p>
 <figure class="story-photo">
 <img src="assets/img-1e051b6511f5cc5a.svg" alt="A game-preview graphic showing Bears quarterback Caleb Williams, number 18, dropping back to pass." width="1280" height="720" />
 <figcaption><span class="cutline">Chicago Bears quarterback Caleb Williams in the club’s Week 13 game-preview graphic.</span><span class="credit"><a href="https://www.chicagobears.com/news/game-preview-jaguars-vs-bears-2026-week-13" target="_blank" rel="noopener">Chicago Bears</a></span></figcaption>
 </figure>
-<p class="source">Source: <a href="https://www.chicagobears.com/news/game-preview-jaguars-vs-bears-2026-week-13" target="_blank" rel="noopener">Game Preview: Jaguars vs. Bears — Chicago Bears (Dec. 5, 2026)</a></p>
-<p class="source">Source: <a href="https://apnews.com/article/jaguars-bears-preview-85031c54ace8d2655c0101ef76af52cd" target="_blank" rel="noopener">Liam Coen and Ben Johnson meet again as the Jaguars visit the Bears — AP (Dec. 2026)</a></p>
-<p class="source">Source: <a href="https://www.espn.com/nfl/story/_/id/50664784/week-13-picks-predictions-schedule-fantasy-odds-2026" target="_blank" rel="noopener">NFL Week 13 preview — ESPN (Dec. 4, 2026)</a></p>
 
 </article>
 </div>
@@ -5567,6 +5690,7 @@ article.item-roundup > p.source { margin-top: 0.35em; }
           <h1>The Paperback Writer</h1>
         </header>
         <div class="ear ear-right">
+          <div class="k">Sun., Dec. 6, 2026</div>
           <div class="v"><span class="swatch" title="Violet"></span>Second Sunday of Advent</div>
           <div class="v trad">I: Second Sunday of Advent</div>
         </div>
@@ -5582,8 +5706,8 @@ article.item-roundup > p.source { margin-top: 0.35em; }
 </figure></div>
 <article class="lead" id="lead">
 <h2>Iran says five tankers exploded in Hormuz; U.S. investigates F-16 crash near the strait <button type="button" class="ra-speak" data-ra-id="lead" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
-<p>Iran’s Revolutionary Guard naval forces said five oil tankers were struck by explosions and fires in the eastern Strait of Hormuz on Saturday, a claim not independently verified, AP and Al Jazeera reported. The Guard accused the vessels of violations including “the use of unauthorised routes.”</p>
-<p>Separately, the UK Maritime Trade Operations center reported a tanker fire east of Fujairah after a projectile strike; the fire was put out and the crew was safe. U.S. Central Command said the pilot of an F-16 that went down near the strait was rescued; ABC News, citing sources, reported initial indications of friendly fire, which Central Command has not confirmed.</p>
+<p>Iran’s Revolutionary Guard naval forces said five oil tankers were struck by explosions and fires in the eastern Strait of Hormuz on Saturday, a claim not independently verified, AP and Al Jazeera reported.</p>
+<p>The UK Maritime Trade Operations center also reported a tanker fire east of Fujairah; the crew was safe. U.S. Central Command said the pilot of an F-16 that went down near the strait was rescued; ABC News, citing sources, reported initial indications of friendly fire, which Central Command has not confirmed.</p>
 <p class="source">Source: <a href="https://apnews.com/article/saudi-houthis-f16-doha-forum-gaza-december-5-2026-9e75a295d3fb01036a73ab0c8fd96e6c" target="_blank" rel="noopener">Iran claims 5 oil tankers have exploded, and other Mideast news — AP (Dec. 5, 2026)</a></p>
 <p class="source">Source: <a href="https://www.aljazeera.com/news/2026/12/5/five-oil-tankers-catch-fire-in-strait-of-hormuz-irgc-navy-says" target="_blank" rel="noopener">Five oil tankers catch fire in Strait of Hormuz, Iran says — Al Jazeera (Dec. 5, 2026)</a></p>
 
@@ -5703,7 +5827,7 @@ article.item-roundup > p.source { margin-top: 0.35em; }
 <article class="story" id="calendar">
 <h2>This Week on the Calendar <button type="button" class="ra-speak" data-ra-id="calendar" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
-<table class="indexescalendar">
+<table class="indexes calendar">
 <thead><tr><th data-label="Date">Date</th><th data-label="Event">Event</th></tr></thead>
 <tbody>
 <tr><td class="name" data-label="Date">Mon., Dec. 7</td><td data-label="Event">Vatican Nativity scene and Christmas tree ceremony, St. Peter’s Square, 5:30 p.m. Rome (10:30 a.m. Central); Cowboys at Seahawks, 7:15 p.m. Central, ESPN</td></tr>
@@ -5752,8 +5876,7 @@ article.item-roundup > p.source { margin-top: 0.35em; }
 <article class="story" id="prior-week">
 <h2>The Prior Week in Review <button type="button" class="ra-speak" data-ra-id="prior-week" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
-<p>U.S. payrolls fell by 6,000 in November against an expected gain of about 90,000, while unemployment slipped to 4.0%, and stocks fell Friday, AP reported. Iran and the U.S. traded claims in the Strait of Hormuz. The Army executed Nidal Hasan by firing squad Saturday, the first U.S. military execution since 1961, after the Supreme Court denied a stay, AP reported. In Illinois, the General Assembly passed a municipal stadium-authority bill backed by the Bears, and Chicago Public Schools notified 283 employees, including 105 teachers and 26 assistant principals, of layoffs effective Jan. 4, WTTW and the Sun-Times reported. Pope Leo XIV assented to the removal of two Eastern Catholic patriarchs, Vatican News reported Dec. 4, and four Orthodox hierarchs suspended their role in the U.S. Assembly of Bishops. Major League Baseball owners locked out the players on Dec. 1 as the labor agreement expired, AP reported.</p>
-<p class="source">Source: <a href="https://apnews.com/article/stocks-dow-nasdaq-wall-street-3bc4ddd96bd53fd0f3b81dafae86ad06" target="_blank" rel="noopener">Stocks fall on Wall Street after jobs report — AP (Dec. 4, 2026)</a></p>
+<p>U.S. payrolls fell by 6,000 in November against an expected gain of about 90,000, while unemployment slipped to 4.0%, and stocks fell Friday, AP reported. Iran and the U.S. traded claims in the Strait of Hormuz. The Army executed Nidal Hasan by firing squad Saturday, the first U.S. military execution since 1961, after the Supreme Court denied a stay, AP reported. In Illinois, the General Assembly passed a municipal stadium-authority bill backed by the Bears, and Chicago Public Schools notified 283 employees, including 105 teachers and 26 assistant principals, of layoffs effective Jan. 4, WTTW and the Sun-Times reported. Pope Leo XIV assented to the removal of two Eastern Catholic patriarchs, Vatican News reported Dec. 4, and four Orthodox hierarchs suspended their role in the U.S. Assembly of Bishops. MLB owners locked out the players on Dec. 1, AP reported.</p>
 
 </article>
           </div>
@@ -5783,21 +5906,21 @@ article.item-roundup > p.source { margin-top: 0.35em; }
 <article class="story" id="halifax">
 <h2>Dec. 6, 1917: Halifax Explosion <button type="button" class="ra-speak" data-ra-id="halifax" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
-<p>On the morning of Dec. 6, 1917, the French cargo ship SS Mont-Blanc and the Norwegian vessel SS Imo collided in Halifax harbour; about 20 minutes later, at 9:04 a.m., the Mont-Blanc exploded, obliterating nearly all structures within about half a mile. Wikipedia’s account lists 1,782 confirmed deaths and about 9,000 injuries.</p>
+<p>On the morning of Dec. 6, 1917, the French cargo ship SS Mont-Blanc and the Norwegian vessel SS Imo collided in Halifax harbour; about 20 minutes later, at 9:04 a.m., the Mont-Blanc exploded, obliterating nearly all structures within about half a mile. Wikipedia’s account lists 1,782 confirmed deaths and about 9,000 injuries. A Massachusetts relief train reached Halifax on Dec. 8, and the province’s annual Tree for Boston, begun in 1918 and revived in 1971, commemorates that aid, the Government of Nova Scotia records.</p>
 <p class="source">Source: <a href="https://en.wikipedia.org/wiki/Halifax_Explosion" target="_blank" rel="noopener">Halifax Explosion — Wikipedia</a></p>
 
 </article>
 <article class="story" id="amend13">
 <h2>Dec. 6, 1865: Thirteenth Amendment ratified <button type="button" class="ra-speak" data-ra-id="amend13" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
-<p>The National Archives records that the Thirteenth Amendment, passed by Congress on Jan. 31, 1865, was ratified by the necessary three-fourths of the states by Dec. 6, 1865, and abolished slavery in the United States.</p>
+<p>The National Archives records that the Thirteenth Amendment, passed by Congress on Jan. 31, 1865, was ratified by the necessary three-fourths of the states by Dec. 6, 1865, and abolished slavery in the United States. Georgia was the 27th state to ratify, and Secretary of State William H. Seward certified the amendment on Dec. 18, 1865, the Library of Congress records.</p>
 <p class="source">Source: <a href="https://www.archives.gov/milestone-documents/13th-amendment" target="_blank" rel="noopener">13th Amendment to the U.S. Constitution — National Archives</a></p>
 
 </article>
 <article class="story" id="pearl">
 <h2>Dec. 7, 1941: Pearl Harbor <button type="button" class="ra-speak" data-ra-id="pearl" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
-<p>Japanese aircraft attacked the U.S. Pacific Fleet at Pearl Harbor on Dec. 7, 1941; 2,403 military personnel and civilians were killed and 1,178 wounded, according to the figures Wikipedia cites from the U.S. Census Bureau’s Pearl Harbor fact sheet and Navy sources.</p>
+<p>Japanese aircraft attacked the U.S. Pacific Fleet at Pearl Harbor on Dec. 7, 1941; 2,403 military personnel and civilians were killed and 1,178 wounded, according to the figures Wikipedia cites from the U.S. Census Bureau’s Pearl Harbor fact sheet and Navy sources. The next day President Roosevelt called Dec. 7 “a date which will live in infamy,” and Congress declared war on Japan, 82–0 in the Senate and 388–1 in the House, the National Archives records.</p>
 <figure class="story-photo">
 <img src="assets/img-12ab71c0437dc2ed.svg" alt="A black-and-white aerial photograph of Pearl Harbor with smoke rising over Battleship Row." width="1280" height="908" />
 <figcaption><span class="cutline">Pearl Harbor during the attack of Dec. 7, 1941.</span><span class="credit"><a href="https://en.wikipedia.org/wiki/Attack_on_Pearl_Harbor" target="_blank" rel="noopener">Wikipedia, “Attack on Pearl Harbor” (image from Wikimedia Commons)</a></span></figcaption>
@@ -5810,23 +5933,19 @@ article.item-roundup > p.source { margin-top: 0.35em; }
 <article class="story" id="ineff">
 <h2>Dec. 8, 1854: Ineffabilis Deus <button type="button" class="ra-speak" data-ra-id="ineff" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
-<p>Pope Pius IX issued the apostolic constitution Ineffabilis Deus on Dec. 8, 1854, defining the Immaculate Conception: that the Virgin Mary was, “in the very first moment of her conception,” preserved free from all stain of original sin by a unique grace of God, in view of the merits of Jesus Christ, words that St. John Cantius’s page on the feast also quotes.</p>
-<p class="source">Source: <a href="https://www.papalencyclicals.net/pius09/p9ineff.htm" target="_blank" rel="noopener">Ineffabilis Deus, The Immaculate Conception — Papal Encyclicals Online (1854)</a></p>
+<p>Pope Pius IX issued the apostolic constitution Ineffabilis Deus on Dec. 8, 1854, defining the Immaculate Conception: that the Virgin Mary was preserved free from original sin from the first moment of her conception, in view of the merits of Jesus Christ, the text at Papal Encyclicals Online records. Four years later, at Lourdes on March 25, 1858, Bernadette Soubirous reported the words “I am the Immaculate Conception,” the Sanctuary of Our Lady of Lourdes records.</p>
 
 </article>
 <article class="story" id="vatican2">
 <h2>Dec. 8, 1965: Vatican II closes <button type="button" class="ra-speak" data-ra-id="vatican2" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
-<p>The Second Vatican Council, convoked by John XXIII and presided over in its last three sessions by Paul VI, met in St. Peter’s Basilica between Oct. 11, 1962, and Dec. 8, 1965, and promulgated sixteen documents, according to the Vatican’s council archive and Wikipedia.</p>
-<p class="source">Source: <a href="https://www.vatican.va/archive/hist_councils/ii_vatican_council/index.htm" target="_blank" rel="noopener">Second Vatican Council — Vatican.va</a></p>
+<p>The Second Vatican Council, convoked by John XXIII and completed under Paul VI, met from Oct. 11, 1962, to Dec. 8, 1965, and promulgated sixteen documents, the Vatican’s council archive records. At the close, Paul VI delivered concluding messages to rulers, women, workers, the poor and the young, texts at Vatican.va.</p>
 
 </article>
 <article class="story" id="dec10">
 <h2>Dec. 10, 1901 and 1948: Nobel Prizes and the Universal Declaration <button type="button" class="ra-speak" data-ra-id="dec10" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
-<p>The first Nobel Prizes were awarded on Dec. 10, 1901, the anniversary of Alfred Nobel’s death in 1896, according to the Nobel Foundation’s timeline. On Dec. 10, 1948, the United Nations General Assembly proclaimed the Universal Declaration of Human Rights in Paris as General Assembly resolution 217 A.</p>
-<p class="source">Source: <a href="https://www.nobelprize.org/alfred-nobel/" target="_blank" rel="noopener">Alfred Nobel timeline — NobelPrize.org</a></p>
-<p class="source">Source: <a href="https://www.un.org/en/about-us/universal-declaration-of-human-rights" target="_blank" rel="noopener">Universal Declaration of Human Rights — United Nations</a></p>
+<p>The first Nobel Prizes were awarded on Dec. 10, 1901, the Nobel Foundation’s timeline records. On the same date in 1948, the United Nations General Assembly proclaimed the Universal Declaration of Human Rights in Paris (resolution 217 A); the United Nations observes Human Rights Day on Dec. 10.</p>
 
 </article>
 <article class="story" id="marconi">
@@ -5865,27 +5984,45 @@ article.item-roundup > p.source { margin-top: 0.35em; }
           <div class="page-flow">
 <p class="motto"><i>Ora et labora</i> • Pray and work</p>
 <div class="pew-col pew-col-main">
-<article class="story" id="saint">
-<h2>Saint of the day: St. Nicholas of Myra <button type="button" class="ra-speak" data-ra-id="saint" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
+<article class="story" id="concert">
+<h2>Pope Leo XIV at the Concert with the Poor <button type="button" class="ra-speak" data-ra-id="concert" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
-<p>The optional memorial of St. Nicholas, bishop of Myra in Lycia (in today’s Turkey), falls on Dec. 6; this year the Second Sunday of Advent takes liturgical precedence. Historically certain facts are few. The Catholic Encyclopedia says there is “scarcely anything historically certain about him except that he was Bishop of Myra in the fourth century,” and gives his death as Dec. 6, 345 or 352. The U.S. bishops’ Advent note dates him about 270–343 and treats imprisonment under Diocletian, and attendance at the Council of Nicaea in 325, as uncertain: his name is absent from the old lists of bishops at that council.</p>
-<p>Later tradition — Metaphrastes in the tenth century, Alban Butler, and the Vatican’s saint notice — recounts a life at Patara, a pilgrimage, and the dowry gift to three young women, which remains legend or late hagiography. Other miracle stories are, in the Encyclopedia’s words, “outgrowths of a long tradition.” The later cult is firmer: Justinian I built a church in his honor at Constantinople in the sixth century; in 1087 merchants of Bari took his relics from Myra, landing on May 9, Butler says, and Pope Urban II placed them under the altar of San Nicola two years later, Vatican News adds. He is patron of mariners, merchants and children; in the Low Countries the Dec. 6 feast (Dutch “Sinterklaas”) is the day children leave shoes for gifts, and in the United States that figure has been identified with Santa Claus. The Collect from the Roman Missal: “We humbly implore your mercy, Lord: protect us in all dangers through the prayers of the Bishop Saint Nicholas, that the way of salvation may lie open before us.”</p>
-<p class="source">Source: <a href="https://www.newadvent.org/cathen/11063b.htm" target="_blank" rel="noopener">St. Nicholas of Myra — Catholic Encyclopedia (1911)</a></p>
-<p class="source">Source: <a href="https://www.usccb.org/resources/twim-advent-st-nicholas.pdf" target="_blank" rel="noopener">Nicholas — USCCB, Advent resources</a></p>
-<p class="source">Source: <a href="https://www.vaticannews.va/en/saints/12/06/saint-nicholas-of-bari--bishop-of-myra.html" target="_blank" rel="noopener">St. Nicholas of Bari, Bishop of Myra — Vatican News</a></p>
+<p>Pope Leo XIV thanked the artists and organizers of the seventh Concert with the Poor on Saturday, Vatican News reported; that evening he told those at the concert to recognize God in the poorest and serve them.</p>
+<p class="source">Source: <a href="https://www.vaticannews.va/en/pope/news/2026-12/concert-with-the-poor-pope-leo-thanks-artists-for-gift-of-time.html" target="_blank" rel="noopener">Concert with the Poor: Pope Leo thanks artists for gift of time — Vatican News (Dec. 5, 2026)</a></p>
+
+</article>
+<article class="story" id="pope-week">
+<h2>Pope’s December prayer intention: for single-parent families <button type="button" class="ra-speak" data-ra-id="pope-week" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
+
+<p>Pope Leo XIV asks prayers that single-parent families receive strength, support and accompaniment from the Church, and that their children receive love, care and dignity, according to Vatican News.</p>
+<p class="source">Source: <a href="https://www.vaticannews.va/en/pope/news/2026-12/pope-december-prayer-intention-for-single-parent-families.html" target="_blank" rel="noopener">Pope’s December prayer intention: For single-parent families — Vatican News (Dec. 2026)</a></p>
 
 </article>
 <article class="story" id="unum">
 <h2>Ut Unum Sint <span class="unum-en">That they may be one</span> <button type="button" class="ra-speak" data-ra-id="unum" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 <p class="unum-cite">John 17:21</p>
 
-<p>The presiding hierarchs of four Orthodox jurisdictions in the United States (Antiochian, Serbian, Romanian and the Orthodox Church in America) announced Dec. 1 they are suspending participation in the Assembly of Canonical Orthodox Bishops, after Archbishop Elpidophoros attended the November consecration in Argentina of Alexander Belya, whom they say was deposed. They asked Constantinople for written assurance that Belya will not return to the U.S. in any ecclesiastical capacity, the Union of Orthodox Journalists reported. The Greek Orthodox Archdiocese’s chancellor called for dialogue.</p>
-<p class="source">Source: <a href="https://uoj.news/news/orthodox-hierarchs-suspend-participation-in-assembly-of-bishops-over-belya-consecration/" target="_blank" rel="noopener">Orthodox Hierarchs Suspend Participation in Assembly of Bishops Over Belya Consecration — Union of Orthodox Journalists (Dec. 1, 2026)</a></p>
-<p class="source">Source: <a href="https://uoj.news/news/goarch-chancellor-calls-for-dialogue-after-four-jurisdictions-suspend-assembly-participation/" target="_blank" rel="noopener">GOARCH Chancellor Calls for Dialogue After Four Jurisdictions Suspend Assembly Participation — Union of Orthodox Journalists (Dec. 4, 2026)</a></p>
+<p>The presiding hierarchs of four Orthodox jurisdictions in the United States — Metropolitans Saba (Antiochian), Longin (Serbian), Nicolae (Romanian) and Tikhon of the Orthodox Church in America — announced Dec. 1 they are suspending participation in the Assembly of Canonical Orthodox Bishops, the Union of Orthodox Journalists reported. They said Archbishop Elpidophoros attended the November consecration in Argentina of Alexander Belya, whom they say was deposed, and asked Constantinople for written assurance that Belya will not return to the U.S. in any ecclesiastical capacity. On Dec. 4, Bishop Nektarios of Diokleia, the Greek archdiocese’s chancellor, called for “patient and fraternal dialogue” and said the four jurisdictions remain in full communion, the Union of Orthodox Journalists reported.</p>
+
+</article>
+<article class="story" id="saint">
+<h2>Saint of the day: St. Nicholas of Myra <button type="button" class="ra-speak" data-ra-id="saint" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
+
+<p>The optional memorial of St. Nicholas, bishop of Myra in Lycia, falls on Dec. 6; this year the Second Sunday of Advent takes liturgical precedence. The Catholic Encyclopedia says there is “scarcely anything historically certain about him except that he was Bishop of Myra in the fourth century,” and gives his death as Dec. 6, 345 or 352. Later tradition of the dowry gift remains legend or late hagiography; other miracle stories are, in the Encyclopedia’s words, “outgrowths of a long tradition.” Justinian I built a church in his honor at Constantinople in the sixth century, and in 1087 merchants of Bari took his relics from Myra. He is patron of mariners, merchants and children, later identified in the United States with Santa Claus.</p>
 
 </article>
 </div>
 <div class="pew-col pew-col-rail">
+<article class="story" id="readings">
+<h2>Today’s readings <button type="button" class="ra-speak" data-ra-id="readings" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
+
+<p>Novus Ordo — Second Sunday of Advent, Year B (Lectionary 5), violet: Isaiah 40:1-5, 9-11; Psalm 85:9-10, 11-12, 13-14; 2 Peter 3:8-14; Mark 1:1-8.</p>
+<p>1962 Missal — Second Sunday of Advent (Populus Sion), I class, violet: Romans 15:4-13; Matthew 11:2-10.</p>
+<p>In the Novus Ordo, Isaiah 40 opens “Comfort, give comfort to my people,” and Mark 1 begins the gospel with the preaching of John the Baptist. The 1962 epistle, Romans 15:4-13, is read with Matthew 11:2-10, in which John, from prison, sends his disciples to Christ.</p>
+<p class="source">Source: <a href="https://bible.usccb.org/bible/readings/120626.cfm" target="_blank" rel="noopener">Second Sunday of Advent, Lectionary 5 — USCCB (Dec. 6, 2026)</a></p>
+<p class="source">Source: <a href="https://www.divinumofficium.com/cgi-bin/missa/missa.pl?date1=12-6-2026&amp;version=Rubrics%201960%20-%201960" target="_blank" rel="noopener">Missa, Dec. 6, 2026 (1960 rubrics) — Divinum Officium (Dec. 6, 2026)</a></p>
+
+</article>
 <article class="story pew-foot" id="mass-times">
 <h2>Mass Times <button type="button" class="ra-speak" data-ra-id="mass-times" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
@@ -6029,7 +6166,7 @@ article.item-roundup > p.source { margin-top: 0.35em; }
 <img src="assets/img-43d14487db8e5930.svg" alt="The New York Stock Exchange trading floor, seen from above, with traders and post screens; a photograph by Carol M. Highsmith from a color transparency." width="1800" height="1226" />
 <figcaption><span class="cutline">The New York Stock Exchange trading floor, photographed by Carol M. Highsmith between 1980 and 2006. U.S. stocks last traded Friday; the Federal Reserve meets this week.</span><span class="credit"><a href="https://www.loc.gov/item/2015646000/" target="_blank" rel="noopener">Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Public domain.</a></span></figcaption>
 </figure>
-<table class="indexesstock">
+<table class="indexes stock">
 <thead><tr><th data-label="Market">Market</th><th class="num" data-label="Close">Close</th><th class="num" data-label="Chg.">Chg.</th></tr></thead>
 <tbody>
 <tr><td class="name" data-label="Market">Dow</td><td class="num" data-label="Close">50,760.79</td><td class="num" data-label="Chg.">−0.77%</td></tr>
@@ -6096,24 +6233,28 @@ article.item-roundup > p.source { margin-top: 0.35em; }
 <article class="story" id="weekview">
 <h2>The Week Ahead in Sports <button type="button" class="ra-speak" data-ra-id="weekview" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
-<p>Times are Central. Hockey times are converted from the NHL’s Eastern times; football lines are from ESPN.</p>
-<table class="indexessports-viewing is-wide">
-<thead><tr><th data-label="When (CT)">When (CT)</th><th data-label="Game">Game</th><th data-label="TV">TV</th><th data-label="Note">Note</th></tr></thead>
+<p>Times are Central. Hockey times are converted from the NHL’s Eastern times. The Line column shows a verified point spread, puck line or moneyline where one has been posted, as of Dec. 6, 2026; an em dash marks a game with no posted line.</p>
+<table class="indexes is-wide sports-viewing">
+<thead><tr><th data-label="When (CT)">When (CT)</th><th data-label="Game">Game</th><th data-label="TV">TV</th><th class="num" data-label="Line">Line</th><th data-label="Note">Note</th></tr></thead>
 <tbody>
-<tr><td class="name" data-label="When (CT)">Today 11 a.m.</td><td data-label="Game">CFP Selection Show</td><td data-label="TV">ESPN</td><td data-label="Note">Field revealed in first half hour</td></tr>
-<tr><td class="name" data-label="When (CT)">Today noon</td><td data-label="Game">Jacksonville at Chicago</td><td data-label="TV">FOX</td><td data-label="Note">Bears −3</td></tr>
-<tr><td class="name" data-label="When (CT)">Today 6 p.m.</td><td data-label="Game">Oilers at Blackhawks</td><td data-label="TV">—</td><td data-label="Note"><a href="#">Chicago</a></td></tr>
-<tr><td class="name" data-label="When (CT)">Mon. 6 p.m.</td><td data-label="Game">No. 19 Indiana at Iowa</td><td data-label="TV">FS1</td><td data-label="Note">Gold Out, Carver-Hawkeye</td></tr>
-<tr><td class="name" data-label="When (CT)">Mon. 7:15 p.m.</td><td data-label="Game">Cowboys at Seahawks</td><td data-label="TV">ESPN</td><td data-label="Note">Seattle −6.5</td></tr>
-<tr><td class="name" data-label="When (CT)">Tue. 6:30 p.m.</td><td data-label="Game">Blackhawks at Penguins</td><td data-label="TV">—</td><td data-label="Note">Pittsburgh</td></tr>
-<tr><td class="name" data-label="When (CT)">Tue. 7 p.m.</td><td data-label="Game">Oilers at Wild</td><td data-label="TV">—</td><td data-label="Note">Minnesota</td></tr>
-<tr><td class="name" data-label="When (CT)">Thu. 6 p.m.</td><td data-label="Game">Iowa State at Iowa</td><td data-label="TV">FS1</td><td data-label="Note">Carver-Hawkeye</td></tr>
-<tr><td class="name" data-label="When (CT)">Thu. 6 p.m.</td><td data-label="Game">Blackhawks at Jets</td><td data-label="TV">—</td><td data-label="Note">Winnipeg</td></tr>
-<tr><td class="name" data-label="When (CT)">Sat. 2 p.m.</td><td data-label="Game">Army vs. Navy</td><td data-label="TV">CBS</td><td data-label="Note">MetLife Stadium</td></tr>
-<tr><td class="name" data-label="When (CT)">Sat. 6 p.m.</td><td data-label="Game">Utah at Blackhawks</td><td data-label="TV">—</td><td data-label="Note"><a href="#">Chicago</a></td></tr>
+<tr><td class="name" data-label="When (CT)">Today 11 a.m.</td><td data-label="Game">CFP Selection Show</td><td data-label="TV">ESPN</td><td class="num" data-label="Line">—</td><td data-label="Note">Field revealed in first half hour</td></tr>
+<tr><td class="name" data-label="When (CT)">Today noon</td><td data-label="Game">Jacksonville at Chicago</td><td data-label="TV">FOX</td><td class="num" data-label="Line">Bears −3</td><td data-label="Note">Soldier Field</td></tr>
+<tr><td class="name" data-label="When (CT)">Today 6 p.m.</td><td data-label="Game">Oilers at Blackhawks</td><td data-label="TV">—</td><td class="num" data-label="Line">Oilers −1.5</td><td data-label="Note"><a href="#">Chicago</a></td></tr>
+<tr><td class="name" data-label="When (CT)">Mon. 6 p.m.</td><td data-label="Game">No. 19 Indiana at Iowa</td><td data-label="TV">FS1</td><td class="num" data-label="Line">—</td><td data-label="Note">Gold Out, Carver-Hawkeye</td></tr>
+<tr><td class="name" data-label="When (CT)">Mon. 7:15 p.m.</td><td data-label="Game">Cowboys at Seahawks</td><td data-label="TV">ESPN</td><td class="num" data-label="Line">Seahawks −7</td><td data-label="Note">Seattle</td></tr>
+<tr><td class="name" data-label="When (CT)">Tue. 6:30 p.m.</td><td data-label="Game">Blackhawks at Penguins</td><td data-label="TV">—</td><td class="num" data-label="Line">—</td><td data-label="Note">Pittsburgh</td></tr>
+<tr><td class="name" data-label="When (CT)">Tue. 7 p.m.</td><td data-label="Game">Oilers at Wild</td><td data-label="TV">—</td><td class="num" data-label="Line">—</td><td data-label="Note">Minnesota</td></tr>
+<tr><td class="name" data-label="When (CT)">Thu. 6 p.m.</td><td data-label="Game">Iowa State at Iowa</td><td data-label="TV">FS1</td><td class="num" data-label="Line">—</td><td data-label="Note">Carver-Hawkeye</td></tr>
+<tr><td class="name" data-label="When (CT)">Thu. 6 p.m.</td><td data-label="Game">Blackhawks at Jets</td><td data-label="TV">—</td><td class="num" data-label="Line">—</td><td data-label="Note">Winnipeg</td></tr>
+<tr><td class="name" data-label="When (CT)">Sat. 2 p.m.</td><td data-label="Game">Army vs. Navy</td><td data-label="TV">CBS</td><td class="num" data-label="Line">Army −1.5</td><td data-label="Note">MetLife Stadium</td></tr>
+<tr><td class="name" data-label="When (CT)">Sat. 6 p.m.</td><td data-label="Game">Utah at Blackhawks</td><td data-label="TV">—</td><td class="num" data-label="Line">—</td><td data-label="Note"><a href="#">Chicago</a></td></tr>
 </tbody></table>
 <p class="source">Source: <a href="https://espnpressroom.com/press-release/cfp-selection-day-starts-on-espn-rankings-and-reactions-all-day-sunday-dec-6-with-the-exclusive-12-team-bracket-reveal-at-noon-et/" target="_blank" rel="noopener">CFP Selection Day schedule — ESPN Press Room (Dec. 4, 2026)</a></p>
-<p class="source">Source: <a href="https://www.espn.com/nfl/story/_/id/50664784/week-13-picks-predictions-schedule-fantasy-odds-2026" target="_blank" rel="noopener">NFL Week 13 preview: picks, schedule, odds — ESPN (Dec. 4, 2026)</a></p>
+<p class="source">Source: <a href="https://www.espn.com/nfl/story/_/id/50664784/week-13-picks-predictions-schedule-fantasy-odds-2026" target="_blank" rel="noopener">NFL Week 13 preview: picks, schedule, odds — ESPN (odds via DraftKings) (Dec. 4, 2026)</a></p>
+<p class="source">Source: <a href="https://www.espn.com/nfl/odds/_/gameId/401873108" target="_blank" rel="noopener">Cowboys vs. Seahawks odds and spread — ESPN (Dec. 6, 2026)</a></p>
+<p class="source">Source: <a href="https://www.espn.com/nhl/odds/_/gameId/401892874" target="_blank" rel="noopener">Oilers vs. Blackhawks odds and spread — ESPN (Dec. 6, 2026)</a></p>
+<p class="source">Source: <a href="https://www.espn.com/college-football/schedule/_/week/15/year/2026/seasontype/2" target="_blank" rel="noopener">College football schedule, Week 15, 2026 — ESPN (Dec. 6, 2026)</a></p>
+<p class="source">Source: <a href="https://www.vegasinsider.com/college-football/matchups/army-vs-navy/" target="_blank" rel="noopener">Navy vs Army odds — VegasInsider (Dec. 6, 2026)</a></p>
 <p class="source">Source: <a href="https://hawkeyesports.com/news/2026/12/04/mbb-notes-hawkeyes-host-no-19-indiana-in-monday-gold-out" target="_blank" rel="noopener">MBB Notes: Hawkeyes Host No. 19 Indiana in Monday Gold Out — Iowa Athletics (Dec. 4, 2026)</a></p>
 <p class="source">Source: <a href="https://thehockeywriters.com/blackhawks-week-ahead-schedule-storylines-kantserov-rookie-of-the-month-special-teams-improvement-more/" target="_blank" rel="noopener">Blackhawks week ahead: schedule and storylines — The Hockey Writers (Dec. 2026)</a></p>
 
@@ -6137,14 +6278,11 @@ article.item-roundup > p.source { margin-top: 0.35em; }
 <article class="story" id="nfl">
 <h2>NFL: Bears (9-2) host Jaguars at noon; Vikings, Giants and Mendoza <button type="button" class="ra-speak" data-ra-id="nfl" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
-<p>The Bears seek a seventh straight win against the AFC South-leading Jaguars (8-3) at Soldier Field, favored by 3 with rain and wind forecast; tight end Colston Loveland is out, the Bears said. The Vikings (8-3) host the Panthers at 3:25 p.m. Central on CBS, favored by 7; the 49ers (10-1) are at the Giants (7-3-1) at noon on FOX. Fernando Mendoza and the Raiders are on a bye.</p>
+<p>The Bears seek a seventh straight win against the AFC South-leading Jaguars (8-3) at Soldier Field, favored by 3 with rain and wind forecast; tight end Colston Loveland is out, the Bears’ game preview said. The Vikings (8-3) host the Panthers at 3:25 p.m. Central on CBS, favored by 7; the 49ers (10-1) are at the Giants (7-3-1) at noon on FOX, according to AP and ESPN’s Week 13 preview. Fernando Mendoza and the Raiders are on a bye.</p>
 <figure class="story-photo">
 <img src="assets/img-1e051b6511f5cc5a.svg" alt="A game-preview graphic showing Bears quarterback Caleb Williams, number 18, dropping back to pass." width="1280" height="720" />
 <figcaption><span class="cutline">Chicago Bears quarterback Caleb Williams in the club’s Week 13 game-preview graphic.</span><span class="credit"><a href="https://www.chicagobears.com/news/game-preview-jaguars-vs-bears-2026-week-13" target="_blank" rel="noopener">Chicago Bears</a></span></figcaption>
 </figure>
-<p class="source">Source: <a href="https://www.chicagobears.com/news/game-preview-jaguars-vs-bears-2026-week-13" target="_blank" rel="noopener">Game Preview: Jaguars vs. Bears — Chicago Bears (Dec. 5, 2026)</a></p>
-<p class="source">Source: <a href="https://apnews.com/article/jaguars-bears-preview-85031c54ace8d2655c0101ef76af52cd" target="_blank" rel="noopener">Liam Coen and Ben Johnson meet again as the Jaguars visit the Bears — AP (Dec. 2026)</a></p>
-<p class="source">Source: <a href="https://www.espn.com/nfl/story/_/id/50664784/week-13-picks-predictions-schedule-fantasy-odds-2026" target="_blank" rel="noopener">NFL Week 13 preview — ESPN (Dec. 4, 2026)</a></p>
 
 </article>
           </div>
