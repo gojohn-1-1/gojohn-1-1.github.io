@@ -205,7 +205,7 @@ body, body.tpw, .tpw-root, div.paper {
   letter-spacing: 0.12em; text-transform: uppercase; color: var(--ear);
 }
 .ear .v { font-size: 11.5px; line-height: 1.25; color: var(--ink); overflow-wrap: break-word; }
-.ear .trad { font-size: 10.5px; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ear .trad { font-size: 10.5px; line-height: 1.2; white-space: normal; overflow-wrap: anywhere; }
 
 .swatch {
   display: inline-block; width: 0.65em; height: 0.65em;
@@ -1043,7 +1043,7 @@ footer.colophon-bar .colophon {
   }
   .ear .k { font-size: 6.5pt; }
   .ear .v { font-size: 7pt; line-height: 1.15; overflow-wrap: break-word; }
-  .ear .trad { font-size: 6.5pt; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ear .trad { font-size: 6.5pt; line-height: 1.15; white-space: normal; overflow-wrap: anywhere; }
 
   .rule-double { margin: 2pt 0 3pt; height: 3px; }
   .dateline { font-size: 7.5pt; margin-bottom: 4pt; gap: 6pt; }
@@ -3887,13 +3887,13 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
 }
 
 /* ===== Print overhaul (Dec. 5, 2026, Mr. Joyce) =====
-   1. Every inside photo is exactly one column wide with one 16:9 crop (focal point 50% 28%),
+   1. Every inside photo is exactly one column wide with its own natural aspect ratio (no crop),
       credit beneath. 2. The front lead photo runs at the top of the front page across both
       columns in a flat 2.4:1 crop, headline and story beneath. 3. The front-foot glance strip
       (Weather | Today's Liturgy | Markets at a Glance) follows the reference
       refs/front-glance-strip-reference.jpg and also shows at the foot of the screen front. */
 .front-lead-photo figure.story-photo { margin: 0 0 8px; width: 100%; max-width: 100%; float: none; }
-.front-lead-photo figure.story-photo img { width: 100%; height: auto; aspect-ratio: 2.4 / 1; object-fit: cover; object-position: 50% 40%; max-height: none; display: block; }
+.front-lead-photo figure.story-photo img { width: 100%; height: auto; aspect-ratio: 2.5 / 1; object-fit: cover; object-position: var(--focal, 50% 30%); max-height: none; display: block; }
 @media screen {
   .panel[data-view="front"] .front-glance {
     display: grid !important;
@@ -3930,7 +3930,7 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
   .press-sheet:has(.pew-divider) #saint figure.story-photo img {
     display: block !important; width: 100% !important; max-width: 100% !important;
     height: auto !important; max-height: none !important;
-    aspect-ratio: 16 / 9 !important; object-fit: cover !important; object-position: 50% 28% !important;
+    aspect-ratio: auto !important; object-fit: fill !important;
   }
   .press-sheet figure.story-photo figcaption { margin-top: 1.5pt; line-height: 1.2; }
   .press-sheet figure.story-photo figcaption .cutline,
@@ -3938,7 +3938,7 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
   .press-sheet figure.story-photo figcaption .cutline + .credit::before { content: " "; }
   .press-sheet .front-lead-photo { margin: 0 0 4pt; }
   .press-sheet .front-lead-photo figure.story-photo { margin: 0 !important; }
-  .press-sheet .front-lead-photo figure.story-photo img { aspect-ratio: 2.5 / 1 !important; object-position: 50% 40% !important; }
+  .press-sheet .front-lead-photo figure.story-photo img { aspect-ratio: 2.5 / 1 !important; object-fit: cover !important; object-position: var(--focal, 50% 30%) !important; }
   /* Glance strip, reference structure: heavy rule, three equal boxes, thin vertical rules. */
   .press-sheet.is-front .front-glance {
     grid-template-columns: 1fr 1fr 1fr !important; gap: 0 0.14in !important;
@@ -3965,9 +3965,175 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
   .press-sheet.is-front article.lead > h2 { column-span: all; }
 }
 
+/* ===== Parity pass (Dec. 5, 2026) =====
+   What's News and In the Sections share one 2x2 layout (.quad): two explicit columns, two cells each,
+   equal cell heights, one set of rules and spacing, print and online alike.
+   Markets at a Glance is a stock table: label left, value and change in right-aligned tabular columns. */
+.quad { margin: 12px 0 10px; padding-top: 8px; border-top: 2px solid var(--rule); column-span: all; }
+.quad .section-flag { display: flex; width: 100%; justify-content: center; text-align: center; margin: 0 0 4px; }
+.quad-body { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; align-items: stretch; }
+.quad-col { display: grid; grid-template-rows: 1fr 1fr; min-width: 0; }
+.quad-col:first-child { border-right: 0.5px solid #c4b9a8; padding-right: 12px; }
+.quad-cell { border-top: 0.5px solid #c4b9a8; padding: 6px 0; min-width: 0; }
+.quad-cell a { color: inherit; text-decoration: none; display: block; }
+.quad-cell .sec { font-family: "Source Serif Pro", serif; font-size: 9px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ear); margin: 0 0 2px; }
+.quad-cell p { margin: 0; font-size: 13.5px; line-height: 1.35; }
+@media (max-width: 599px) {
+  .quad-body { grid-template-columns: 1fr; }
+  .quad-col:first-child { border-right: 0; padding-right: 0; }
+  .quad-col { grid-template-rows: none; }
+}
+@media print {
+  .press-sheet .quad { margin: 3pt 0 2pt !important; padding-top: 2pt !important; column-span: all; }
+  .press-sheet .quad .section-flag { margin: 2pt 0 1.5pt !important; }
+  .press-sheet .quad-body { gap: 0 0.22in; }
+  .press-sheet .quad-col:first-child { border-right: 0.4pt solid #c4b9a8; padding-right: 0.11in; }
+  .press-sheet .quad-cell { padding: 2pt 0; break-inside: avoid; }
+  .press-sheet .quad-cell .sec { font-size: 7pt; }
+  .press-sheet .quad-cell p { font-size: 8.5pt; line-height: 1.22; }
+}
+/* stock table: label | value | change */
+.front-glance [data-glance="markets"] .glance-list li,
+.front-glance .glance-col[data-glance="markets"] .glance-list li {
+  display: grid !important; grid-template-columns: 1fr auto auto; column-gap: 8px; align-items: baseline;
+}
+.front-glance .glance-list .val, .front-glance .glance-list .chg { text-align: right; font-variant-numeric: tabular-nums lining-nums; font-feature-settings: "tnum" 1, "lnum" 1; white-space: nowrap; }
+.front-glance .glance-list .val { min-width: 4.4em; }
+.front-glance .glance-list .chg { min-width: 3.9em; }
+table.indexes td, table.indexes th { font-variant-numeric: tabular-nums lining-nums; font-feature-settings: "tnum" 1, "lnum" 1; }
+table.indexes td:not(:first-child), table.indexes th:not(:first-child) { text-align: right; white-space: nowrap; }
+
+/* Inside photos (t363u): scaled to exactly the full column width at their own aspect ratio, never cropped,
+   padded or stretched; height follows. Online too. Only .front-lead-photo is cropped (2.5:1, face-aware). */
+figure.story-photo:not(.x), .flow figure.story-photo { width: 100%; max-width: 100%; }
+figure.story-photo img { width: 100%; max-width: 100%; height: auto; max-height: none; }
+#saint figure.story-photo img { max-height: none; }
+.front-lead-photo figure.story-photo img { aspect-ratio: 2.5 / 1; object-fit: cover; object-position: var(--focal, 50% 30%); }
+
+/* Pew leaf two (t363u): the saint photo now runs the full column at its natural ratio, so the
+   saint, readings and confession stories share ONE balanced band of three columns (the photo in
+   column one, text beside it) instead of three stacked bands that left columns two and three empty. */
+@media print {
+  .press-sheet:has(.pew-divider) #readings h2,
+  .press-sheet:has(.pew-divider) #confession h2 { column-span: none; margin-top: 4pt; }
+  .press-sheet:has(.pew-divider) #saint figure.story-photo { float: none; width: 100%; margin: 0 0 3pt; }
+  .press-sheet:has(.pew-divider) #saint figure.story-photo img { max-height: none; }
+}
+@media print {
+  /* Leaf two as one three-column band under the divider: nothing spans, so the narrow columns beside the portrait fill. */
+  .press-sheet:has(.pew-divider) .page-flow h2,
+  .press-sheet:has(.pew-divider) .story h2,
+  .press-sheet:has(.pew-divider) table.pew-times,
+  .press-sheet:has(.pew-divider) table.pew-events,
+  .press-sheet:has(.pew-divider) article.pew-foot { column-span: none; }
+  .press-sheet:has(.pew-divider) .pew-divider { column-span: all; }
+}
+
+/* Iron & Ink leaf (t363u): the This-Day portrait/scan runs the full width of its column at its own aspect
+   ratio, so the leaf is a three-column grid: Gym Day and Word Desk share the left two columns, and the
+   This-Day story takes the whole third column, tall enough for a portrait. */
+@media print {
+  .press-sheet[data-section="iron"] .page-flow {
+    display: grid; grid-template-columns: 1fr 1fr 1fr; column-gap: 0.14in; align-content: stretch;
+    grid-template-rows: auto auto 1fr; column-count: auto; column-rule: none;
+  }
+  .press-sheet[data-section="iron"] .page-flow > .motto { grid-column: 1 / -1; grid-row: 1; }
+  .press-sheet[data-section="iron"] .page-flow > #gym { grid-column: 1 / 3; grid-row: 2; margin: 0 0 8pt; }
+  .press-sheet[data-section="iron"] .page-flow > #words { grid-column: 1 / 3; grid-row: 3; align-self: start; }
+  .press-sheet[data-section="iron"] .page-flow > :is(#this-day, #thisday) { grid-column: 3; grid-row: 2 / 4; align-self: start; display: block; }
+  .press-sheet[data-section="iron"] :is(#this-day, #thisday) h2 { margin-top: 0; }
+  .press-sheet[data-section="iron"] :is(#this-day, #thisday) figure.story-photo { width: 100%; }
+}
+@media print {
+  .press-sheet[data-section="iron"] .page-flow > :is(#this-day, #thisday) { height: 0; min-height: 100%; overflow: visible; }
+  .press-sheet[data-section="iron"] .page-flow { grid-template-rows: auto auto 1fr; }
+  .press-sheet[data-section="iron"] #words { font-size: 9.5pt; }
+  .press-sheet[data-section="iron"] #words .word-blocks { font-size: 9.5pt; line-height: 1.3; }
+  .press-sheet[data-section="iron"] :is(#this-day, #thisday) p { font-size: 9.5pt; line-height: 1.3; }
+}
+@media print {
+  .press-sheet[data-section="iron"] #words, .press-sheet[data-section="iron"] #words .word-blocks { font-size: 10.5pt; line-height: 1.35; }
+  .press-sheet[data-section="iron"] #thisday p, .press-sheet[data-section="iron"] #this-day p { font-size: 10.5pt; line-height: 1.35; }
+  .press-sheet[data-section="iron"] .workout-table td { padding-top: 9px; padding-bottom: 9px; }
+}
+
+/* Field & Fairway leaf (t366u): one continuous two-column flow (headlines do not span), so short outdoor items
+   pack beside the natural-ratio photos instead of leaving half-empty bands. */
+@media print {
+  .press-sheet[data-section="field"] .page-flow h2,
+  .press-sheet[data-section="field"] .story h2 { column-span: none; margin-top: 5pt; }
+  .press-sheet[data-section="field"] .story:first-child h2 { margin-top: 0; }
+}
+
+/* ===== True newspaper flow (t368u, Dec. 5, 2026) =====
+   Inside pages (print and the online two-column mode) are one continuous two-column flow: every story's headline is
+   ONE column wide (it wraps if needed) and the story's text, photo and sources stack beneath it in that column; stories
+   pack down column one, then column two, balanced so both columns end level. Only a page's lead story spans both
+   columns, and only when it has a lead photo. Tables sit in one column. Applies to Sports, Business, Headlines,
+   focus tabs and the rest; the front page, comics, Iron & Ink and Pew leaf two keep their own layouts. */
+.panel:not([data-view="front"]) .flow article h2,
+.panel:not([data-view="front"]) .flow .story h2 { column-span: none; break-after: avoid; }
+.panel:not([data-view="front"]) .flow > article.story:first-of-type:has(figure.story-photo) > h2 { column-span: all; }
+.panel:not([data-view="front"]) .flow table.indexes,
+.panel:not([data-view="front"]) .flow table.paper { column-span: none; max-width: 100%; }
+.panel:not([data-view="front"]) .flow article.story { break-inside: auto; }
+@media print {
+  .press-sheet:not(.is-front):not(.is-cover):not([data-section="comics"]):not([data-section="iron"]) .page-flow h2,
+  .press-sheet:not(.is-front):not(.is-cover):not([data-section="comics"]):not([data-section="iron"]) .page-flow .story h2 { column-span: none; break-after: avoid; margin-top: 5pt; }
+  .press-sheet:not(.is-front):not(.is-cover):not([data-section="comics"]):not([data-section="iron"]) .page-flow > article.story:first-of-type:has(figure.story-photo) > h2 { column-span: all; margin-top: 0; }
+  .press-sheet:not(.is-front):not(.is-cover) .page-flow > article.story:first-of-type > h2 { margin-top: 0; }
+  .press-sheet:not(.is-front):not(.is-cover):not([data-section="comics"]):not([data-section="iron"]) .page-flow table.indexes,
+  .press-sheet:not(.is-front):not(.is-cover):not([data-section="comics"]):not([data-section="iron"]) .page-flow table.paper { column-span: none; width: 100%; font-size: 7.6pt; }
+  .press-sheet:not(.is-front):not(.is-cover):not([data-section="comics"]):not([data-section="iron"]) .page-flow article.story { break-inside: auto; }
+  .press-sheet:not(.is-front):not(.is-cover):not([data-section="comics"]):not([data-section="iron"]):not([data-section="pew"]) .page-flow { column-fill: balance; }
+  .press-sheet:not(.is-front) .page-flow p { orphans: 2; widows: 2; }
+}
+@media print {
+  .press-sheet:not(.is-front):not(.is-cover):not([data-section="comics"]):not([data-section="iron"]) .page-flow table.indexes td:not(:first-child),
+  .press-sheet:not(.is-front):not(.is-cover):not([data-section="comics"]):not([data-section="iron"]) .page-flow table.indexes th:not(:first-child) { white-space: normal; }
+  .press-sheet:not(.is-front):not(.is-cover) .page-flow table.indexes td.num, .press-sheet:not(.is-front):not(.is-cover) .page-flow table.indexes td:nth-child(n+2):nth-last-child(-n+2) { white-space: nowrap; }
+}
+/* Autofit (fit_sheets.py): --fs / --lh set per leaf so type is sized to fill the two balanced columns. */
+@media print {
+  .press-sheet .page-flow[data-fit] article.story p, .press-sheet .page-flow[data-fit] article.story li { font-size: var(--fs); line-height: var(--lh); }
+  .press-sheet .page-flow[data-fit] article.story p.source, .press-sheet .page-flow[data-fit] article.story .source, .press-sheet .page-flow[data-fit] .credit { font-size: calc(var(--fs) * 0.78); line-height: 1.22; }
+  .press-sheet .page-flow[data-fit] figure.story-photo .cutline { font-size: calc(var(--fs) * 0.85); }
+  .press-sheet .page-flow[data-fit] article.story h2 { font-size: calc(var(--fs) * 1.5); line-height: 1.12; }
+  .press-sheet .page-flow[data-fit] table.indexes { font-size: calc(var(--fs) * 0.85); }
+}
+
+/* Iron & Ink, online (>=700px): same three-column plan as the print leaf. The gym card and Word Desk take columns 1-2;
+   This Day in History takes column 3 as one stack: headline, the photo at its natural aspect (never cropped) and its
+   caption directly beneath, then the story text and sources in that same column. */
+@media screen and (min-width: 700px) {
+  .panel[data-view="iron"] .flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 18px; align-items: start; }
+  .panel[data-view="iron"] .flow > .page-flag, .panel[data-view="iron"] .flow > .motto { grid-column: 1 / -1; }
+  .panel[data-view="iron"] .flow > #gym { grid-column: 1 / 3; grid-row: 3; }
+  .panel[data-view="iron"] .flow > #words { grid-column: 1 / 3; grid-row: 4; }
+  .panel[data-view="iron"] .flow > :is(#this-day, #thisday) { grid-column: 3; grid-row: 3 / 5; }
+  .panel[data-view="iron"] :is(#this-day, #thisday) h2 { margin-top: 0; column-span: none; }
+  .panel[data-view="iron"] :is(#this-day, #thisday) figure.story-photo { width: 100%; margin: 0 0 8px; }
+  .panel[data-view="iron"] :is(#this-day, #thisday) figure.story-photo img { width: 100%; height: auto; aspect-ratio: auto; object-fit: contain; }
+}
+
+/* Iron & Ink on Dear Eleanor days (Mon/Wed/Fri; t369u): This Day in History has no photo (its article gets .no-photo),
+   so the page is sized up to stay 80-100% full: roomier gym rows, larger Word Desk and a larger This Day column. */
+@media print {
+  .press-sheet[data-section="iron"] .page-flow:has(.no-photo) .workout-table td { padding-top: 12px; padding-bottom: 12px; }
+  .press-sheet[data-section="iron"] .page-flow:has(.no-photo) #words,
+  .press-sheet[data-section="iron"] .page-flow:has(.no-photo) #words .word-blocks { font-size: 12pt; line-height: 1.38; }
+  .press-sheet[data-section="iron"] .page-flow:has(.no-photo) .no-photo p { font-size: 12.5pt; line-height: 1.42; }
+  .press-sheet[data-section="iron"] .page-flow:has(.no-photo) .no-photo h2 { font-size: 17pt; }
+}
+@media print {
+  .press-sheet[data-section="iron"] .page-flow:has(.no-photo) .workout-table td { padding-top: 13px; padding-bottom: 13px; }
+  .press-sheet[data-section="iron"] .page-flow:has(.no-photo) #words .word-blocks p { font-size: 10.5pt; line-height: 1.36; }
+  .press-sheet[data-section="iron"] .page-flow:has(.no-photo) #words .word-blocks h3 { font-size: 9pt; }
+}
+
 </style>
 <noscript><style>@supports not selector(:has(*)){.panel{display:none!important}.panel[data-view=front],.panel.is-on{display:block!important}}</style></noscript>
-<style>@media print{.press-sheet[data-section=comics] .dilbert-strip img{max-height:1.58in!important}.press-sheet[data-section=comics] .dilbert-strip.is-sunday img{max-height:2.7in!important}}@media print{.press-sheet[data-section=business] #crypto{display:none!important}}@media print{.press-sheet[data-section=front] .story-photo img{max-height:2.2in}.press-sheet[data-section=headlines] .story-photo img{max-height:1.45in}.press-sheet[data-section=headlines] article#campus{display:none!important}.press-sheet[data-section=business] .story-photo img{max-height:1.25in}}@media print{.press-sheet[data-section=artarch] .story-photo img{max-height:1.55in;object-position:50% 36%}}@media print{.press-sheet[data-section=comics] .comic img{max-height:1.36in;width:auto;max-width:100%;margin:0 auto;display:block}.press-sheet[data-section=comics] .comic.strip-square img{max-height:1.75in}.press-sheet[data-section=comics] .dilbert-strip img{max-height:0.88in}.press-sheet[data-section=comics] .dilbert-strip.is-sunday img{max-height:1.35in}}</style>
+<style>@media print{.press-sheet[data-section=comics] .dilbert-strip img{max-height:1.58in!important}.press-sheet[data-section=comics] .dilbert-strip.is-sunday img{max-height:2.7in!important}}@media print{.press-sheet[data-section=front] .story-photo img{max-height:2.2in}.press-sheet[data-section=headlines] .story-photo img{max-height:1.45in}.press-sheet[data-section=business] .story-photo img{max-height:1.25in}}@media print{.press-sheet[data-section=artarch] .story-photo img{max-height:1.55in;object-position:50% 36%}}@media print{.press-sheet[data-section=comics] .comic img{max-height:1.36in;width:auto;max-width:100%;margin:0 auto;display:block}.press-sheet[data-section=comics] .comic.strip-square img{max-height:1.75in}.press-sheet[data-section=comics] .dilbert-strip img{max-height:0.88in}.press-sheet[data-section=comics] .dilbert-strip.is-sunday img{max-height:1.35in}}</style>
 </head>
 <body class="tpw">
   <div class="paper" id="paper" data-layout="single" data-theme="system">
@@ -4110,7 +4276,6 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
           <h1>The Paperback Writer</h1>
         </header>
         <div class="ear ear-right">
-          <div class="k">Fri., Dec. 4, 2026</div>
           <div class="v"><span class="swatch" title="Violet"></span>Friday of the 1st Week of Advent</div>
           <div class="v trad">III: St. Peter Chrysologus</div>
         </div>
@@ -4122,7 +4287,7 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
       </div>
 <div class="flow">
 <div class="front-lead-photo"><figure class="story-photo">
-<img src="../assets/img-67fb3b5f4d907c4b.svg" alt="Nvidia CEO Jensen Huang testifying before the Senate Banking Committee on Dec. 3." width="800" height="533" />
+<img style="--focal:50% 0%" src="../assets/img-67fb3b5f4d907c4b.svg" alt="Nvidia CEO Jensen Huang testifying before the Senate Banking Committee on Dec. 3." width="800" height="533" />
 <figcaption><span class="cutline">Nvidia CEO Jensen Huang testifying before the Senate Banking Committee on Dec. 3.</span><span class="credit"><a href="https://www.investing.com/news/politics-news/us-senators-take-shots-at-nvidia-ceo-huang-5065413" target="_blank" rel="noopener">Photo: Reuters, via Investing.com</a></span></figcaption>
 </figure></div>
 <article class="lead" id="lead">
@@ -4134,18 +4299,8 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
 
 </article>
 <section class="gym break-out" aria-label="Gym Day"><div class="kicker">Today</div><h2>Gym Day: Friday is Pull</h2><p>Deadlifts, Barbell Rows, Pull-Ups/Chin-Ups, Wider Grip, Cable Curls, Reverse Grip Curls. Optional cardio: HIIT · Sprinting. Built on the college PPL sheet. <a href="#print-10" data-go="iron" data-id="gym">Open Iron &amp; Ink →</a></p></section>
-<section class="teasers"><div class="section-flag"><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg><span>What’s News</span><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg></div>
-<div class="teaser"><a href="#print-7" data-go="headlines" data-id="bears"><div class="sec">Headlines</div><p>Illinois passes the Bears stadium bill; Russia hits Kyiv a third day; Hormuz fighting at a summer high.</p></a></div>
-<div class="teaser"><a href="#print-8" data-go="business" data-id="closes"><div class="sec">Business</div><p>November jobs report due 8:30 a.m. CT; S&amp;P 500 and Nasdaq edge up as the Dow’s streak ends.</p></a></div>
-<div class="teaser"><a href="#print-5" data-go="pew" data-id="ambassadors"><div class="sec">The Pew</div><p>Pope Leo meets new ambassadors; the child-protection commission’s third report; page two: the day’s saints.</p></a></div>
-<div class="teaser"><a href="#print-9" data-go="sports" data-id="cfb"><div class="sec">Sports</div><p>Iowa projected at Wake Forest; Notre Dame eyes a bye; Blackhawks blanked 6-0 in Nashville.</p></a></div>
-</section>
-<section class="teasers"><div class="section-flag"><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg><span>In the sections</span><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg></div>
-<div class="teaser"><a href="#print-2" data-go="preview" data-id="weather-wknd"><div class="sec">Preview</div><p>A dry Saturday between rains; Town &amp; Table picks Pixa.</p></a></div>
-<div class="teaser"><a href="#print-3" data-go="backhome" data-id="emmetsburg"><div class="sec">Back Home</div><p>Emmetsburg’s lighted parade; Gov.-elect Sand on the budget.</p></a></div>
-<div class="teaser"><a href="#print-4" data-go="almanac" data-id="ia-harvest"><div class="sec">The Almanac</div><p>Naig on the harvest; Deere recalls its last laid-off workers.</p></a></div>
-<div class="teaser"><a href="#print-10" data-go="iron" data-id="gym"><div class="sec">Iron &amp; Ink</div><p>Friday is pull; the Word Desk takes up “word.”</p></a></div>
-</section>
+<section class="quad"><div class="section-flag"><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg><span>What’s News</span><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg></div><div class="quad-body"><div class="quad-col"><div class="quad-cell"><a href="#print-7" data-go="headlines" data-id="bears"><div class="sec">Headlines</div><p>Illinois passes the Bears stadium bill; Russia hits Kyiv a third day; Hormuz fighting at a summer high.</p></a></div><div class="quad-cell"><a href="#print-8" data-go="business" data-id="closes"><div class="sec">Business</div><p>November jobs report due 8:30 a.m. CT; S&amp;P 500 and Nasdaq edge up as the Dow’s streak ends.</p></a></div></div><div class="quad-col"><div class="quad-cell"><a href="#print-5" data-go="pew" data-id="ambassadors"><div class="sec">The Pew</div><p>Pope Leo meets new ambassadors; the child-protection commission’s third report; page two: the day’s saints.</p></a></div><div class="quad-cell"><a href="#print-9" data-go="sports" data-id="cfb"><div class="sec">Sports</div><p>Iowa projected at Wake Forest; Notre Dame eyes a bye; Blackhawks blanked 6-0 in Nashville.</p></a></div></div></div></section>
+<section class="quad"><div class="section-flag"><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg><span>In the sections</span><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg></div><div class="quad-body"><div class="quad-col"><div class="quad-cell"><a href="#print-2" data-go="preview" data-id="weather-wknd"><div class="sec">Preview</div><p>A dry Saturday between rains; Town &amp; Table picks Pixa.</p></a></div><div class="quad-cell"><a href="#print-3" data-go="backhome" data-id="emmetsburg"><div class="sec">Back Home</div><p>Emmetsburg’s lighted parade; Gov.-elect Sand on the budget.</p></a></div></div><div class="quad-col"><div class="quad-cell"><a href="#print-4" data-go="almanac" data-id="ia-harvest"><div class="sec">The Almanac</div><p>Naig on the harvest; Deere recalls its last laid-off workers.</p></a></div><div class="quad-cell"><a href="#print-10" data-go="iron" data-id="gym"><div class="sec">Iron &amp; Ink</div><p>Friday is pull; the Word Desk takes up “word.”</p></a></div></div></div></section>
 </div>
 <section class="front-glance" aria-label="Today at a glance"><div class="glance-col" data-glance="weather">
 <h3>Weather</h3>
@@ -4164,7 +4319,7 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
 </div><div class="glance-col" data-glance="markets">
 <h3>Markets at a glance</h3>
 <p class="caption glance-asof">Closes of Thu., Dec. 3, 2026: <a href="https://www.cnbc.com/2026/12/02/stock-market-today-live-updates.html" target="_blank" rel="noopener">CNBC</a>; oil, <a href="https://www.dtnpf.com/agriculture/web/ag/news/world-policy/article/2026/12/03/wti-settles-85-growing-us-supplies" target="_blank" rel="noopener">DTN</a>; gold, <a href="https://www.morningstar.com/news/dow-jones/202612037667/comex-gold-settles-252-higher-at-374380-data-talk" target="_blank" rel="noopener">Dow Jones</a>.</p>
-<ul class="glance-list"><li><span class="name">S&amp;P 500</span> <span class="val">7,405.98</span> <span class="chg">+0.06%</span></li><li><span class="name">Dow</span> <span class="val">51,156.87</span> <span class="chg">−0.20%</span></li><li><span class="name">Nasdaq</span> <span class="val">24,773.02</span> <span class="chg">+0.34%</span></li><li><span class="name">10-yr Treasury</span> <span class="val">5.08%</span> <span class="chg">+1 bp</span></li><li><span class="name">WTI crude</span> <span class="val">$84.36</span> <span class="chg">−3.02%</span></li><li><span class="name">Brent crude</span> <span class="val">$92.94</span> <span class="chg">−2.51%</span></li><li><span class="name">Gold</span> <span class="val">$3,743.80</span> <span class="chg">+2.52%</span></li></ul>
+<ul class="glance-list"><li><span class="name">S&amp;P 500</span> <span class="val">7,405.98</span><span class="chg">+0.06%</span></li><li><span class="name">Dow</span> <span class="val">51,156.87</span><span class="chg">−0.20%</span></li><li><span class="name">Nasdaq</span> <span class="val">24,773.02</span><span class="chg">+0.34%</span></li><li><span class="name">10-yr Treasury</span> <span class="val">5.08%</span><span class="chg">+1 bp</span></li><li><span class="name">WTI crude</span> <span class="val">$84.36</span><span class="chg">−3.02%</span></li><li><span class="name">Brent crude</span> <span class="val">$92.94</span><span class="chg">−2.51%</span></li><li><span class="name">Gold</span> <span class="val">$3,743.80</span><span class="chg">+2.52%</span></li></ul>
 </div></section>
       <footer class="colophon-bar print-footer break-out">
         <div class="rf-row">
@@ -4333,21 +4488,6 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
 
 <p>In front-month futures through Friday, 3:50 p.m. CT, soybeans rose 4.6% and meal 9.8% over the month, while NY Harbor diesel fell 16.0% (Yahoo Finance, delayed CME Group data; full table at the end of this page). China bought nearly 10 million more bushels of U.S. soybeans Thursday, but weekly export data softened, Farm Futures reported.</p>
 <p class="source">Source: <a href="https://www.farmprogress.com/markets-and-quotes/afternoon-market-recap" target="_blank" rel="noopener">Grains struggle to keep rally in motion — Farm Futures / Farm Progress (Dec. 3, 2026)</a></p>
-
-</article>
-<article class="story" id="agmarkets">
-<h2>Companies: Deere recalls its last laid-off workers; Corteva sees Brazil prices fall <button type="button" class="ra-speak" data-ra-id="agmarkets" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
-
-<figure class="story-photo">
-<img src="../assets/img-2641d2cfd6492f38.svg" alt="A John Deere self-propelled sprayer working a field at dusk." width="900" height="450" />
-<figcaption><span class="cutline">A John Deere sprayer, from the company’s Dec. 4 announcement on Des Moines Works callbacks.</span><span class="credit"><a href="https://www.deere.com/en-us/john-deere-news/des-moines-works-callbacks" target="_blank" rel="noopener">Photo: John Deere</a></span></figcaption>
-</figure>
-<p>Deere is bringing back about 100 employees to Des Moines Works, completing callbacks of all eligible laid-off workers, and plans to hire more than 400 people at plants in Iowa, Illinois and Kansas, the company said Friday; its board raised the quarterly dividend 8 cents to $1.70 a share.</p>
-<p>Corteva expects fourth-quarter prices in Brazil to fall 15% from a year earlier before a 2027 recovery, Investing.com reported. Claim forms for Bayer’s Roundup class settlement of up to $7.25 billion open Monday, Dec. 7, Open Class Actions reported.</p>
-<p class="source">Source: <a href="https://www.deere.com/en-us/john-deere-news/des-moines-works-callbacks" target="_blank" rel="noopener">John Deere Completes All Callbacks; Announces Hiring — John Deere (Dec. 4, 2026)</a></p>
-<p class="source">Source: <a href="https://www.prnewswire.com/news-releases/deere--company-announces-quarterly-dividend-302955755.html" target="_blank" rel="noopener">Deere &amp; Company Announces Quarterly Dividend — PR Newswire (Dec. 2, 2026)</a></p>
-<p class="source">Source: <a href="https://www.investing.com/news/stock-market-news/corteva-sees-brazil-price-drop-of-15-expects-2027-recovery-93CH-5062452" target="_blank" rel="noopener">Corteva sees Brazil price drop of 15%, expects 2027 recovery — Investing.com (Dec. 2, 2026)</a></p>
-<p class="source">Source: <a href="https://openclassactions.com/news/roundup-settlement-claim-forms-open-december-7-2026.php" target="_blank" rel="noopener">Roundup Settlement Claim Forms Open Monday, Dec. 7 — Open Class Actions (Dec. 4, 2026)</a></p>
 
 </article>
 <article class="story" id="agtable">
@@ -4588,13 +4728,6 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
 <p class="source">Source: <a href="https://www.dailywire.com/news/why-you-shouldnt-feel-bad-that-snap-is-tightening-its-belt" target="_blank" rel="noopener">Why You Shouldn’t Feel Bad That SNAP Is Tightening Its Belt — The Daily Wire (Dec. 3, 2026)</a></p>
 
 </article>
-<article class="story" id="campus">
-<h2>Illinois: Sexual-assault survivors could sue colleges under a bill headed to Pritzker <button type="button" class="ra-speak" data-ra-id="campus" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
-
-<p>Illinois lawmakers passed a bill Wednesday that would let survivors of campus sexual assault sue colleges that show “deliberate indifference” to reasonable requests for accommodations, and would require policies against retaliation, the Sun-Times reported. It now goes to Gov. Pritzker.</p>
-<p class="source">Source: <a href="https://chicago.suntimes.com/education/2026/12/03/what-to-know-about-illinois-legislation-that-could-help-more-survivors-of-campus-sexual-assault-graduate" target="_blank" rel="noopener">What to know about Illinois legislation that could help more survivors of campus sexual assault graduate — Chicago Sun-Times (Dec. 3, 2026)</a></p>
-
-</article>
 </div>
       <footer class="colophon-bar print-footer break-out">
         <div class="rf-row">
@@ -4642,15 +4775,6 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
 <p>Economists polled by Dow Jones expect nonfarm payrolls up 86,000 in November after a 165,000 gain in October, with unemployment holding at 4.1%; a Reuters survey put the median at 90,000, CNBC and Reuters reported. Average hourly earnings are forecast up 0.3% on the month and 3% on the year, below 3.8% inflation. Economists expect the Fed to raise rates on Wednesday; first-time jobless claims fell to a 57-1/2-year low last week, Reuters said.</p>
 <p class="source">Source: <a href="https://www.cnbc.com/2026/12/03/jobs-report-november-2026-expectation.html" target="_blank" rel="noopener">The November 2026 jobs report will be released Friday. Here’s what to expect — CNBC (Dec. 3, 2026)</a></p>
 <p class="source">Source: <a href="https://www.investing.com/news/economy-news/slower-pace-of-us-job-growth-anticipated-in-november-after-octobers-surge-5066149" target="_blank" rel="noopener">Slower pace of US job growth anticipated in November after October’s surge — Reuters via Investing.com (Dec. 4, 2026)</a></p>
-
-</article>
-<article class="story" id="crypto">
-<h2>NSA and tech firms warn of AI threat to encryption; cybersecurity stocks jump <button type="button" class="ra-speak" data-ra-id="crypto" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
-
-<p>The National Security Agency and major technology companies urged organizations on Thursday to move to advanced, post-quantum encryption as soon as possible, warning that AI advances could significantly threaten current cryptographic systems, Reuters reported. Cybersecurity shares surged, with CrowdStrike and Palo Alto Networks up more than 13% and IonQ up more than 20%, according to Business Insider. The government said the advances were not an immediate, widespread threat.</p>
-<p class="source">Source: <a href="https://www.investing.com/news/stock-market-news/us-tech-companies-tell-organizations-to-migrate-to-advanced-encryption-as-soon-as-possible-5063298" target="_blank" rel="noopener">NSA and Big Tech sound alarm over AI threat to encryption — Reuters via Investing.com (Dec. 3, 2026)</a></p>
-<p class="source">Source: <a href="https://www.cnbc.com/2026/12/03/tech-microsoft-anthropic-quantum-crypto-nsa-warning.html" target="_blank" rel="noopener">Anthropic, Microsoft and others urge post-quantum encryption push — CNBC (Dec. 3, 2026)</a></p>
-<p class="source">Source: <a href="https://www.businessinsider.com/cybersecurity-stocks-surge-after-nsas-encryption-warning-2026-12" target="_blank" rel="noopener">Cybersecurity Stocks Surge After NSA’s Encryption Warning — Business Insider (Dec. 2026)</a></p>
 
 </article>
 <article class="story" id="buffett">
@@ -4718,14 +4842,6 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
 <p class="source">Source: <a href="https://raiderswire.usatoday.com/story/sports/nfl/raiders/2026/12/03/raiders-mendoza-bowers-return-after-bye/93071174007/" target="_blank" rel="noopener">Fernando Mendoza and Brock Bowers could reunite after Raiders bye — USA Today Raiders Wire (Dec. 3, 2026)</a></p>
 
 </article>
-<article class="story" id="bulls">
-<h2>NBA: Cavaliers end Bulls’ four-game win streak, 116-104 <button type="button" class="ra-speak" data-ra-id="bulls" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
-
-<p>The Bulls (8-13) lost 116-104 to Cleveland at the United Center on Thursday, ending a four-game winning streak, AP reported. Jarrett Allen had 22 points and 12 rebounds and Donovan Mitchell scored 22 for the Cavaliers. Buddy Hield made 5 of 6 3-pointers and scored 17 and Matas Buzelis added 16 for Chicago, which committed 20 turnovers; the Bulls have won seven of 11 since a 1-9 start and again played without Norman Powell (hamstring) and rookie Caleb Wilson (hand fracture).</p>
-<p class="source">Source: <a href="https://www.espn.com/nba/recap/_/gameId/401910087" target="_blank" rel="noopener">Allen and Mitchell each score 22 as the Cavaliers beat the Bulls 116-104 to end their 4-game skid — AP via ESPN (Dec. 3, 2026)</a></p>
-<p class="source">Source: <a href="https://www.nba.com/bulls/game/0022600338-cavaliers-vs-bulls-chicago-il-12-03-2026/box-score" target="_blank" rel="noopener">Cavaliers vs. Bulls, Dec. 3, 2026: box score — NBA.com (Dec. 3, 2026)</a></p>
-
-</article>
 <article class="story" id="iowa-hoops">
 <h2>Iowa men beat Purdue 67-66; Indiana visits Monday <button type="button" class="ra-speak" data-ra-id="iowa-hoops" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
@@ -4786,31 +4902,13 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
 </div>
 <p class="related"><strong>Related:</strong> <em>verbose</em>, <em>adverb</em>, <em>logic</em>, <em>theology</em> (English); <em>Logos</em> (Greek, the Word); <em>Verbum Domini</em> (Latin, the Word of the Lord)</p>
 </article>
-<article class="story" id="this-day">
+<article class="story no-photo" id="this-day">
 <h2>This day in history: December 4, 1679 <button type="button" class="ra-speak" data-ra-id="this-day" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
-<figure class="story-photo">
-<img src="../assets/img-6eebd8125849f4c5.svg" alt="Portrait of the English philosopher Thomas Hobbes, white hair and mustache, in a dark coat and white collar, against a dark background." width="960" height="1171" />
-<figcaption><span class="cutline">Thomas Hobbes (1588–1679), portrait by John Michael Wright.</span><span class="credit"><a href="https://commons.wikimedia.org/wiki/File:Thomas_Hobbes_by_John_Michael_Wright.jpg" target="_blank" rel="noopener">John Michael Wright, public domain, via Wikimedia Commons</a></span></figcaption>
-</figure>
 <p>The English philosopher Thomas Hobbes, author of Leviathan, died on Dec. 4, 1679, according to Britannica’s This Day in History.</p>
 <p class="source">Source: <a href="https://www.britannica.com/on-this-day/December-4" target="_blank" rel="noopener">This Day in History: December 4 — Encyclopaedia Britannica</a></p>
 
 </article>
-<aside class="desk-box" id="between-sets">
-<h3>Between sets: reading guide</h3>
-<p>Each rest is paired with a section of the paper:</p>
-<ul>
-<li><strong>Deadlifts — <a href="#print-1" data-go="front">page 1</a>.</strong> Front page: Senators from both parties press Nvidia’s Huang on chip smuggling to China</li>
-<li><strong>Barbell Rows — <a href="#print-2" data-go="preview">page 2</a>.</strong> Weekend Preview: Weekend weather: rain Friday morning, dry Saturday, rain Sunday</li>
-<li><strong>Pull-Ups/Chin-Ups — <a href="#print-3" data-go="backhome">page 3</a>.</strong> Back Home: Back Home</li>
-<li><strong>Wider Grip — <a href="#print-4" data-go="almanac">page 4</a>.</strong> The Almanac: Naig: a good harvest despite a wet September; drought ‘basically eliminated’</li>
-<li><strong>Cable Curls — <a href="#print-5" data-go="pew">page 5</a>.</strong> The Pew: Pope tells new ambassadors that human dignity is “at risk today of being obscured”</li>
-<li><strong>Reverse Grip Curls — <a href="#print-7" data-go="headlines">page 7</a>.</strong> Headlines: Illinois lawmakers pass Bears stadium bill; Pritzker says he will sign</li>
-<li><strong>Cardio — <a href="#print-8" data-go="business">page 8</a>.</strong> Business: Stocks mixed as Dow ends seven-day rally; jobs report due Friday</li>
-<li><strong>Extra set — <a href="#print-9" data-go="sports">page 9</a>.</strong> Sports: College football: playoff field revealed Sunday; Iowa at Wake Forest, Notre Dame with a bye in the projection</li>
-</ul>
-</aside>
 </div>
       <footer class="colophon-bar print-footer break-out">
         <div class="rf-row">
@@ -4896,7 +4994,6 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
           <h1>The Paperback Writer</h1>
         </header>
         <div class="ear ear-right">
-          <div class="k">Fri., Dec. 4, 2026</div>
           <div class="v"><span class="swatch" title="Violet"></span>Friday of the 1st Week of Advent</div>
           <div class="v trad">III: St. Peter Chrysologus</div>
         </div>
@@ -4907,7 +5004,7 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
         <span>Frontier Friday Edition</span>
       </div>
 <div class="front-lead-photo"><figure class="story-photo">
-<img src="../assets/img-67fb3b5f4d907c4b.svg" alt="Nvidia CEO Jensen Huang testifying before the Senate Banking Committee on Dec. 3." width="800" height="533" />
+<img style="--focal:50% 0%" src="../assets/img-67fb3b5f4d907c4b.svg" alt="Nvidia CEO Jensen Huang testifying before the Senate Banking Committee on Dec. 3." width="800" height="533" />
 <figcaption><span class="cutline">Nvidia CEO Jensen Huang testifying before the Senate Banking Committee on Dec. 3.</span><span class="credit"><a href="https://www.investing.com/news/politics-news/us-senators-take-shots-at-nvidia-ceo-huang-5065413" target="_blank" rel="noopener">Photo: Reuters, via Investing.com</a></span></figcaption>
 </figure></div>
 <article class="lead" id="lead">
@@ -4919,18 +5016,8 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
 
 </article>
 <section class="gym break-out" aria-label="Gym Day"><div class="kicker">Today</div><h2>Gym Day: Friday is Pull</h2><p>Deadlifts, Barbell Rows, Pull-Ups/Chin-Ups, Wider Grip, Cable Curls, Reverse Grip Curls. Optional cardio: HIIT · Sprinting. Built on the college PPL sheet. <a href="#print-10" data-go="iron" data-id="gym">Open Iron &amp; Ink →</a></p></section>
-<section class="teasers"><div class="section-flag"><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg><span>What’s News</span><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg></div>
-<div class="teaser"><a href="#print-7" data-go="headlines" data-id="bears"><div class="sec">Headlines</div><p>Illinois passes the Bears stadium bill; Russia hits Kyiv a third day; Hormuz fighting at a summer high.</p></a></div>
-<div class="teaser"><a href="#print-8" data-go="business" data-id="closes"><div class="sec">Business</div><p>November jobs report due 8:30 a.m. CT; S&amp;P 500 and Nasdaq edge up as the Dow’s streak ends.</p></a></div>
-<div class="teaser"><a href="#print-5" data-go="pew" data-id="ambassadors"><div class="sec">The Pew</div><p>Pope Leo meets new ambassadors; the child-protection commission’s third report; page two: the day’s saints.</p></a></div>
-<div class="teaser"><a href="#print-9" data-go="sports" data-id="cfb"><div class="sec">Sports</div><p>Iowa projected at Wake Forest; Notre Dame eyes a bye; Blackhawks blanked 6-0 in Nashville.</p></a></div>
-</section>
-<section class="teasers"><div class="section-flag"><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg><span>In the sections</span><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg></div>
-<div class="teaser"><a href="#print-2" data-go="preview" data-id="weather-wknd"><div class="sec">Preview</div><p>A dry Saturday between rains; Town &amp; Table picks Pixa.</p></a></div>
-<div class="teaser"><a href="#print-3" data-go="backhome" data-id="emmetsburg"><div class="sec">Back Home</div><p>Emmetsburg’s lighted parade; Gov.-elect Sand on the budget.</p></a></div>
-<div class="teaser"><a href="#print-4" data-go="almanac" data-id="ia-harvest"><div class="sec">The Almanac</div><p>Naig on the harvest; Deere recalls its last laid-off workers.</p></a></div>
-<div class="teaser"><a href="#print-10" data-go="iron" data-id="gym"><div class="sec">Iron &amp; Ink</div><p>Friday is pull; the Word Desk takes up “word.”</p></a></div>
-</section>
+<section class="quad"><div class="section-flag"><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg><span>What’s News</span><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg></div><div class="quad-body"><div class="quad-col"><div class="quad-cell"><a href="#print-7" data-go="headlines" data-id="bears"><div class="sec">Headlines</div><p>Illinois passes the Bears stadium bill; Russia hits Kyiv a third day; Hormuz fighting at a summer high.</p></a></div><div class="quad-cell"><a href="#print-8" data-go="business" data-id="closes"><div class="sec">Business</div><p>November jobs report due 8:30 a.m. CT; S&amp;P 500 and Nasdaq edge up as the Dow’s streak ends.</p></a></div></div><div class="quad-col"><div class="quad-cell"><a href="#print-5" data-go="pew" data-id="ambassadors"><div class="sec">The Pew</div><p>Pope Leo meets new ambassadors; the child-protection commission’s third report; page two: the day’s saints.</p></a></div><div class="quad-cell"><a href="#print-9" data-go="sports" data-id="cfb"><div class="sec">Sports</div><p>Iowa projected at Wake Forest; Notre Dame eyes a bye; Blackhawks blanked 6-0 in Nashville.</p></a></div></div></div></section>
+<section class="quad"><div class="section-flag"><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg><span>In the sections</span><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg></div><div class="quad-body"><div class="quad-col"><div class="quad-cell"><a href="#print-2" data-go="preview" data-id="weather-wknd"><div class="sec">Preview</div><p>A dry Saturday between rains; Town &amp; Table picks Pixa.</p></a></div><div class="quad-cell"><a href="#print-3" data-go="backhome" data-id="emmetsburg"><div class="sec">Back Home</div><p>Emmetsburg’s lighted parade; Gov.-elect Sand on the budget.</p></a></div></div><div class="quad-col"><div class="quad-cell"><a href="#print-4" data-go="almanac" data-id="ia-harvest"><div class="sec">The Almanac</div><p>Naig on the harvest; Deere recalls its last laid-off workers.</p></a></div><div class="quad-cell"><a href="#print-10" data-go="iron" data-id="gym"><div class="sec">Iron &amp; Ink</div><p>Friday is pull; the Word Desk takes up “word.”</p></a></div></div></div></section>
           </div>
 <section class="front-glance" aria-label="Today at a glance"><div class="glance-col" data-glance="weather">
 <h3>Weather</h3>
@@ -4949,7 +5036,7 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
 </div><div class="glance-col" data-glance="markets">
 <h3>Markets at a glance</h3>
 <p class="caption glance-asof">Closes of Thu., Dec. 3, 2026: <a href="https://www.cnbc.com/2026/12/02/stock-market-today-live-updates.html" target="_blank" rel="noopener">CNBC</a>; oil, <a href="https://www.dtnpf.com/agriculture/web/ag/news/world-policy/article/2026/12/03/wti-settles-85-growing-us-supplies" target="_blank" rel="noopener">DTN</a>; gold, <a href="https://www.morningstar.com/news/dow-jones/202612037667/comex-gold-settles-252-higher-at-374380-data-talk" target="_blank" rel="noopener">Dow Jones</a>.</p>
-<ul class="glance-list"><li><span class="name">S&amp;P 500</span> <span class="val">7,405.98</span> <span class="chg">+0.06%</span></li><li><span class="name">Dow</span> <span class="val">51,156.87</span> <span class="chg">−0.20%</span></li><li><span class="name">Nasdaq</span> <span class="val">24,773.02</span> <span class="chg">+0.34%</span></li><li><span class="name">10-yr Treasury</span> <span class="val">5.08%</span> <span class="chg">+1 bp</span></li><li><span class="name">WTI crude</span> <span class="val">$84.36</span> <span class="chg">−3.02%</span></li><li><span class="name">Brent crude</span> <span class="val">$92.94</span> <span class="chg">−2.51%</span></li><li><span class="name">Gold</span> <span class="val">$3,743.80</span> <span class="chg">+2.52%</span></li></ul>
+<ul class="glance-list"><li><span class="name">S&amp;P 500</span> <span class="val">7,405.98</span><span class="chg">+0.06%</span></li><li><span class="name">Dow</span> <span class="val">51,156.87</span><span class="chg">−0.20%</span></li><li><span class="name">Nasdaq</span> <span class="val">24,773.02</span><span class="chg">+0.34%</span></li><li><span class="name">10-yr Treasury</span> <span class="val">5.08%</span><span class="chg">+1 bp</span></li><li><span class="name">WTI crude</span> <span class="val">$84.36</span><span class="chg">−3.02%</span></li><li><span class="name">Brent crude</span> <span class="val">$92.94</span><span class="chg">−2.51%</span></li><li><span class="name">Gold</span> <span class="val">$3,743.80</span><span class="chg">+2.52%</span></li></ul>
 </div></section>        </div>
       <footer class="running-foot">
         <hr class="rf-rule" />
@@ -4970,7 +5057,7 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
         <hr class="rh-rule" />
         <nav class="section-runner" aria-label="Sections in this edition"><span>Front</span><span class="is-here">Preview</span><span>Back Home</span><span>The Almanac</span><span>The Pew</span><span>Headlines</span><span>Business</span><span>Sports</span><span>Iron & Ink</span><span>Comics</span></nav>
       </header>        <div class="page-body">
-          <div class="page-flow">
+          <div class="page-flow" style="--fs:9.78pt;--lh:1.255" data-fit="1">
 <p class="motto"><i>Carpe diem</i> • Seize the day</p>
 <article class="story" id="weather-wknd">
 <h2>Weekend weather: rain Friday morning, dry Saturday, rain Sunday <button type="button" class="ra-speak" data-ra-id="weather-wknd" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
@@ -5043,7 +5130,7 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
         <hr class="rh-rule" />
         <nav class="section-runner" aria-label="Sections in this edition"><span>Front</span><span>Preview</span><span class="is-here">Back Home</span><span>The Almanac</span><span>The Pew</span><span>Headlines</span><span>Business</span><span>Sports</span><span>Iron & Ink</span><span>Comics</span></nav>
       </header>        <div class="page-body">
-          <div class="page-flow">
+          <div class="page-flow" style="--fs:10.31pt;--lh:1.279" data-fit="1">
 <p class="motto"><i>Domus dulcis domus</i> • Home sweet home</p>
 <article class="story" id="emmetsburg">
 <h2>Back Home <button type="button" class="ra-speak" data-ra-id="emmetsburg" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
@@ -5109,7 +5196,7 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
         <hr class="rh-rule" />
         <nav class="section-runner" aria-label="Sections in this edition"><span>Front</span><span>Preview</span><span>Back Home</span><span class="is-here">The Almanac</span><span>The Pew</span><span>Headlines</span><span>Business</span><span>Sports</span><span>Iron & Ink</span><span>Comics</span></nav>
       </header>        <div class="page-body">
-          <div class="page-flow">
+          <div class="page-flow" style="--fs:10.44pt;--lh:1.285" data-fit="1">
 <p class="motto"><i>Terra dedit fructum suum</i> • The earth has yielded her fruit</p>
 <article class="story" id="ia-harvest">
 <h2>Naig: a good harvest despite a wet September; drought ‘basically eliminated’ <button type="button" class="ra-speak" data-ra-id="ia-harvest" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
@@ -5192,7 +5279,7 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
         <hr class="rh-rule" />
         <nav class="section-runner" aria-label="Sections in this edition"><span>Front</span><span>Preview</span><span>Back Home</span><span>The Almanac</span><span class="is-here">The Pew</span><span>Headlines</span><span>Business</span><span>Sports</span><span>Iron & Ink</span><span>Comics</span></nav>
       </header>        <div class="page-body">
-          <div class="page-flow">
+          <div class="page-flow" style="--fs:10.71pt;--lh:1.297" data-fit="1">
 <p class="motto"><i>Ora et labora</i> • Pray and work</p>
 <article class="story" id="ambassadors">
 <h2>Pope tells new ambassadors that human dignity is “at risk today of being obscured” <button type="button" class="ra-speak" data-ra-id="ambassadors" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
@@ -5372,7 +5459,7 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
         <hr class="rh-rule" />
         <nav class="section-runner" aria-label="Sections in this edition"><span>Front</span><span>Preview</span><span>Back Home</span><span>The Almanac</span><span>The Pew</span><span class="is-here">Headlines</span><span>Business</span><span>Sports</span><span>Iron & Ink</span><span>Comics</span></nav>
       </header>        <div class="page-body">
-          <div class="page-flow">
+          <div class="page-flow" style="--fs:10.07pt;--lh:1.268" data-fit="1">
 <p class="motto"><i>Semper aliquid novi</i> • Always something new</p>
 <article class="story" id="bears">
 <h2>Illinois lawmakers pass Bears stadium bill; Pritzker says he will sign <button type="button" class="ra-speak" data-ra-id="bears" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
@@ -5429,13 +5516,6 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
 <p class="source">Source: <a href="https://www.dailywire.com/news/why-you-shouldnt-feel-bad-that-snap-is-tightening-its-belt" target="_blank" rel="noopener">Why You Shouldn’t Feel Bad That SNAP Is Tightening Its Belt — The Daily Wire (Dec. 3, 2026)</a></p>
 
 </article>
-<article class="story" id="campus">
-<h2>Illinois: Sexual-assault survivors could sue colleges under a bill headed to Pritzker <button type="button" class="ra-speak" data-ra-id="campus" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
-
-<p>Illinois lawmakers passed a bill Wednesday that would let survivors of campus sexual assault sue colleges that show “deliberate indifference” to reasonable requests for accommodations, and would require policies against retaliation, the Sun-Times reported. It now goes to Gov. Pritzker.</p>
-<p class="source">Source: <a href="https://chicago.suntimes.com/education/2026/12/03/what-to-know-about-illinois-legislation-that-could-help-more-survivors-of-campus-sexual-assault-graduate" target="_blank" rel="noopener">What to know about Illinois legislation that could help more survivors of campus sexual assault graduate — Chicago Sun-Times (Dec. 3, 2026)</a></p>
-
-</article>
           </div>
         </div>
       <footer class="running-foot">
@@ -5457,7 +5537,7 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
         <hr class="rh-rule" />
         <nav class="section-runner" aria-label="Sections in this edition"><span>Front</span><span>Preview</span><span>Back Home</span><span>The Almanac</span><span>The Pew</span><span>Headlines</span><span class="is-here">Business</span><span>Sports</span><span>Iron & Ink</span><span>Comics</span></nav>
       </header>        <div class="page-body">
-          <div class="page-flow">
+          <div class="page-flow" style="--fs:11.09pt;--lh:1.314" data-fit="1">
 <p class="motto"><i>Fide et fiducia</i> • By faith and trust</p>
 <article class="story" id="closes">
 <h2>Stocks mixed as Dow ends seven-day rally; jobs report due Friday <button type="button" class="ra-speak" data-ra-id="closes" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
@@ -5493,15 +5573,6 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
 <p>Economists polled by Dow Jones expect nonfarm payrolls up 86,000 in November after a 165,000 gain in October, with unemployment holding at 4.1%; a Reuters survey put the median at 90,000, CNBC and Reuters reported. Average hourly earnings are forecast up 0.3% on the month and 3% on the year, below 3.8% inflation. Economists expect the Fed to raise rates on Wednesday; first-time jobless claims fell to a 57-1/2-year low last week, Reuters said.</p>
 <p class="source">Source: <a href="https://www.cnbc.com/2026/12/03/jobs-report-november-2026-expectation.html" target="_blank" rel="noopener">The November 2026 jobs report will be released Friday. Here’s what to expect — CNBC (Dec. 3, 2026)</a></p>
 <p class="source">Source: <a href="https://www.investing.com/news/economy-news/slower-pace-of-us-job-growth-anticipated-in-november-after-octobers-surge-5066149" target="_blank" rel="noopener">Slower pace of US job growth anticipated in November after October’s surge — Reuters via Investing.com (Dec. 4, 2026)</a></p>
-
-</article>
-<article class="story" id="crypto">
-<h2>NSA and tech firms warn of AI threat to encryption; cybersecurity stocks jump <button type="button" class="ra-speak" data-ra-id="crypto" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
-
-<p>The National Security Agency and major technology companies urged organizations on Thursday to move to advanced, post-quantum encryption as soon as possible, warning that AI advances could significantly threaten current cryptographic systems, Reuters reported. Cybersecurity shares surged, with CrowdStrike and Palo Alto Networks up more than 13% and IonQ up more than 20%, according to Business Insider. The government said the advances were not an immediate, widespread threat.</p>
-<p class="source">Source: <a href="https://www.investing.com/news/stock-market-news/us-tech-companies-tell-organizations-to-migrate-to-advanced-encryption-as-soon-as-possible-5063298" target="_blank" rel="noopener">NSA and Big Tech sound alarm over AI threat to encryption — Reuters via Investing.com (Dec. 3, 2026)</a></p>
-<p class="source">Source: <a href="https://www.cnbc.com/2026/12/03/tech-microsoft-anthropic-quantum-crypto-nsa-warning.html" target="_blank" rel="noopener">Anthropic, Microsoft and others urge post-quantum encryption push — CNBC (Dec. 3, 2026)</a></p>
-<p class="source">Source: <a href="https://www.businessinsider.com/cybersecurity-stocks-surge-after-nsas-encryption-warning-2026-12" target="_blank" rel="noopener">Cybersecurity Stocks Surge After NSA’s Encryption Warning — Business Insider (Dec. 2026)</a></p>
 
 </article>
 <article class="story" id="buffett">
@@ -5543,7 +5614,7 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
         <hr class="rh-rule" />
         <nav class="section-runner" aria-label="Sections in this edition"><span>Front</span><span>Preview</span><span>Back Home</span><span>The Almanac</span><span>The Pew</span><span>Headlines</span><span>Business</span><span class="is-here">Sports</span><span>Iron & Ink</span><span>Comics</span></nav>
       </header>        <div class="page-body">
-          <div class="page-flow">
+          <div class="page-flow" style="--fs:10.77pt;--lh:1.3" data-fit="1">
 <p class="motto"><i>Citius, altius, fortius</i> • Faster, higher, stronger</p>
 <article class="story" id="cfb">
 <h2>College football: playoff field revealed Sunday; Iowa at Wake Forest, Notre Dame with a bye in the projection <button type="button" class="ra-speak" data-ra-id="cfb" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
@@ -5649,13 +5720,9 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
 </div>
 <p class="related"><strong>Related:</strong> <em>verbose</em>, <em>adverb</em>, <em>logic</em>, <em>theology</em> (English); <em>Logos</em> (Greek, the Word); <em>Verbum Domini</em> (Latin, the Word of the Lord)</p>
 </article>
-<article class="story" id="this-day">
+<article class="story no-photo" id="this-day">
 <h2>This day in history: December 4, 1679 <button type="button" class="ra-speak" data-ra-id="this-day" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
-<figure class="story-photo">
-<img src="../assets/img-6eebd8125849f4c5.svg" alt="Portrait of the English philosopher Thomas Hobbes, white hair and mustache, in a dark coat and white collar, against a dark background." width="960" height="1171" />
-<figcaption><span class="cutline">Thomas Hobbes (1588–1679), portrait by John Michael Wright.</span><span class="credit"><a href="https://commons.wikimedia.org/wiki/File:Thomas_Hobbes_by_John_Michael_Wright.jpg" target="_blank" rel="noopener">John Michael Wright, public domain, via Wikimedia Commons</a></span></figcaption>
-</figure>
 <p>The English philosopher Thomas Hobbes, author of Leviathan, died on Dec. 4, 1679, according to Britannica’s This Day in History.</p>
 <p class="source">Source: <a href="https://www.britannica.com/on-this-day/December-4" target="_blank" rel="noopener">This Day in History: December 4 — Encyclopaedia Britannica</a></p>
 
