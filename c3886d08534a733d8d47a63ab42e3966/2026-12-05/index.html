@@ -961,13 +961,11 @@ footer.colophon-bar .colophon {
 .paper[data-layout="single"] .flow figure.story-photo img {
   width: 100%;
 }
-/* A story with a photo or tied cartoon: headline may span, then the
-   figure occupies one column and the body starts in the other, beside it. */
-.paper[data-layout="newspaper"] article.story:has(figure.story-toon) > h2,
-.paper[data-layout="newspaper"] article.story:has(figure.story-photo) > h2,
-.paper[data-layout="newspaper"] article.lead:has(figure.story-toon) > h2,
-.paper[data-layout="newspaper"] article.lead:has(figure.story-photo) > h2 {
-  column-span: all;
+/* Headlines are one column wide and wrap in their story's column.
+   The only exception is the front-page lead (photo, headline and body all full width). */
+.paper[data-layout="newspaper"] article.story > h2,
+.paper[data-layout="newspaper"] .panel:not([data-view="front"]) article.lead > h2 {
+  column-span: none;
 }
 
 .panel { display: none; }
@@ -1187,15 +1185,20 @@ footer.colophon-bar .colophon {
     column-width: auto !important;
     column-fill: auto;
   }
+  .panel[data-view="front"] .front-lead-photo,
   .panel[data-view="front"] .lead {
-    column-count: 2;
-    column-gap: 0.22in;
-    column-rule: 0.4pt solid #c4b9a8;
-    column-fill: balance;
+    column-span: all;
+    column-count: 1 !important;
+    column-rule: none !important;
+    column-gap: 0;
+    width: 100%;
   }
   .panel[data-view="front"] .lead h2,
+  .panel[data-view="front"] .lead p,
   .panel[data-view="front"] .lead .source {
-    column-span: all;
+    column-span: none;
+    width: 100%;
+    max-width: 100%;
   }
 
   /* Teaser / digest blocks span the page and balance their own two columns
@@ -3780,7 +3783,8 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
 @media print {
   /* Pew leaf two (Worship & Parish Life): denser type so worship sections, Mass Times
      and Parish Events share one letter leaf. */
-  .press-sheet:has(.pew-divider) .page-flow { font-size: 7.6pt; line-height: 1.17; }
+  /* typescale: do not shrink story body/headlines on leaf two; tables keep their own sizes. */
+  .press-sheet:has(.pew-divider) .page-flow { font-size: inherit; line-height: inherit; }
   .press-sheet:has(.pew-divider) article.story h2 { margin: 3pt 0 1.5pt; }
   .press-sheet:has(.pew-divider) article.story p { margin: 0 0 2pt; }
   .press-sheet:has(.pew-divider) .source, .press-sheet:has(.pew-divider) .sources,
@@ -3811,41 +3815,59 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
   .press-sheet:has(.pew-divider) table.pew-events tr.parish-group th { padding-top: 1pt; }
 }
 
-/* ---- Saturday cover (Dec. 5, 2026) ----
+/* ---- Saturday cover (Dec. 5, 2026; full-bleed, no fade, Dec. 5 contrast rule) ----
    Screen: Front page 1 (the Front tab opens on the painted cover, then a ruled "Page Two" divider like
    The Pew's, then the normal front page). Print: a standalone first leaf (.press-sheet.is-cover).
-   The cover title is live text in Manuskript Gothisch, the same @font-face as the regular masthead;
-   it must never be lettering baked into the picture. The scrim stays paper-toned in night mode
-   because it sits over the painting, not over the page. */
+   The illustration fills the entire cover, full-bleed. There is no fade-to-white or paper-gradient
+   scrim behind the masthead. The masthead (kicker, "The Saturday Paperback" in Manuskript Gothisch,
+   the date and the tagline) sits directly on the image, in the top or the bottom ~25% band — the
+   build picks the band that passes WCAG contrast and prefers the top when both pass — in black or
+   white ink, whichever is stronger. The small generated-image credit is placed in the opposite
+   corner and inked the same way. If neither band passes, the build fails; never add a fade. */
 .front-cover { margin: 0 0 4px; }
 .sat-cover { margin: 0; padding: 0; }
-.sat-cover-frame { position: relative; margin: 0; background: var(--paper-back); overflow: hidden; }
+.sat-cover-frame { position: relative; margin: 0; background: transparent; overflow: hidden; }
 .sat-cover-frame img { display: block; width: 100%; height: auto; vertical-align: top; }
 .sat-cover-mast {
-  position: absolute; top: 0; left: 0; right: 0;
+  position: absolute; left: 0; right: 0;
   padding: 8px 14px 14px; text-align: center; pointer-events: none;
-  background: linear-gradient(to bottom, rgba(244,238,222,0.86) 0%, rgba(244,238,222,0.62) 58%, rgba(244,238,222,0) 100%);
+  background: none;
 }
+.sat-cover-frame[data-mast-band="top"] .sat-cover-mast { top: 0; bottom: auto; }
+.sat-cover-frame[data-mast-band="bottom"] .sat-cover-mast { top: auto; bottom: 0; }
 .sat-cover-kicker {
   margin: 0 0 2px; font-family: "Source Serif Pro", serif; font-size: 9px; font-weight: 600;
-  letter-spacing: 0.16em; text-transform: uppercase; color: #1a1612;
+  letter-spacing: 0.16em; text-transform: uppercase;
 }
 .sat-cover-title {
   margin: 0; font-family: "Manuskript Gothisch", serif; font-weight: normal;
-  font-size: clamp(24px, 7vw, 40px); line-height: 0.95; color: #1a1612; text-shadow: 0 1px 0 rgba(255,255,255,0.4);
+  font-size: clamp(24px, 7vw, 40px); line-height: 0.95; text-shadow: none;
 }
 .sat-cover-date {
   margin: 4px 0 0; font-family: "Source Serif Pro", serif; font-size: 10px; font-weight: 600;
-  letter-spacing: 0.08em; text-transform: uppercase; color: #1a1612;
+  letter-spacing: 0.08em; text-transform: uppercase;
 }
 .sat-cover-caption {
   margin: 8px 0 0; padding: 0 12px; font-family: "Crimson Text", serif; font-size: 16px; font-style: italic;
-  line-height: 1.25; color: var(--ink); text-align: center;
+  line-height: 1.25; text-align: center;
 }
 .sat-cover-credit {
-  margin: 3px 0 0; padding: 0 2px; font-family: "Source Serif Pro", serif; font-size: 9px;
-  letter-spacing: 0.02em; color: var(--ink-soft); opacity: 0.85; text-align: right;
+  position: absolute; margin: 0; padding: 0 2px; font-family: "Source Serif Pro", serif;
+  font-size: 9px; letter-spacing: 0.02em; text-align: right; background: none; opacity: 1;
+  pointer-events: none;
 }
+.sat-cover-frame[data-credit-band="bottom"] .sat-cover-credit { right: 10px; bottom: 8px; top: auto; left: auto; }
+.sat-cover-frame[data-credit-band="top"] .sat-cover-credit { right: 10px; top: 8px; bottom: auto; left: auto; }
+.sat-cover-frame[data-mast-ink="black"] .sat-cover-kicker,
+.sat-cover-frame[data-mast-ink="black"] .sat-cover-title,
+.sat-cover-frame[data-mast-ink="black"] .sat-cover-date,
+.sat-cover-frame[data-mast-ink="black"] .sat-cover-caption { color: #000; }
+.sat-cover-frame[data-mast-ink="white"] .sat-cover-kicker,
+.sat-cover-frame[data-mast-ink="white"] .sat-cover-title,
+.sat-cover-frame[data-mast-ink="white"] .sat-cover-date,
+.sat-cover-frame[data-mast-ink="white"] .sat-cover-caption { color: #fff; }
+.sat-cover-frame[data-credit-ink="black"] .sat-cover-credit { color: #000; }
+.sat-cover-frame[data-credit-ink="white"] .sat-cover-credit { color: #fff; }
 .front-cover-next { margin: 10px 0 0; text-align: center; }
 .front-cover-next a {
   font-family: "Source Serif Pro", serif; font-size: 11px; font-weight: 600; letter-spacing: 0.1em;
@@ -3863,7 +3885,7 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
   .front-cover, .front-divider { display: none !important; }
   .press-sheet.is-cover {
     width: 8.5in; height: 11in; padding: 0 !important; margin: 0; display: block; overflow: hidden;
-    background: var(--paper);
+    background: #000;
     -webkit-print-color-adjust: exact; print-color-adjust: exact;
   }
   .press-sheet.is-cover .sat-cover,
@@ -3873,16 +3895,20 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
   }
   .press-sheet.is-cover .sat-cover-mast {
     padding: 0.24in 0.5in 0.34in;
-    background: linear-gradient(to bottom, rgba(244,238,222,0.92) 0%, rgba(244,238,222,0.8) 72%, rgba(244,238,222,0) 100%);
+    background: none;
   }
   .press-sheet.is-cover .sat-cover-kicker { font-size: 7.5pt; letter-spacing: 0.18em; }
   .press-sheet.is-cover .sat-cover-title { font-size: 30pt; }
   .press-sheet.is-cover .sat-cover-date { font-size: 8.5pt; margin-top: 3pt; }
-  .press-sheet.is-cover .sat-cover-caption { font-size: 11pt; margin-top: 5pt; padding: 0; color: #1a1612; }
+  .press-sheet.is-cover .sat-cover-caption { font-size: 11pt; margin-top: 5pt; padding: 0; }
   .press-sheet.is-cover .sat-cover-credit {
-    position: absolute; right: 0.18in; bottom: 0.14in; margin: 0; padding: 1.5pt 4pt;
-    font-size: 6.5pt; letter-spacing: 0.02em; color: #4a4036; opacity: 1; text-align: right;
-    background: rgba(244,238,222,0.82); border-radius: 2pt;
+    padding: 1.5pt 4pt; font-size: 6.5pt; letter-spacing: 0.02em; background: none; opacity: 1;
+  }
+  .press-sheet.is-cover .sat-cover-frame[data-credit-band="bottom"] .sat-cover-credit {
+    right: 0.18in; bottom: 0.14in; top: auto;
+  }
+  .press-sheet.is-cover .sat-cover-frame[data-credit-band="top"] .sat-cover-credit {
+    right: 0.18in; top: 0.14in; bottom: auto;
   }
 }
 
@@ -3961,8 +3987,21 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
   .press-sheet[data-section=comics] .dilbert-strip { margin: 4pt 0 6pt !important; }
   .press-sheet[data-section=comics] .dilbert-strip img { max-height: 1.7in !important; width: auto !important; max-width: 100% !important; margin: 0 auto !important; }
   .press-sheet[data-section=comics] .dilbert-strip.is-sunday img { max-height: 2.9in !important; }
-  .press-sheet.is-front article.lead { column-count: 2; column-gap: 0.22in; column-rule: 0.4pt solid #c4b9a8; }
-  .press-sheet.is-front article.lead > h2 { column-span: all; }
+  .press-sheet.is-front .front-lead-photo,
+  .press-sheet.is-front article.lead {
+    column-span: all;
+    column-count: 1 !important;
+    column-rule: none !important;
+    column-gap: 0;
+    width: 100%;
+  }
+  .press-sheet.is-front article.lead > h2,
+  .press-sheet.is-front article.lead > p,
+  .press-sheet.is-front article.lead > p.source {
+    column-span: none;
+    width: 100%;
+    max-width: 100%;
+  }
 }
 
 /* ===== Parity pass (Dec. 5, 2026) =====
@@ -4017,7 +4056,7 @@ figure.story-photo img { width: 100%; max-width: 100%; height: auto; max-height:
   .press-sheet:has(.pew-divider) #readings h2,
   .press-sheet:has(.pew-divider) #confession h2 { column-span: none; margin-top: 4pt; }
   .press-sheet:has(.pew-divider) #saint figure.story-photo { float: none; width: 100%; margin: 0 0 3pt; }
-  .press-sheet:has(.pew-divider) #saint figure.story-photo img { max-height: none; }
+  .press-sheet:has(.pew-divider) #saint figure.story-photo img { max-height: 2.05in; width: auto; max-width: 100%; }
 }
 @media print {
   /* Leaf two as one three-column band under the divider: nothing spans, so the narrow columns beside the portrait fill. */
@@ -4071,14 +4110,12 @@ figure.story-photo img { width: 100%; max-width: 100%; height: auto; max-height:
    focus tabs and the rest; the front page, comics, Iron & Ink and Pew leaf two keep their own layouts. */
 .panel:not([data-view="front"]) .flow article h2,
 .panel:not([data-view="front"]) .flow .story h2 { column-span: none; break-after: avoid; }
-.panel:not([data-view="front"]) .flow > article.story:first-of-type:has(figure.story-photo) > h2 { column-span: all; }
 .panel:not([data-view="front"]) .flow table.indexes,
 .panel:not([data-view="front"]) .flow table.paper { column-span: none; max-width: 100%; }
 .panel:not([data-view="front"]) .flow article.story { break-inside: auto; }
 @media print {
   .press-sheet:not(.is-front):not(.is-cover):not([data-section="comics"]):not([data-section="iron"]) .page-flow h2,
-  .press-sheet:not(.is-front):not(.is-cover):not([data-section="comics"]):not([data-section="iron"]) .page-flow .story h2 { column-span: none; break-after: avoid; margin-top: 5pt; }
-  .press-sheet:not(.is-front):not(.is-cover):not([data-section="comics"]):not([data-section="iron"]) .page-flow > article.story:first-of-type:has(figure.story-photo) > h2 { column-span: all; margin-top: 0; }
+  .press-sheet:not(.is-front):not(.is-cover):not([data-section="comics"]):not([data-section="iron"]) .page-flow .story h2 { column-span: none !important; break-after: avoid; margin-top: 5pt; }
   .press-sheet:not(.is-front):not(.is-cover) .page-flow > article.story:first-of-type > h2 { margin-top: 0; }
   .press-sheet:not(.is-front):not(.is-cover):not([data-section="comics"]):not([data-section="iron"]) .page-flow table.indexes,
   .press-sheet:not(.is-front):not(.is-cover):not([data-section="comics"]):not([data-section="iron"]) .page-flow table.paper { column-span: none; width: 100%; font-size: 7.6pt; }
@@ -4114,8 +4151,7 @@ figure.story-photo img { width: 100%; max-width: 100%; height: auto; max-height:
   .press-sheet[data-section="iron"] .page-flow:has(.no-photo) .workout-table td { padding-top: 12px; padding-bottom: 12px; }
   .press-sheet[data-section="iron"] .page-flow:has(.no-photo) #words,
   .press-sheet[data-section="iron"] .page-flow:has(.no-photo) #words .word-blocks { font-size: 12pt; line-height: 1.38; }
-  .press-sheet[data-section="iron"] .page-flow:has(.no-photo) .no-photo p { font-size: 12.5pt; line-height: 1.42; }
-  .press-sheet[data-section="iron"] .page-flow:has(.no-photo) .no-photo h2 { font-size: 17pt; }
+  /* typescale: This Day / Eleanor stay on the standard story scale; fill by content, not type size. */
 }
 @media print {
   .press-sheet[data-section="iron"] .page-flow:has(.no-photo) .workout-table td { padding-top: 13px; padding-bottom: 13px; }
@@ -4215,6 +4251,257 @@ blockquote.quote {
   .press-sheet article.workout p,
   .press-sheet article.word-desk p,
   .press-sheet .gym p { font-size: revert !important; line-height: revert !important; }
+}
+
+/* ===== The Pew page count (Dec. 5, 2026) =====
+   Saturday: two pages; the last column of page two holds Mass Times and Parish Events.
+   Sunday-Friday: one page; Mass Times sits in a box in the bottom-right corner; no Parish Events.
+   Story body and headlines stay on the standard type scale; only tables, Mass Times,
+   liturgy boxes and photos may use their own sizes. */
+@media print {
+  .press-sheet[data-section="pew"][data-pew="two"] .page-flow:has(.pew-col),
+  .press-sheet[data-section="pew"][data-pew="two"]:has(.pew-divider) .page-flow,
+  .press-sheet[data-section="pew"][data-pew="single"] .page-flow:has(.pew-col) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 12pt;
+    align-items: stretch;
+    column-count: auto;
+    column-rule: none;
+  }
+  .press-sheet[data-section="pew"] .pew-divider,
+  .press-sheet[data-section="pew"] .page-flag,
+  .press-sheet[data-section="pew"] .motto {
+    grid-column: 1 / -1;
+  }
+  .press-sheet[data-section="pew"] .pew-col-main { grid-column: 1; min-width: 0; }
+  .press-sheet[data-section="pew"] .pew-col-rail { grid-column: 2; min-width: 0; display: flex; flex-direction: column; }
+  .press-sheet[data-section="pew"][data-pew="two"] #saint figure.story-photo {
+    float: none !important; width: 100% !important; margin: 0 0 4pt !important;
+  }
+  /* Beat the general "max-height: none !important" photo rule so liturgy fits. */
+  .press-sheet[data-section="pew"][data-pew="two"] #saint figure.story-photo img {
+    max-height: 1.85in !important;
+    width: auto !important;
+    max-width: 100% !important;
+    height: auto !important;
+    object-fit: contain !important;
+  }
+  .press-sheet[data-section="pew"][data-pew="two"] #mass-times,
+  .press-sheet[data-section="pew"][data-pew="single"] #mass-times,
+  .press-sheet[data-section="pew"][data-pew="two"] #parish-events {
+    border: 0.6pt solid var(--rule, #c4b9a8);
+    padding: 5pt 7pt 4pt;
+    background: var(--paper, #fff);
+    break-inside: avoid;
+  }
+  .press-sheet[data-section="pew"][data-pew="single"] .page-flow {
+    position: relative;
+    padding-bottom: 0;
+  }
+  .press-sheet[data-section="pew"][data-pew="single"] #mass-times {
+    position: static;
+    width: auto;
+    margin-top: 8pt;
+  }
+  .press-sheet[data-section="pew"][data-pew="single"] figure.story-photo img,
+  .press-sheet[data-section="pew"][data-pew="single"] #saint figure.story-photo img {
+    max-height: 0.95in !important;
+    width: auto !important;
+    max-width: 100% !important;
+    height: auto !important;
+    object-fit: contain !important;
+  }
+  .press-sheet[data-section="pew"][data-pew="single"] #comic-catholic,
+  .press-sheet[data-section="pew"][data-pew="single"] .pew-cartoon {
+    margin-top: 2pt;
+    margin-bottom: 0;
+    padding-top: 2pt;
+    padding-bottom: 1pt;
+  }
+  .press-sheet[data-section="pew"][data-pew="single"] #comic-catholic img,
+  .press-sheet[data-section="pew"][data-pew="single"] .pew-cartoon img {
+    max-height: 0.88in;
+    width: auto;
+    max-width: 100%;
+  }
+  .press-sheet[data-section="pew"][data-pew="single"] #comic-catholic .credit,
+  .press-sheet[data-section="pew"][data-pew="single"] .pew-cartoon .credit {
+    font-size: 6pt;
+    line-height: 1.1;
+    margin: 0;
+  }
+  /* Liturgy boxes (Today's readings, Confession times) are typescale exceptions on the weekday Pew. */
+  .press-sheet[data-section="pew"][data-pew="single"] #readings p:not(.source):not(.caption):not(.credit),
+  .press-sheet[data-section="pew"][data-pew="single"] #confession p:not(.source):not(.caption):not(.credit),
+  .press-sheet[data-section="pew"][data-pew="single"] #readings li,
+  .press-sheet[data-section="pew"][data-pew="single"] #confession li {
+    font-size: 8.5pt !important;
+    line-height: 1.22 !important;
+  }
+  .press-sheet[data-section="pew"][data-pew="single"] #readings > h2,
+  .press-sheet[data-section="pew"][data-pew="single"] #confession > h2 {
+    font-size: 12pt !important;
+    line-height: 1.12 !important;
+    margin: 3pt 0 2pt;
+  }
+  .press-sheet[data-section="pew"][data-pew="single"] .pew-col-rail {
+    align-self: start;
+  }
+  /* Mass Times is an allowed typescale exception; tighten the weekday box so it fits under Today's readings. */
+  .press-sheet[data-section="pew"][data-pew="single"] table.pew-times {
+    font-size: 6.6pt;
+    line-height: 1.12;
+  }
+  .press-sheet[data-section="pew"][data-pew="single"] table.pew-times td,
+  .press-sheet[data-section="pew"][data-pew="single"] table.pew-times th {
+    padding-top: 0.4pt;
+    padding-bottom: 0.4pt;
+  }
+  .press-sheet[data-section="pew"][data-pew="single"] #mass-times p.source {
+    font-size: 6pt;
+    line-height: 1.12;
+    margin: 1pt 0 0;
+  }
+}
+@media screen and (min-width: 700px) {
+  .panel[data-view="pew"][data-pew="two"] .flow:has(.pew-col),
+  .panel[data-view="pew"][data-pew="two"] .flow:has(.pew-divider) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 18px;
+    align-items: start;
+  }
+  .panel[data-view="pew"][data-pew="two"] .flow .pew-divider,
+  .panel[data-view="pew"][data-pew="two"] .flow .page-flag,
+  .panel[data-view="pew"][data-pew="two"] .flow .motto { grid-column: 1 / -1; }
+  .panel[data-view="pew"][data-pew="two"] .pew-col-main { grid-column: 1; min-width: 0; }
+  .panel[data-view="pew"][data-pew="two"] .pew-col-rail { grid-column: 2; min-width: 0; }
+  .panel[data-view="pew"][data-pew="single"] .flow:has(.pew-col) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 18px;
+    align-items: stretch;
+  }
+  .panel[data-view="pew"][data-pew="single"] .flow .page-flag,
+  .panel[data-view="pew"][data-pew="single"] .flow .motto { grid-column: 1 / -1; }
+  .panel[data-view="pew"][data-pew="single"] .pew-col-main { grid-column: 1; min-width: 0; }
+  .panel[data-view="pew"][data-pew="single"] .pew-col-rail { grid-column: 2; min-width: 0; display: flex; flex-direction: column; }
+  .panel[data-view="pew"][data-pew="single"] #mass-times {
+    margin-top: auto;
+    border: 1px solid var(--rule, #c4b9a8);
+    padding: 8px 10px;
+    background: var(--paper, #fff);
+  }
+  .panel[data-view="pew"] #mass-times,
+  .panel[data-view="pew"] #parish-events { border: 1px solid var(--rule, #c4b9a8); padding: 8px 10px; }
+}
+
+
+/* ===== One-column headlines; front lead is a full-width single block (Dec. 5, 2026) =====
+   Every story headline is one column wide and wraps in its own column. The only exception
+   is the front-page lead: its photo, headline, body and source run as one full-width
+   block (no column-count split, no column rule through the body). The rest of the front
+   keeps the normal two-column flow below. */
+.press-sheet:not(.is-front) .page-flow article.story > h2,
+.press-sheet:not(.is-front) .page-flow article.lead > h2,
+.panel:not([data-view="front"]) .flow article.story > h2,
+.panel:not([data-view="front"]) .flow article.lead > h2 {
+  column-span: none !important;
+}
+.press-sheet.is-front .front-lead-photo,
+.press-sheet.is-front article.lead,
+.paper[data-layout="newspaper"] .panel[data-view="front"] .front-lead-photo,
+.paper[data-layout="newspaper"] .panel[data-view="front"] article.lead {
+  column-span: all;
+  column-count: 1 !important;
+  column-rule: none !important;
+  width: 100%;
+}
+.press-sheet.is-front article.lead > p,
+.press-sheet.is-front article.lead > p.source,
+.paper[data-layout="newspaper"] .panel[data-view="front"] article.lead > p,
+.paper[data-layout="newspaper"] .panel[data-view="front"] article.lead > p.source {
+  width: 100%;
+  max-width: 100%;
+}
+
+/* A story's source line stays with the last lines of its body; it must not sit alone
+   at the top of the next column. */
+.press-sheet .page-flow article.story > p.source,
+.press-sheet .page-flow article.lead > p.source,
+.panel .flow article.story > p.source,
+.panel .flow article.lead > p.source {
+  break-before: avoid;
+  page-break-before: avoid;
+}
+
+/* The Catholic Cartoon: one column wide, full column width, natural aspect, with credit.
+   Saturday: bottom of Pew page 1, column 2. Weekday: after Mass Times at the end of column 2. */
+.press-sheet[data-section="pew"] .comic-catholic,
+.press-sheet[data-section="pew"] .comic.pew-cartoon,
+.panel[data-view="pew"] .comic-catholic,
+.panel[data-view="pew"] .comic.pew-cartoon {
+  column-span: none !important;
+  break-inside: avoid;
+  width: 100%;
+  max-width: 100%;
+  margin-top: 6pt;
+}
+.press-sheet[data-section="pew"] .comic-catholic img,
+.press-sheet[data-section="pew"] .comic.pew-cartoon img,
+.panel[data-view="pew"] .comic-catholic img,
+.panel[data-view="pew"] .comic.pew-cartoon img {
+  display: block;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  object-fit: contain !important;
+  margin: 0;
+}
+
+/* Iron & Ink: Gym Day and Word Desk on the left; This Day in History always at the
+   top of the right-hand column. On Dear Eleanor days, Dear Eleanor sits directly below it. */
+@media print {
+  .press-sheet[data-section="iron"] .page-flow > :is(#this-day, #thisday) {
+    grid-column: 3;
+    grid-row: 2;
+    align-self: start;
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+  }
+  .press-sheet[data-section="iron"] .page-flow:has(#eleanor) > :is(#this-day, #thisday) {
+    grid-column: 3; grid-row: 2; align-self: start;
+  }
+  .press-sheet[data-section="iron"] .page-flow > #eleanor {
+    grid-column: 3; grid-row: 3; align-self: start;
+  }
+  .press-sheet[data-section="iron"] .page-flow:not(:has(#eleanor)) > :is(#this-day, #thisday) {
+    grid-column: 3; grid-row: 2 / 4; align-self: start;
+  }
+  /* typescale: do not enlarge This Day / Eleanor story type on no-photo days */
+  .press-sheet[data-section="iron"] .page-flow:has(.no-photo) .no-photo p { font-size: inherit; line-height: inherit; }
+  .press-sheet[data-section="iron"] .page-flow:has(.no-photo) .no-photo h2 { font-size: inherit; }
+}
+@media screen and (min-width: 700px) {
+  .panel[data-view="iron"] .flow > :is(#this-day, #thisday) { grid-column: 3; grid-row: 3; align-self: start; }
+  .panel[data-view="iron"] .flow > #eleanor { grid-column: 3; grid-row: 4; align-self: start; }
+  .panel[data-view="iron"] .flow:not(:has(#eleanor)) > :is(#this-day, #thisday) { grid-column: 3; grid-row: 3 / 5; }
+}
+
+/* Long Read grocery photo and Saturday Pew page-1 news photo: keep type at the
+   standard size and fit the leaf by capping these pictures, not by shrinking type. */
+@media print {
+  .press-sheet[data-section="longread"] figure.story-photo img {
+    max-height: 0.85in !important; width: 100% !important; height: auto !important;
+    object-fit: contain !important;
+  }
+  .press-sheet[data-section="pew"][data-pew="two"] .pew-col-main figure.story-photo img {
+    max-height: 1.42in !important; width: 100% !important; height: auto !important;
+    object-fit: contain !important;
+  }
 }
 
 </style>
@@ -4352,7 +4639,7 @@ blockquote.quote {
     <div class="sheet screen-edition">
 
 <div class="turn-stage" id="turn-stage"><div class="curl-layer" id="curl-layer" aria-hidden="true"><div class="curl-shade"></div><div class="curl-cast"><i class="curl-cast-in"></i></div><div class="curl-flap"><div class="curl-ghost"></div></div></div><div class="panel is-on" data-view="front"><section class="front-cover" id="front-cover" aria-label="Cover, page one">
-<figure class="sat-cover sat-cover--screen"><div class="sat-cover-frame"><img src="../assets/img-e8bbe52f522e802c.svg" alt="A 1950s suburban family on Maple Lane in snow: Dad steadying a too-tall Christmas tree on the car roof, Tommy holding the trunk, Billy diving after a trail of Christmas lights, Susie pointing at the chocolate Lab running off with the lights, and Mom and Annie watching from the doorway." /><div class="sat-cover-mast"><p class="sat-cover-kicker">The Paperback Writer</p><h1 class="sat-cover-title">The Saturday Paperback</h1><p class="sat-cover-date">Saturday, December 5, 2026</p></div></div><p class="sat-cover-caption">Too Tall Again — The tree comes home to Maple Lane.</p><p class="sat-cover-credit">Cover: generated illustration for The Paperback Writer.</p></figure>
+<figure class="sat-cover sat-cover--screen"><div class="sat-cover-frame" data-mast-band="top" data-mast-ink="black" data-credit-band="bottom" data-credit-ink="black"><img src="../assets/img-e8bbe52f522e802c.svg" alt="A 1950s suburban family on Maple Lane in snow: Dad steadying a too-tall Christmas tree on the car roof, Tommy holding the trunk, Billy diving after a trail of Christmas lights, Susie pointing at the chocolate Lab running off with the lights, and Mom and Annie watching from the doorway." /><div class="sat-cover-mast"><p class="sat-cover-kicker">The Paperback Writer</p><h1 class="sat-cover-title">The Saturday Paperback</h1><p class="sat-cover-date">Saturday, December 5, 2026</p><p class="sat-cover-caption">Too Tall Again — The tree comes home to Maple Lane.</p></div><p class="sat-cover-credit">Cover: generated illustration for The Paperback Writer.</p></div></figure>
 <p class="front-cover-next"><a href="#front-page-two" data-go="front" data-id="front-page-two">Page two: the front page ↓</a></p>
 </section>
 <div class="pew-divider front-divider" id="front-page-two">
@@ -4385,8 +4672,8 @@ blockquote.quote {
 </figure></div>
 <article class="lead" id="lead">
 <h2>Employers cut 6,000 jobs in November; unemployment slips to 4.0% <button type="button" class="ra-speak" data-ra-id="lead" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
-<p>U.S. payrolls fell by 6,000 in November, against economists’ expectations of a gain of roughly 86,000 to 90,000, the Labor Department reported Friday, CNBC said. The unemployment rate fell to 4.0% from 4.1%, and job gains for September and October were revised down by a combined 78,000.</p>
-<p>Stocks fell after the report: the S&amp;P 500 lost 1.47% and the Nasdaq 2.37%, while the 10-year Treasury yield eased to 5.02%, AP and market data showed.</p>
+<p>U.S. payrolls fell by 6,000 in November, against expectations of a gain of roughly 86,000 to 90,000, the Labor Department reported Friday, CNBC said. The unemployment rate fell to 4.0% from 4.1%; September and October job gains were revised down by a combined 78,000.</p>
+<p>Stocks fell after the report: the S&amp;P 500 lost 1.47% and the Nasdaq 2.37%, AP and market data showed.</p>
 <p class="source">Source: <a href="https://www.cnbc.com/2026/12/04/jobs-report-november-2026-.html" target="_blank" rel="noopener">Jobs report November 2026 — CNBC (Dec. 4, 2026)</a></p>
 
 </article>
@@ -4497,36 +4784,34 @@ blockquote.quote {
 <article class="story" id="readlead">
 <h2>If You Only Read Three <button type="button" class="ra-speak" data-ra-id="readlead" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
-<p>Mr. Joyce, three pieces from the week, in order of significance. First, the Chicago Sun-Times and WBEZ investigation into grocery access, chosen because it measures, with public data, how the July closure of seven Save A Lot stores changed daily life for Chicagoans, most of them on the South and West Sides. Second, Fr. Roberto Pasolini’s first Advent meditation to Pope Leo XIV and the Curia, chosen because it is the Preacher of the Papal Household opening the season with Ruth and Mary, a fitting companion for Sunday’s Gospel of preparation. Third, an Irish Times archive column from 1940 on a wartime Christmas dinner, chosen as a lighter, vivid record of a Catholic country keeping the feast in lean years.</p>
+<p>Three pieces from the week, in order of significance. First, the Chicago Sun-Times and WBEZ investigation into grocery access, chosen because it measures, with public data, how the July closure of seven Save A Lot stores changed daily life for Chicagoans, most of them on the South and West Sides. Second, Fr. Roberto Pasolini’s first Advent meditation to Pope Leo XIV and the Curia, chosen because it is the Preacher of the Papal Household opening the season with Ruth and Mary, a fitting companion for Sunday’s Gospel of preparation. Third, an Irish Times archive column from 1940 on a wartime Christmas dinner, chosen as a lighter, vivid record of a Catholic country keeping the feast in lean years.</p>
 
 </article>
 <article class="story" id="read1">
 <h2>Three years ago, Chicago’s South Side and West Side had few full-service grocers. It’s gotten even worse now <button type="button" class="ra-speak" data-ra-id="read1" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
-<p>By Mariah Rush and Alden Loury, Chicago Sun-Times and WBEZ, Dec. 4, 2026. After Yellow Banana closed seven Save A Lot stores in late July, the number of Chicagoans living more than a mile from a major grocer rose by 31,300, or nearly 43%, to nearly 105,000 across 30 community areas, about three in four of them Black. For Black Chicagoans, low food access rose 57%, more than for any other racial group, and the impact fell mainly on six South Side community areas. The stores had been backed by $13.5 million in city funding.</p>
+<p>By Mariah Rush and Alden Loury, Chicago Sun-Times and WBEZ, Dec. 4, 2026. As of mid-July, about 73,600 Chicagoans lived more than a mile from a major grocer. After Yellow Banana closed seven Save A Lot stores in late July, that number rose by 31,300, or nearly 43%, to nearly 105,000 people across 30 community areas, about three in four of them Black. For Black Chicagoans, low food access rose 57%; about 9.92% of Black Chicagoans now live more than a mile from a major grocer, compared with 2.29% of Latino residents and 0.59% of white Chicagoans. The impact fell mainly on six South Side community areas. In majority-Black communities, low food access rose from roughly 44,300 to nearly 74,800, a 69% increase.</p>
 <figure class="story-photo">
 <img src="../assets/img-42dfcbe81d192a01.svg" alt="A woman in a white knit cap and tan coat reaches into a refrigerated grocery case; bottles of hot sauce stand on a rack in the foreground." width="1200" height="685" />
 <figcaption><span class="cutline">A shopper reaches into a grocery case for packaged fish.</span><span class="credit"><a href="https://chicago.suntimes.com/the-watchdogs/2026/12/04/south-west-sides-full-service-grocers-supermarkets-food-desert-worse" target="_blank" rel="noopener">Photograph published with the Chicago Sun-Times / WBEZ investigation</a></span></figcaption>
 </figure>
+<p>The stores had been backed by $13.5 million in city funding under a 2024 agreement that required them to stay open at least 10 years. After Yellow Banana’s chief executive, Joe Canfield, died in April 2026, Save A Lot ended about $10 million in support; the stores closed on July 25. Cheryl Parks, 53, of Kenwood, often travels two hours by bus to shop. “This easy access I had gotten spoiled to was gone,” she said. Christeen Baker, 42, of Roseland, said of her neighbors, “I’m telling you, people are really hungry.” Over the last decade, the number of Black Chicagoans without a nearby grocer nearly doubled, growing by 99.6%. Chicago State University professor Daniel Block said, “we can unfortunately predict where stores aren’t by race.”</p>
 <p class="source">Source: <a href="https://chicago.suntimes.com/the-watchdogs/2026/12/04/south-west-sides-full-service-grocers-supermarkets-food-desert-worse" target="_blank" rel="noopener">Three years ago, Chicago’s South Side and West Side had few full-service grocers. It’s gotten even worse now — Chicago Sun-Times / WBEZ (Dec. 4, 2026)</a></p>
 
 </article>
 <article class="story" id="read2">
 <h2>Fr. Pasolini: Embracing unexpected plans opens way to unforeseeable fruitfulness <button type="button" class="ra-speak" data-ra-id="read2" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
-<p>By Daniele Piccini, Vatican News, Dec. 4, 2026. In the first of three Advent meditations, “Ruth, the Strength of Bonds,” delivered in the Paul VI Hall before Pope Leo XIV and the Roman Curia, Fr. Roberto Pasolini, OFM Cap., reads Ruth as a woman who, like Mary, chooses “without knowing the future.” Willingness to embrace a different plan from the one we imagined, he says, “opens the way to unforeseeable fruitfulness.” The next meditation, on Judith, is scheduled for Dec. 11.</p>
+<p>By Daniele Piccini, Vatican News, Dec. 4, 2026. In the first of three Advent meditations, “Ruth, the Strength of Bonds,” delivered Friday morning in the Paul VI Hall before Pope Leo XIV and the Roman Curia, Fr. Roberto Pasolini, OFM Cap., Preacher of the Papal Household, said that willingness to give ourselves “without knowing what fruit will come of it” is an attitude that “opens the way to unforeseeable fruitfulness.” The series, turned toward the Virgin Mary, follows “three women of Scripture, Ruth, Judith, and Esther.” Ruth, a woman from Moab, “chooses without knowing the future,” as Mary did, and so enters “the genealogy of Jesus.”</p>
+<p>After famine took Naomi’s husband and sons, “all the men die, and three widows are left,” Fr. Pasolini said. Ruth stays, following “her own heart, which urges her to remain bound to the story into which love has led her.” “Love takes shape when we stop waiting for ideal conditions and begin to give ourselves in the life we have, even if it is different from the one we imagined.” In Bethlehem she gleans in the field of Boaz; without knowing it, “Ruth and Boaz have entered the story that leads to the birth of Jesus.” “The foreign woman from Moab and the young woman from Nazareth,” he said, “both agree to enter into a story they had not imagined and to give themselves without knowing what fruit will come of it.” “Ruth becomes an ancestor of the Messiah. Mary gives birth to the Son for the world.” The next meditation, on Judith, is scheduled for Dec. 11.</p>
 <p class="source">Source: <a href="https://www.vaticannews.va/en/vatican-city/news/2026-12/fr-pasolini-embracing-unexpected-plans-opens-way.html" target="_blank" rel="noopener">Fr. Pasolini: Embracing unexpected plans opens way to unforeseeable fruitfulness — Vatican News (Dec. 4, 2026)</a></p>
 
 </article>
 <article class="story" id="read3">
 <h2>‘Of interest to women’ in 1940: the ‘sacred’ Christmas dinner <button type="button" class="ra-speak" data-ra-id="read3" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
-<p>Unsigned archive column (first published Dec. 20, 1940), resurfaced in The Irish Times’ Times Past series, Dec. 2, 2026. War in Europe had stripped Irish tables of pineapples, figs and bananas, but the writer advises a cold Christmas luncheon of spiced beef, ham boiled with a pint of beer and studded with cloves, and a turkey at 15 minutes a pound.</p>
-<figure class="story-photo">
-<img src="../assets/img-335054327c6358a9.svg" alt="Illustration for The Irish Times’ Times Past series: a family at a Christmas table." width="1200" height="630" />
-<figcaption><span class="cutline">Illustration for The Irish Times’ Times Past series: a family at a Christmas table.</span><span class="credit"><a href="https://www.irishtimes.com/food/2026/12/02/of-interest-to-women-in-1940-the-sacred-christmas-dinner/" target="_blank" rel="noopener">Illustration published with The Irish Times’ Times Past article</a></span></figcaption>
-</figure>
-<p class="source">Source: <a href="https://www.irishtimes.com/food/2026/12/02/of-interest-to-women-in-1940-the-sacred-christmas-dinner/" target="_blank" rel="noopener">‘Of interest to women’ in 1940: the ‘sacred’ Christmas dinner — The Irish Times (Dec. 2, 2026)</a></p>
+<p>Unsigned archive column first published Dec. 20, 1940, resurfaced in The Irish Times’ Times Past series, Dec. 2, 2026. “Throughout the year Irish people have been feeling to the full the effect of the war in Europe, and now housewives are finding that it has encroached upon that most sacred of all subjects – the Christmas dinner.” Tables would no longer be “graced by pineapples, figs, dates, crystallised fruits” and other imported sweets. “Irish housewives will not be daunted by lack of supplies,” the column said. The week’s recipe was roast turkey, “15 minutes for each 1lb weight and 15 minutes over.” “Next week: Turkey Broth.”</p>
+<p class="source">Source: <a href="https://www.irishtimes.com/food/2026/12/02/of-interest-to-women-in-1940-the-sacred-christmas-dinner/" target="_blank" rel="noopener">The ‘sacred’ Christmas dinner, 1940 — The Irish Times (Dec. 2, 2026)</a></p>
 
 </article>
 </div>
@@ -4607,9 +4892,10 @@ blockquote.quote {
         <div class="colophon">Not for distribution. Weather: <a href="https://forecast.weather.gov/MapClick.php?lat=41.8847&amp;lon=-87.6354" target="_blank" rel="noopener">NWS</a> (downtown Chicago). Sun: <a href="https://www.timeanddate.com/sun/usa/chicago" target="_blank" rel="noopener">timeanddate.com</a>. Liturgical day: <a href="https://bible.usccb.org/bible/readings/120126.cfm" target="_blank" rel="noopener">USCCB</a>. 1962 ordo: FSSP; Divinum Officium via <a href="https://ordo.fsspx.org" target="_blank" rel="noopener">ordo.fsspx.org</a> and <a href="https://divinumofficium.com" target="_blank" rel="noopener">divinumofficium.com</a>.</div>
       </footer>
 </div>
-<div class="panel" data-view="pew"><div class="flow">
+<div class="panel" data-view="pew" data-pew="two"><div class="flow">
 <div class="page-flag break-out">The Pew</div>
 <p class="motto"><i>Ora et labora</i> • Pray and work</p>
+<div class="pew-col pew-col-main">
 <article class="story" id="patriarchs">
 <h2>Pope Leo XIV assents to removal of two Eastern Catholic patriarchs <button type="button" class="ra-speak" data-ra-id="patriarchs" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
@@ -4630,16 +4916,20 @@ blockquote.quote {
 <p class="source">Source: <a href="https://www.anglicannews.org/news/2026/12/the-secretary-general-of-the-anglican-communions-advent-message.aspx" target="_blank" rel="noopener">The Secretary General of the Anglican Communion’s Advent message — Anglican Communion News Service (Dec. 2026)</a></p>
 
 </article>
-<div class="comic pew-foot pew-cartoon break-out comic-catholic" id="comic-catholic">
+</div>
+<div class="pew-col pew-col-rail">
+<div class="comic pew-foot pew-cartoon comic-catholic" id="comic-catholic">
 <h3 class="kicker">The Catholic Cartoon</h3>
 <p class="caption">From the artist’s comic archive.</p>
 <img src="../assets/img-2d6ca5cf7f2552c4.svg" alt="The Catholic Cartoon by Joshua Masterson." width="1440" height="1155" />
 <p class="credit">Joshua Masterson, The Catholic Cartoon, from the artist’s comic archive. <a href="https://www.the-catholic-cartoon.com/comic-archive" target="_blank" rel="noopener">the-catholic-cartoon.com/comic-archive</a></p>
 </div>
+</div>
 <div class="pew-divider" id="pew-worship">
 <p class="pew-divider-kicker">The Pew · Page Two</p>
 <h2 class="pew-divider-title">Worship &amp; Parish Life</h2>
 </div>
+<div class="pew-col pew-col-main">
 <article class="story" id="saint">
 <h2>Saint of the day: St. Sabbas the Sanctified (439–532) <button type="button" class="ra-speak" data-ra-id="saint" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
@@ -4674,7 +4964,6 @@ blockquote.quote {
 <p>Angelus, Nov. 29: “To be watchful means training ourselves to hear his voice and welcome his presence.” And: “the Lord — respectful of our freedom — does not shout or break down doors, but knocks.”</p>
 <p>General audience, Dec. 2, continuing his catechesis on the Council’s decree Unitatis Redintegratio: “the Catholic Church recognizes the ecumenical movement as the fruit of the Holy Spirit (cf. UR, 1), not as a mere ecclesial strategy.”</p>
 <p class="source">Source: <a href="https://press.vatican.va/content/salastampa/en/bollettino/pubblico/2026/11/29/261129a.html" target="_blank" rel="noopener">Angelus, First Sunday of Advent — Holy See Press Office (Nov. 29, 2026)</a></p>
-<p class="source">Source: <a href="https://www.vatican.va/content/leo-xiv/it/angelus/2026/documents/20261129-angelus.html" target="_blank" rel="noopener">Angelus, 29 novembre 2026 — vatican.va (Nov. 29, 2026)</a></p>
 <p class="source">Source: <a href="https://www.vatican.va/content/leo-xiv/en/audiences/2026/documents/20261202-udienza-generale.html" target="_blank" rel="noopener">General Audience — vatican.va (Dec. 2, 2026)</a></p>
 
 </article>
@@ -4697,6 +4986,8 @@ blockquote.quote {
 <p class="source">Source: <a href="https://saintmike.com/event-category/archdiocesan-events/cardinals-christmas-concert/" target="_blank" rel="noopener">Cardinal’s Christmas Concert — St. Michael’s Church (Old Town) (Dec. 2026)</a></p>
 
 </article>
+</div>
+<div class="pew-col pew-col-rail">
 <article class="story pew-foot" id="mass-times">
 <h2>Mass Times <button type="button" class="ra-speak" data-ra-id="mass-times" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
@@ -4748,6 +5039,7 @@ blockquote.quote {
 </table>
 
 </article>
+</div>
 </div>
       <footer class="colophon-bar print-footer break-out">
         <div class="rf-row">
@@ -5078,7 +5370,7 @@ blockquote.quote {
 
 <div class="press" aria-label="Print edition">
 <div class="press-sheet is-cover" id="print-1" data-folio="1" data-section="cover">
-<figure class="sat-cover sat-cover--print"><div class="sat-cover-frame"><img src="../assets/img-e8bbe52f522e802c.svg" alt="A 1950s suburban family on Maple Lane in snow: Dad steadying a too-tall Christmas tree on the car roof, Tommy holding the trunk, Billy diving after a trail of Christmas lights, Susie pointing at the chocolate Lab running off with the lights, and Mom and Annie watching from the doorway." /><div class="sat-cover-mast"><p class="sat-cover-kicker">The Paperback Writer</p><h1 class="sat-cover-title">The Saturday Paperback</h1><p class="sat-cover-date">Saturday, December 5, 2026</p><p class="sat-cover-caption">Too Tall Again — The tree comes home to Maple Lane.</p></div><p class="sat-cover-credit">Cover: generated illustration for The Paperback Writer.</p></div></figure>
+<figure class="sat-cover sat-cover--print"><div class="sat-cover-frame" data-mast-band="top" data-mast-ink="black" data-credit-band="bottom" data-credit-ink="black"><img src="../assets/img-e8bbe52f522e802c.svg" alt="A 1950s suburban family on Maple Lane in snow: Dad steadying a too-tall Christmas tree on the car roof, Tommy holding the trunk, Billy diving after a trail of Christmas lights, Susie pointing at the chocolate Lab running off with the lights, and Mom and Annie watching from the doorway." /><div class="sat-cover-mast"><p class="sat-cover-kicker">The Paperback Writer</p><h1 class="sat-cover-title">The Saturday Paperback</h1><p class="sat-cover-date">Saturday, December 5, 2026</p><p class="sat-cover-caption">Too Tall Again — The tree comes home to Maple Lane.</p></div><p class="sat-cover-credit">Cover: generated illustration for The Paperback Writer.</p></div></figure>
 </div>
 <div class="press-sheet is-front" id="print-2" data-folio="2" data-section="front">
         <div class="page-body">
@@ -5108,8 +5400,8 @@ blockquote.quote {
 </figure></div>
 <article class="lead" id="lead">
 <h2>Employers cut 6,000 jobs in November; unemployment slips to 4.0% <button type="button" class="ra-speak" data-ra-id="lead" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
-<p>U.S. payrolls fell by 6,000 in November, against economists’ expectations of a gain of roughly 86,000 to 90,000, the Labor Department reported Friday, CNBC said. The unemployment rate fell to 4.0% from 4.1%, and job gains for September and October were revised down by a combined 78,000.</p>
-<p>Stocks fell after the report: the S&amp;P 500 lost 1.47% and the Nasdaq 2.37%, while the 10-year Treasury yield eased to 5.02%, AP and market data showed.</p>
+<p>U.S. payrolls fell by 6,000 in November, against expectations of a gain of roughly 86,000 to 90,000, the Labor Department reported Friday, CNBC said. The unemployment rate fell to 4.0% from 4.1%; September and October job gains were revised down by a combined 78,000.</p>
+<p>Stocks fell after the report: the S&amp;P 500 lost 1.47% and the Nasdaq 2.37%, AP and market data showed.</p>
 <p class="source">Source: <a href="https://www.cnbc.com/2026/12/04/jobs-report-november-2026-.html" target="_blank" rel="noopener">Jobs report November 2026 — CNBC (Dec. 4, 2026)</a></p>
 
 </article>
@@ -5239,36 +5531,34 @@ blockquote.quote {
 <article class="story" id="readlead">
 <h2>If You Only Read Three <button type="button" class="ra-speak" data-ra-id="readlead" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
-<p>Mr. Joyce, three pieces from the week, in order of significance. First, the Chicago Sun-Times and WBEZ investigation into grocery access, chosen because it measures, with public data, how the July closure of seven Save A Lot stores changed daily life for Chicagoans, most of them on the South and West Sides. Second, Fr. Roberto Pasolini’s first Advent meditation to Pope Leo XIV and the Curia, chosen because it is the Preacher of the Papal Household opening the season with Ruth and Mary, a fitting companion for Sunday’s Gospel of preparation. Third, an Irish Times archive column from 1940 on a wartime Christmas dinner, chosen as a lighter, vivid record of a Catholic country keeping the feast in lean years.</p>
+<p>Three pieces from the week, in order of significance. First, the Chicago Sun-Times and WBEZ investigation into grocery access, chosen because it measures, with public data, how the July closure of seven Save A Lot stores changed daily life for Chicagoans, most of them on the South and West Sides. Second, Fr. Roberto Pasolini’s first Advent meditation to Pope Leo XIV and the Curia, chosen because it is the Preacher of the Papal Household opening the season with Ruth and Mary, a fitting companion for Sunday’s Gospel of preparation. Third, an Irish Times archive column from 1940 on a wartime Christmas dinner, chosen as a lighter, vivid record of a Catholic country keeping the feast in lean years.</p>
 
 </article>
 <article class="story" id="read1">
 <h2>Three years ago, Chicago’s South Side and West Side had few full-service grocers. It’s gotten even worse now <button type="button" class="ra-speak" data-ra-id="read1" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
-<p>By Mariah Rush and Alden Loury, Chicago Sun-Times and WBEZ, Dec. 4, 2026. After Yellow Banana closed seven Save A Lot stores in late July, the number of Chicagoans living more than a mile from a major grocer rose by 31,300, or nearly 43%, to nearly 105,000 across 30 community areas, about three in four of them Black. For Black Chicagoans, low food access rose 57%, more than for any other racial group, and the impact fell mainly on six South Side community areas. The stores had been backed by $13.5 million in city funding.</p>
+<p>By Mariah Rush and Alden Loury, Chicago Sun-Times and WBEZ, Dec. 4, 2026. As of mid-July, about 73,600 Chicagoans lived more than a mile from a major grocer. After Yellow Banana closed seven Save A Lot stores in late July, that number rose by 31,300, or nearly 43%, to nearly 105,000 people across 30 community areas, about three in four of them Black. For Black Chicagoans, low food access rose 57%; about 9.92% of Black Chicagoans now live more than a mile from a major grocer, compared with 2.29% of Latino residents and 0.59% of white Chicagoans. The impact fell mainly on six South Side community areas. In majority-Black communities, low food access rose from roughly 44,300 to nearly 74,800, a 69% increase.</p>
 <figure class="story-photo">
 <img src="../assets/img-42dfcbe81d192a01.svg" alt="A woman in a white knit cap and tan coat reaches into a refrigerated grocery case; bottles of hot sauce stand on a rack in the foreground." width="1200" height="685" />
 <figcaption><span class="cutline">A shopper reaches into a grocery case for packaged fish.</span><span class="credit"><a href="https://chicago.suntimes.com/the-watchdogs/2026/12/04/south-west-sides-full-service-grocers-supermarkets-food-desert-worse" target="_blank" rel="noopener">Photograph published with the Chicago Sun-Times / WBEZ investigation</a></span></figcaption>
 </figure>
+<p>The stores had been backed by $13.5 million in city funding under a 2024 agreement that required them to stay open at least 10 years. After Yellow Banana’s chief executive, Joe Canfield, died in April 2026, Save A Lot ended about $10 million in support; the stores closed on July 25. Cheryl Parks, 53, of Kenwood, often travels two hours by bus to shop. “This easy access I had gotten spoiled to was gone,” she said. Christeen Baker, 42, of Roseland, said of her neighbors, “I’m telling you, people are really hungry.” Over the last decade, the number of Black Chicagoans without a nearby grocer nearly doubled, growing by 99.6%. Chicago State University professor Daniel Block said, “we can unfortunately predict where stores aren’t by race.”</p>
 <p class="source">Source: <a href="https://chicago.suntimes.com/the-watchdogs/2026/12/04/south-west-sides-full-service-grocers-supermarkets-food-desert-worse" target="_blank" rel="noopener">Three years ago, Chicago’s South Side and West Side had few full-service grocers. It’s gotten even worse now — Chicago Sun-Times / WBEZ (Dec. 4, 2026)</a></p>
 
 </article>
 <article class="story" id="read2">
 <h2>Fr. Pasolini: Embracing unexpected plans opens way to unforeseeable fruitfulness <button type="button" class="ra-speak" data-ra-id="read2" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
-<p>By Daniele Piccini, Vatican News, Dec. 4, 2026. In the first of three Advent meditations, “Ruth, the Strength of Bonds,” delivered in the Paul VI Hall before Pope Leo XIV and the Roman Curia, Fr. Roberto Pasolini, OFM Cap., reads Ruth as a woman who, like Mary, chooses “without knowing the future.” Willingness to embrace a different plan from the one we imagined, he says, “opens the way to unforeseeable fruitfulness.” The next meditation, on Judith, is scheduled for Dec. 11.</p>
+<p>By Daniele Piccini, Vatican News, Dec. 4, 2026. In the first of three Advent meditations, “Ruth, the Strength of Bonds,” delivered Friday morning in the Paul VI Hall before Pope Leo XIV and the Roman Curia, Fr. Roberto Pasolini, OFM Cap., Preacher of the Papal Household, said that willingness to give ourselves “without knowing what fruit will come of it” is an attitude that “opens the way to unforeseeable fruitfulness.” The series, turned toward the Virgin Mary, follows “three women of Scripture, Ruth, Judith, and Esther.” Ruth, a woman from Moab, “chooses without knowing the future,” as Mary did, and so enters “the genealogy of Jesus.”</p>
+<p>After famine took Naomi’s husband and sons, “all the men die, and three widows are left,” Fr. Pasolini said. Ruth stays, following “her own heart, which urges her to remain bound to the story into which love has led her.” “Love takes shape when we stop waiting for ideal conditions and begin to give ourselves in the life we have, even if it is different from the one we imagined.” In Bethlehem she gleans in the field of Boaz; without knowing it, “Ruth and Boaz have entered the story that leads to the birth of Jesus.” “The foreign woman from Moab and the young woman from Nazareth,” he said, “both agree to enter into a story they had not imagined and to give themselves without knowing what fruit will come of it.” “Ruth becomes an ancestor of the Messiah. Mary gives birth to the Son for the world.” The next meditation, on Judith, is scheduled for Dec. 11.</p>
 <p class="source">Source: <a href="https://www.vaticannews.va/en/vatican-city/news/2026-12/fr-pasolini-embracing-unexpected-plans-opens-way.html" target="_blank" rel="noopener">Fr. Pasolini: Embracing unexpected plans opens way to unforeseeable fruitfulness — Vatican News (Dec. 4, 2026)</a></p>
 
 </article>
 <article class="story" id="read3">
 <h2>‘Of interest to women’ in 1940: the ‘sacred’ Christmas dinner <button type="button" class="ra-speak" data-ra-id="read3" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
-<p>Unsigned archive column (first published Dec. 20, 1940), resurfaced in The Irish Times’ Times Past series, Dec. 2, 2026. War in Europe had stripped Irish tables of pineapples, figs and bananas, but the writer advises a cold Christmas luncheon of spiced beef, ham boiled with a pint of beer and studded with cloves, and a turkey at 15 minutes a pound.</p>
-<figure class="story-photo">
-<img src="../assets/img-335054327c6358a9.svg" alt="Illustration for The Irish Times’ Times Past series: a family at a Christmas table." width="1200" height="630" />
-<figcaption><span class="cutline">Illustration for The Irish Times’ Times Past series: a family at a Christmas table.</span><span class="credit"><a href="https://www.irishtimes.com/food/2026/12/02/of-interest-to-women-in-1940-the-sacred-christmas-dinner/" target="_blank" rel="noopener">Illustration published with The Irish Times’ Times Past article</a></span></figcaption>
-</figure>
-<p class="source">Source: <a href="https://www.irishtimes.com/food/2026/12/02/of-interest-to-women-in-1940-the-sacred-christmas-dinner/" target="_blank" rel="noopener">‘Of interest to women’ in 1940: the ‘sacred’ Christmas dinner — The Irish Times (Dec. 2, 2026)</a></p>
+<p>Unsigned archive column first published Dec. 20, 1940, resurfaced in The Irish Times’ Times Past series, Dec. 2, 2026. “Throughout the year Irish people have been feeling to the full the effect of the war in Europe, and now housewives are finding that it has encroached upon that most sacred of all subjects – the Christmas dinner.” Tables would no longer be “graced by pineapples, figs, dates, crystallised fruits” and other imported sweets. “Irish housewives will not be daunted by lack of supplies,” the column said. The week’s recipe was roast turkey, “15 minutes for each 1lb weight and 15 minutes over.” “Next week: Turkey Broth.”</p>
+<p class="source">Source: <a href="https://www.irishtimes.com/food/2026/12/02/of-interest-to-women-in-1940-the-sacred-christmas-dinner/" target="_blank" rel="noopener">The ‘sacred’ Christmas dinner, 1940 — The Irish Times (Dec. 2, 2026)</a></p>
 
 </article>
           </div>
@@ -5360,7 +5650,7 @@ blockquote.quote {
         </div>
       </footer>
 </div>
-<div class="press-sheet" id="print-6" data-folio="6" data-section="pew">
+<div class="press-sheet" id="print-6" data-folio="6" data-section="pew" data-pew="two">
       <header class="running-head">
         <div class="rh-line">
           <span class="rh-name">The Paperback Writer</span>
@@ -5372,6 +5662,7 @@ blockquote.quote {
       </header>        <div class="page-body">
           <div class="page-flow">
 <p class="motto"><i>Ora et labora</i> • Pray and work</p>
+<div class="pew-col pew-col-main">
 <article class="story" id="patriarchs">
 <h2>Pope Leo XIV assents to removal of two Eastern Catholic patriarchs <button type="button" class="ra-speak" data-ra-id="patriarchs" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
@@ -5397,10 +5688,11 @@ blockquote.quote {
 <p>Angelus, Nov. 29: “To be watchful means training ourselves to hear his voice and welcome his presence.” And: “the Lord — respectful of our freedom — does not shout or break down doors, but knocks.”</p>
 <p>General audience, Dec. 2, continuing his catechesis on the Council’s decree Unitatis Redintegratio: “the Catholic Church recognizes the ecumenical movement as the fruit of the Holy Spirit (cf. UR, 1), not as a mere ecclesial strategy.”</p>
 <p class="source">Source: <a href="https://press.vatican.va/content/salastampa/en/bollettino/pubblico/2026/11/29/261129a.html" target="_blank" rel="noopener">Angelus, First Sunday of Advent — Holy See Press Office (Nov. 29, 2026)</a></p>
-<p class="source">Source: <a href="https://www.vatican.va/content/leo-xiv/it/angelus/2026/documents/20261129-angelus.html" target="_blank" rel="noopener">Angelus, 29 novembre 2026 — vatican.va (Nov. 29, 2026)</a></p>
 <p class="source">Source: <a href="https://www.vatican.va/content/leo-xiv/en/audiences/2026/documents/20261202-udienza-generale.html" target="_blank" rel="noopener">General Audience — vatican.va (Dec. 2, 2026)</a></p>
 
 </article>
+</div>
+<div class="pew-col pew-col-rail">
 <article class="story" id="archdiocese">
 <h2>Archdiocese of Chicago <button type="button" class="ra-speak" data-ra-id="archdiocese" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
@@ -5418,11 +5710,12 @@ blockquote.quote {
 <p class="source">Source: <a href="https://www.anglicannews.org/news/2026/12/the-secretary-general-of-the-anglican-communions-advent-message.aspx" target="_blank" rel="noopener">The Secretary General of the Anglican Communion’s Advent message — Anglican Communion News Service (Dec. 2026)</a></p>
 
 </article>
-<div class="comic pew-foot pew-cartoon break-out comic-catholic" id="comic-catholic">
+<div class="comic pew-foot pew-cartoon comic-catholic" id="comic-catholic">
 <h3 class="kicker">The Catholic Cartoon</h3>
 <p class="caption">From the artist’s comic archive.</p>
 <img src="../assets/img-2d6ca5cf7f2552c4.svg" alt="The Catholic Cartoon by Joshua Masterson." width="1440" height="1155" />
 <p class="credit">Joshua Masterson, The Catholic Cartoon, from the artist’s comic archive. <a href="https://www.the-catholic-cartoon.com/comic-archive" target="_blank" rel="noopener">the-catholic-cartoon.com/comic-archive</a></p>
+</div>
 </div>
           </div>
         </div>
@@ -5435,7 +5728,7 @@ blockquote.quote {
         </div>
       </footer>
 </div>
-<div class="press-sheet" id="print-7" data-folio="7" data-section="pew">
+<div class="press-sheet" id="print-7" data-folio="7" data-section="pew" data-pew="two">
       <header class="running-head">
         <div class="rh-line">
           <span class="rh-name">The Paperback Writer</span>
@@ -5450,6 +5743,7 @@ blockquote.quote {
 <p class="pew-divider-kicker">The Pew · Page Two</p>
 <h2 class="pew-divider-title">Worship &amp; Parish Life</h2>
 </div>
+<div class="pew-col pew-col-main">
 <article class="story" id="saint">
 <h2>Saint of the day: St. Sabbas the Sanctified (439–532) <button type="button" class="ra-speak" data-ra-id="saint" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
@@ -5481,6 +5775,8 @@ blockquote.quote {
 <p class="source">Source: <a href="https://files.ecatholic.com/3025/bulletins/20261206.pdf" target="_blank" rel="noopener">Bulletin, Second Sunday of Advent — Holy Family Parish, Emmetsburg (Dec. 6, 2026)</a></p>
 
 </article>
+</div>
+<div class="pew-col pew-col-rail">
 <article class="story pew-foot" id="mass-times">
 <h2>Mass Times <button type="button" class="ra-speak" data-ra-id="mass-times" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
@@ -5532,6 +5828,7 @@ blockquote.quote {
 </table>
 
 </article>
+</div>
           </div>
         </div>
       <footer class="running-foot">
