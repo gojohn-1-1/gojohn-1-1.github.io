@@ -4056,7 +4056,7 @@ figure.story-photo img { width: 100%; max-width: 100%; height: auto; max-height:
   .press-sheet:has(.pew-divider) #readings h2,
   .press-sheet:has(.pew-divider) #confession h2 { column-span: none; margin-top: 4pt; }
   .press-sheet:has(.pew-divider) #saint figure.story-photo { float: none; width: 100%; margin: 0 0 3pt; }
-  .press-sheet:has(.pew-divider) #saint figure.story-photo img { max-height: 2.05in; width: auto; max-width: 100%; }
+  .press-sheet:has(.pew-divider) #saint figure.story-photo img { max-height: none; width: 100%; max-width: 100%; height: auto; }
 }
 @media print {
   /* Leaf two as one three-column band under the divider: nothing spans, so the narrow columns beside the portrait fill. */
@@ -4279,13 +4279,13 @@ blockquote.quote {
   .press-sheet[data-section="pew"][data-pew="two"] #saint figure.story-photo {
     float: none !important; width: 100% !important; margin: 0 0 4pt !important;
   }
-  /* Beat the general "max-height: none !important" photo rule so liturgy fits. */
+  /* Saint portrait: full column width, natural aspect, no height cap (same rule as other inside photos). */
   .press-sheet[data-section="pew"][data-pew="two"] #saint figure.story-photo img {
-    max-height: 1.85in !important;
-    width: auto !important;
+    max-height: none !important;
+    width: 100% !important;
     max-width: 100% !important;
     height: auto !important;
-    object-fit: contain !important;
+    object-fit: fill !important;
   }
   .press-sheet[data-section="pew"][data-pew="two"] #mass-times,
   .press-sheet[data-section="pew"][data-pew="single"] #mass-times,
@@ -4491,13 +4491,9 @@ blockquote.quote {
   .panel[data-view="iron"] .flow:not(:has(#eleanor)) > :is(#this-day, #thisday) { grid-column: 3; grid-row: 3 / 5; }
 }
 
-/* Long Read grocery photo and Saturday Pew page-1 news photo: keep type at the
-   standard size and fit the leaf by capping these pictures, not by shrinking type. */
+/* Saturday Pew page-1 news photo: a height cap only, width stays 100% of the column.
+   The Long Read grocery photo is never capped: full column width, natural aspect. */
 @media print {
-  .press-sheet[data-section="longread"] figure.story-photo img {
-    max-height: 0.85in !important; width: 100% !important; height: auto !important;
-    object-fit: contain !important;
-  }
   .press-sheet[data-section="pew"][data-pew="two"] .pew-col-main figure.story-photo img {
     max-height: 1.42in !important; width: 100% !important; height: auto !important;
     object-fit: contain !important;
@@ -4795,7 +4791,7 @@ blockquote.quote {
 <img src="../assets/img-42dfcbe81d192a01.svg" alt="A woman in a white knit cap and tan coat reaches into a refrigerated grocery case; bottles of hot sauce stand on a rack in the foreground." width="1200" height="685" />
 <figcaption><span class="cutline">A shopper reaches into a grocery case for packaged fish.</span><span class="credit"><a href="https://chicago.suntimes.com/the-watchdogs/2026/12/04/south-west-sides-full-service-grocers-supermarkets-food-desert-worse" target="_blank" rel="noopener">Photograph published with the Chicago Sun-Times / WBEZ investigation</a></span></figcaption>
 </figure>
-<p>The stores had been backed by $13.5 million in city funding under a 2024 agreement that required them to stay open at least 10 years. After Yellow Banana’s chief executive, Joe Canfield, died in April 2026, Save A Lot ended about $10 million in support; the stores closed on July 25. Cheryl Parks, 53, of Kenwood, often travels two hours by bus to shop. “This easy access I had gotten spoiled to was gone,” she said. Christeen Baker, 42, of Roseland, said of her neighbors, “I’m telling you, people are really hungry.” Over the last decade, the number of Black Chicagoans without a nearby grocer nearly doubled, growing by 99.6%. Chicago State University professor Daniel Block said, “we can unfortunately predict where stores aren’t by race.”</p>
+<p>The stores had been backed by $13.5 million in city funding under a 2024 agreement that required them to stay open at least 10 years. After Yellow Banana’s chief executive, Joe Canfield, died in April 2026, Save A Lot ended about $10 million in support; the stores closed on July 25. Cheryl Parks, 53, of Kenwood, often travels two hours by bus to shop. Christeen Baker, 42, of Roseland, said of her neighbors, “I’m telling you, people are really hungry.” Over the last decade, the number of Black Chicagoans without a nearby grocer nearly doubled, growing by 99.6%. Chicago State University professor Daniel Block said, “we can unfortunately predict where stores aren’t by race.”</p>
 <p class="source">Source: <a href="https://chicago.suntimes.com/the-watchdogs/2026/12/04/south-west-sides-full-service-grocers-supermarkets-food-desert-worse" target="_blank" rel="noopener">Three years ago, Chicago’s South Side and West Side had few full-service grocers. It’s gotten even worse now — Chicago Sun-Times / WBEZ (Dec. 4, 2026)</a></p>
 
 </article>
@@ -4803,14 +4799,14 @@ blockquote.quote {
 <h2>Fr. Pasolini: Embracing unexpected plans opens way to unforeseeable fruitfulness <button type="button" class="ra-speak" data-ra-id="read2" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
 <p>By Daniele Piccini, Vatican News, Dec. 4, 2026. In the first of three Advent meditations, “Ruth, the Strength of Bonds,” delivered Friday morning in the Paul VI Hall before Pope Leo XIV and the Roman Curia, Fr. Roberto Pasolini, OFM Cap., Preacher of the Papal Household, said that willingness to give ourselves “without knowing what fruit will come of it” is an attitude that “opens the way to unforeseeable fruitfulness.” The series, turned toward the Virgin Mary, follows “three women of Scripture, Ruth, Judith, and Esther.” Ruth, a woman from Moab, “chooses without knowing the future,” as Mary did, and so enters “the genealogy of Jesus.”</p>
-<p>After famine took Naomi’s husband and sons, “all the men die, and three widows are left,” Fr. Pasolini said. Ruth stays, following “her own heart, which urges her to remain bound to the story into which love has led her.” “Love takes shape when we stop waiting for ideal conditions and begin to give ourselves in the life we have, even if it is different from the one we imagined.” In Bethlehem she gleans in the field of Boaz; without knowing it, “Ruth and Boaz have entered the story that leads to the birth of Jesus.” “The foreign woman from Moab and the young woman from Nazareth,” he said, “both agree to enter into a story they had not imagined and to give themselves without knowing what fruit will come of it.” “Ruth becomes an ancestor of the Messiah. Mary gives birth to the Son for the world.” The next meditation, on Judith, is scheduled for Dec. 11.</p>
+<p>After famine took Naomi’s husband and sons, “all the men die, and three widows are left,” Fr. Pasolini said. Ruth stays, following “her own heart, which urges her to remain bound to the story into which love has led her.” “Love takes shape when we stop waiting for ideal conditions and begin to give ourselves in the life we have, even if it is different from the one we imagined.” “Ruth becomes an ancestor of the Messiah. Mary gives birth to the Son for the world.” The next meditation, on Judith, is scheduled for Dec. 11.</p>
 <p class="source">Source: <a href="https://www.vaticannews.va/en/vatican-city/news/2026-12/fr-pasolini-embracing-unexpected-plans-opens-way.html" target="_blank" rel="noopener">Fr. Pasolini: Embracing unexpected plans opens way to unforeseeable fruitfulness — Vatican News (Dec. 4, 2026)</a></p>
 
 </article>
 <article class="story" id="read3">
 <h2>‘Of interest to women’ in 1940: the ‘sacred’ Christmas dinner <button type="button" class="ra-speak" data-ra-id="read3" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
-<p>Unsigned archive column first published Dec. 20, 1940, resurfaced in The Irish Times’ Times Past series, Dec. 2, 2026. “Throughout the year Irish people have been feeling to the full the effect of the war in Europe, and now housewives are finding that it has encroached upon that most sacred of all subjects – the Christmas dinner.” Tables would no longer be “graced by pineapples, figs, dates, crystallised fruits” and other imported sweets. “Irish housewives will not be daunted by lack of supplies,” the column said. The week’s recipe was roast turkey, “15 minutes for each 1lb weight and 15 minutes over.” “Next week: Turkey Broth.”</p>
+<p>Unsigned archive column first published Dec. 20, 1940, resurfaced in The Irish Times’ Times Past series, Dec. 2, 2026. “Throughout the year Irish people have been feeling to the full the effect of the war in Europe, and now housewives are finding that it has encroached upon that most sacred of all subjects – the Christmas dinner.” Tables would no longer be “graced by pineapples, figs, dates, crystallised fruits” and other imported sweets. The week’s recipe was roast turkey, “15 minutes for each 1lb weight and 15 minutes over.”</p>
 <p class="source">Source: <a href="https://www.irishtimes.com/food/2026/12/02/of-interest-to-women-in-1940-the-sacred-christmas-dinner/" target="_blank" rel="noopener">The ‘sacred’ Christmas dinner, 1940 — The Irish Times (Dec. 2, 2026)</a></p>
 
 </article>
@@ -4933,7 +4929,7 @@ blockquote.quote {
 <article class="story" id="saint">
 <h2>Saint of the day: St. Sabbas the Sanctified (439–532) <button type="button" class="ra-speak" data-ra-id="saint" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
-<p>The 1962 calendar commemorates St. Sabbas (Sabas) today within the Advent feria; the current Roman calendar keeps the Saturday of the First Week of Advent. Born in Cappadocia, Sabbas lived mainly in Palestine as a monk and priest and founded several monasteries, most notably Mar Saba, in the Judean desert.</p>
+<p>The 1962 calendar commemorates St. Sabbas (Sabas) today. A monk and priest from Cappadocia, he founded Mar Saba in the Judean desert.</p>
 <figure class="story-photo">
 <img src="../assets/img-e809b9e3c707d4e4.svg" alt="Icon of the Dormition of St. Sabbas the Sanctified by Philotheos Skoufos: monks gather around the saint&#x27;s bier before the monastery." width="960" height="848" />
 <figcaption><span class="cutline">The Dormition of Sabbas the Sanctified, icon by Philotheos Skoufos (c. 1656).</span><span class="credit"><a href="https://commons.wikimedia.org/wiki/File:The_Dormition_of_Sabbas_the_Sanctified.png" target="_blank" rel="noopener">Philotheos Skoufos, public domain, via Wikimedia Commons</a></span></figcaption>
@@ -4944,7 +4940,7 @@ blockquote.quote {
 <article class="story" id="readings">
 <h2>Today’s readings <button type="button" class="ra-speak" data-ra-id="readings" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
-<p>Novus Ordo — Saturday of the First Week of Advent (Lect. 180), violet: Isaiah 30:19-21, 23-26; Psalm 147:1-2, 3-4, 5-6; Matthew 9:35–10:1, 5a, 6-8 (Jesus sends the Twelve to the lost sheep of Israel).</p>
+<p>Novus Ordo — Saturday of the First Week of Advent (Lect. 180), violet: Isaiah 30:19-21, 23-26; Psalm 147:1-2, 3-4, 5-6; Matthew 9:35–10:1, 5a, 6-8.</p>
 <p>1962 Missal — Feria of Advent, III class, violet, with a commemoration of St. Sabbas, Abbot; the Mass of the First Sunday of Advent (Ad te levavi): Romans 13:11-14; Luke 21:25-33.</p>
 <p class="source">Source: <a href="https://bible.usccb.org/bible/readings/120526.cfm" target="_blank" rel="noopener">Saturday of the First Week of Advent, Lectionary 180 — USCCB (Dec. 5, 2026)</a></p>
 <p class="source">Source: <a href="https://www.divinumofficium.com/cgi-bin/missa/missa.pl?date1=12-5-2026&amp;version=Rubrics%201960%20-%201960" target="_blank" rel="noopener">Missa, Dec. 5, 2026 (1960 rubrics) — Divinum Officium (Dec. 5, 2026)</a></p>
@@ -4970,8 +4966,8 @@ blockquote.quote {
 <article class="story" id="confession">
 <h2>Confession times <button type="button" class="ra-speak" data-ra-id="confession" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
-<p>St. Mary of the Angels: 20 minutes before every Mass (English and Spanish); Wed. 4:30–5:20 p.m.; Thu. 10–11:30 a.m. and 4:30–5:20 p.m.; Sat. 10 a.m.–noon and 4–5 p.m.</p>
-<p>St. John Cantius: Sundays before and during all Masses; other times on the parish’s confession page.</p>
+<p>St. Mary of the Angels: 20 minutes before every Mass; Wed. and Thu. 4:30–5:20 p.m.; Thu. also 10–11:30 a.m.; Sat. 10 a.m.–noon and 4–5 p.m.</p>
+<p>St. John Cantius: Sundays before and during all Masses.</p>
 <p>Holy Family, Emmetsburg: Tue. 4:30–5:15 p.m.; Sat. 4–5:15 p.m.; Sun. 7–7:45 a.m. Also Graettinger, Sun. 4–5:15 p.m.; Estherville, Sun. 9:45–10:15 a.m. and Mon. 11 a.m.–noon.</p>
 <p class="source">Source: <a href="https://www.sma.family/church/mass-and-confession-times/" target="_blank" rel="noopener">Mass and Confession Times — St. Mary of the Angels (Dec. 2026)</a></p>
 <p class="source">Source: <a href="https://www.cantius.org/full-liturgy-schedule" target="_blank" rel="noopener">Full Liturgy Schedule — St. John Cantius (Dec. 2026)</a></p>
@@ -5542,7 +5538,7 @@ blockquote.quote {
 <img src="../assets/img-42dfcbe81d192a01.svg" alt="A woman in a white knit cap and tan coat reaches into a refrigerated grocery case; bottles of hot sauce stand on a rack in the foreground." width="1200" height="685" />
 <figcaption><span class="cutline">A shopper reaches into a grocery case for packaged fish.</span><span class="credit"><a href="https://chicago.suntimes.com/the-watchdogs/2026/12/04/south-west-sides-full-service-grocers-supermarkets-food-desert-worse" target="_blank" rel="noopener">Photograph published with the Chicago Sun-Times / WBEZ investigation</a></span></figcaption>
 </figure>
-<p>The stores had been backed by $13.5 million in city funding under a 2024 agreement that required them to stay open at least 10 years. After Yellow Banana’s chief executive, Joe Canfield, died in April 2026, Save A Lot ended about $10 million in support; the stores closed on July 25. Cheryl Parks, 53, of Kenwood, often travels two hours by bus to shop. “This easy access I had gotten spoiled to was gone,” she said. Christeen Baker, 42, of Roseland, said of her neighbors, “I’m telling you, people are really hungry.” Over the last decade, the number of Black Chicagoans without a nearby grocer nearly doubled, growing by 99.6%. Chicago State University professor Daniel Block said, “we can unfortunately predict where stores aren’t by race.”</p>
+<p>The stores had been backed by $13.5 million in city funding under a 2024 agreement that required them to stay open at least 10 years. After Yellow Banana’s chief executive, Joe Canfield, died in April 2026, Save A Lot ended about $10 million in support; the stores closed on July 25. Cheryl Parks, 53, of Kenwood, often travels two hours by bus to shop. Christeen Baker, 42, of Roseland, said of her neighbors, “I’m telling you, people are really hungry.” Over the last decade, the number of Black Chicagoans without a nearby grocer nearly doubled, growing by 99.6%. Chicago State University professor Daniel Block said, “we can unfortunately predict where stores aren’t by race.”</p>
 <p class="source">Source: <a href="https://chicago.suntimes.com/the-watchdogs/2026/12/04/south-west-sides-full-service-grocers-supermarkets-food-desert-worse" target="_blank" rel="noopener">Three years ago, Chicago’s South Side and West Side had few full-service grocers. It’s gotten even worse now — Chicago Sun-Times / WBEZ (Dec. 4, 2026)</a></p>
 
 </article>
@@ -5550,14 +5546,14 @@ blockquote.quote {
 <h2>Fr. Pasolini: Embracing unexpected plans opens way to unforeseeable fruitfulness <button type="button" class="ra-speak" data-ra-id="read2" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
 <p>By Daniele Piccini, Vatican News, Dec. 4, 2026. In the first of three Advent meditations, “Ruth, the Strength of Bonds,” delivered Friday morning in the Paul VI Hall before Pope Leo XIV and the Roman Curia, Fr. Roberto Pasolini, OFM Cap., Preacher of the Papal Household, said that willingness to give ourselves “without knowing what fruit will come of it” is an attitude that “opens the way to unforeseeable fruitfulness.” The series, turned toward the Virgin Mary, follows “three women of Scripture, Ruth, Judith, and Esther.” Ruth, a woman from Moab, “chooses without knowing the future,” as Mary did, and so enters “the genealogy of Jesus.”</p>
-<p>After famine took Naomi’s husband and sons, “all the men die, and three widows are left,” Fr. Pasolini said. Ruth stays, following “her own heart, which urges her to remain bound to the story into which love has led her.” “Love takes shape when we stop waiting for ideal conditions and begin to give ourselves in the life we have, even if it is different from the one we imagined.” In Bethlehem she gleans in the field of Boaz; without knowing it, “Ruth and Boaz have entered the story that leads to the birth of Jesus.” “The foreign woman from Moab and the young woman from Nazareth,” he said, “both agree to enter into a story they had not imagined and to give themselves without knowing what fruit will come of it.” “Ruth becomes an ancestor of the Messiah. Mary gives birth to the Son for the world.” The next meditation, on Judith, is scheduled for Dec. 11.</p>
+<p>After famine took Naomi’s husband and sons, “all the men die, and three widows are left,” Fr. Pasolini said. Ruth stays, following “her own heart, which urges her to remain bound to the story into which love has led her.” “Love takes shape when we stop waiting for ideal conditions and begin to give ourselves in the life we have, even if it is different from the one we imagined.” “Ruth becomes an ancestor of the Messiah. Mary gives birth to the Son for the world.” The next meditation, on Judith, is scheduled for Dec. 11.</p>
 <p class="source">Source: <a href="https://www.vaticannews.va/en/vatican-city/news/2026-12/fr-pasolini-embracing-unexpected-plans-opens-way.html" target="_blank" rel="noopener">Fr. Pasolini: Embracing unexpected plans opens way to unforeseeable fruitfulness — Vatican News (Dec. 4, 2026)</a></p>
 
 </article>
 <article class="story" id="read3">
 <h2>‘Of interest to women’ in 1940: the ‘sacred’ Christmas dinner <button type="button" class="ra-speak" data-ra-id="read3" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
-<p>Unsigned archive column first published Dec. 20, 1940, resurfaced in The Irish Times’ Times Past series, Dec. 2, 2026. “Throughout the year Irish people have been feeling to the full the effect of the war in Europe, and now housewives are finding that it has encroached upon that most sacred of all subjects – the Christmas dinner.” Tables would no longer be “graced by pineapples, figs, dates, crystallised fruits” and other imported sweets. “Irish housewives will not be daunted by lack of supplies,” the column said. The week’s recipe was roast turkey, “15 minutes for each 1lb weight and 15 minutes over.” “Next week: Turkey Broth.”</p>
+<p>Unsigned archive column first published Dec. 20, 1940, resurfaced in The Irish Times’ Times Past series, Dec. 2, 2026. “Throughout the year Irish people have been feeling to the full the effect of the war in Europe, and now housewives are finding that it has encroached upon that most sacred of all subjects – the Christmas dinner.” Tables would no longer be “graced by pineapples, figs, dates, crystallised fruits” and other imported sweets. The week’s recipe was roast turkey, “15 minutes for each 1lb weight and 15 minutes over.”</p>
 <p class="source">Source: <a href="https://www.irishtimes.com/food/2026/12/02/of-interest-to-women-in-1940-the-sacred-christmas-dinner/" target="_blank" rel="noopener">The ‘sacred’ Christmas dinner, 1940 — The Irish Times (Dec. 2, 2026)</a></p>
 
 </article>
@@ -5747,7 +5743,7 @@ blockquote.quote {
 <article class="story" id="saint">
 <h2>Saint of the day: St. Sabbas the Sanctified (439–532) <button type="button" class="ra-speak" data-ra-id="saint" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
-<p>The 1962 calendar commemorates St. Sabbas (Sabas) today within the Advent feria; the current Roman calendar keeps the Saturday of the First Week of Advent. Born in Cappadocia, Sabbas lived mainly in Palestine as a monk and priest and founded several monasteries, most notably Mar Saba, in the Judean desert.</p>
+<p>The 1962 calendar commemorates St. Sabbas (Sabas) today. A monk and priest from Cappadocia, he founded Mar Saba in the Judean desert.</p>
 <figure class="story-photo">
 <img src="../assets/img-e809b9e3c707d4e4.svg" alt="Icon of the Dormition of St. Sabbas the Sanctified by Philotheos Skoufos: monks gather around the saint&#x27;s bier before the monastery." width="960" height="848" />
 <figcaption><span class="cutline">The Dormition of Sabbas the Sanctified, icon by Philotheos Skoufos (c. 1656).</span><span class="credit"><a href="https://commons.wikimedia.org/wiki/File:The_Dormition_of_Sabbas_the_Sanctified.png" target="_blank" rel="noopener">Philotheos Skoufos, public domain, via Wikimedia Commons</a></span></figcaption>
@@ -5758,7 +5754,7 @@ blockquote.quote {
 <article class="story" id="readings">
 <h2>Today’s readings <button type="button" class="ra-speak" data-ra-id="readings" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
-<p>Novus Ordo — Saturday of the First Week of Advent (Lect. 180), violet: Isaiah 30:19-21, 23-26; Psalm 147:1-2, 3-4, 5-6; Matthew 9:35–10:1, 5a, 6-8 (Jesus sends the Twelve to the lost sheep of Israel).</p>
+<p>Novus Ordo — Saturday of the First Week of Advent (Lect. 180), violet: Isaiah 30:19-21, 23-26; Psalm 147:1-2, 3-4, 5-6; Matthew 9:35–10:1, 5a, 6-8.</p>
 <p>1962 Missal — Feria of Advent, III class, violet, with a commemoration of St. Sabbas, Abbot; the Mass of the First Sunday of Advent (Ad te levavi): Romans 13:11-14; Luke 21:25-33.</p>
 <p class="source">Source: <a href="https://bible.usccb.org/bible/readings/120526.cfm" target="_blank" rel="noopener">Saturday of the First Week of Advent, Lectionary 180 — USCCB (Dec. 5, 2026)</a></p>
 <p class="source">Source: <a href="https://www.divinumofficium.com/cgi-bin/missa/missa.pl?date1=12-5-2026&amp;version=Rubrics%201960%20-%201960" target="_blank" rel="noopener">Missa, Dec. 5, 2026 (1960 rubrics) — Divinum Officium (Dec. 5, 2026)</a></p>
@@ -5767,8 +5763,8 @@ blockquote.quote {
 <article class="story" id="confession">
 <h2>Confession times <button type="button" class="ra-speak" data-ra-id="confession" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
-<p>St. Mary of the Angels: 20 minutes before every Mass (English and Spanish); Wed. 4:30–5:20 p.m.; Thu. 10–11:30 a.m. and 4:30–5:20 p.m.; Sat. 10 a.m.–noon and 4–5 p.m.</p>
-<p>St. John Cantius: Sundays before and during all Masses; other times on the parish’s confession page.</p>
+<p>St. Mary of the Angels: 20 minutes before every Mass; Wed. and Thu. 4:30–5:20 p.m.; Thu. also 10–11:30 a.m.; Sat. 10 a.m.–noon and 4–5 p.m.</p>
+<p>St. John Cantius: Sundays before and during all Masses.</p>
 <p>Holy Family, Emmetsburg: Tue. 4:30–5:15 p.m.; Sat. 4–5:15 p.m.; Sun. 7–7:45 a.m. Also Graettinger, Sun. 4–5:15 p.m.; Estherville, Sun. 9:45–10:15 a.m. and Mon. 11 a.m.–noon.</p>
 <p class="source">Source: <a href="https://www.sma.family/church/mass-and-confession-times/" target="_blank" rel="noopener">Mass and Confession Times — St. Mary of the Angels (Dec. 2026)</a></p>
 <p class="source">Source: <a href="https://www.cantius.org/full-liturgy-schedule" target="_blank" rel="noopener">Full Liturgy Schedule — St. John Cantius (Dec. 2026)</a></p>
@@ -6222,7 +6218,7 @@ blockquote.quote {
 </div>
 </div>
   </div>
-<script type="application/json" id="rr-data">{"voice_label":"Liam (recorded voice)","date_label":"Saturday, December 5, 2026","rev":"2026-12-05","chapters":[{"id":"front","title":"Front page","file":"01-front.mp3","start":0.0,"duration":93.34},{"id":"saturday","title":"The Vigil","file":"02-saturday.mp3","start":93.34,"duration":132.94},{"id":"longread","title":"The Long Read","file":"03-longread.mp3","start":226.27,"duration":70.18},{"id":"field","title":"Field and Fairway","file":"04-field.mp3","start":296.45,"duration":58.68},{"id":"pew","title":"The Pew","file":"05-pew.mp3","start":355.13,"duration":164.5},{"id":"headlines","title":"Headlines","file":"06-headlines.mp3","start":519.62,"duration":48.89},{"id":"business","title":"Business","file":"07-business.mp3","start":568.51,"duration":106.42},{"id":"sports","title":"Sports","file":"08-sports.mp3","start":674.93,"duration":30.58},{"id":"iron","title":"Iron and Ink","file":"09-iron.mp3","start":705.5,"duration":41.16},{"id":"signoff","title":"Sign-off","file":"10-signoff.mp3","start":746.66,"duration":8.38}]}</script>
+<script type="application/json" id="rr-data">{"voice_label":"Liam (recorded voice)","date_label":"Saturday, December 5, 2026","rev":"2026-12-05","chapters":[{"id":"front","title":"Front page","file":"01-front.mp3","start":0.0,"duration":93.34},{"id":"saturday","title":"The Vigil","file":"02-saturday.mp3","start":93.34,"duration":132.94},{"id":"longread","title":"The Long Read","file":"03-longread.mp3","start":226.27,"duration":240.5},{"id":"field","title":"Field and Fairway","file":"04-field.mp3","start":466.78,"duration":58.68},{"id":"pew","title":"The Pew","file":"05-pew.mp3","start":525.46,"duration":164.5},{"id":"headlines","title":"Headlines","file":"06-headlines.mp3","start":689.95,"duration":48.89},{"id":"business","title":"Business","file":"07-business.mp3","start":738.84,"duration":106.42},{"id":"sports","title":"Sports","file":"08-sports.mp3","start":845.26,"duration":30.58},{"id":"iron","title":"Iron and Ink","file":"09-iron.mp3","start":875.83,"duration":41.16},{"id":"signoff","title":"Sign-off","file":"10-signoff.mp3","start":916.99,"duration":8.38}]}</script>
 <script>
 (function () {
   "use strict";
