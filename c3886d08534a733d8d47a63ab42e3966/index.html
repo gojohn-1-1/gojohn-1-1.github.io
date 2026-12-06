@@ -21,9 +21,13 @@
   --ink-soft: #3c342c;
   --rule: #3c3228;
   --ear: #6e5e4e;
-  /* t420u/t421u: front-page ears are a fixed size in every edition. */
-  --ear-width: 160px;
-  --ear-height: 78px;
+  /* t420u/t425u: front-page ears are a fixed size in every edition.
+     Narrow enough to leave a gap to the nameplate (t425u); tall enough
+     for the left-ear weather lines and the right-ear Liturgical Calendar
+     kicker plus the two calendar lines (t428u). */
+  --ear-width: 118px;
+  --ear-height: 96px;
+  --ear-gap: 21px;
 
   --violet: #4b3a6a;
   --photo: #cfc6b8;
@@ -166,10 +170,12 @@ body, body.tpw, .tpw-root, div.paper {
 @media screen { .front-leaf { display: contents; } }
 
 
-/* Symmetric ears of a fixed size (t420u/t421u), complete 1px borders on all
+/* Symmetric ears of a fixed size (t420u/t425u), complete 1px borders on all
    four sides, and the nameplate on the TRUE center of the page. Width and
-   height do not change with the day’s copy; they must fit the three-line
-   ears (city / weather / sun, and date / Novus Ordo / 1962). */
+   height do not change with the day’s copy. A clear gap (--ear-gap, at least
+   ~0.2in in print and the same proportion online and on the phone) sits
+   between each ear and the nameplate. The right ear opens with a
+   “Liturgical Calendar” kicker styled like the left ear’s city line (t428u). */
 .banner {
   display: grid;
   grid-template-columns: var(--ear-width) var(--ear-width);
@@ -177,7 +183,7 @@ body, body.tpw, .tpw-root, div.paper {
     "left right"
     "mast mast";
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--ear-gap, 21px);
   margin: 0 0 6px;
   align-items: center;
   justify-items: center;
@@ -212,6 +218,7 @@ body, body.tpw, .tpw-root, div.paper {
 .ear .k {
   font-family: "Source Serif Pro", serif; font-size: 8.5px; font-weight: 600;
   letter-spacing: 0.12em; text-transform: uppercase; color: var(--ear);
+  overflow-wrap: break-word;
 }
 .ear .v { font-size: 11.5px; line-height: 1.25; color: var(--ink); overflow-wrap: break-word; }
 .ear .trad { font-size: 10.5px; line-height: 1.2; white-space: normal; overflow-wrap: anywhere; }
@@ -233,7 +240,9 @@ body, body.tpw, .tpw-root, div.paper {
     grid-template-areas: "left mast right";
     align-items: center;
     justify-items: stretch;
-    gap: 10px;
+    column-gap: var(--ear-gap, 21px);
+    row-gap: 0;
+    gap: var(--ear-gap, 21px);
     margin: 8px 0 4px;
   }
   .banner .masthead {
@@ -1004,18 +1013,21 @@ footer.colophon-bar .colophon {
 
   .sheet { padding: 0; }
 
-  /* Symmetric fixed-size ears (t420u/t421u); nameplate in the middle column
-     so its midline is the true center of the letter sheet. */
+  /* Symmetric fixed-size ears (t420u/t425u); nameplate in the middle column
+     so its midline is the true center of the letter sheet. A gap of at least
+     0.22in sits between each ear and the nameplate. Do not shrink the
+     masthead title to make room. */
   .banner {
     display: grid !important;
-    --ear-width: 1.55in;
-    --ear-height: 0.78in;
+    --ear-width: 1.22in;
+    --ear-height: 0.94in;
+    --ear-gap: 0.22in;
     grid-template-columns: var(--ear-width) minmax(0, 1fr) var(--ear-width);
     grid-template-areas: "left mast right";
     align-items: center;
     justify-items: stretch;
     column-span: all;
-    gap: 8pt;
+    gap: var(--ear-gap);
     margin: 0 0 3pt;
     width: 100%;
     max-width: 100%;
@@ -4540,7 +4552,9 @@ blockquote.quote {
     line-height: 1.1;
     margin: 0;
   }
-  /* Liturgy boxes (Today's readings, Confession times) are typescale exceptions on the weekday Pew. */
+  /* Today's readings uses the standard story headline (16pt print / 22px
+     online), the same size as Ut Unum Sint and the other Pew headlines (t424u).
+     The readings body, and Confession times, may stay compact liturgy boxes. */
   .press-sheet[data-section="pew"][data-pew="single"] #readings p:not(.source):not(.caption):not(.credit),
   .press-sheet[data-section="pew"][data-pew="single"] #confession p:not(.source):not(.caption):not(.credit),
   .press-sheet[data-section="pew"][data-pew="single"] #readings li,
@@ -4548,7 +4562,11 @@ blockquote.quote {
     font-size: 8.5pt !important;
     line-height: 1.22 !important;
   }
-  .press-sheet[data-section="pew"][data-pew="single"] #readings > h2,
+  .press-sheet[data-section="pew"][data-pew="single"] #readings > h2 {
+    font-size: 16pt !important;
+    line-height: 1.12 !important;
+    margin: 8pt 0 4pt;
+  }
   .press-sheet[data-section="pew"][data-pew="single"] #confession > h2 {
     font-size: 12pt !important;
     line-height: 1.12 !important;
@@ -4707,6 +4725,20 @@ blockquote.quote {
   max-height: none !important;
   object-fit: contain !important;
   margin: 0;
+}
+
+/* t424u: Today's readings uses the standard headline, so the cartoon is the
+   element that may shrink to keep The Pew at 80–100% with no clipping. */
+@media print {
+  .press-sheet[data-section="pew"][data-pew="single"] #comic-catholic img,
+  .press-sheet[data-section="pew"][data-pew="single"] .comic-catholic img,
+  .press-sheet[data-section="pew"][data-pew="single"] .pew-cartoon img,
+  .press-sheet[data-section="pew"][data-pew="single"] .comic.pew-cartoon img {
+    max-height: 3.55in !important;
+    width: auto !important;
+    max-width: 100% !important;
+    height: auto !important;
+  }
 }
 
 /* Iron & Ink (t406u): Gym Day, Word Desk and (Sunday) Dear Eleanor on the wide
@@ -5015,7 +5047,7 @@ article.item-roundup > p.source { margin-top: 0.35em; }
           <h1>The Paperback Writer</h1>
         </header>
         <div class="ear ear-right">
-          <div class="k">Sun., Dec. 6, 2026</div>
+          <div class="k">Liturgical Calendar</div>
           <div class="v"><span class="swatch" title="Violet"></span>Second Sunday of Advent</div>
           <div class="v trad">I: Second Sunday of Advent</div>
         </div>
@@ -5035,7 +5067,6 @@ article.item-roundup > p.source { margin-top: 0.35em; }
 <p>Iran’s Revolutionary Guard naval forces said five oil tankers were struck by explosions and fires in the eastern Strait of Hormuz on Saturday, a claim not independently verified, AP and Al Jazeera reported.</p>
 <p>The UK Maritime Trade Operations center also reported a tanker fire east of Fujairah; the crew was safe. U.S. Central Command said the pilot of an F-16 that went down near the strait was rescued; ABC News, citing sources, reported initial indications of friendly fire, which Central Command has not confirmed.</p>
 <p class="source">Source: <a href="https://apnews.com/article/saudi-houthis-f16-doha-forum-gaza-december-5-2026-9e75a295d3fb01036a73ab0c8fd96e6c" target="_blank" rel="noopener">Iran claims 5 oil tankers have exploded, and other Mideast news — AP (Dec. 5, 2026)</a></p>
-<p class="source">Source: <a href="https://www.aljazeera.com/news/2026/12/5/five-oil-tankers-catch-fire-in-strait-of-hormuz-irgc-navy-says" target="_blank" rel="noopener">Five oil tankers catch fire in Strait of Hormuz, Iran says — Al Jazeera (Dec. 5, 2026)</a></p>
 
 </article>
 <section class="gym break-out" aria-label="Gym Day"><div class="kicker">Today</div><h2>Gym Day: Sunday is Rest</h2><p>A rest day on the six-day split. Built on the college PPL sheet. <a href="#print-9" data-go="iron" data-id="gym">Open Iron &amp; Ink →</a></p></section>
@@ -5470,6 +5501,13 @@ article.item-roundup > p.source { margin-top: 0.35em; }
 <p>Gimv Anchor and VP Capital took joint control of Dutch climate-control installer Batenburg Techniek (Buyout Desk, Dec. 4).</p>
 
 </article>
+<article class="story" id="biz-week">
+<h2>The Week Ahead in Business <button type="button" class="ra-speak" data-ra-id="biz-week" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
+
+<p>The Federal Open Market Committee meets Tuesday and Wednesday, with a statement at 2 p.m. Eastern Wednesday, the Fed’s calendar shows. Reuters said a quarter-point increase to 4.00%–4.25% remains the base case. The BLS releases productivity Tuesday and CPI Thursday. Lululemon and Synopsys report Tuesday; Broadcom, Adobe and Nvidia Wednesday; Ciena Thursday. The EIA’s energy outlook is due Tuesday. Anduril, Leonardo DRS’s Raft and Snowflake were selected for Project Hydra, SpaceNews reported Dec. 4.</p>
+<p class="source">Source: <a href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm" target="_blank" rel="noopener">Meeting calendars and information — Federal Reserve (2026)</a></p>
+
+</article>
 </div>
       <footer class="colophon-bar print-footer break-out">
         <div class="rf-row">
@@ -5690,7 +5728,7 @@ article.item-roundup > p.source { margin-top: 0.35em; }
           <h1>The Paperback Writer</h1>
         </header>
         <div class="ear ear-right">
-          <div class="k">Sun., Dec. 6, 2026</div>
+          <div class="k">Liturgical Calendar</div>
           <div class="v"><span class="swatch" title="Violet"></span>Second Sunday of Advent</div>
           <div class="v trad">I: Second Sunday of Advent</div>
         </div>
@@ -5709,7 +5747,6 @@ article.item-roundup > p.source { margin-top: 0.35em; }
 <p>Iran’s Revolutionary Guard naval forces said five oil tankers were struck by explosions and fires in the eastern Strait of Hormuz on Saturday, a claim not independently verified, AP and Al Jazeera reported.</p>
 <p>The UK Maritime Trade Operations center also reported a tanker fire east of Fujairah; the crew was safe. U.S. Central Command said the pilot of an F-16 that went down near the strait was rescued; ABC News, citing sources, reported initial indications of friendly fire, which Central Command has not confirmed.</p>
 <p class="source">Source: <a href="https://apnews.com/article/saudi-houthis-f16-doha-forum-gaza-december-5-2026-9e75a295d3fb01036a73ab0c8fd96e6c" target="_blank" rel="noopener">Iran claims 5 oil tankers have exploded, and other Mideast news — AP (Dec. 5, 2026)</a></p>
-<p class="source">Source: <a href="https://www.aljazeera.com/news/2026/12/5/five-oil-tankers-catch-fire-in-strait-of-hormuz-irgc-navy-says" target="_blank" rel="noopener">Five oil tankers catch fire in Strait of Hormuz, Iran says — Al Jazeera (Dec. 5, 2026)</a></p>
 
 </article>
 <section class="gym break-out" aria-label="Gym Day"><div class="kicker">Today</div><h2>Gym Day: Sunday is Rest</h2><p>A rest day on the six-day split. Built on the college PPL sheet. <a href="#print-9" data-go="iron" data-id="gym">Open Iron &amp; Ink →</a></p></section>
@@ -6205,6 +6242,13 @@ article.item-roundup > p.source { margin-top: 0.35em; }
 <p>Carlyle acquired Stahlkontor, a German supplier of armor steel components to European defense and aviation customers (Eurometal, Dec. 4).</p>
 <p>JLL Partners’ Talica bought Apex Anodizing &amp; Metal Finishing, an aerospace and defense surface-treatment provider (PE International, Dec. 4).</p>
 <p>Gimv Anchor and VP Capital took joint control of Dutch climate-control installer Batenburg Techniek (Buyout Desk, Dec. 4).</p>
+
+</article>
+<article class="story" id="biz-week">
+<h2>The Week Ahead in Business <button type="button" class="ra-speak" data-ra-id="biz-week" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
+
+<p>The Federal Open Market Committee meets Tuesday and Wednesday, with a statement at 2 p.m. Eastern Wednesday, the Fed’s calendar shows. Reuters said a quarter-point increase to 4.00%–4.25% remains the base case. The BLS releases productivity Tuesday and CPI Thursday. Lululemon and Synopsys report Tuesday; Broadcom, Adobe and Nvidia Wednesday; Ciena Thursday. The EIA’s energy outlook is due Tuesday. Anduril, Leonardo DRS’s Raft and Snowflake were selected for Project Hydra, SpaceNews reported Dec. 4.</p>
+<p class="source">Source: <a href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm" target="_blank" rel="noopener">Meeting calendars and information — Federal Reserve (2026)</a></p>
 
 </article>
           </div>
