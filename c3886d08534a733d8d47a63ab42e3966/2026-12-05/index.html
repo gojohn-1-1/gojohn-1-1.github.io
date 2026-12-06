@@ -3886,9 +3886,88 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
   }
 }
 
+/* ===== Print overhaul (Dec. 5, 2026, Mr. Joyce) =====
+   1. Every inside photo is exactly one column wide with one 16:9 crop (focal point 50% 28%),
+      credit beneath. 2. The front lead photo runs at the top of the front page across both
+      columns in a flat 2.4:1 crop, headline and story beneath. 3. The front-foot glance strip
+      (Weather | Today's Liturgy | Markets at a Glance) follows the reference
+      refs/front-glance-strip-reference.jpg and also shows at the foot of the screen front. */
+.front-lead-photo figure.story-photo { margin: 0 0 8px; width: 100%; max-width: 100%; float: none; }
+.front-lead-photo figure.story-photo img { width: 100%; height: auto; aspect-ratio: 2.4 / 1; object-fit: cover; object-position: 50% 40%; max-height: none; display: block; }
+@media screen {
+  .panel[data-view="front"] .front-glance {
+    display: grid !important;
+    grid-template-columns: 1fr;
+    gap: 10px 0;
+    margin: 14px 0 6px;
+    padding-top: 8px;
+    border-top: 3px solid var(--rule);
+    font-size: 14px;
+  }
+  .panel[data-view="front"] .front-glance .glance-col { border-bottom: 1px solid #c4b9a8; padding-bottom: 8px; }
+  .panel[data-view="front"] .front-glance .glance-col:last-child { border-bottom: 0; }
+  .panel[data-view="front"] .front-glance h3 { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; margin: 0 0 4px; }
+  .panel[data-view="front"] .front-glance .glance-hed { font-weight: 700; margin: 0 0 4px; }
+  .panel[data-view="front"] .front-glance .glance-list { list-style: none; margin: 0; padding: 0; line-height: 1.35; }
+  .panel[data-view="front"] .front-glance .glance-list .name { font-variant: small-caps; text-transform: lowercase; font-weight: 700; letter-spacing: 0.06em; margin-right: 6px; }
+  .panel[data-view="front"] .front-glance .glance-asof { font-style: italic; font-size: 12px; margin: 0 0 4px; }
+  .panel[data-view="front"] .front-glance .credit { font-size: 12px; margin: 4px 0 0; }
+  @media (min-width: 720px) {
+    .panel[data-view="front"] .front-glance { grid-template-columns: 1fr 1fr 1fr; gap: 0 14px; }
+    .panel[data-view="front"] .front-glance .glance-col { border-bottom: 0; border-right: 1px solid #c4b9a8; padding: 0 14px 0 0; }
+    .panel[data-view="front"] .front-glance .glance-col:last-child { border-right: 0; }
+  }
+}
+@media print {
+  .press-sheet figure.story-photo,
+  .press-sheet:has(.pew-divider) #saint figure.story-photo {
+    display: block !important; float: none !important;
+    width: 100% !important; max-width: 100% !important;
+    margin: 2pt 0 5pt !important; break-inside: avoid; page-break-inside: avoid;
+  }
+  .press-sheet figure.story-photo img,
+  .press-sheet #saint figure.story-photo img,
+  .press-sheet:has(.pew-divider) #saint figure.story-photo img {
+    display: block !important; width: 100% !important; max-width: 100% !important;
+    height: auto !important; max-height: none !important;
+    aspect-ratio: 16 / 9 !important; object-fit: cover !important; object-position: 50% 28% !important;
+  }
+  .press-sheet figure.story-photo figcaption { margin-top: 1.5pt; line-height: 1.2; }
+  .press-sheet figure.story-photo figcaption .cutline,
+  .press-sheet figure.story-photo figcaption .credit { display: inline !important; margin: 0 !important; }
+  .press-sheet figure.story-photo figcaption .cutline + .credit::before { content: " "; }
+  .press-sheet .front-lead-photo { margin: 0 0 4pt; }
+  .press-sheet .front-lead-photo figure.story-photo { margin: 0 !important; }
+  .press-sheet .front-lead-photo figure.story-photo img { aspect-ratio: 2.5 / 1 !important; object-position: 50% 40% !important; }
+  /* Glance strip, reference structure: heavy rule, three equal boxes, thin vertical rules. */
+  .press-sheet.is-front .front-glance {
+    grid-template-columns: 1fr 1fr 1fr !important; gap: 0 0.14in !important;
+    border-top: 1.5pt solid var(--rule) !important; margin-top: 5pt !important; padding-top: 4pt !important;
+  }
+  .press-sheet.is-front .front-glance .glance-col { border-right: 0.5pt solid #b9ad9b; padding-right: 0.12in; }
+  .press-sheet.is-front .front-glance .glance-col:last-child { border-right: 0; padding-right: 0; }
+  .press-sheet.is-front .front-glance h3 { font-size: 7.5pt; font-weight: 700; letter-spacing: 0.14em; margin: 0 0 2pt; }
+  .press-sheet.is-front .front-glance .glance-hed { font-size: 9pt; font-weight: 700; margin: 0 0 2pt; }
+  .press-sheet.is-front .front-glance .glance-list { font-size: 8pt; line-height: 1.25; }
+  .press-sheet.is-front .front-glance .glance-list li { padding: 0.5pt 0; }
+  .press-sheet.is-front .front-glance .glance-list .name { font-size: 6.8pt; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-right: 3pt; }
+  .press-sheet.is-front .front-glance .glance-asof { font-style: italic; font-size: 7pt; margin: 0 0 2pt; }
+  .press-sheet.is-front .front-glance .credit { font-size: 6.8pt; margin: 2pt 0 0; line-height: 1.2; }
+  .press-sheet.is-front .front-glance .na { font-style: italic; }
+  /* Comics print full width: daily strips on leaf one, the Classic Dilbert week on leaf two. */
+  .press-sheet[data-section=comics] .comic { margin: 0 0 8pt !important; }
+  .press-sheet[data-section=comics] .comic > img { width: 100% !important; max-width: 100% !important; height: auto !important; max-height: 2.5in !important; object-fit: contain; margin: 0 auto !important; display: block !important; }
+  .press-sheet[data-section=comics] .comic.strip-square > img { max-height: 3.4in !important; width: auto !important; }
+  .press-sheet[data-section=comics] .dilbert-strip { margin: 4pt 0 6pt !important; }
+  .press-sheet[data-section=comics] .dilbert-strip img { max-height: 1.7in !important; width: auto !important; max-width: 100% !important; margin: 0 auto !important; }
+  .press-sheet[data-section=comics] .dilbert-strip.is-sunday img { max-height: 2.9in !important; }
+  .press-sheet.is-front article.lead { column-count: 2; column-gap: 0.22in; column-rule: 0.4pt solid #c4b9a8; }
+  .press-sheet.is-front article.lead > h2 { column-span: all; }
+}
+
 </style>
 <noscript><style>@supports not selector(:has(*)){.panel{display:none!important}.panel[data-view=front],.panel.is-on{display:block!important}}</style></noscript>
-<style>@media print{.press-sheet .story-photo img{max-height:2.1in;width:100%;object-fit:cover}.press-sheet[data-section=front] .story-photo img{max-height:2.2in}}@media print{.press-sheet[data-section=artarch] .story-photo img{max-height:1.55in;object-position:50% 36%}}@media print{.press-sheet[data-section=comics] .comic img{max-height:1.36in;width:auto;max-width:100%;margin:0 auto;display:block}.press-sheet[data-section=comics] .comic.strip-square img{max-height:1.75in}.press-sheet[data-section=comics] .dilbert-strip img{max-height:0.88in}.press-sheet[data-section=comics] .dilbert-strip.is-sunday img{max-height:1.35in}}</style>
+<style>@media print{.press-sheet[data-section=comics] .dilbert-strip img{max-height:1.92in!important}}@media print{.press-sheet[data-section=headlines] #stocks{display:none!important}}@media print{.press-sheet[data-section=pew] .comic-catholic img{max-height:1.4in!important;max-width:1.4in!important}}@media print{.press-sheet[data-section=front] .story-photo img{max-height:2.2in}}@media print{.press-sheet[data-section=artarch] .story-photo img{max-height:1.55in;object-position:50% 36%}}@media print{.press-sheet[data-section=comics] .comic img{max-height:1.36in;width:auto;max-width:100%;margin:0 auto;display:block}.press-sheet[data-section=comics] .comic.strip-square img{max-height:1.75in}.press-sheet[data-section=comics] .dilbert-strip img{max-height:0.88in}.press-sheet[data-section=comics] .dilbert-strip.is-sunday img{max-height:1.35in}}</style>
 </head>
 <body class="tpw">
   <div class="paper" id="paper" data-layout="single" data-theme="system">
@@ -4049,18 +4128,18 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
         <span>The Vigil Edition</span>
       </div>
 <div class="flow">
-<section class="gym break-out" aria-label="Gym Day"><div class="kicker">Today</div><h2>Gym Day: Saturday is Legs and Core</h2><p>Squats, Romanian Deadlift, Lunges, Glute Kickback, Single Leg Calf Raise, Planks. Optional cardio: HIIT · Sprinting. Built on the college PPL sheet. <a href="#print-11" data-go="iron" data-id="gym">Open Iron &amp; Ink →</a></p></section>
-<article class="lead" id="lead">
-<h2>Employers cut 6,000 jobs in November; unemployment slips to 4.0% <button type="button" class="ra-speak" data-ra-id="lead" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
-<figure class="story-photo">
+<div class="front-lead-photo"><figure class="story-photo">
 <img src="../assets/img-4cd67b68f8430ceb.svg" alt="A job fair with a “Now Hiring” banner." width="1200" height="675" />
 <figcaption><span class="cutline">A job fair with a “Now Hiring” banner.</span><span class="credit"><a href="https://www.cnbc.com/2026/12/04/jobs-report-november-2026-.html" target="_blank" rel="noopener">Photograph published with CNBC’s jobs report story</a></span></figcaption>
-</figure>
+</figure></div>
+<article class="lead" id="lead">
+<h2>Employers cut 6,000 jobs in November; unemployment slips to 4.0% <button type="button" class="ra-speak" data-ra-id="lead" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 <p>U.S. payrolls fell by 6,000 in November, against economists’ expectations of a gain of roughly 86,000 to 90,000, the Labor Department reported Friday, CNBC said. The unemployment rate fell to 4.0% from 4.1% as 178,000 people left the labor force, and job gains for September and October were revised down by a combined 78,000.</p>
 <p>Stocks fell after the report: the S&amp;P 500 lost 1.47% and the Nasdaq 2.37%, while the 10-year Treasury yield eased to 5.02%, AP and market data showed.</p>
 <p class="source">Source: <a href="https://www.cnbc.com/2026/12/04/jobs-report-november-2026-.html" target="_blank" rel="noopener">Jobs report November 2026 — CNBC (Dec. 4, 2026)</a></p>
 
 </article>
+<section class="gym break-out" aria-label="Gym Day"><div class="kicker">Today</div><h2>Gym Day: Saturday is Legs and Core</h2><p>Squats, Romanian Deadlift, Lunges, Glute Kickback, Single Leg Calf Raise, Planks. Optional cardio: HIIT · Sprinting. Built on the college PPL sheet. <a href="#print-11" data-go="iron" data-id="gym">Open Iron &amp; Ink →</a></p></section>
 <section class="teasers"><div class="section-flag"><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg><span>What’s News</span><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg></div>
 <div class="teaser"><a href="#print-3" data-go="saturday" data-id="cfbslate"><div class="sec">The Vigil</div><p>Championship Saturday: Texas–Georgia at 3 p.m., UCLA–Indiana at 7 p.m.; a 1940 Irish Christmas table; Mass prep for Advent II.</p></a></div>
 <div class="teaser"><a href="#print-6" data-go="pew" data-id="patriarchs"><div class="sec">The Pew</div><p>Pope Leo XIV assents to the removal of two Eastern Catholic patriarchs; page two: St. Sabbas, the week to the Immaculate Conception, and confession times.</p></a></div>
@@ -4073,25 +4152,25 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
 <div class="teaser"><a href="#print-10" data-go="sports" data-id="nfl"><div class="sec">Sports</div><p>Bears host Jacksonville Sunday; Blackhawks shut out 3-0 in St. Louis.</p></a></div>
 <div class="teaser"><a href="#print-11" data-go="iron" data-id="gym"><div class="sec">Iron &amp; Ink</div><p>Saturday is legs; the Word Desk keeps vigil.</p></a></div>
 </section>
-<section class="teasers"><div class="section-flag"><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg><span>Chicago weather: Patchy drizzle, high 54; rain Sunday</span><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg></div>
-<p>The National Weather Service forecasts patchy drizzle Saturday with a high near 54 and light northeast wind, then patchy fog tonight with a low around 49. Sunday brings rain, near certain, with a high near 53; Monday is mostly sunny with a high near 42. Sunrise is 7:03 a.m. and sunset 4:20 p.m.</p>
-<table class="indexes">
-<thead><tr><th data-label="Period">Period</th><th data-label="Forecast">Forecast</th><th data-label="Temp">Temp</th></tr></thead>
-<tbody>
-<tr><td class="name" data-label="Period">Today</td><td data-label="Forecast">Patchy drizzle; NE wind 5 mph</td><td data-label="Temp">Hi 54</td></tr>
-<tr><td class="name" data-label="Period">Tonight</td><td data-label="Forecast">Patchy fog</td><td data-label="Temp">Lo 49</td></tr>
-<tr><td class="name" data-label="Period">Sunday</td><td data-label="Forecast">Rain (100%); NE wind to 20 mph</td><td data-label="Temp">Hi 53</td></tr>
-<tr><td class="name" data-label="Period">Monday</td><td data-label="Forecast">Mostly sunny</td><td data-label="Temp">Hi 42</td></tr>
-</tbody></table>
-<p class="source">Source: <a href="https://forecast.weather.gov/MapClick.php?lat=41.8781&amp;lon=-87.6298" target="_blank" rel="noopener">Forecast for Chicago (grid LOT 76,73) — National Weather Service (Dec. 5, 2026)</a></p>
-<p class="source">Source: <a href="https://sunrise-sunset.org/us/chicago-il" target="_blank" rel="noopener">Sunrise and sunset, Chicago — sunrise-sunset.org (Dec. 5, 2026)</a></p>
-</section>
 </div>
 <section class="front-glance" aria-label="Today at a glance"><div class="glance-col" data-glance="weather">
 <h3>Weather</h3>
 <p class="glance-hed">Patchy drizzle, high 54; rain Sunday</p>
-<ul class="glance-list"><li><span class="name">Today</span> Patchy drizzle; NE wind 5 mph  Hi 54</li><li><span class="name">Tonight</span> Patchy fog  Lo 49</li><li><span class="name">Sunday</span> Rain (100%); NE wind to 20 mph  Hi 53</li><li><span class="name">Monday</span> Mostly sunny  Hi 42</li></ul>
+<ul class="glance-list"><li><span class="name">Today</span> Patchy drizzle; NE wind 5 mph Hi 54</li><li><span class="name">Tonight</span> Patchy fog Lo 49</li><li><span class="name">Sunday</span> Rain (100%); NE wind to 20 mph Hi 53</li></ul>
 <p class="credit"><a href="https://forecast.weather.gov/MapClick.php?lat=41.8847&amp;lon=-87.6354" target="_blank" rel="noopener">NWS downtown Chicago forecast</a>; sun: <a href="https://www.timeanddate.com/sun/usa/chicago" target="_blank" rel="noopener">timeanddate.com</a></p>
+</div><div class="glance-col" data-glance="liturgy">
+<h3>Today’s liturgy</h3>
+<ul class="glance-list">
+<li><span class="name">Novus Ordo</span> Saturday of Advent I (violet)</li>
+<li><span class="name">1962</span> Feria of Advent, III class; comm. St. Sabbas, Abbot</li>
+<li><span class="name">Readings</span> Is 30:19-21, 23-26; Ps 147; Mt 9:35–10:1, 5a, 6-8</li>
+<li><span class="name">Dec. intention</span> For single-parent families</li>
+</ul>
+<p class="credit"><a href="https://bible.usccb.org/bible/readings/120526.cfm" target="_blank" rel="noopener">USCCB daily readings</a>; intention: <a href="https://www.vaticannews.va/en/pope/news/2026-12/pope-december-prayer-intention-for-single-parent-families.html" target="_blank" rel="noopener">Pope’s Worldwide Prayer Network</a></p>
+</div><div class="glance-col" data-glance="markets">
+<h3>Markets at a glance</h3>
+<p class="caption glance-asof">Closes of Fri., Dec. 4, 2026: <a href="https://apnews.com/article/stocks-dow-nasdaq-wall-street-3bc4ddd96bd53fd0f3b81dafae86ad06" target="_blank" rel="noopener">AP</a>; oil, <a href="https://www.cnbc.com/2026/12/04/oil-prices-brent-wti.html" target="_blank" rel="noopener">CNBC</a>; gold, <a href="https://www.morningstar.com/news/dow-jones/202612046003/comex-gold-ends-the-week-321-higher-at-375640-data-talk" target="_blank" rel="noopener">Dow Jones</a>.</p>
+<ul class="glance-list"><li><span class="name">S&amp;P 500</span> <span class="val">7,297.07</span> <span class="chg">−1.47%</span></li><li><span class="name">Dow</span> <span class="val">50,760.79</span> <span class="chg">−0.77%</span></li><li><span class="name">Nasdaq</span> <span class="val">24,186.78</span> <span class="chg">−2.37%</span></li><li><span class="name">10-yr Treasury</span> <span class="val">5.02%</span> <span class="chg">−5 bp</span></li><li><span class="name">WTI crude</span> <span class="val">$83.15</span> <span class="chg">−1.43%</span></li><li><span class="name">Brent crude</span> <span class="val">$91.63</span> <span class="chg">−1.41%</span></li><li><span class="name">Gold</span> <span class="val">$3,756.40</span> <span class="chg">+0.34%</span></li></ul>
 </div></section>
       <footer class="colophon-bar print-footer break-out">
         <div class="rf-row">
@@ -4194,6 +4273,13 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
 <p class="source">Source: <a href="https://chicago.suntimes.com/the-watchdogs/2026/12/04/south-west-sides-full-service-grocers-supermarkets-food-desert-worse" target="_blank" rel="noopener">Three years ago, Chicago’s South Side and West Side had few full-service grocers. It’s gotten even worse now — Chicago Sun-Times / WBEZ (Dec. 4, 2026)</a></p>
 
 </article>
+<article class="story" id="read4">
+<h2>Also worth your time: a stone from the GPO in Tribune Tower <button type="button" class="ra-speak" data-ra-id="read4" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
+
+<p>“Stone mad: how masonry from Dublin’s GPO and the Walls of Derry ended up at a Chicago newspaper” (The Irish Times, Dec. 4). Frank McNally’s Irishman’s Diary traces the fragments set into the base of Tribune Tower to a 1923 request by publisher Robert McCormick, who asked his foreign correspondents for stones “about six inches square” from famous buildings, by “honourable means.” On the Tribune’s 1928 list, “The old General Post Office, Dublin” was No. 1, later described as the building used in the Easter Rising of 1916, though the paper had called the Rising “romantic futility” at the time. The collection now numbers almost 150 pieces, including one from the Walls of Derry, which McCormick’s Scots-Irish forebears had defended in 1689. McNally also notes Finley Peter Dunne’s “Mr. Dooley,” the Chicago saloon philosopher who helped change how Americans saw the Irish.</p>
+<p class="source">Source: <a href="https://www.irishtimes.com/opinion/an-irish-diary/2026/12/04/stone-mad-how-masonry-from-dublins-gpo-and-the-walls-of-derry-ended-up-at-a-chicago-newspaper/" target="_blank" rel="noopener">Stone mad: how masonry from Dublin’s GPO and the Walls of Derry ended up at a Chicago newspaper — The Irish Times (Dec. 4, 2026)</a></p>
+
+</article>
 </div>
       <footer class="colophon-bar print-footer break-out">
         <div class="rf-row">
@@ -4217,6 +4303,10 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
 <p>Scottie Scheffler shot to the top after two rounds at the Hero World Challenge in the Bahamas at 10 under par (134), one ahead of Xander Schauffele (135), with J.J. Spaun at 8 under and Matt Fitzpatrick at 7 under. Sam Burns, Si Woo Kim and Hideki Matsuyama were tied at 6 under. Tournament host Tiger Woods was last in the 20-man field at 8 over (152).</p>
 <p class="source">Source: <a href="https://wtop.com/sports/2026/12/hero-world-challenge-scores-2/" target="_blank" rel="noopener">Hero World Challenge scores — AP via WTOP (Dec. 4, 2026)</a></p>
 <p class="source">Source: <a href="https://www.cbssports.com/golf/news/hero-world-challenge-leaderboard-2026-live-updates-tiger-woods-round-2/live/" target="_blank" rel="noopener">2026 Hero World Challenge leaderboard: Scottie Scheffler rises, Tiger Woods struggles — CBS Sports (Dec. 4, 2026)</a></p>
+<p>Scheffler followed his opening 67 with another 67, chipping in for birdie and holing a 31-foot eagle putt on the 15th, AP and CBS Sports reported; Schauffele three-putted the 18th for bogey to fall one back. J.J. Spaun came home in 29 for a 66. Tiger Woods, the tournament host, playing his first event in 867 days, remained last in the 20-man field after a 75. Scheffler and Schauffele go off in the final pairing at 11:55 a.m. Central Saturday, per GOLF.com.</p>
+<p class="source">Source: <a href="https://apnews.com/article/scheffler-tiger-woods-schauffele-hero-world-challenge-75147dc733324c21ea0f8333b2f9ff6a" target="_blank" rel="noopener">Scheffler builds a 1-shot lead at Hero World Challenge. Tiger Woods remains in last after a 75 — AP (Dec. 4, 2026)</a></p>
+<p class="source">Source: <a href="https://www.cbssports.com/golf/news/hero-world-challenge-leaderboard-2026-live-updates-tiger-woods-round-2/live/" target="_blank" rel="noopener">2026 Hero World Challenge leaderboard: Scottie Scheffler grabs lead — CBS Sports (Dec. 4, 2026)</a></p>
+<p class="source">Source: <a href="https://golf.com/news/2026-hero-world-challenge-saturday-tee-times-round-3/" target="_blank" rel="noopener">2026 Hero World Challenge Saturday tee times: Round 3 pairings — GOLF.com (Dec. 4, 2026)</a></p>
 
 </article>
 <article class="story" id="deer">
@@ -4231,6 +4321,30 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
 
 <p>No new results for Calista Joyce or the Knights this week; the team’s schedule page did not load this morning and will be checked again Monday.</p>
 <p class="source">Source: <a href="https://athletics.wartburg.edu/sports/womens-golf/schedule" target="_blank" rel="noopener">Women’s Golf Schedule — Wartburg College Athletics (2026–27)</a></p>
+
+</article>
+<article class="story" id="ausopen">
+<h2>Niemann leads Australian Open by one <button type="button" class="ra-speak" data-ra-id="ausopen" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
+
+<p>MELBOURNE — Joaquín Niemann birdied his last two holes for a 68 and an 8-under 134 at Kingston Heath, one ahead of Australia’s Marc Leishman (69) and two ahead of American Ross Steelman, Golf Today reported. Tom McKibbin, Anthony Quayle and Byeong Hun An share fourth at 5 under; Cameron John’s 64 equaled the course record. The winner receives a Masters invitation, and the top three not already exempt earn places in the 2027 Open at St Andrews.</p>
+<p class="source">Source: <a href="https://golftoday.co.uk/australian-open-2026-r2-joaquin-niemann-leads/" target="_blank" rel="noopener">Joaquín Niemann takes one-shot lead into weekend at Australian Open — Golf Today (Dec. 4, 2026)</a></p>
+
+</article>
+<article class="story" id="qschool">
+<h2>Q-School: second stage done, final stage at Sawgrass <button type="button" class="ra-speak" data-ra-id="qschool" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
+
+<p>The second stage of PGA Tour Q-School finished Friday at five sites, Golf Channel reported; Valencia (Calif.) Country Club was cut to 54 holes after torrential rain. Medalists included William Love (−18) at Kinderlou Forest in Georgia and Alex Price (−22) at Highland Oaks in Alabama. The final stage is Dec. 10–13 at TPC Sawgrass’ Dye’s Valley Course and Sawgrass Country Club in Ponte Vedra Beach, Fla.; the top five after 72 holes, excluding ties, earn PGA Tour cards and the next 40 are guaranteed Korn Ferry Tour starts.</p>
+<p class="source">Source: <a href="https://www.golfchannel.com/pga-tour/news/pga-tour-q-school-results-who-advanced-out-of-second-stage-who-didnt" target="_blank" rel="noopener">PGA Tour Q-School results: Who advanced out of second stage — Golf Channel (Dec. 4, 2026)</a></p>
+<p class="source">Source: <a href="https://www.pgatour.com/article/news/latest/2026/track-scores-2026-pga-tour-q-school-presented-by-korn-ferry-as-players-pursue-tour-cards" target="_blank" rel="noopener">Track scores: 2026 PGA Tour Q-School presented by Korn Ferry — PGA Tour (Dec. 2026)</a></p>
+
+</article>
+<article class="story" id="upland">
+<h2>Pheasants plentiful; Okoboji ice outlook good <button type="button" class="ra-speak" data-ra-id="upland" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
+
+<p>Iowa’s pheasant population is the second highest since 2015, behind only the 2025 estimate, with the best counts in the central, north-central, northwest and west-central regions, the Iowa DNR said; last year an estimated 68,000 hunters harvested more than 500,000 roosters, an economic impact of nearly $170 million. The DNR offers an apprentice license that lets a newcomer hunt under an adult mentor before taking hunter education.</p>
+<p>Andrew Carlson, the DNR fisheries biologist for northwest Iowa, predicts a very good ice-fishing season on the Okobojis if the lakes freeze, and reminds anglers to check ice safety before going out, Northwest Iowa Now reported.</p>
+<p class="source">Source: <a href="https://www.iowadnr.gov/news-release/2026-11-24/iowas-thanksgiving-pheasant-hunting-tradition" target="_blank" rel="noopener">Iowa’s Thanksgiving pheasant hunting tradition — Iowa DNR (Nov. 24, 2026)</a></p>
+<p class="source">Source: <a href="https://northwestiowanow.com/news/278872-northwest-iowa-fisheries-biologist-optimistic-about-winter-fishing/" target="_blank" rel="noopener">Northwest Iowa fisheries biologist optimistic about winter fishing — Northwest Iowa Now (Dec. 4, 2026)</a></p>
 
 </article>
 </div>
@@ -4441,6 +4555,9 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
 
 <p>The Supreme Court denied a stay for Nidal Hasan, the 2009 Fort Hood gunman, clearing an execution by firing squad that would be the first U.S. military execution since 1961, Anadolu Agency reported.</p>
 <p class="source">Source: <a href="https://aa.com.tr/en/world/morning-briefing-dec-5-2026/4148543" target="_blank" rel="noopener">Morning Briefing: Dec. 5, 2026 — Anadolu Agency (Dec. 5, 2026)</a></p>
+<p>The justices’ brief, unsigned order Friday carried no noted dissents, The Washington Post reported. Hasan, a former Army psychiatrist, killed 13 people and wounded more than 30 at Fort Hood, Texas, in 2009; his execution there is scheduled for Saturday. His lawyers filed a new emergency request in district court Friday, AP reported.</p>
+<p class="source">Source: <a href="https://www.washingtonpost.com/politics/2026/12/04/supreme-court-declines-halt-fort-hood-shooters-execution-by-firing-squad/" target="_blank" rel="noopener">Supreme Court declines to halt Fort Hood shooter’s execution by firing squad — The Washington Post (Dec. 4, 2026)</a></p>
+<p class="source">Source: <a href="https://apnews.com/article/fort-hood-nidal-hasan-army-execution-shooter-supreme-court-5ff014580e581425749a95ec80ebd4a5" target="_blank" rel="noopener">Supreme Court won’t halt firing squad execution of Nidal Hasan — AP (Dec. 4, 2026)</a></p>
 
 </article>
 <article class="story" id="eu">
@@ -4448,6 +4565,29 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
 
 <p>The European Union is adopting a new package of sanctions on Russia, Anadolu Agency reported in its Saturday briefing.</p>
 <p class="source">Source: <a href="https://aa.com.tr/en/world/morning-briefing-dec-5-2026/4148543" target="_blank" rel="noopener">Morning Briefing: Dec. 5, 2026 — Anadolu Agency (Dec. 5, 2026)</a></p>
+
+</article>
+<article class="story" id="kennedy">
+<h2>Judge lets Kennedy Center close for renovation, bars renaming <button type="button" class="ra-speak" data-ra-id="kennedy" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
+
+<p>WASHINGTON — U.S. District Judge Christopher Cooper on Friday partly lifted his May injunction, allowing the Kennedy Center’s board to close the main building for about two years of renovation, AP and NPR reported. Cooper cited the center’s “poor financial condition” and safety hazards, including overhead soffit panels a consultant said need immediate replacement, ABC News reported. The rest of the injunction stands: the center cannot be renamed without Congress, and the board must disclose in advance any change to its construction plans. The suit was brought by Rep. Joyce Beatty, D-Ohio.</p>
+<p class="source">Source: <a href="https://apnews.com/article/kennedy-center-donald-trump-07ed3d23ac606f03d5d3395ed42899c1" target="_blank" rel="noopener">Judge allows Trump to close — but not immediately demolish — Kennedy Center — AP (Dec. 4, 2026)</a></p>
+<p class="source">Source: <a href="https://www.npr.org/2026/12/04/nx-s1-6065248/kennedy-center-closure-renovations" target="_blank" rel="noopener">Kennedy Center’s main building can close for renovation, federal court says — NPR (Dec. 4, 2026)</a></p>
+<p class="source">Source: <a href="https://storage.courtlistener.com/recap/gov.uscourts.dcd.287972/gov.uscourts.dcd.287972.124.0_1.pdf" target="_blank" rel="noopener">Order, Beatty v. Trump, No. 25-cv-4480 — U.S. District Court for D.C., via CourtListener (Dec. 4, 2026)</a></p>
+
+</article>
+<article class="story" id="maine">
+<h2>Justices decline to block Maine school vaccine rule <button type="button" class="ra-speak" data-ra-id="maine" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
+
+<p>The Supreme Court on Thursday turned down an emergency request from Maine father James Childs and the group We The Patriots USA to let his son attend school without the state’s required vaccinations, SCOTUSblog reported. Justices Samuel Alito and Neil Gorsuch would have granted relief as to Childs. Childs objects on religious grounds because, he says, some vaccines were developed with cell lines derived from aborted fetuses; Maine repealed its religious exemption in 2019. The case continues in the lower courts.</p>
+<p class="source">Source: <a href="https://www.scotusblog.com/2026/12/court-declines-to-block-enforcement-of-school-vaccine-requirement/" target="_blank" rel="noopener">Court declines to block enforcement of school vaccine requirement — SCOTUSblog (Dec. 3, 2026)</a></p>
+
+</article>
+<article class="story" id="stocks">
+<h2>House GOP widens stock-trading bill; vote expected next week <button type="button" class="ra-speak" data-ra-id="stocks" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
+
+<p>House Administration Chair Bryan Steil, R-Wis., on Friday unveiled a revised bill that would bar the president, vice president and Supreme Court justices, as well as members of Congress and their spouses and dependents, from buying individual stocks, Roll Call reported. Sales would be allowed with public notice seven to 14 days in advance, with fines of $2,000 or 10% of the transaction. A rival measure from Reps. Anna Paulina Luna and Brian Fitzpatrick would also cover Cabinet secretaries and prediction markets; Democrats want full divestiture.</p>
+<p class="source">Source: <a href="https://rollcall.com/2026/12/04/republicans-roll-out-broader-stock-trading-proposal/" target="_blank" rel="noopener">Republicans roll out broader stock-trading proposal — Roll Call (Dec. 4, 2026)</a></p>
 
 </article>
 </div>
@@ -4548,6 +4688,29 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
 
 <p>Five conference championships are played Saturday, led by Texas–Georgia for the SEC at 3 p.m. and UCLA–Indiana for the Big Ten at 7 p.m. Central; the full slate is in The Vigil. The playoff field is revealed Sunday.</p>
 <p class="source">Source: <a href="https://www.cbssports.com/college-football/news/conference-championship-schedule-2026-tv-channels-streaming-saturday-kickoff-times/" target="_blank" rel="noopener">Conference championship schedule 2026 — CBS Sports (Dec. 2026)</a></p>
+
+</article>
+<article class="story" id="b1g">
+<h2>Big Ten title: No. 10 Indiana vs. No. 15 UCLA tonight <button type="button" class="ra-speak" data-ra-id="b1g" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
+
+<p>Indiana and UCLA meet at 7 p.m. Central on FOX at Lucas Oil Stadium in Indianapolis, with an automatic College Football Playoff bid to the winner; both teams lean on their defenses, AP reported. Indiana is led by quarterback Josh Hoover, and UCLA plays without injured starter Nico Iamaleava, CBS Sports reported.</p>
+<p class="source">Source: <a href="https://apnews.com/article/indiana-hoosiers-ucla-bruins-big-ten-a7ab99ce34ca72ea92c0bf52c9deaba1" target="_blank" rel="noopener">No. 10 Indiana, No. 15 UCLA will lean on defensive strengths in the Big Ten championship game — AP (Dec. 2026)</a></p>
+<p class="source">Source: <a href="https://www.cbssports.com/college-football/news/2026-big-ten-championship-game-indiana-ucla/" target="_blank" rel="noopener">2026 Big Ten Championship Game: Indiana to face UCLA with CFP bid at stake — CBS Sports (Dec. 2026)</a></p>
+
+</article>
+<article class="story" id="tnf">
+<h2>Chiefs edge Rams 17-10 on Thursday night <button type="button" class="ra-speak" data-ra-id="tnf" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
+
+<p>Kenneth Walker ran for the go-ahead touchdown with 10:55 to play and Patrick Mahomes threw for 315 yards as Kansas City (9-3) snapped the Rams’ five-game winning streak, AP reported. The Rams fell to 7-5.</p>
+<p class="source">Source: <a href="https://www.espn.com/nfl/recap/_/gameId/401873096" target="_blank" rel="noopener">Kenneth Walker’s 4th-quarter TD run and a strong defense send Chiefs to 17-10 win over Rams — AP via ESPN (Dec. 4, 2026)</a></p>
+
+</article>
+<article class="story" id="hoops">
+<h2>College hoops: Loyola routs Augustana; how Coleman closed out Purdue <button type="button" class="ra-speak" data-ra-id="hoops" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
+
+<p>Loyola beat Augustana (Ill.) 86-46 on Friday; Ryan Agarwal scored 13, and Elias Rapieque and Chris Jeffrey had 11 apiece, per Loyola athletics. At Iowa, the Des Moines Register broke down Ty’Reek Coleman’s second half in the Hawkeyes’ 67-66 win at Purdue on Dec. 1: all 19 of his points came after halftime, including Iowa’s final eight, as Ben McCollum went to small lineups and hunted switches.</p>
+<p class="source">Source: <a href="https://loyolaramblers.com/news/2026/12/4/mens-basketball-team-effort-leads-ramblers-past-vikings.aspx" target="_blank" rel="noopener">Team effort leads Ramblers past Vikings — Loyola Athletics (Dec. 4, 2026)</a></p>
+<p class="source">Source: <a href="https://www.desmoinesregister.com/story/sports/college/iowa/basketball-men/2026/12/04/iowa-mens-basketball-tyreek-coleman-ben-mccollum-hawkeyes-purdue/93020464007/" target="_blank" rel="noopener">A closer look at Ty’Reek Coleman’s takeover in Iowa’s win at Purdue — Des Moines Register (Dec. 4, 2026)</a></p>
 
 </article>
 </div>
@@ -4720,18 +4883,18 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
         <span>Saturday, December 5, 2026</span>
         <span>The Vigil Edition</span>
       </div>
-<section class="gym break-out" aria-label="Gym Day"><div class="kicker">Today</div><h2>Gym Day: Saturday is Legs and Core</h2><p>Squats, Romanian Deadlift, Lunges, Glute Kickback, Single Leg Calf Raise, Planks. Optional cardio: HIIT · Sprinting. Built on the college PPL sheet. <a href="#print-11" data-go="iron" data-id="gym">Open Iron &amp; Ink →</a></p></section>
-<article class="lead" id="lead">
-<h2>Employers cut 6,000 jobs in November; unemployment slips to 4.0% <button type="button" class="ra-speak" data-ra-id="lead" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
-<figure class="story-photo">
+<div class="front-lead-photo"><figure class="story-photo">
 <img src="../assets/img-4cd67b68f8430ceb.svg" alt="A job fair with a “Now Hiring” banner." width="1200" height="675" />
 <figcaption><span class="cutline">A job fair with a “Now Hiring” banner.</span><span class="credit"><a href="https://www.cnbc.com/2026/12/04/jobs-report-november-2026-.html" target="_blank" rel="noopener">Photograph published with CNBC’s jobs report story</a></span></figcaption>
-</figure>
+</figure></div>
+<article class="lead" id="lead">
+<h2>Employers cut 6,000 jobs in November; unemployment slips to 4.0% <button type="button" class="ra-speak" data-ra-id="lead" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 <p>U.S. payrolls fell by 6,000 in November, against economists’ expectations of a gain of roughly 86,000 to 90,000, the Labor Department reported Friday, CNBC said. The unemployment rate fell to 4.0% from 4.1% as 178,000 people left the labor force, and job gains for September and October were revised down by a combined 78,000.</p>
 <p>Stocks fell after the report: the S&amp;P 500 lost 1.47% and the Nasdaq 2.37%, while the 10-year Treasury yield eased to 5.02%, AP and market data showed.</p>
 <p class="source">Source: <a href="https://www.cnbc.com/2026/12/04/jobs-report-november-2026-.html" target="_blank" rel="noopener">Jobs report November 2026 — CNBC (Dec. 4, 2026)</a></p>
 
 </article>
+<section class="gym break-out" aria-label="Gym Day"><div class="kicker">Today</div><h2>Gym Day: Saturday is Legs and Core</h2><p>Squats, Romanian Deadlift, Lunges, Glute Kickback, Single Leg Calf Raise, Planks. Optional cardio: HIIT · Sprinting. Built on the college PPL sheet. <a href="#print-11" data-go="iron" data-id="gym">Open Iron &amp; Ink →</a></p></section>
 <section class="teasers"><div class="section-flag"><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg><span>What’s News</span><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg></div>
 <div class="teaser"><a href="#print-3" data-go="saturday" data-id="cfbslate"><div class="sec">The Vigil</div><p>Championship Saturday: Texas–Georgia at 3 p.m., UCLA–Indiana at 7 p.m.; a 1940 Irish Christmas table; Mass prep for Advent II.</p></a></div>
 <div class="teaser"><a href="#print-6" data-go="pew" data-id="patriarchs"><div class="sec">The Pew</div><p>Pope Leo XIV assents to the removal of two Eastern Catholic patriarchs; page two: St. Sabbas, the week to the Immaculate Conception, and confession times.</p></a></div>
@@ -4744,25 +4907,25 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
 <div class="teaser"><a href="#print-10" data-go="sports" data-id="nfl"><div class="sec">Sports</div><p>Bears host Jacksonville Sunday; Blackhawks shut out 3-0 in St. Louis.</p></a></div>
 <div class="teaser"><a href="#print-11" data-go="iron" data-id="gym"><div class="sec">Iron &amp; Ink</div><p>Saturday is legs; the Word Desk keeps vigil.</p></a></div>
 </section>
-<section class="teasers"><div class="section-flag"><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg><span>Chicago weather: Patchy drizzle, high 54; rain Sunday</span><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg></div>
-<p>The National Weather Service forecasts patchy drizzle Saturday with a high near 54 and light northeast wind, then patchy fog tonight with a low around 49. Sunday brings rain, near certain, with a high near 53; Monday is mostly sunny with a high near 42. Sunrise is 7:03 a.m. and sunset 4:20 p.m.</p>
-<table class="indexes">
-<thead><tr><th data-label="Period">Period</th><th data-label="Forecast">Forecast</th><th data-label="Temp">Temp</th></tr></thead>
-<tbody>
-<tr><td class="name" data-label="Period">Today</td><td data-label="Forecast">Patchy drizzle; NE wind 5 mph</td><td data-label="Temp">Hi 54</td></tr>
-<tr><td class="name" data-label="Period">Tonight</td><td data-label="Forecast">Patchy fog</td><td data-label="Temp">Lo 49</td></tr>
-<tr><td class="name" data-label="Period">Sunday</td><td data-label="Forecast">Rain (100%); NE wind to 20 mph</td><td data-label="Temp">Hi 53</td></tr>
-<tr><td class="name" data-label="Period">Monday</td><td data-label="Forecast">Mostly sunny</td><td data-label="Temp">Hi 42</td></tr>
-</tbody></table>
-<p class="source">Source: <a href="https://forecast.weather.gov/MapClick.php?lat=41.8781&amp;lon=-87.6298" target="_blank" rel="noopener">Forecast for Chicago (grid LOT 76,73) — National Weather Service (Dec. 5, 2026)</a></p>
-<p class="source">Source: <a href="https://sunrise-sunset.org/us/chicago-il" target="_blank" rel="noopener">Sunrise and sunset, Chicago — sunrise-sunset.org (Dec. 5, 2026)</a></p>
-</section>
           </div>
 <section class="front-glance" aria-label="Today at a glance"><div class="glance-col" data-glance="weather">
 <h3>Weather</h3>
 <p class="glance-hed">Patchy drizzle, high 54; rain Sunday</p>
-<ul class="glance-list"><li><span class="name">Today</span> Patchy drizzle; NE wind 5 mph  Hi 54</li><li><span class="name">Tonight</span> Patchy fog  Lo 49</li><li><span class="name">Sunday</span> Rain (100%); NE wind to 20 mph  Hi 53</li><li><span class="name">Monday</span> Mostly sunny  Hi 42</li></ul>
+<ul class="glance-list"><li><span class="name">Today</span> Patchy drizzle; NE wind 5 mph Hi 54</li><li><span class="name">Tonight</span> Patchy fog Lo 49</li><li><span class="name">Sunday</span> Rain (100%); NE wind to 20 mph Hi 53</li></ul>
 <p class="credit"><a href="https://forecast.weather.gov/MapClick.php?lat=41.8847&amp;lon=-87.6354" target="_blank" rel="noopener">NWS downtown Chicago forecast</a>; sun: <a href="https://www.timeanddate.com/sun/usa/chicago" target="_blank" rel="noopener">timeanddate.com</a></p>
+</div><div class="glance-col" data-glance="liturgy">
+<h3>Today’s liturgy</h3>
+<ul class="glance-list">
+<li><span class="name">Novus Ordo</span> Saturday of Advent I (violet)</li>
+<li><span class="name">1962</span> Feria of Advent, III class; comm. St. Sabbas, Abbot</li>
+<li><span class="name">Readings</span> Is 30:19-21, 23-26; Ps 147; Mt 9:35–10:1, 5a, 6-8</li>
+<li><span class="name">Dec. intention</span> For single-parent families</li>
+</ul>
+<p class="credit"><a href="https://bible.usccb.org/bible/readings/120526.cfm" target="_blank" rel="noopener">USCCB daily readings</a>; intention: <a href="https://www.vaticannews.va/en/pope/news/2026-12/pope-december-prayer-intention-for-single-parent-families.html" target="_blank" rel="noopener">Pope’s Worldwide Prayer Network</a></p>
+</div><div class="glance-col" data-glance="markets">
+<h3>Markets at a glance</h3>
+<p class="caption glance-asof">Closes of Fri., Dec. 4, 2026: <a href="https://apnews.com/article/stocks-dow-nasdaq-wall-street-3bc4ddd96bd53fd0f3b81dafae86ad06" target="_blank" rel="noopener">AP</a>; oil, <a href="https://www.cnbc.com/2026/12/04/oil-prices-brent-wti.html" target="_blank" rel="noopener">CNBC</a>; gold, <a href="https://www.morningstar.com/news/dow-jones/202612046003/comex-gold-ends-the-week-321-higher-at-375640-data-talk" target="_blank" rel="noopener">Dow Jones</a>.</p>
+<ul class="glance-list"><li><span class="name">S&amp;P 500</span> <span class="val">7,297.07</span> <span class="chg">−1.47%</span></li><li><span class="name">Dow</span> <span class="val">50,760.79</span> <span class="chg">−0.77%</span></li><li><span class="name">Nasdaq</span> <span class="val">24,186.78</span> <span class="chg">−2.37%</span></li><li><span class="name">10-yr Treasury</span> <span class="val">5.02%</span> <span class="chg">−5 bp</span></li><li><span class="name">WTI crude</span> <span class="val">$83.15</span> <span class="chg">−1.43%</span></li><li><span class="name">Brent crude</span> <span class="val">$91.63</span> <span class="chg">−1.41%</span></li><li><span class="name">Gold</span> <span class="val">$3,756.40</span> <span class="chg">+0.34%</span></li></ul>
 </div></section>        </div>
       <footer class="running-foot">
         <hr class="rf-rule" />
@@ -4884,6 +5047,13 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
 <p class="source">Source: <a href="https://chicago.suntimes.com/the-watchdogs/2026/12/04/south-west-sides-full-service-grocers-supermarkets-food-desert-worse" target="_blank" rel="noopener">Three years ago, Chicago’s South Side and West Side had few full-service grocers. It’s gotten even worse now — Chicago Sun-Times / WBEZ (Dec. 4, 2026)</a></p>
 
 </article>
+<article class="story" id="read4">
+<h2>Also worth your time: a stone from the GPO in Tribune Tower <button type="button" class="ra-speak" data-ra-id="read4" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
+
+<p>“Stone mad: how masonry from Dublin’s GPO and the Walls of Derry ended up at a Chicago newspaper” (The Irish Times, Dec. 4). Frank McNally’s Irishman’s Diary traces the fragments set into the base of Tribune Tower to a 1923 request by publisher Robert McCormick, who asked his foreign correspondents for stones “about six inches square” from famous buildings, by “honourable means.” On the Tribune’s 1928 list, “The old General Post Office, Dublin” was No. 1, later described as the building used in the Easter Rising of 1916, though the paper had called the Rising “romantic futility” at the time. The collection now numbers almost 150 pieces, including one from the Walls of Derry, which McCormick’s Scots-Irish forebears had defended in 1689. McNally also notes Finley Peter Dunne’s “Mr. Dooley,” the Chicago saloon philosopher who helped change how Americans saw the Irish.</p>
+<p class="source">Source: <a href="https://www.irishtimes.com/opinion/an-irish-diary/2026/12/04/stone-mad-how-masonry-from-dublins-gpo-and-the-walls-of-derry-ended-up-at-a-chicago-newspaper/" target="_blank" rel="noopener">Stone mad: how masonry from Dublin’s GPO and the Walls of Derry ended up at a Chicago newspaper — The Irish Times (Dec. 4, 2026)</a></p>
+
+</article>
           </div>
         </div>
       <footer class="running-foot">
@@ -4917,6 +5087,10 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
 <p>Scottie Scheffler shot to the top after two rounds at the Hero World Challenge in the Bahamas at 10 under par (134), one ahead of Xander Schauffele (135), with J.J. Spaun at 8 under and Matt Fitzpatrick at 7 under. Sam Burns, Si Woo Kim and Hideki Matsuyama were tied at 6 under. Tournament host Tiger Woods was last in the 20-man field at 8 over (152).</p>
 <p class="source">Source: <a href="https://wtop.com/sports/2026/12/hero-world-challenge-scores-2/" target="_blank" rel="noopener">Hero World Challenge scores — AP via WTOP (Dec. 4, 2026)</a></p>
 <p class="source">Source: <a href="https://www.cbssports.com/golf/news/hero-world-challenge-leaderboard-2026-live-updates-tiger-woods-round-2/live/" target="_blank" rel="noopener">2026 Hero World Challenge leaderboard: Scottie Scheffler rises, Tiger Woods struggles — CBS Sports (Dec. 4, 2026)</a></p>
+<p>Scheffler followed his opening 67 with another 67, chipping in for birdie and holing a 31-foot eagle putt on the 15th, AP and CBS Sports reported; Schauffele three-putted the 18th for bogey to fall one back. J.J. Spaun came home in 29 for a 66. Tiger Woods, the tournament host, playing his first event in 867 days, remained last in the 20-man field after a 75. Scheffler and Schauffele go off in the final pairing at 11:55 a.m. Central Saturday, per GOLF.com.</p>
+<p class="source">Source: <a href="https://apnews.com/article/scheffler-tiger-woods-schauffele-hero-world-challenge-75147dc733324c21ea0f8333b2f9ff6a" target="_blank" rel="noopener">Scheffler builds a 1-shot lead at Hero World Challenge. Tiger Woods remains in last after a 75 — AP (Dec. 4, 2026)</a></p>
+<p class="source">Source: <a href="https://www.cbssports.com/golf/news/hero-world-challenge-leaderboard-2026-live-updates-tiger-woods-round-2/live/" target="_blank" rel="noopener">2026 Hero World Challenge leaderboard: Scottie Scheffler grabs lead — CBS Sports (Dec. 4, 2026)</a></p>
+<p class="source">Source: <a href="https://golf.com/news/2026-hero-world-challenge-saturday-tee-times-round-3/" target="_blank" rel="noopener">2026 Hero World Challenge Saturday tee times: Round 3 pairings — GOLF.com (Dec. 4, 2026)</a></p>
 
 </article>
 <article class="story" id="deer">
@@ -4931,6 +5105,30 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
 
 <p>No new results for Calista Joyce or the Knights this week; the team’s schedule page did not load this morning and will be checked again Monday.</p>
 <p class="source">Source: <a href="https://athletics.wartburg.edu/sports/womens-golf/schedule" target="_blank" rel="noopener">Women’s Golf Schedule — Wartburg College Athletics (2026–27)</a></p>
+
+</article>
+<article class="story" id="ausopen">
+<h2>Niemann leads Australian Open by one <button type="button" class="ra-speak" data-ra-id="ausopen" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
+
+<p>MELBOURNE — Joaquín Niemann birdied his last two holes for a 68 and an 8-under 134 at Kingston Heath, one ahead of Australia’s Marc Leishman (69) and two ahead of American Ross Steelman, Golf Today reported. Tom McKibbin, Anthony Quayle and Byeong Hun An share fourth at 5 under; Cameron John’s 64 equaled the course record. The winner receives a Masters invitation, and the top three not already exempt earn places in the 2027 Open at St Andrews.</p>
+<p class="source">Source: <a href="https://golftoday.co.uk/australian-open-2026-r2-joaquin-niemann-leads/" target="_blank" rel="noopener">Joaquín Niemann takes one-shot lead into weekend at Australian Open — Golf Today (Dec. 4, 2026)</a></p>
+
+</article>
+<article class="story" id="qschool">
+<h2>Q-School: second stage done, final stage at Sawgrass <button type="button" class="ra-speak" data-ra-id="qschool" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
+
+<p>The second stage of PGA Tour Q-School finished Friday at five sites, Golf Channel reported; Valencia (Calif.) Country Club was cut to 54 holes after torrential rain. Medalists included William Love (−18) at Kinderlou Forest in Georgia and Alex Price (−22) at Highland Oaks in Alabama. The final stage is Dec. 10–13 at TPC Sawgrass’ Dye’s Valley Course and Sawgrass Country Club in Ponte Vedra Beach, Fla.; the top five after 72 holes, excluding ties, earn PGA Tour cards and the next 40 are guaranteed Korn Ferry Tour starts.</p>
+<p class="source">Source: <a href="https://www.golfchannel.com/pga-tour/news/pga-tour-q-school-results-who-advanced-out-of-second-stage-who-didnt" target="_blank" rel="noopener">PGA Tour Q-School results: Who advanced out of second stage — Golf Channel (Dec. 4, 2026)</a></p>
+<p class="source">Source: <a href="https://www.pgatour.com/article/news/latest/2026/track-scores-2026-pga-tour-q-school-presented-by-korn-ferry-as-players-pursue-tour-cards" target="_blank" rel="noopener">Track scores: 2026 PGA Tour Q-School presented by Korn Ferry — PGA Tour (Dec. 2026)</a></p>
+
+</article>
+<article class="story" id="upland">
+<h2>Pheasants plentiful; Okoboji ice outlook good <button type="button" class="ra-speak" data-ra-id="upland" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
+
+<p>Iowa’s pheasant population is the second highest since 2015, behind only the 2025 estimate, with the best counts in the central, north-central, northwest and west-central regions, the Iowa DNR said; last year an estimated 68,000 hunters harvested more than 500,000 roosters, an economic impact of nearly $170 million. The DNR offers an apprentice license that lets a newcomer hunt under an adult mentor before taking hunter education.</p>
+<p>Andrew Carlson, the DNR fisheries biologist for northwest Iowa, predicts a very good ice-fishing season on the Okobojis if the lakes freeze, and reminds anglers to check ice safety before going out, Northwest Iowa Now reported.</p>
+<p class="source">Source: <a href="https://www.iowadnr.gov/news-release/2026-11-24/iowas-thanksgiving-pheasant-hunting-tradition" target="_blank" rel="noopener">Iowa’s Thanksgiving pheasant hunting tradition — Iowa DNR (Nov. 24, 2026)</a></p>
+<p class="source">Source: <a href="https://northwestiowanow.com/news/278872-northwest-iowa-fisheries-biologist-optimistic-about-winter-fishing/" target="_blank" rel="noopener">Northwest Iowa fisheries biologist optimistic about winter fishing — Northwest Iowa Now (Dec. 4, 2026)</a></p>
 
 </article>
           </div>
@@ -4967,18 +5165,30 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
 <p class="source">Source: <a href="https://www.vaticannews.va/en/pope/news/2026-12/pope-leo-xiv-affirms-removal-patriarchs-antioch-armenians.html" target="_blank" rel="noopener">Pope Leo XIV affirms removal of patriarchs of Antioch and of the Armenians — Vatican News (Dec. 4, 2026)</a></p>
 
 </article>
-<article class="story" id="taybeh">
-<h2>Pope voices closeness to Christians of Taybeh and Aboud <button type="button" class="ra-speak" data-ra-id="taybeh" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
+<article class="story" id="week-ahead">
+<h2>The liturgical week ahead <button type="button" class="ra-speak" data-ra-id="week-ahead" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
-<p>At Wednesday’s general audience the Pope expressed “special closeness to the Palestinian Christian communities of Taybeh and Aboud, and to the Saint Chariton monastic community, whose places of worship have been subjected in recent days to desecration and attacks motivated by racism and anti-Christian sentiment,” according to the Holy See Press Office.</p>
-<p class="source">Source: <a href="https://press.vatican.va/content/salastampa/en/bollettino/pubblico/2026/12/02/261202d.html" target="_blank" rel="noopener">General Audience: appeals — Holy See Press Office (Dec. 2, 2026)</a></p>
+<p>Sun., Dec. 6: Second Sunday of Advent. Mon., Dec. 7: St. Ambrose, bishop and doctor; evening vigil Masses for the holy day. Tue., Dec. 8: the Immaculate Conception of the Blessed Virgin Mary, a holy day of obligation (I class in 1962). Sat., Dec. 12: Our Lady of Guadalupe, a feast in the U.S. Sun., Dec. 13: Third Sunday of Advent, Gaudete Sunday (rose vestments). Wed. Dec. 16, Fri. Dec. 18 and Sat. Dec. 19: Ember Days of Advent on the 1962 calendar, traditionally days of fasting and abstinence.</p>
+<p class="source">Source: <a href="https://bible.usccb.org/bible/readings/120826.cfm" target="_blank" rel="noopener">Solemnity of the Immaculate Conception readings — USCCB (Dec. 8, 2026)</a></p>
+<p class="source">Source: <a href="https://www.cantius.org/post/ember-days-of-advent-4" target="_blank" rel="noopener">Ember Days of Advent — St. John Cantius (Dec. 2026)</a></p>
 
 </article>
-<article class="story" id="turibius">
-<h2>Telegram marks 300 years since St. Turibius’s canonization <button type="button" class="ra-speak" data-ra-id="turibius" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
+<article class="story" id="pope-week">
+<h2>Pope Leo XIV’s week, in his words <button type="button" class="ra-speak" data-ra-id="pope-week" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
-<p>Pope Leo sent a telegram for a study day at the Pontifical Gregorian University marking the 300th anniversary of the canonization of St. Turibius of Mogrovejo, the 16th-century archbishop of Lima, whom he called an “illustrious pastor,” Vatican News reported.</p>
-<p class="source">Source: <a href="https://www.vaticannews.va/en/pope/news/2026-12/pope-leo-xiv-telegram-st-toribio-de-mogrovejo-anniversary-telegr.html" target="_blank" rel="noopener">Pope Leo XIV telegram for St. Toribio de Mogrovejo anniversary — Vatican News (Dec. 4, 2026)</a></p>
+<p>Angelus, Nov. 29: “To be watchful means training ourselves to hear his voice and welcome his presence.” And: “the Lord — respectful of our freedom — does not shout or break down doors, but knocks.”</p>
+<p>General audience, Dec. 2, continuing his catechesis on the Council’s decree Unitatis Redintegratio: “the Catholic Church recognizes the ecumenical movement as the fruit of the Holy Spirit (cf. UR, 1), not as a mere ecclesial strategy.”</p>
+<p class="source">Source: <a href="https://press.vatican.va/content/salastampa/en/bollettino/pubblico/2026/11/29/261129a.html" target="_blank" rel="noopener">Angelus, First Sunday of Advent — Holy See Press Office (Nov. 29, 2026)</a></p>
+<p class="source">Source: <a href="https://www.vatican.va/content/leo-xiv/it/angelus/2026/documents/20261129-angelus.html" target="_blank" rel="noopener">Angelus, 29 novembre 2026 — vatican.va (Nov. 29, 2026)</a></p>
+<p class="source">Source: <a href="https://www.vatican.va/content/leo-xiv/en/audiences/2026/documents/20261202-udienza-generale.html" target="_blank" rel="noopener">General Audience — vatican.va (Dec. 2, 2026)</a></p>
+
+</article>
+<article class="story" id="archdiocese">
+<h2>Archdiocese of Chicago <button type="button" class="ra-speak" data-ra-id="archdiocese" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
+
+<p>Cardinal Blase Cupich, explaining the archdiocese’s lawsuit over Illinois’ assisted-suicide law, told Angelus News: “Once you begin to normalize suicide as a valid option, that sends a very chilling effect in society, especially for young people.” The Cardinal’s Christmas Concert is Sunday at 2 p.m. at Holy Family Church, 1080 W. Roosevelt Rd.; no tickets are required.</p>
+<p class="source">Source: <a href="https://angelusnews.com/news/euthanasia-bishops-cupich-hicks" target="_blank" rel="noopener">Bishops on euthanasia: Cupich, Hicks — Angelus News (Dec. 1, 2026)</a></p>
+<p class="source">Source: <a href="https://saintmike.com/event-category/archdiocesan-events/cardinals-christmas-concert/" target="_blank" rel="noopener">Cardinal’s Christmas Concert — St. Michael’s Church (Old Town) (Dec. 2026)</a></p>
 
 </article>
 <article class="story" id="unum">
@@ -5040,14 +5250,6 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
 <p>1962 Missal — Feria of Advent, III class, violet, with a commemoration of St. Sabbas, Abbot; the Mass of the First Sunday of Advent (Ad te levavi): Romans 13:11-14; Luke 21:25-33.</p>
 <p class="source">Source: <a href="https://bible.usccb.org/bible/readings/120526.cfm" target="_blank" rel="noopener">Saturday of the First Week of Advent, Lectionary 180 — USCCB (Dec. 5, 2026)</a></p>
 <p class="source">Source: <a href="https://www.divinumofficium.com/cgi-bin/missa/missa.pl?date1=12-5-2026&amp;version=Rubrics%201960%20-%201960" target="_blank" rel="noopener">Missa, Dec. 5, 2026 (1960 rubrics) — Divinum Officium (Dec. 5, 2026)</a></p>
-
-</article>
-<article class="story" id="week-ahead">
-<h2>The liturgical week ahead <button type="button" class="ra-speak" data-ra-id="week-ahead" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
-
-<p>Sun., Dec. 6: Second Sunday of Advent. Mon., Dec. 7: St. Ambrose, bishop and doctor; evening vigil Masses for the holy day. Tue., Dec. 8: the Immaculate Conception of the Blessed Virgin Mary, a holy day of obligation (I class in 1962). Sat., Dec. 12: Our Lady of Guadalupe, a feast in the U.S. Sun., Dec. 13: Third Sunday of Advent, Gaudete Sunday (rose vestments). Wed. Dec. 16, Fri. Dec. 18 and Sat. Dec. 19: Ember Days of Advent on the 1962 calendar, traditionally days of fasting and abstinence.</p>
-<p class="source">Source: <a href="https://bible.usccb.org/bible/readings/120826.cfm" target="_blank" rel="noopener">Solemnity of the Immaculate Conception readings — USCCB (Dec. 8, 2026)</a></p>
-<p class="source">Source: <a href="https://www.cantius.org/post/ember-days-of-advent-4" target="_blank" rel="noopener">Ember Days of Advent — St. John Cantius (Dec. 2026)</a></p>
 
 </article>
 <article class="story" id="confession">
@@ -5165,6 +5367,9 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
 
 <p>The Supreme Court denied a stay for Nidal Hasan, the 2009 Fort Hood gunman, clearing an execution by firing squad that would be the first U.S. military execution since 1961, Anadolu Agency reported.</p>
 <p class="source">Source: <a href="https://aa.com.tr/en/world/morning-briefing-dec-5-2026/4148543" target="_blank" rel="noopener">Morning Briefing: Dec. 5, 2026 — Anadolu Agency (Dec. 5, 2026)</a></p>
+<p>The justices’ brief, unsigned order Friday carried no noted dissents, The Washington Post reported. Hasan, a former Army psychiatrist, killed 13 people and wounded more than 30 at Fort Hood, Texas, in 2009; his execution there is scheduled for Saturday. His lawyers filed a new emergency request in district court Friday, AP reported.</p>
+<p class="source">Source: <a href="https://www.washingtonpost.com/politics/2026/12/04/supreme-court-declines-halt-fort-hood-shooters-execution-by-firing-squad/" target="_blank" rel="noopener">Supreme Court declines to halt Fort Hood shooter’s execution by firing squad — The Washington Post (Dec. 4, 2026)</a></p>
+<p class="source">Source: <a href="https://apnews.com/article/fort-hood-nidal-hasan-army-execution-shooter-supreme-court-5ff014580e581425749a95ec80ebd4a5" target="_blank" rel="noopener">Supreme Court won’t halt firing squad execution of Nidal Hasan — AP (Dec. 4, 2026)</a></p>
 
 </article>
 <article class="story" id="eu">
@@ -5172,6 +5377,29 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
 
 <p>The European Union is adopting a new package of sanctions on Russia, Anadolu Agency reported in its Saturday briefing.</p>
 <p class="source">Source: <a href="https://aa.com.tr/en/world/morning-briefing-dec-5-2026/4148543" target="_blank" rel="noopener">Morning Briefing: Dec. 5, 2026 — Anadolu Agency (Dec. 5, 2026)</a></p>
+
+</article>
+<article class="story" id="kennedy">
+<h2>Judge lets Kennedy Center close for renovation, bars renaming <button type="button" class="ra-speak" data-ra-id="kennedy" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
+
+<p>WASHINGTON — U.S. District Judge Christopher Cooper on Friday partly lifted his May injunction, allowing the Kennedy Center’s board to close the main building for about two years of renovation, AP and NPR reported. Cooper cited the center’s “poor financial condition” and safety hazards, including overhead soffit panels a consultant said need immediate replacement, ABC News reported. The rest of the injunction stands: the center cannot be renamed without Congress, and the board must disclose in advance any change to its construction plans. The suit was brought by Rep. Joyce Beatty, D-Ohio.</p>
+<p class="source">Source: <a href="https://apnews.com/article/kennedy-center-donald-trump-07ed3d23ac606f03d5d3395ed42899c1" target="_blank" rel="noopener">Judge allows Trump to close — but not immediately demolish — Kennedy Center — AP (Dec. 4, 2026)</a></p>
+<p class="source">Source: <a href="https://www.npr.org/2026/12/04/nx-s1-6065248/kennedy-center-closure-renovations" target="_blank" rel="noopener">Kennedy Center’s main building can close for renovation, federal court says — NPR (Dec. 4, 2026)</a></p>
+<p class="source">Source: <a href="https://storage.courtlistener.com/recap/gov.uscourts.dcd.287972/gov.uscourts.dcd.287972.124.0_1.pdf" target="_blank" rel="noopener">Order, Beatty v. Trump, No. 25-cv-4480 — U.S. District Court for D.C., via CourtListener (Dec. 4, 2026)</a></p>
+
+</article>
+<article class="story" id="maine">
+<h2>Justices decline to block Maine school vaccine rule <button type="button" class="ra-speak" data-ra-id="maine" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
+
+<p>The Supreme Court on Thursday turned down an emergency request from Maine father James Childs and the group We The Patriots USA to let his son attend school without the state’s required vaccinations, SCOTUSblog reported. Justices Samuel Alito and Neil Gorsuch would have granted relief as to Childs. Childs objects on religious grounds because, he says, some vaccines were developed with cell lines derived from aborted fetuses; Maine repealed its religious exemption in 2019. The case continues in the lower courts.</p>
+<p class="source">Source: <a href="https://www.scotusblog.com/2026/12/court-declines-to-block-enforcement-of-school-vaccine-requirement/" target="_blank" rel="noopener">Court declines to block enforcement of school vaccine requirement — SCOTUSblog (Dec. 3, 2026)</a></p>
+
+</article>
+<article class="story" id="stocks">
+<h2>House GOP widens stock-trading bill; vote expected next week <button type="button" class="ra-speak" data-ra-id="stocks" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
+
+<p>House Administration Chair Bryan Steil, R-Wis., on Friday unveiled a revised bill that would bar the president, vice president and Supreme Court justices, as well as members of Congress and their spouses and dependents, from buying individual stocks, Roll Call reported. Sales would be allowed with public notice seven to 14 days in advance, with fines of $2,000 or 10% of the transaction. A rival measure from Reps. Anna Paulina Luna and Brian Fitzpatrick would also cover Cabinet secretaries and prediction markets; Democrats want full divestiture.</p>
+<p class="source">Source: <a href="https://rollcall.com/2026/12/04/republicans-roll-out-broader-stock-trading-proposal/" target="_blank" rel="noopener">Republicans roll out broader stock-trading proposal — Roll Call (Dec. 4, 2026)</a></p>
 
 </article>
           </div>
@@ -5294,6 +5522,29 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
 <p class="source">Source: <a href="https://www.cbssports.com/college-football/news/conference-championship-schedule-2026-tv-channels-streaming-saturday-kickoff-times/" target="_blank" rel="noopener">Conference championship schedule 2026 — CBS Sports (Dec. 2026)</a></p>
 
 </article>
+<article class="story" id="b1g">
+<h2>Big Ten title: No. 10 Indiana vs. No. 15 UCLA tonight <button type="button" class="ra-speak" data-ra-id="b1g" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
+
+<p>Indiana and UCLA meet at 7 p.m. Central on FOX at Lucas Oil Stadium in Indianapolis, with an automatic College Football Playoff bid to the winner; both teams lean on their defenses, AP reported. Indiana is led by quarterback Josh Hoover, and UCLA plays without injured starter Nico Iamaleava, CBS Sports reported.</p>
+<p class="source">Source: <a href="https://apnews.com/article/indiana-hoosiers-ucla-bruins-big-ten-a7ab99ce34ca72ea92c0bf52c9deaba1" target="_blank" rel="noopener">No. 10 Indiana, No. 15 UCLA will lean on defensive strengths in the Big Ten championship game — AP (Dec. 2026)</a></p>
+<p class="source">Source: <a href="https://www.cbssports.com/college-football/news/2026-big-ten-championship-game-indiana-ucla/" target="_blank" rel="noopener">2026 Big Ten Championship Game: Indiana to face UCLA with CFP bid at stake — CBS Sports (Dec. 2026)</a></p>
+
+</article>
+<article class="story" id="tnf">
+<h2>Chiefs edge Rams 17-10 on Thursday night <button type="button" class="ra-speak" data-ra-id="tnf" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
+
+<p>Kenneth Walker ran for the go-ahead touchdown with 10:55 to play and Patrick Mahomes threw for 315 yards as Kansas City (9-3) snapped the Rams’ five-game winning streak, AP reported. The Rams fell to 7-5.</p>
+<p class="source">Source: <a href="https://www.espn.com/nfl/recap/_/gameId/401873096" target="_blank" rel="noopener">Kenneth Walker’s 4th-quarter TD run and a strong defense send Chiefs to 17-10 win over Rams — AP via ESPN (Dec. 4, 2026)</a></p>
+
+</article>
+<article class="story" id="hoops">
+<h2>College hoops: Loyola routs Augustana; how Coleman closed out Purdue <button type="button" class="ra-speak" data-ra-id="hoops" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
+
+<p>Loyola beat Augustana (Ill.) 86-46 on Friday; Ryan Agarwal scored 13, and Elias Rapieque and Chris Jeffrey had 11 apiece, per Loyola athletics. At Iowa, the Des Moines Register broke down Ty’Reek Coleman’s second half in the Hawkeyes’ 67-66 win at Purdue on Dec. 1: all 19 of his points came after halftime, including Iowa’s final eight, as Ben McCollum went to small lineups and hunted switches.</p>
+<p class="source">Source: <a href="https://loyolaramblers.com/news/2026/12/4/mens-basketball-team-effort-leads-ramblers-past-vikings.aspx" target="_blank" rel="noopener">Team effort leads Ramblers past Vikings — Loyola Athletics (Dec. 4, 2026)</a></p>
+<p class="source">Source: <a href="https://www.desmoinesregister.com/story/sports/college/iowa/basketball-men/2026/12/04/iowa-mens-basketball-tyreek-coleman-ben-mccollum-hawkeyes-purdue/93020464007/" target="_blank" rel="noopener">A closer look at Ty’Reek Coleman’s takeover in Iowa’s win at Purdue — Des Moines Register (Dec. 4, 2026)</a></p>
+
+</article>
           </div>
         </div>
       <footer class="running-foot">
@@ -5362,20 +5613,6 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
 <p class="source">Source: <a href="https://commons.wikimedia.org/wiki/File:Presidential_Proclamation_2065_of_December_5,_1933,_in_which_President_Franklin_D._Roosevelt_announces_the_Repeal_of_Prohibition._-_DPLA_-_5dd923e49dc0181d2abc5699b7b00ac1_(page_1).jpg" target="_blank" rel="noopener">Presidential Proclamation 2065 of December 5, 1933 — U.S. National Archives via Wikimedia Commons (Dec. 5, 1933)</a></p>
 
 </article>
-<aside class="desk-box" id="between-sets">
-<h3>Between sets: reading guide</h3>
-<p>Each rest is paired with a section of the paper:</p>
-<ul>
-<li><strong>Squats — <a href="#print-2" data-go="front">page 2</a>.</strong> Front page: Employers cut 6,000 jobs in November; unemployment slips to 4.0%</li>
-<li><strong>Romanian Deadlift — <a href="#print-3" data-go="saturday">page 3</a>.</strong> The Vigil: Conference championship Saturday</li>
-<li><strong>Lunges — <a href="#print-4" data-go="longread">page 4</a>.</strong> The Long Read: If you only read 3</li>
-<li><strong>Glute Kickback — <a href="#print-5" data-go="field">page 5</a>.</strong> Field &amp; Fairway: Scheffler leads Hero World Challenge at 10 under</li>
-<li><strong>Single Leg Calf Raise — <a href="#print-6" data-go="pew">page 6</a>.</strong> The Pew: Pope Leo XIV assents to removal of two Eastern Catholic patriarchs</li>
-<li><strong>Planks — <a href="#print-8" data-go="headlines">page 8</a>.</strong> Headlines: U.S. F-16 goes down near Strait of Hormuz; pilot rescued</li>
-<li><strong>Cardio — <a href="#print-9" data-go="business">page 9</a>.</strong> Business: Stocks slide after weak jobs report</li>
-<li><strong>Extra set — <a href="#print-10" data-go="sports">page 10</a>.</strong> Sports: Blackhawks shut out 3-0 in St. Louis</li>
-</ul>
-</aside>
           </div>
         </div>
       <footer class="running-foot">
@@ -5405,27 +5642,17 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
 <img src="../assets/img-60fb6320a56085f5.svg" alt="Peanuts comic strip for December 5, 2026 (a 1979 strip). Lucy asks Linus, “How would you like to see a list of things I want for Christmas?” Linus answers, “Absolutely not! I want my gift to you this year to be a complete and delightful surprise.” Lucy, sniffling, says, “What a lovely generous thought…” Linus, flopping back onto his beanbag: “Off the ol’ hookeroo!”" width="600" height="149" />
 <p class="credit">Charles M. Schulz, Peanuts, Dec. 5, 2026 (a reprint of a 1979 strip). © Peanuts Worldwide LLC, distributed by Andrews McMeel, via ArcaMax. <a href="https://www.arcamax.com/thefunnies/peanuts/" target="_blank" rel="noopener">arcamax.com/thefunnies/peanuts</a></p>
 </div>
-<div class="comic comic-dilbert break-out" id="comic-dilbert">
-  <h3 class="kicker">Classic Dilbert</h3>
-  <p class="caption">Four consecutive strips from the newspaper archive, in chronological order, originally published April 24–27, 1989. Dilbert ran from April 16, 1989, through March 12, 2023.</p>
-  <figure class="dilbert-strip">
-    <img src="https://assets.amuniversal.com/3d2fdaa0979e012f2fe400163e41dd5b" alt="Dilbert comic strip by Scott Adams, Monday, April 24, 1989" width="1200" height="368" referrerpolicy="no-referrer" decoding="async" onerror="this.removeAttribute('src');this.style.display='none';this.classList.add('is-missing');" />
-    <figcaption class="credit"><a class="strip-date" href="https://dilbert-viewer.herokuapp.com/1989-04-24" target="_blank" rel="noopener">Monday, April 24, 1989</a> — Dilbert by Scott Adams.</figcaption>
-  </figure>
-  <figure class="dilbert-strip">
-    <img src="https://assets.amuniversal.com/3d8d6a70979e012f2fe400163e41dd5b" alt="Dilbert comic strip by Scott Adams, Tuesday, April 25, 1989" width="1200" height="368" referrerpolicy="no-referrer" decoding="async" onerror="this.removeAttribute('src');this.style.display='none';this.classList.add('is-missing');" />
-    <figcaption class="credit"><a class="strip-date" href="https://dilbert-viewer.herokuapp.com/1989-04-25" target="_blank" rel="noopener">Tuesday, April 25, 1989</a> — Dilbert by Scott Adams.</figcaption>
-  </figure>
-  <figure class="dilbert-strip">
-    <img src="https://assets.amuniversal.com/3cd192f0979e012f2fe400163e41dd5b" alt="Dilbert comic strip by Scott Adams, Wednesday, April 26, 1989" width="1200" height="368" referrerpolicy="no-referrer" decoding="async" onerror="this.removeAttribute('src');this.style.display='none';this.classList.add('is-missing');" />
-    <figcaption class="credit"><a class="strip-date" href="https://dilbert-viewer.herokuapp.com/1989-04-26" target="_blank" rel="noopener">Wednesday, April 26, 1989</a> — Dilbert by Scott Adams.</figcaption>
-  </figure>
-  <figure class="dilbert-strip">
-    <img src="https://assets.amuniversal.com/3bbf2cb0979e012f2fe400163e41dd5b" alt="Dilbert comic strip by Scott Adams, Thursday, April 27, 1989" width="1200" height="368" referrerpolicy="no-referrer" decoding="async" onerror="this.removeAttribute('src');this.style.display='none';this.classList.add('is-missing');" />
-    <figcaption class="credit"><a class="strip-date" href="https://dilbert-viewer.herokuapp.com/1989-04-27" target="_blank" rel="noopener">Thursday, April 27, 1989</a> — Dilbert by Scott Adams.</figcaption>
-  </figure>
-</div>
+<div class="comic break-out" id="comic-pickles">
+<h3 class="kicker">Pickles</h3>
 
+<img src="../assets/img-935e9fd2b794f534.svg" alt="Pickles comic strip for December 5, 2026. A visitor tells Opal, “I love coming to your home in the holidays, Opal. It’s filled with the smells of gingerbread, peppermint and sugar cookies! You’ve really been busy, haven’t you?” Opal says, “Not really. Nowadays, I just spray it all out of a can,” and sprays an air freshener over the cat." width="600" height="186" />
+<p class="credit">Brian Crane, Pickles, Dec. 5, 2026. Washington Post Writers Group, distributed by Andrews McMeel Syndication, via ArcaMax. <a href="https://www.arcamax.com/thefunnies/pickles/" target="_blank" rel="noopener">arcamax.com/thefunnies/pickles</a></p>
+</div>
+<div class="comic break-out" id="comic-calvin">
+<h3 class="kicker">Calvin and Hobbes</h3>
+<img src="../assets/img-6fa6e75d3cd2e2fe.svg" alt="Calvin and Hobbes comic strip for December 5, 2026 (a 1986 rerun). Calvin, at the mailbox with Hobbes, says, “Look, I got a letter I’m supposed to copy and send to 20 people for good luck.” Hobbes says, “It’s a chain letter.” Calvin reads, “It says, ‘A man in Denver made 20 copies and the next day he got a raise. A man in Seattle broke the chain and he went bald.’” Calvin scoffs, “Ha! You believe that? These letters are for superstitious nincompoops. Throw it away.” Hobbes reads on: “…and a dumb kid like you listened to a friend and got run over by a cement mixer.”" width="900" height="289" />
+<p class="credit">Calvin and Hobbes by Bill Watterson, <a href="https://www.gocomics.com/calvinandhobbes/2026/12/05" target="_blank" rel="noopener">Dec. 5, 2026</a> (a daily rerun). Distributed by Andrews McMeel Syndication, via GoComics.</p>
+</div>
           </div>
         </div>
       <footer class="running-foot">
@@ -5448,17 +5675,27 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
         <nav class="section-runner" aria-label="Sections in this edition"><span>Front</span><span>The Vigil</span><span>The Long Read</span><span>Field & Fairway</span><span>The Pew</span><span>Headlines</span><span>Business</span><span>Sports</span><span>Iron & Ink</span><span class="is-here">Comics</span></nav>
       </header>        <div class="page-body">
           <div class="page-flow">
-<div class="comic break-out" id="comic-pickles">
-<h3 class="kicker">Pickles</h3>
+<div class="comic comic-dilbert break-out" id="comic-dilbert">
+  <h3 class="kicker">Classic Dilbert</h3>
+  <p class="caption">Four consecutive strips from the newspaper archive, in chronological order, originally published April 24–27, 1989. Dilbert ran from April 16, 1989, through March 12, 2023.</p>
+  <figure class="dilbert-strip">
+    <img src="https://assets.amuniversal.com/3d2fdaa0979e012f2fe400163e41dd5b" alt="Dilbert comic strip by Scott Adams, Monday, April 24, 1989" width="1200" height="368" referrerpolicy="no-referrer" decoding="async" onerror="this.removeAttribute('src');this.style.display='none';this.classList.add('is-missing');" />
+    <figcaption class="credit"><a class="strip-date" href="https://dilbert-viewer.herokuapp.com/1989-04-24" target="_blank" rel="noopener">Monday, April 24, 1989</a> — Dilbert by Scott Adams.</figcaption>
+  </figure>
+  <figure class="dilbert-strip">
+    <img src="https://assets.amuniversal.com/3d8d6a70979e012f2fe400163e41dd5b" alt="Dilbert comic strip by Scott Adams, Tuesday, April 25, 1989" width="1200" height="368" referrerpolicy="no-referrer" decoding="async" onerror="this.removeAttribute('src');this.style.display='none';this.classList.add('is-missing');" />
+    <figcaption class="credit"><a class="strip-date" href="https://dilbert-viewer.herokuapp.com/1989-04-25" target="_blank" rel="noopener">Tuesday, April 25, 1989</a> — Dilbert by Scott Adams.</figcaption>
+  </figure>
+  <figure class="dilbert-strip">
+    <img src="https://assets.amuniversal.com/3cd192f0979e012f2fe400163e41dd5b" alt="Dilbert comic strip by Scott Adams, Wednesday, April 26, 1989" width="1200" height="368" referrerpolicy="no-referrer" decoding="async" onerror="this.removeAttribute('src');this.style.display='none';this.classList.add('is-missing');" />
+    <figcaption class="credit"><a class="strip-date" href="https://dilbert-viewer.herokuapp.com/1989-04-26" target="_blank" rel="noopener">Wednesday, April 26, 1989</a> — Dilbert by Scott Adams.</figcaption>
+  </figure>
+  <figure class="dilbert-strip">
+    <img src="https://assets.amuniversal.com/3bbf2cb0979e012f2fe400163e41dd5b" alt="Dilbert comic strip by Scott Adams, Thursday, April 27, 1989" width="1200" height="368" referrerpolicy="no-referrer" decoding="async" onerror="this.removeAttribute('src');this.style.display='none';this.classList.add('is-missing');" />
+    <figcaption class="credit"><a class="strip-date" href="https://dilbert-viewer.herokuapp.com/1989-04-27" target="_blank" rel="noopener">Thursday, April 27, 1989</a> — Dilbert by Scott Adams.</figcaption>
+  </figure>
+</div>
 
-<img src="../assets/img-935e9fd2b794f534.svg" alt="Pickles comic strip for December 5, 2026. A visitor tells Opal, “I love coming to your home in the holidays, Opal. It’s filled with the smells of gingerbread, peppermint and sugar cookies! You’ve really been busy, haven’t you?” Opal says, “Not really. Nowadays, I just spray it all out of a can,” and sprays an air freshener over the cat." width="600" height="186" />
-<p class="credit">Brian Crane, Pickles, Dec. 5, 2026. Washington Post Writers Group, distributed by Andrews McMeel Syndication, via ArcaMax. <a href="https://www.arcamax.com/thefunnies/pickles/" target="_blank" rel="noopener">arcamax.com/thefunnies/pickles</a></p>
-</div>
-<div class="comic break-out" id="comic-calvin">
-<h3 class="kicker">Calvin and Hobbes</h3>
-<img src="../assets/img-6fa6e75d3cd2e2fe.svg" alt="Calvin and Hobbes comic strip for December 5, 2026 (a 1986 rerun). Calvin, at the mailbox with Hobbes, says, “Look, I got a letter I’m supposed to copy and send to 20 people for good luck.” Hobbes says, “It’s a chain letter.” Calvin reads, “It says, ‘A man in Denver made 20 copies and the next day he got a raise. A man in Seattle broke the chain and he went bald.’” Calvin scoffs, “Ha! You believe that? These letters are for superstitious nincompoops. Throw it away.” Hobbes reads on: “…and a dumb kid like you listened to a friend and got run over by a cement mixer.”" width="900" height="289" />
-<p class="credit">Calvin and Hobbes by Bill Watterson, <a href="https://www.gocomics.com/calvinandhobbes/2026/12/05" target="_blank" rel="noopener">Dec. 5, 2026</a> (a daily rerun). Distributed by Andrews McMeel Syndication, via GoComics.</p>
-</div>
           </div>
         </div>
       <footer class="running-foot">
