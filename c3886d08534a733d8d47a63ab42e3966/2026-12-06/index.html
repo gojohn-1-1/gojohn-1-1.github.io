@@ -3593,13 +3593,35 @@ figure.story-toon img, figure.story-photo img {
 
 /* Per-article recorded-listen buttons (not the old always-visible control bar).
    The earlier .ra-speak { display:none } rules hide the legacy bar; these
-   buttons sit on each article heading and should remain visible on screen. */
+   buttons sit on each article heading and should remain visible on screen.
+   They are taken out of the heading's line-wrap (t437u) so a button that
+   does not fit on the last line cannot open a blank line between the
+   headline and the body. */
+.paper article h2,
+.paper article h3 {
+  position: relative;
+  padding-right: 1.3em;
+}
 .paper article .ra-speak {
   display: inline-flex !important;
+  position: absolute;
+  top: 0.15em;
+  right: 0;
+  margin-left: 0;
 }
 .paper article .ra-speak svg { display: block; }
 @media print {
-  .ra-speak { display: none !important; }
+  .paper article .ra-speak,
+  .paper article button.ra-speak,
+  .ra-speak,
+  button.ra-speak {
+    display: none !important;
+    visibility: hidden !important;
+  }
+  .paper article h2,
+  .paper article h3 {
+    padding-right: 0;
+  }
 }
 
 /* ---------- Gym Day: one compact newspaper box (Iron & Ink) ----------
@@ -5115,19 +5137,13 @@ article.item-roundup > p.source { margin-top: 0.35em; }
 
 </article>
 <article class="story" id="homily">
-<h2>Homily Notes: ‘the beginning of a new story’ <button type="button" class="ra-speak" data-ra-id="homily" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
+<h2>Homily Notes: ‘the beginning of the gospel’ <button type="button" class="ra-speak" data-ra-id="homily" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
-<p>Pope Leo XIV, at the Angelus in St. Peter’s Square today, took up the first word of this Sunday’s Gospel, “beginning.” Verbatim excerpts from the Holy See’s English text:</p>
+<p>The first line of this Sunday’s Gospel, Mark 1:1, is “The beginning of the gospel of Jesus Christ the Son of God.” St. Irenaeus, writing on that opening, ties the beginning to the prophets. Verbatim, from Against Heresies, Book III, chapter 10, in the Ante-Nicene Fathers translation on New Advent:</p>
 <figure class="story-photo">
 <img src="../assets/img-532f80ad2de833e2.svg" alt="A crowded landscape painting of Saint John the Baptist preaching to a large gathering in a wooded valley." width="1280" height="761" />
 <figcaption><span class="cutline">“The Sermon of Saint John the Baptist,” painted by Pieter Bruegel the Elder in 1566.</span><span class="credit"><a href="https://commons.wikimedia.org/wiki/File:Pieter_Bruegel_the_Elder_-_The_Sermon_of_Saint_John_the_Baptist_-_Google_Art_Project.jpg" target="_blank" rel="noopener">Wikimedia Commons, Pieter Bruegel the Elder (public domain; Google Art Project)</a></span></figcaption>
 </figure>
-<blockquote class="quote">Yet there is a deeper meaning to the word “beginning,” one that concerns the person of Jesus Christ, the Son of God. He is the beginning of a new story, and preparing for his birth means recognizing that the world is transformed by welcoming him.<cite>— Pope Leo XIV, Angelus, Dec. 6, 2026</cite></blockquote>
-<blockquote class="quote">How many new beginnings we are awaiting! May peace begin where there is none, may justice begin where it has been suppressed, and may love begin where it has been lost.<cite>— Pope Leo XIV, Angelus, Dec. 6, 2026</cite></blockquote>
-<blockquote class="quote">The first condition for the Lord to come and dwell in my life is that I recognize my need for him: that I am the sick one and he is the physician, that I am the blind one and he is the light, that I am the sinner and he is infinite mercy.<cite>— Pope Leo XIV, Angelus, Dec. 6, 2026</cite></blockquote>
-<p class="source">Source: <a href="https://www.vatican.va/content/leo-xiv/en/angelus/2026/documents/20261206-angelus.html" target="_blank" rel="noopener">Angelus, 6 December 2026 — Holy See (Dec. 6, 2026)</a></p>
-<p class="source">Source: <a href="https://www.vaticannews.va/en/pope/news/2026-12/pope-at-angelus-jesus-christ-is-the-beginning-of-a-new-story.html" target="_blank" rel="noopener">Pope at Angelus: Jesus Christ is the beginning of a new story — Vatican News (Dec. 6, 2026)</a></p>
-<p>St. Irenaeus, writing on the opening of Mark, ties that “beginning” to the prophets. Verbatim, from Against Heresies, Book III, chapter 10, in the Ante-Nicene Fathers translation on New Advent:</p>
 <blockquote class="quote">Plainly does the commencement of the Gospel quote the words of the holy prophets, and point out Him at once, whom they confessed as God and Lord.<cite>— St. Irenaeus, Against Heresies III.10</cite></blockquote>
 <p class="source">Source: <a href="https://www.newadvent.org/fathers/0103310.htm" target="_blank" rel="noopener">Against Heresies, Book III, Chapter 10 — New Advent / Ante-Nicene Fathers</a></p>
 <p>On the same Year B readings, Dec. 10, 2023, Pope Francis described John as “the voice of one crying in the desert.” Verbatim excerpts from the Holy See’s English text of that Angelus:</p>
@@ -5138,6 +5154,7 @@ article.item-roundup > p.source { margin-top: 0.35em; }
 <p>Bishop Robert Barron’s Gospel reflection on these Year B readings, first published Dec. 10, 2023, takes up Mark’s first line. Verbatim excerpts:</p>
 <blockquote class="quote">Mark’s Greek term euangelion, which we render as “good news,” was a word that was typically used to describe an imperial victory.<cite>— Bishop Robert Barron, Word on Fire</cite></blockquote>
 <blockquote class="quote">The opening line of the Gospel of Mark is a direct challenge to Rome: Jesus Christ, not Caesar nor any of his descendants, is Lord.<cite>— Bishop Robert Barron, Word on Fire</cite></blockquote>
+<p class="source">Source: <a href="https://www.wordonfire.org/reflections/advent/b-advent-wk2-sunday/" target="_blank" rel="noopener">Gospel Reflection — Sunday, December 10, 2023 — Bishop Robert Barron, Word on Fire (Dec. 10, 2023)</a></p>
 
 </article>
 </div>
@@ -5513,32 +5530,31 @@ article.item-roundup > p.source { margin-top: 0.35em; }
 <article class="story" id="weekview">
 <h2>The Week Ahead in Sports <button type="button" class="ra-speak" data-ra-id="weekview" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
-<p>Times are Central. Hockey times are converted from the NHL’s Eastern times. The Line column shows a verified point spread, puck line or moneyline where one has been posted, as of Dec. 6, 2026; an em dash marks a game with no posted line.</p>
+<p>Times are Central. Hockey times are converted from the NHL’s Eastern times. The Line column shows a verified point spread, puck line or moneyline where one has been posted, as of Dec. 4, 2026; an em dash marks a game with no posted line.</p>
 <table class="indexes is-wide sports-viewing">
 <thead><tr><th data-label="When (CT)">When (CT)</th><th data-label="Game">Game</th><th data-label="TV">TV</th><th class="num" data-label="Line">Line</th><th data-label="Note">Note</th></tr></thead>
 <tbody>
 <tr><td class="name" data-label="When (CT)">Today 11 a.m.</td><td data-label="Game">CFP Selection Show</td><td data-label="TV">ESPN</td><td class="num" data-label="Line">—</td><td data-label="Note">Field revealed in first half hour</td></tr>
 <tr><td class="name" data-label="When (CT)">Today noon</td><td data-label="Game">Jacksonville at Chicago</td><td data-label="TV">FOX</td><td class="num" data-label="Line">Bears −3</td><td data-label="Note">Soldier Field</td></tr>
-<tr><td class="name" data-label="When (CT)">Today 6 p.m.</td><td data-label="Game">Oilers at Blackhawks</td><td data-label="TV">—</td><td class="num" data-label="Line">Oilers −1.5</td><td data-label="Note"><a href="#">Chicago</a></td></tr>
+<tr><td class="name" data-label="When (CT)">Today 6 p.m.</td><td data-label="Game">Oilers at Blackhawks</td><td data-label="TV">—</td><td class="num" data-label="Line">—</td><td data-label="Note"><a href="#">Chicago</a></td></tr>
 <tr><td class="name" data-label="When (CT)">Mon. 6 p.m.</td><td data-label="Game">No. 19 Indiana at Iowa</td><td data-label="TV">FS1</td><td class="num" data-label="Line">—</td><td data-label="Note">Gold Out, Carver-Hawkeye</td></tr>
-<tr><td class="name" data-label="When (CT)">Mon. 7:15 p.m.</td><td data-label="Game">Cowboys at Seahawks</td><td data-label="TV">ESPN</td><td class="num" data-label="Line">Seahawks −7</td><td data-label="Note">Seattle</td></tr>
+<tr><td class="name" data-label="When (CT)">Mon. 7:15 p.m.</td><td data-label="Game">Cowboys at Seahawks</td><td data-label="TV">ESPN</td><td class="num" data-label="Line">—</td><td data-label="Note">Seattle</td></tr>
 <tr><td class="name" data-label="When (CT)">Tue. 6:30 p.m.</td><td data-label="Game">Blackhawks at Penguins</td><td data-label="TV">—</td><td class="num" data-label="Line">—</td><td data-label="Note">Pittsburgh</td></tr>
 <tr><td class="name" data-label="When (CT)">Tue. 7 p.m.</td><td data-label="Game">Oilers at Wild</td><td data-label="TV">—</td><td class="num" data-label="Line">—</td><td data-label="Note">Minnesota</td></tr>
 <tr><td class="name" data-label="When (CT)">Thu. 6 p.m.</td><td data-label="Game">Iowa State at Iowa</td><td data-label="TV">FS1</td><td class="num" data-label="Line">—</td><td data-label="Note">Carver-Hawkeye</td></tr>
 <tr><td class="name" data-label="When (CT)">Thu. 6 p.m.</td><td data-label="Game">Blackhawks at Jets</td><td data-label="TV">—</td><td class="num" data-label="Line">—</td><td data-label="Note">Winnipeg</td></tr>
-<tr><td class="name" data-label="When (CT)">Sat. 2 p.m.</td><td data-label="Game">Army vs. Navy</td><td data-label="TV">CBS</td><td class="num" data-label="Line">Army −1.5</td><td data-label="Note">MetLife Stadium</td></tr>
+<tr><td class="name" data-label="When (CT)">Sat. 2 p.m.</td><td data-label="Game">Army vs. Navy</td><td data-label="TV">CBS</td><td class="num" data-label="Line">—</td><td data-label="Note">MetLife Stadium</td></tr>
 <tr><td class="name" data-label="When (CT)">Sat. 6 p.m.</td><td data-label="Game">Utah at Blackhawks</td><td data-label="TV">—</td><td class="num" data-label="Line">—</td><td data-label="Note"><a href="#">Chicago</a></td></tr>
 </tbody></table>
 
 </article>
 <article class="story" id="cfb">
-<h2>Iowa and Indiana are in the playoff; Hawkeyes go to Tennessee <button type="button" class="ra-speak" data-ra-id="cfb" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
+<h2>College football: playoff field revealed today; Iowa and Notre Dame projected in <button type="button" class="ra-speak" data-ra-id="cfb" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
-<p>The College Football Playoff committee released its 12-team field on Sunday, the last 12-team bracket before the field expands to 24 next season, ESPN reported. Georgia (12-1), Utah (13-0), Notre Dame (11-1) and Wake Forest (12-1) received first-round byes as seeds 1 through 4. Iowa (10-2) is the No. 11 seed and will play at No. 6 Tennessee at 11 a.m. Central on Saturday, Dec. 19, on ABC and ESPN; the winner meets No. 3 Notre Dame in the Cotton Bowl on Jan. 1, NCAA.com and Tennessee Athletics said.</p>
-<p>Indiana (11-2), which beat UCLA 31-21 for the Big Ten title on Saturday, is the No. 9 seed and visits No. 8 BYU at 7 p.m. Central on Friday, Dec. 18, on ESPN; the winner plays No. 1 Georgia in the Peach Bowl. Boise State (11-2) received the Group of Six automatic bid as the No. 12 seed and will play at No. 5 Texas. USC, ranked No. 12 by the committee, was the first team left out.</p>
-<p class="source">Source: <a href="https://www.ncaa.com/news/football/article/2026-12-06/college-football-playoff-bracket-schedule-rankings-seeds" target="_blank" rel="noopener">College Football Playoff bracket, schedule, rankings, seeds — NCAA.com (Dec. 6, 2026)</a></p>
-<p class="source">Source: <a href="https://www.espn.com/college-football/story/_/id/50702058/cfp-2026-final-committee-ranking-bracket" target="_blank" rel="noopener">Who’s going to the playoff? CFP committee’s final ranking and bracket — ESPN (Dec. 6, 2026)</a></p>
-<p class="source">Source: <a href="https://utsports.com/news/2026/12/6/football-playoff-neyland-6-vols-to-host-11-iowa-in-orange-out-cfp-first-round-dec-19" target="_blank" rel="noopener">Playoff Neyland: No. 6 Vols to host No. 11 Iowa in first round Dec. 19 — University of Tennessee Athletics (Dec. 6, 2026)</a></p>
+<p>The 12-team field is revealed during the CFP Selection Show at 11 a.m. Central on ESPN. CBS Sports projects Iowa and Indiana from the Big Ten, Notre Dame as an at-large team, and Boise State as the top Group of Five champion; ESPN’s Dec. 5 projection has Notre Dame at No. 3 with a first-round bye and No. 11 Iowa at No. 6 Tennessee. Iowa State is not projected for the playoff. Indiana beat UCLA 31-21 for the Big Ten title on Saturday.</p>
+<p class="source">Source: <a href="https://www.espn.com/college-football/story/_/id/50692840/projecting-final-2026-playoff-top-12" target="_blank" rel="noopener">Projecting the final College Football Playoff field — ESPN (Dec. 5, 2026)</a></p>
+<p class="source">Source: <a href="https://www.cbssports.com/college-football/news/college-football-playoff-selection-show-stream-watch-tv-channel-time/" target="_blank" rel="noopener">College Football Playoff selection show: what to know — CBS Sports (Dec. 5, 2026)</a></p>
+<p class="source">Source: <a href="https://apnews.com/article/indiana-hooosiers-ucla-bruins-score-big-ten-cb816f99437be8484a11a72d8d14978a" target="_blank" rel="noopener">No. 10 Indiana takes playoff spot with 31-21 win over UCLA — AP (Dec. 5, 2026)</a></p>
 
 </article>
 <article class="story" id="mlb">
@@ -5561,9 +5577,8 @@ article.item-roundup > p.source { margin-top: 0.35em; }
 <article class="story" id="mbb">
 <h2>No. 19 Indiana visits Iowa Monday <button type="button" class="ra-speak" data-ra-id="mbb" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
-<p>Iowa (6-2, 1-0 Big Ten) hosts unbeaten No. 19 Indiana (10-0) at 6 p.m. Monday in a Gold Out at Carver-Hawkeye Arena, on FS1; Indiana’s first true road game of the season, Iowa and IU Athletics said.</p>
-<p class="source">Source: <a href="https://hawkeyesports.com/news/2026/12/04/mbb-notes-hawkeyes-host-no-19-indiana-in-monday-gold-out" target="_blank" rel="noopener">Hawkeyes host No. 19 Indiana in Monday Gold Out — Iowa Athletics (Dec. 4, 2026)</a></p>
-<p class="source">Source: <a href="https://iuhoosiers.com/news/2026/12/6/mens-basketball-indiana-basketball-game-notes-game-11-at-iowa" target="_blank" rel="noopener">Indiana basketball game notes, at Iowa — Indiana University Athletics (Dec. 6, 2026)</a></p>
+<p>Iowa (6-2, 1-0 Big Ten) hosts unbeaten No. 19 Indiana (10-0, 1-0) at 6 p.m. Monday at Carver-Hawkeye Arena in a Gold Out, on FS1, Iowa Athletics said in notes issued Dec. 4. The Hawkeyes have won four in a row and face their first ranked opponent of the season after a 67-66 victory at Purdue on Dec. 1, when Ty’Reek Coleman hit the winning shot with 3.6 seconds left, Iowa’s first win at Mackey Arena since 2016. Monday is Indiana’s first true road game of the season, the notes said; the Hoosiers lead the series 107-84, but Iowa has won six of the last seven meetings.</p>
+<p class="source">Source: <a href="https://hawkeyesports.com/news/2026/12/04/mbb-notes-hawkeyes-host-no-19-indiana-in-monday-gold-out" target="_blank" rel="noopener">MBB Notes: Hawkeyes Host No. 19 Indiana in Monday Gold Out — Iowa Athletics (Dec. 4, 2026)</a></p>
 
 </article>
 </div>
@@ -5796,19 +5811,13 @@ article.item-roundup > p.source { margin-top: 0.35em; }
 
 </article>
 <article class="story" id="homily">
-<h2>Homily Notes: ‘the beginning of a new story’ <button type="button" class="ra-speak" data-ra-id="homily" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
+<h2>Homily Notes: ‘the beginning of the gospel’ <button type="button" class="ra-speak" data-ra-id="homily" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
-<p>Pope Leo XIV, at the Angelus in St. Peter’s Square today, took up the first word of this Sunday’s Gospel, “beginning.” Verbatim excerpts from the Holy See’s English text:</p>
+<p>The first line of this Sunday’s Gospel, Mark 1:1, is “The beginning of the gospel of Jesus Christ the Son of God.” St. Irenaeus, writing on that opening, ties the beginning to the prophets. Verbatim, from Against Heresies, Book III, chapter 10, in the Ante-Nicene Fathers translation on New Advent:</p>
 <figure class="story-photo">
 <img src="../assets/img-532f80ad2de833e2.svg" alt="A crowded landscape painting of Saint John the Baptist preaching to a large gathering in a wooded valley." width="1280" height="761" />
 <figcaption><span class="cutline">“The Sermon of Saint John the Baptist,” painted by Pieter Bruegel the Elder in 1566.</span><span class="credit"><a href="https://commons.wikimedia.org/wiki/File:Pieter_Bruegel_the_Elder_-_The_Sermon_of_Saint_John_the_Baptist_-_Google_Art_Project.jpg" target="_blank" rel="noopener">Wikimedia Commons, Pieter Bruegel the Elder (public domain; Google Art Project)</a></span></figcaption>
 </figure>
-<blockquote class="quote">Yet there is a deeper meaning to the word “beginning,” one that concerns the person of Jesus Christ, the Son of God. He is the beginning of a new story, and preparing for his birth means recognizing that the world is transformed by welcoming him.<cite>— Pope Leo XIV, Angelus, Dec. 6, 2026</cite></blockquote>
-<blockquote class="quote">How many new beginnings we are awaiting! May peace begin where there is none, may justice begin where it has been suppressed, and may love begin where it has been lost.<cite>— Pope Leo XIV, Angelus, Dec. 6, 2026</cite></blockquote>
-<blockquote class="quote">The first condition for the Lord to come and dwell in my life is that I recognize my need for him: that I am the sick one and he is the physician, that I am the blind one and he is the light, that I am the sinner and he is infinite mercy.<cite>— Pope Leo XIV, Angelus, Dec. 6, 2026</cite></blockquote>
-<p class="source">Source: <a href="https://www.vatican.va/content/leo-xiv/en/angelus/2026/documents/20261206-angelus.html" target="_blank" rel="noopener">Angelus, 6 December 2026 — Holy See (Dec. 6, 2026)</a></p>
-<p class="source">Source: <a href="https://www.vaticannews.va/en/pope/news/2026-12/pope-at-angelus-jesus-christ-is-the-beginning-of-a-new-story.html" target="_blank" rel="noopener">Pope at Angelus: Jesus Christ is the beginning of a new story — Vatican News (Dec. 6, 2026)</a></p>
-<p>St. Irenaeus, writing on the opening of Mark, ties that “beginning” to the prophets. Verbatim, from Against Heresies, Book III, chapter 10, in the Ante-Nicene Fathers translation on New Advent:</p>
 <blockquote class="quote">Plainly does the commencement of the Gospel quote the words of the holy prophets, and point out Him at once, whom they confessed as God and Lord.<cite>— St. Irenaeus, Against Heresies III.10</cite></blockquote>
 <p class="source">Source: <a href="https://www.newadvent.org/fathers/0103310.htm" target="_blank" rel="noopener">Against Heresies, Book III, Chapter 10 — New Advent / Ante-Nicene Fathers</a></p>
 <p>On the same Year B readings, Dec. 10, 2023, Pope Francis described John as “the voice of one crying in the desert.” Verbatim excerpts from the Holy See’s English text of that Angelus:</p>
@@ -5819,6 +5828,7 @@ article.item-roundup > p.source { margin-top: 0.35em; }
 <p>Bishop Robert Barron’s Gospel reflection on these Year B readings, first published Dec. 10, 2023, takes up Mark’s first line. Verbatim excerpts:</p>
 <blockquote class="quote">Mark’s Greek term euangelion, which we render as “good news,” was a word that was typically used to describe an imperial victory.<cite>— Bishop Robert Barron, Word on Fire</cite></blockquote>
 <blockquote class="quote">The opening line of the Gospel of Mark is a direct challenge to Rome: Jesus Christ, not Caesar nor any of his descendants, is Lord.<cite>— Bishop Robert Barron, Word on Fire</cite></blockquote>
+<p class="source">Source: <a href="https://www.wordonfire.org/reflections/advent/b-advent-wk2-sunday/" target="_blank" rel="noopener">Gospel Reflection — Sunday, December 10, 2023 — Bishop Robert Barron, Word on Fire (Dec. 10, 2023)</a></p>
 
 </article>
           </div>
@@ -6258,32 +6268,31 @@ article.item-roundup > p.source { margin-top: 0.35em; }
 <article class="story" id="weekview">
 <h2>The Week Ahead in Sports <button type="button" class="ra-speak" data-ra-id="weekview" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
-<p>Times are Central. Hockey times are converted from the NHL’s Eastern times. The Line column shows a verified point spread, puck line or moneyline where one has been posted, as of Dec. 6, 2026; an em dash marks a game with no posted line.</p>
+<p>Times are Central. Hockey times are converted from the NHL’s Eastern times. The Line column shows a verified point spread, puck line or moneyline where one has been posted, as of Dec. 4, 2026; an em dash marks a game with no posted line.</p>
 <table class="indexes is-wide sports-viewing">
 <thead><tr><th data-label="When (CT)">When (CT)</th><th data-label="Game">Game</th><th data-label="TV">TV</th><th class="num" data-label="Line">Line</th><th data-label="Note">Note</th></tr></thead>
 <tbody>
 <tr><td class="name" data-label="When (CT)">Today 11 a.m.</td><td data-label="Game">CFP Selection Show</td><td data-label="TV">ESPN</td><td class="num" data-label="Line">—</td><td data-label="Note">Field revealed in first half hour</td></tr>
 <tr><td class="name" data-label="When (CT)">Today noon</td><td data-label="Game">Jacksonville at Chicago</td><td data-label="TV">FOX</td><td class="num" data-label="Line">Bears −3</td><td data-label="Note">Soldier Field</td></tr>
-<tr><td class="name" data-label="When (CT)">Today 6 p.m.</td><td data-label="Game">Oilers at Blackhawks</td><td data-label="TV">—</td><td class="num" data-label="Line">Oilers −1.5</td><td data-label="Note"><a href="#">Chicago</a></td></tr>
+<tr><td class="name" data-label="When (CT)">Today 6 p.m.</td><td data-label="Game">Oilers at Blackhawks</td><td data-label="TV">—</td><td class="num" data-label="Line">—</td><td data-label="Note"><a href="#">Chicago</a></td></tr>
 <tr><td class="name" data-label="When (CT)">Mon. 6 p.m.</td><td data-label="Game">No. 19 Indiana at Iowa</td><td data-label="TV">FS1</td><td class="num" data-label="Line">—</td><td data-label="Note">Gold Out, Carver-Hawkeye</td></tr>
-<tr><td class="name" data-label="When (CT)">Mon. 7:15 p.m.</td><td data-label="Game">Cowboys at Seahawks</td><td data-label="TV">ESPN</td><td class="num" data-label="Line">Seahawks −7</td><td data-label="Note">Seattle</td></tr>
+<tr><td class="name" data-label="When (CT)">Mon. 7:15 p.m.</td><td data-label="Game">Cowboys at Seahawks</td><td data-label="TV">ESPN</td><td class="num" data-label="Line">—</td><td data-label="Note">Seattle</td></tr>
 <tr><td class="name" data-label="When (CT)">Tue. 6:30 p.m.</td><td data-label="Game">Blackhawks at Penguins</td><td data-label="TV">—</td><td class="num" data-label="Line">—</td><td data-label="Note">Pittsburgh</td></tr>
 <tr><td class="name" data-label="When (CT)">Tue. 7 p.m.</td><td data-label="Game">Oilers at Wild</td><td data-label="TV">—</td><td class="num" data-label="Line">—</td><td data-label="Note">Minnesota</td></tr>
 <tr><td class="name" data-label="When (CT)">Thu. 6 p.m.</td><td data-label="Game">Iowa State at Iowa</td><td data-label="TV">FS1</td><td class="num" data-label="Line">—</td><td data-label="Note">Carver-Hawkeye</td></tr>
 <tr><td class="name" data-label="When (CT)">Thu. 6 p.m.</td><td data-label="Game">Blackhawks at Jets</td><td data-label="TV">—</td><td class="num" data-label="Line">—</td><td data-label="Note">Winnipeg</td></tr>
-<tr><td class="name" data-label="When (CT)">Sat. 2 p.m.</td><td data-label="Game">Army vs. Navy</td><td data-label="TV">CBS</td><td class="num" data-label="Line">Army −1.5</td><td data-label="Note">MetLife Stadium</td></tr>
+<tr><td class="name" data-label="When (CT)">Sat. 2 p.m.</td><td data-label="Game">Army vs. Navy</td><td data-label="TV">CBS</td><td class="num" data-label="Line">—</td><td data-label="Note">MetLife Stadium</td></tr>
 <tr><td class="name" data-label="When (CT)">Sat. 6 p.m.</td><td data-label="Game">Utah at Blackhawks</td><td data-label="TV">—</td><td class="num" data-label="Line">—</td><td data-label="Note"><a href="#">Chicago</a></td></tr>
 </tbody></table>
 
 </article>
 <article class="story" id="cfb">
-<h2>Iowa and Indiana are in the playoff; Hawkeyes go to Tennessee <button type="button" class="ra-speak" data-ra-id="cfb" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
+<h2>College football: playoff field revealed today; Iowa and Notre Dame projected in <button type="button" class="ra-speak" data-ra-id="cfb" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
-<p>The College Football Playoff committee released its 12-team field on Sunday, the last 12-team bracket before the field expands to 24 next season, ESPN reported. Georgia (12-1), Utah (13-0), Notre Dame (11-1) and Wake Forest (12-1) received first-round byes as seeds 1 through 4. Iowa (10-2) is the No. 11 seed and will play at No. 6 Tennessee at 11 a.m. Central on Saturday, Dec. 19, on ABC and ESPN; the winner meets No. 3 Notre Dame in the Cotton Bowl on Jan. 1, NCAA.com and Tennessee Athletics said.</p>
-<p>Indiana (11-2), which beat UCLA 31-21 for the Big Ten title on Saturday, is the No. 9 seed and visits No. 8 BYU at 7 p.m. Central on Friday, Dec. 18, on ESPN; the winner plays No. 1 Georgia in the Peach Bowl. Boise State (11-2) received the Group of Six automatic bid as the No. 12 seed and will play at No. 5 Texas. USC, ranked No. 12 by the committee, was the first team left out.</p>
-<p class="source">Source: <a href="https://www.ncaa.com/news/football/article/2026-12-06/college-football-playoff-bracket-schedule-rankings-seeds" target="_blank" rel="noopener">College Football Playoff bracket, schedule, rankings, seeds — NCAA.com (Dec. 6, 2026)</a></p>
-<p class="source">Source: <a href="https://www.espn.com/college-football/story/_/id/50702058/cfp-2026-final-committee-ranking-bracket" target="_blank" rel="noopener">Who’s going to the playoff? CFP committee’s final ranking and bracket — ESPN (Dec. 6, 2026)</a></p>
-<p class="source">Source: <a href="https://utsports.com/news/2026/12/6/football-playoff-neyland-6-vols-to-host-11-iowa-in-orange-out-cfp-first-round-dec-19" target="_blank" rel="noopener">Playoff Neyland: No. 6 Vols to host No. 11 Iowa in first round Dec. 19 — University of Tennessee Athletics (Dec. 6, 2026)</a></p>
+<p>The 12-team field is revealed during the CFP Selection Show at 11 a.m. Central on ESPN. CBS Sports projects Iowa and Indiana from the Big Ten, Notre Dame as an at-large team, and Boise State as the top Group of Five champion; ESPN’s Dec. 5 projection has Notre Dame at No. 3 with a first-round bye and No. 11 Iowa at No. 6 Tennessee. Iowa State is not projected for the playoff. Indiana beat UCLA 31-21 for the Big Ten title on Saturday.</p>
+<p class="source">Source: <a href="https://www.espn.com/college-football/story/_/id/50692840/projecting-final-2026-playoff-top-12" target="_blank" rel="noopener">Projecting the final College Football Playoff field — ESPN (Dec. 5, 2026)</a></p>
+<p class="source">Source: <a href="https://www.cbssports.com/college-football/news/college-football-playoff-selection-show-stream-watch-tv-channel-time/" target="_blank" rel="noopener">College Football Playoff selection show: what to know — CBS Sports (Dec. 5, 2026)</a></p>
+<p class="source">Source: <a href="https://apnews.com/article/indiana-hooosiers-ucla-bruins-score-big-ten-cb816f99437be8484a11a72d8d14978a" target="_blank" rel="noopener">No. 10 Indiana takes playoff spot with 31-21 win over UCLA — AP (Dec. 5, 2026)</a></p>
 
 </article>
 <article class="story" id="mlb">
@@ -6306,9 +6315,8 @@ article.item-roundup > p.source { margin-top: 0.35em; }
 <article class="story" id="mbb">
 <h2>No. 19 Indiana visits Iowa Monday <button type="button" class="ra-speak" data-ra-id="mbb" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 
-<p>Iowa (6-2, 1-0 Big Ten) hosts unbeaten No. 19 Indiana (10-0) at 6 p.m. Monday in a Gold Out at Carver-Hawkeye Arena, on FS1; Indiana’s first true road game of the season, Iowa and IU Athletics said.</p>
-<p class="source">Source: <a href="https://hawkeyesports.com/news/2026/12/04/mbb-notes-hawkeyes-host-no-19-indiana-in-monday-gold-out" target="_blank" rel="noopener">Hawkeyes host No. 19 Indiana in Monday Gold Out — Iowa Athletics (Dec. 4, 2026)</a></p>
-<p class="source">Source: <a href="https://iuhoosiers.com/news/2026/12/6/mens-basketball-indiana-basketball-game-notes-game-11-at-iowa" target="_blank" rel="noopener">Indiana basketball game notes, at Iowa — Indiana University Athletics (Dec. 6, 2026)</a></p>
+<p>Iowa (6-2, 1-0 Big Ten) hosts unbeaten No. 19 Indiana (10-0, 1-0) at 6 p.m. Monday at Carver-Hawkeye Arena in a Gold Out, on FS1, Iowa Athletics said in notes issued Dec. 4. The Hawkeyes have won four in a row and face their first ranked opponent of the season after a 67-66 victory at Purdue on Dec. 1, when Ty’Reek Coleman hit the winning shot with 3.6 seconds left, Iowa’s first win at Mackey Arena since 2016. Monday is Indiana’s first true road game of the season, the notes said; the Hoosiers lead the series 107-84, but Iowa has won six of the last seven meetings.</p>
+<p class="source">Source: <a href="https://hawkeyesports.com/news/2026/12/04/mbb-notes-hawkeyes-host-no-19-indiana-in-monday-gold-out" target="_blank" rel="noopener">MBB Notes: Hawkeyes Host No. 19 Indiana in Monday Gold Out — Iowa Athletics (Dec. 4, 2026)</a></p>
 
 </article>
           </div>
