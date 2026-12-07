@@ -3993,9 +3993,9 @@ table.indexes.ag-futures th:not(:first-child), table.indexes.ag-futures td:not(:
 /* ===== Print overhaul (Dec. 5, 2026, Mr. Joyce; lead crop t440u) =====
    1. Every inside photo is exactly one column wide with its own natural aspect ratio (no crop),
       credit beneath. 2. The front lead photo runs at the top of the front page across both
-      columns, cropped on the subject: 3:2 online, 16:9 in print (the tallest ratio that
-      still leaves room for the story, gym card, teasers and glance on a letter leaf).
-      Never flatter than 1.8:1, and never height-capped into a panorama strip. 3. The
+      columns, above the lead headline and text, cropped on the subject: full text width at
+      a fixed 3.0in height in print (about 2.58:1; allowed 2.2-2.6:1, 2.8-3.3in) and 12:5
+      (2.4:1) online (t442u; supersedes the t440u 16:9 and the t441u one-column 3:2). 3. The
       front-foot glance strip (Weather | Today's Liturgy | Markets at a Glance) follows the
       reference refs/front-glance-strip-reference.jpg and also shows at the foot of the screen front. */
 .front-lead-photo figure.story-photo { margin: 0 0 8px; width: 100%; max-width: 100%; float: none; }
@@ -4255,7 +4255,7 @@ table.indexes.parish-prep th:not(:first-child) {
 }
 
 /* Inside photos (t363u): scaled to exactly the full column width at their own aspect ratio, never cropped,
-   padded or stretched; height follows. Online too. Only .front-lead-photo is cropped (3:2 screen, 16:9 print; t440u). */
+   padded or stretched; height follows. Online too. Only .front-lead-photo is cropped, on the subject, full text width: 3.0in tall in print, 12:5 (2.4:1) online (t442u). */
 figure.story-photo:not(.x), .flow figure.story-photo { width: 100%; max-width: 100%; }
 figure.story-photo img { width: 100%; max-width: 100%; height: auto; max-height: none; }
 #saint figure.story-photo img { max-height: none; }
@@ -4948,19 +4948,26 @@ article.item-roundup > p.source { margin-top: 0.35em; }
 }
 
 
-/* ===== Locked front page (t441u, Dec. 7, 2026, Mr. Joyce) =====
-   "The general content below the picture shouldn't change in size from one day to another.
+/* ===== Locked front page (t441u furniture; lead photo t442u, Dec. 7, 2026, Mr. Joyce) =====
+   t441u: "The general content below the picture shouldn't change in size from one day to another.
    Only the photo and the photo's accompanying text."
-   Print: everything below the lead package has a FIXED box, identical every day, in the
-   Dec. 5/6 arrangement (Gym Day full width, What's News full width, In the Sections full
-   width, then the three-box glance strip). Content inside those boxes is clamped, never
-   resized. The lead package (.front-lead-package: photo + headline + lead text) is the only
-   flexible zone. Its photo is one column wide (half the measure), 3:2, about 2.5in tall,
-   floated right so the headline and lead text wrap beside and under it. The lead text is
-   lengthened or trimmed (cited copy only) so the page is 80-100% full.
+   t442u (supersedes the t441u one-column, floated 3:2 lead photo): "I wanted the front page photo
+   to always be two columns in width with the text beneath it."
+   Print: the lead photo spans both columns (full text width, about 7.74in) and sits ABOVE the lead
+   headline and text (no float, nothing beside it), at a fixed height of 3.0in (about 2.58:1;
+   allowed ratio 2.2-2.6:1, height 2.8-3.3in), object-fit cover, cropped on the subject.
+   Earlier the full-width 16:9 photo (743x418px, about 4.35in) was too big (t441u) and the 5.3:1
+   strip was too flat (t440u); 3.0in full width sits between them.
+   Below the lead package everything has a FIXED box, identical every day, in the Dec. 5/6
+   arrangement (Gym Day full width, What's News full width, In the Sections full width, then the
+   three-box glance strip). Content inside those boxes is clamped, never resized.
+   The lead text beneath the photo is the only flexible element: it is trimmed or lengthened
+   (cited copy published before the 5:00 a.m. CT cutoff) so the page is 80-100% full. The lead
+   headline and text run full width beneath the photo, as one block (Dec. 5 lead-body rule).
    Locked spec, enforced by check_front_layout.py:
      gym 0.71in; What's News 1.22in; In the Sections 1.22in; glance 1.45in; all full width.
-     Lead photo: rendered ratio 1.45-1.65, height 2.0-2.6in, width one column. */
+     Lead photo: full text width (two columns), above the headline, not floated,
+     rendered ratio 2.2-2.6, rendered height 2.8-3.3in. */
 @media print {
   .press-sheet.is-front .page-flow {
     display: flex !important;
@@ -4977,30 +4984,41 @@ article.item-roundup > p.source { margin-top: 0.35em; }
     display: block !important;
     overflow: hidden !important;
   }
+  /* Lead photo: two columns wide, above the headline (t442u). */
   .press-sheet.is-front .front-lead-package .front-lead-photo {
-    float: right !important;
-    width: calc((100% - 14pt) / 2) !important;
-    max-width: calc((100% - 14pt) / 2) !important;
-    margin: 1pt 0 4pt 14pt !important;
-    column-span: none !important;
+    float: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 0 0 0 !important;
+    column-span: all !important;
   }
-  .press-sheet.is-front .front-lead-package article.lead {
-    column-count: auto !important;
-    column-span: none !important;
-    width: auto !important;
-    overflow: visible !important;
-  }
-  .press-sheet.is-front .front-lead-package article.lead > h2,
-  .press-sheet.is-front .front-lead-package article.lead > p { width: auto !important; max-width: none !important; }
+  .press-sheet.is-front .front-lead-package .front-lead-photo figcaption { margin-top: 0 !important; }
   .press-sheet .front-lead-photo figure.story-photo img,
   .press-sheet.is-front .front-lead-photo figure.story-photo img {
     width: 100% !important;
-    height: auto !important;
-    max-height: 2.6in !important;
-    aspect-ratio: 3 / 2 !important;
+    height: 3.0in !important;
+    max-height: 3.0in !important;
+    aspect-ratio: auto !important;
     object-fit: cover !important;
     object-position: var(--focal, 50% 42%) !important;
   }
+  /* Lead headline and lead text full width beneath the photo, one block (Dec. 5 lead-body rule). */
+  .press-sheet.is-front .front-lead-package article.lead {
+    column-count: 1 !important;
+    column-gap: 14pt !important;
+    column-span: all !important;
+    width: auto !important;
+    overflow: visible !important;
+  }
+  .press-sheet.is-front .front-lead-package article.lead > h2 {
+    column-span: all !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    width: auto !important;
+    max-width: none !important;
+  }
+  .press-sheet.is-front .front-lead-package article.lead > p { width: auto !important; max-width: none !important; }
+  .press-sheet.is-front .front-lead-package article.lead > p.source { column-span: all !important; }
   /* Fixed furniture, same box every day. */
   .press-sheet.is-front .page-flow > section.gym {
     flex: 0 0 0.71in !important;
@@ -5034,17 +5052,23 @@ article.item-roundup > p.source { margin-top: 0.35em; }
     margin-top: 6pt !important; padding-top: 4pt !important;
   }
 }
-/* Online, in the same spirit: on wide screens the lead photo is one column, floated right
-   with the lead text wrapping; on the phone it is full width 3:2. Furniture keeps its
-   Dec. 5/6 arrangement (stacked full-width blocks) and is content-sized online. */
-@media screen and (min-width: 720px) {
+/* Online, in the same spirit (t442u): the lead photo is the full width of the front text column
+   on every screen size (phone and desktop), 12:5 (2.4:1), above the headline and text; never
+   floated beside the text. Furniture keeps its Dec. 5/6 arrangement (stacked full-width blocks)
+   and is content-sized online. */
+@media screen {
   .panel[data-view="front"] .flow { column-count: 1 !important; column-width: auto !important; }
-  .panel[data-view="front"] .front-lead-package { display: flow-root !important; column-span: all; }
+  .panel[data-view="front"] .front-lead-package { display: block !important; column-span: all; }
   .panel[data-view="front"] .front-lead-package .front-lead-photo {
-    float: right !important; width: calc((100% - 18px) / 2) !important; max-width: calc((100% - 18px) / 2) !important;
-    margin: 2px 0 8px 18px !important; column-span: none !important;
+    float: none !important; width: 100% !important; max-width: 100% !important;
+    margin: 0 0 6px 0 !important; column-span: all !important;
   }
-  .panel[data-view="front"] .front-lead-package article.lead { column-span: none !important; width: auto !important; }
+  .panel[data-view="front"] .front-lead-package .front-lead-photo figure.story-photo img {
+    width: 100% !important; height: auto !important; max-height: none !important;
+    aspect-ratio: 12 / 5 !important; object-fit: cover !important;
+    object-position: var(--focal, 50% 42%) !important;
+  }
+  .panel[data-view="front"] .front-lead-package article.lead { column-span: all !important; width: auto !important; column-count: 1 !important; }
   .panel[data-view="front"] .front-lead-package article.lead > h2,
   .panel[data-view="front"] .front-lead-package article.lead > p { width: auto !important; max-width: none !important; }
 }
@@ -5213,11 +5237,7 @@ article.item-roundup > p.source { margin-top: 0.35em; }
 <article class="lead" id="lead">
 <h2>Pentagon says U.S. aircraft mistakenly targeted its own F-16 near the Strait of Hormuz <button type="button" class="ra-speak" data-ra-id="lead" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 <p>U.S. Central Command said Sunday that a preliminary assessment found an Air Force F-16 went down near the Strait of Hormuz after “incorrect targeting” by another U.S. aircraft, AP and Stars and Stripes reported. The pilot ejected Friday, was rescued by a drone boat and is in good condition; a full investigation is under way.</p>
-<p>Central Command said the incident occurred amid Iranian Revolutionary Guard drone and missile threats. It followed Saturday’s Guard claim, which AP said was not independently verified, that five tankers were struck in the strait.</p>
-<p>In its Sunday statement, Central Command said the pilot “conducted an emergency ejection on Dec. 4 due to incorrect targeting by another U.S. aircraft,” and that the incident occurred in “a highly dynamic operating environment,” CBS News reported. The F-16 went down in the water around the strait. The pilot was rescued by an American drone boat called the Saronic Corsair, and Air Force combat search-and-rescue helicopters then picked up the airman off the coast of Oman, U.S. officials told Air &amp; Space Forces Magazine. People familiar with the incident told the magazine the other fighter is believed to be another American F-16.</p>
 <p class="source">Source: <a href="https://apnews.com/article/iran-hormuz-f16-friendly-fire-e422e4a81b3ca927623fa991d94f8b6c" target="_blank" rel="noopener">F-16 crashed in the Mideast after ‘incorrect targeting’ by another US aircraft, military says — AP and Stars and Stripes (Dec. 6, 2026)</a></p>
-<p class="source">Source: <a href="https://www.airandspaceforces.com/us-fighter-jet-accidentally-shot-down-f-16-iran-pentagon/" target="_blank" rel="noopener">US Fighter Jet Accidentally Shot Down F-16 Near Iran, Pentagon Says — Air &amp; Space Forces Magazine (Dec. 6, 2026)</a></p>
-<p class="source">Source: <a href="https://www.cbsnews.com/news/us-f-16-fighter-friendly-fire-confirmed-strait-of-hormuz/" target="_blank" rel="noopener">Downing of U.S. F-16 fighter jet near Strait of Hormuz confirmed as friendly fire, CENTCOM says — CBS News (Dec. 6, 2026)</a></p>
 
 </article>
 </div>
@@ -5819,11 +5839,7 @@ article.item-roundup > p.source { margin-top: 0.35em; }
 <article class="lead" id="lead">
 <h2>Pentagon says U.S. aircraft mistakenly targeted its own F-16 near the Strait of Hormuz <button type="button" class="ra-speak" data-ra-id="lead" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 <p>U.S. Central Command said Sunday that a preliminary assessment found an Air Force F-16 went down near the Strait of Hormuz after “incorrect targeting” by another U.S. aircraft, AP and Stars and Stripes reported. The pilot ejected Friday, was rescued by a drone boat and is in good condition; a full investigation is under way.</p>
-<p>Central Command said the incident occurred amid Iranian Revolutionary Guard drone and missile threats. It followed Saturday’s Guard claim, which AP said was not independently verified, that five tankers were struck in the strait.</p>
-<p>In its Sunday statement, Central Command said the pilot “conducted an emergency ejection on Dec. 4 due to incorrect targeting by another U.S. aircraft,” and that the incident occurred in “a highly dynamic operating environment,” CBS News reported. The F-16 went down in the water around the strait. The pilot was rescued by an American drone boat called the Saronic Corsair, and Air Force combat search-and-rescue helicopters then picked up the airman off the coast of Oman, U.S. officials told Air &amp; Space Forces Magazine. People familiar with the incident told the magazine the other fighter is believed to be another American F-16.</p>
 <p class="source">Source: <a href="https://apnews.com/article/iran-hormuz-f16-friendly-fire-e422e4a81b3ca927623fa991d94f8b6c" target="_blank" rel="noopener">F-16 crashed in the Mideast after ‘incorrect targeting’ by another US aircraft, military says — AP and Stars and Stripes (Dec. 6, 2026)</a></p>
-<p class="source">Source: <a href="https://www.airandspaceforces.com/us-fighter-jet-accidentally-shot-down-f-16-iran-pentagon/" target="_blank" rel="noopener">US Fighter Jet Accidentally Shot Down F-16 Near Iran, Pentagon Says — Air &amp; Space Forces Magazine (Dec. 6, 2026)</a></p>
-<p class="source">Source: <a href="https://www.cbsnews.com/news/us-f-16-fighter-friendly-fire-confirmed-strait-of-hormuz/" target="_blank" rel="noopener">Downing of U.S. F-16 fighter jet near Strait of Hormuz confirmed as friendly fire, CENTCOM says — CBS News (Dec. 6, 2026)</a></p>
 
 </article>
 </div>
