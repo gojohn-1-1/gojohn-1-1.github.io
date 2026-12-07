@@ -1618,19 +1618,7 @@ footer.colophon-bar .colophon {
     padding-left: 6pt;
     border-left: 0.4pt solid #c4b9a8;
   }
-  .press-sheet.is-front .page-flow {
-    column-count: unset;
-    column-rule: none;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    column-gap: 8pt;
-    align-items: start;
-  }
-  .press-sheet.is-front .page-flow > :not(section.quad) { grid-column: 1 / -1; }
-  .press-sheet.is-front .page-flow > section.quad { margin: 0; min-width: 0; }
-  .press-sheet.is-front .page-flow > section.quad .section-flag { margin: 1pt 0 1pt; }
-  .press-sheet.is-front .page-flow > section.quad .quad-cell { padding: 1pt 0; }
-  .press-sheet.is-front .page-flow > section.quad .quad-cell p { margin: 0; }
+  /* t441u: the t440u side-by-side teaser grid is retired; see the locked front block at the end of this file. */
   .press-sheet.is-front article.lead h2 { margin: 2pt 0 2pt; }
   .press-sheet.is-front article.lead p { margin: 0 0 2pt; }
   .press-sheet.is-front .front-lead-photo { margin: 0 0 1pt; }
@@ -1681,19 +1669,12 @@ footer.colophon-bar .colophon {
     page-break-inside: avoid !important;
     font-size: 8.5pt;
   }
-  .press-sheet.is-front .gym {
-    display: flex; align-items: baseline; gap: 6pt; flex-wrap: nowrap;
-    padding: 1pt 6pt; margin: 0 0 1pt;
-  }
-  .press-sheet.is-front .gym h2 { font-size: 9pt; margin: 0; white-space: nowrap; }
-  .press-sheet.is-front .gym p { font-size: 6.8pt; line-height: 1.1; margin: 0; }
   .press-sheet.is-front .front-glance { display: grid !important; }
 
   /* t440u: do not cap the lead photo height. A 1.2in max made a 5:1 sliver
      and left a gap above the glance. The lead sits in .front-lead-photo, not
      inside article.lead. Fit the page by tightening the glance and teasers,
      never by flattening the photograph. */
-  .press-sheet.is-front .gym { margin-bottom: 2pt; padding: 1.5pt 6pt; }
   .press-sheet.is-front .teasers { margin-top: 1pt; padding-top: 1pt; }
   .press-sheet.is-front .teasers > .section-flag,
   .press-sheet.is-front .whats > .section-flag { margin-top: 2pt; margin-bottom: 1.5pt; }
@@ -4966,6 +4947,108 @@ article.item-roundup > p.source { margin-top: 0.35em; }
   .press-sheet article.item-roundup > p.source { margin-top: 3pt; }
 }
 
+
+/* ===== Locked front page (t441u, Dec. 7, 2026, Mr. Joyce) =====
+   "The general content below the picture shouldn't change in size from one day to another.
+   Only the photo and the photo's accompanying text."
+   Print: everything below the lead package has a FIXED box, identical every day, in the
+   Dec. 5/6 arrangement (Gym Day full width, What's News full width, In the Sections full
+   width, then the three-box glance strip). Content inside those boxes is clamped, never
+   resized. The lead package (.front-lead-package: photo + headline + lead text) is the only
+   flexible zone. Its photo is one column wide (half the measure), 3:2, about 2.5in tall,
+   floated right so the headline and lead text wrap beside and under it. The lead text is
+   lengthened or trimmed (cited copy only) so the page is 80-100% full.
+   Locked spec, enforced by check_front_layout.py:
+     gym 0.71in; What's News 1.22in; In the Sections 1.22in; glance 1.45in; all full width.
+     Lead photo: rendered ratio 1.45-1.65, height 2.0-2.6in, width one column. */
+@media print {
+  .press-sheet.is-front .page-flow {
+    display: flex !important;
+    flex-direction: column !important;
+    column-count: auto !important;
+    column-rule: none !important;
+  }
+  .press-sheet.is-front .page-flow > .banner,
+  .press-sheet.is-front .page-flow > hr.rule-double,
+  .press-sheet.is-front .page-flow > .dateline { flex: 0 0 auto !important; }
+  .press-sheet.is-front .front-lead-package {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    display: block !important;
+    overflow: hidden !important;
+  }
+  .press-sheet.is-front .front-lead-package .front-lead-photo {
+    float: right !important;
+    width: calc((100% - 14pt) / 2) !important;
+    max-width: calc((100% - 14pt) / 2) !important;
+    margin: 1pt 0 4pt 14pt !important;
+    column-span: none !important;
+  }
+  .press-sheet.is-front .front-lead-package article.lead {
+    column-count: auto !important;
+    column-span: none !important;
+    width: auto !important;
+    overflow: visible !important;
+  }
+  .press-sheet.is-front .front-lead-package article.lead > h2,
+  .press-sheet.is-front .front-lead-package article.lead > p { width: auto !important; max-width: none !important; }
+  .press-sheet .front-lead-photo figure.story-photo img,
+  .press-sheet.is-front .front-lead-photo figure.story-photo img {
+    width: 100% !important;
+    height: auto !important;
+    max-height: 2.6in !important;
+    aspect-ratio: 3 / 2 !important;
+    object-fit: cover !important;
+    object-position: var(--focal, 50% 42%) !important;
+  }
+  /* Fixed furniture, same box every day. */
+  .press-sheet.is-front .page-flow > section.gym {
+    flex: 0 0 0.71in !important;
+    height: 0.71in !important; min-height: 0.71in !important; max-height: 0.71in !important;
+    box-sizing: border-box !important; overflow: hidden !important;
+    display: flex !important; flex-wrap: wrap !important; align-items: baseline !important; align-content: flex-start !important;
+    gap: 0 6pt !important; padding: 2px 8px !important; margin: 0 0 2pt !important;
+    clear: both;
+  }
+  .press-sheet.is-front .page-flow > section.gym p {
+    flex: 1 1 100% !important;
+    display: -webkit-box !important; -webkit-box-orient: vertical !important; -webkit-line-clamp: 2 !important;
+    overflow: hidden !important;
+  }
+  .press-sheet.is-front .page-flow > section.quad {
+    flex: 0 0 1.22in !important;
+    height: 1.22in !important; min-height: 1.22in !important; max-height: 1.22in !important;
+    width: 100% !important;
+    box-sizing: border-box !important; overflow: hidden !important;
+    margin: 3pt 0 0 !important;
+  }
+  .press-sheet.is-front .page-flow > section.quad .quad-cell p {
+    display: -webkit-box !important; -webkit-box-orient: vertical !important; -webkit-line-clamp: 2 !important;
+    overflow: hidden !important;
+  }
+  .press-sheet.is-front > .page-body > .front-glance,
+  .press-sheet.is-front .front-glance {
+    flex: 0 0 1.45in !important;
+    height: 1.45in !important; min-height: 1.45in !important; max-height: 1.45in !important;
+    box-sizing: border-box !important; overflow: hidden !important;
+    margin-top: 6pt !important; padding-top: 4pt !important;
+  }
+}
+/* Online, in the same spirit: on wide screens the lead photo is one column, floated right
+   with the lead text wrapping; on the phone it is full width 3:2. Furniture keeps its
+   Dec. 5/6 arrangement (stacked full-width blocks) and is content-sized online. */
+@media screen and (min-width: 720px) {
+  .panel[data-view="front"] .flow { column-count: 1 !important; column-width: auto !important; }
+  .panel[data-view="front"] .front-lead-package { display: flow-root !important; column-span: all; }
+  .panel[data-view="front"] .front-lead-package .front-lead-photo {
+    float: right !important; width: calc((100% - 18px) / 2) !important; max-width: calc((100% - 18px) / 2) !important;
+    margin: 2px 0 8px 18px !important; column-span: none !important;
+  }
+  .panel[data-view="front"] .front-lead-package article.lead { column-span: none !important; width: auto !important; }
+  .panel[data-view="front"] .front-lead-package article.lead > h2,
+  .panel[data-view="front"] .front-lead-package article.lead > p { width: auto !important; max-width: none !important; }
+}
+
 </style>
 <noscript><style>@supports not selector(:has(*)){.panel{display:none!important}.panel[data-view=front],.panel.is-on{display:block!important}}</style></noscript>
 <style>@media print{.press-sheet[data-section=comics] .dilbert-strip img{max-height:1.92in!important}}@media print{.press-sheet[data-section=front] .story-photo img{max-height:2.2in}}@media print{.press-sheet[data-section=artarch] .story-photo img{max-height:1.55in;object-position:50% 36%}}@media print{.press-sheet[data-section=comics] .comic img{max-height:1.36in;width:auto;max-width:100%;margin:0 auto;display:block}.press-sheet[data-section=comics] .comic.strip-square img{max-height:1.75in}.press-sheet[data-section=comics] .dilbert-strip img{max-height:0.88in}.press-sheet[data-section=comics] .dilbert-strip.is-sunday img{max-height:1.35in}}@media print{.press-sheet[data-section=comics] .comic .dilbert-strip img{max-height:1.72in!important}.press-sheet[data-section=comics] .comic img{max-height:2.2in!important}.press-sheet[data-section=comics] .comic.strip-square img{max-height:2.2in!important}.press-sheet[data-section=front] .story-photo img{max-height:1.75in}}@media print{.press-sheet[data-section=pew] #vatican figure.story-photo{width:100%!important;float:none!important}.press-sheet[data-section=pew] #vatican figure.story-photo img{max-height:none!important;width:100%!important;height:auto!important}}@media print{.press-sheet[data-section=front] .story-photo img{max-height:1.45in!important}}</style>
@@ -5122,6 +5205,7 @@ article.item-roundup > p.source { margin-top: 0.35em; }
         <span>Market Monday Edition</span>
       </div>
 <div class="flow">
+<div class="front-lead-package">
 <div class="front-lead-photo"><figure class="story-photo">
 <img src="../assets/img-ec5aa6fd12892e1c.svg" alt="A U.S. Air Force F-16 fighter jet in flight above clouds, seen head-on." width="1600" height="1066" />
 <figcaption><span class="cutline">A U.S. Air Force F-16 in flight, published with Air &amp; Space Forces Magazine’s report on the friendly-fire incident. File photo.</span><span class="credit"><a href="https://www.airandspaceforces.com/us-fighter-jet-accidentally-shot-down-f-16-iran-pentagon/" target="_blank" rel="noopener">Air &amp; Space Forces Magazine</a></span></figcaption>
@@ -5130,9 +5214,13 @@ article.item-roundup > p.source { margin-top: 0.35em; }
 <h2>Pentagon says U.S. aircraft mistakenly targeted its own F-16 near the Strait of Hormuz <button type="button" class="ra-speak" data-ra-id="lead" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 <p>U.S. Central Command said Sunday that a preliminary assessment found an Air Force F-16 went down near the Strait of Hormuz after “incorrect targeting” by another U.S. aircraft, AP and Stars and Stripes reported. The pilot ejected Friday, was rescued by a drone boat and is in good condition; a full investigation is under way.</p>
 <p>Central Command said the incident occurred amid Iranian Revolutionary Guard drone and missile threats. It followed Saturday’s Guard claim, which AP said was not independently verified, that five tankers were struck in the strait.</p>
+<p>In its Sunday statement, Central Command said the pilot “conducted an emergency ejection on Dec. 4 due to incorrect targeting by another U.S. aircraft,” and that the incident occurred in “a highly dynamic operating environment,” CBS News reported. The F-16 went down in the water around the strait. The pilot was rescued by an American drone boat called the Saronic Corsair, and Air Force combat search-and-rescue helicopters then picked up the airman off the coast of Oman, U.S. officials told Air &amp; Space Forces Magazine. People familiar with the incident told the magazine the other fighter is believed to be another American F-16.</p>
 <p class="source">Source: <a href="https://apnews.com/article/iran-hormuz-f16-friendly-fire-e422e4a81b3ca927623fa991d94f8b6c" target="_blank" rel="noopener">F-16 crashed in the Mideast after ‘incorrect targeting’ by another US aircraft, military says — AP and Stars and Stripes (Dec. 6, 2026)</a></p>
+<p class="source">Source: <a href="https://www.airandspaceforces.com/us-fighter-jet-accidentally-shot-down-f-16-iran-pentagon/" target="_blank" rel="noopener">US Fighter Jet Accidentally Shot Down F-16 Near Iran, Pentagon Says — Air &amp; Space Forces Magazine (Dec. 6, 2026)</a></p>
+<p class="source">Source: <a href="https://www.cbsnews.com/news/us-f-16-fighter-friendly-fire-confirmed-strait-of-hormuz/" target="_blank" rel="noopener">Downing of U.S. F-16 fighter jet near Strait of Hormuz confirmed as friendly fire, CENTCOM says — CBS News (Dec. 6, 2026)</a></p>
 
 </article>
+</div>
 <section class="gym break-out" aria-label="Gym Day"><div class="kicker">Today</div><h2>Gym Day: Monday is Push</h2><p>Flat Bench, Over Head Press, Chest Dips, Bent Over Flyes, Push-ups, Over Head Extensions. Optional cardio: HIIT · Sprinting. Built on the college PPL sheet. <a href="#print-9" data-go="iron" data-id="gym">Open Iron &amp; Ink →</a></p></section>
 <section class="quad"><div class="section-flag"><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg><span>What’s News</span><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg></div><div class="quad-body"><div class="quad-col"><div class="quad-cell"><a href="#print-2" data-go="markets" data-id="markets"><div class="sec">Markets</div><p>Futures flat ahead of the Fed; a quarter-point hike expected.</p></a></div><div class="quad-cell"><a href="#print-6" data-go="pew" data-id="saint"><div class="sec">The Pew</div><p>Memorial of St. Ambrose; Pope Leo appeals for Ukraine and Gaza.</p></a></div></div><div class="quad-col"><div class="quad-cell"><a href="#print-7" data-go="headlines" data-id="schumer"><div class="sec">Headlines</div><p>Schumer will not seek reelection; Waltz named press secretary.</p></a></div><div class="quad-cell"><a href="#print-8" data-go="sports" data-id="nfl"><div class="sec">Sports</div><p>Bears beat Jaguars 27-9; Iowa hosts No. 19 Indiana tonight.</p></a></div></div></div></section>
 <section class="quad"><div class="section-flag"><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg><span>In the sections</span><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg></div><div class="quad-body"><div class="quad-col"><div class="quad-cell"><a href="#print-3" data-go="dealroom" data-id="harrington"><div class="sec">Deal Room</div><p>Harrington sold for $2.05 billion; Capital Power goes private.</p></a></div><div class="quad-cell"><a href="#print-4" data-go="defense" data-id="mma"><div class="sec">Defense Tech</div><p>Seven firms to design the Reaper’s successor; Palantir awards.</p></a></div></div><div class="quad-col"><div class="quad-cell"><a href="#print-5" data-go="industry" data-id="hvac"><div class="sec">Industry &amp; Energy</div><p>Trane closes Cancoil; Carrier sees $3 billion in data-center sales.</p></a></div><div class="quad-cell"><a href="#print-9" data-go="iron" data-id="gym"><div class="sec">Iron &amp; Ink</div><p>Push day; Delaware ratifies the Constitution.</p></a></div></div></div></section>
@@ -5723,6 +5811,7 @@ article.item-roundup > p.source { margin-top: 0.35em; }
         <span>Monday, December 7, 2026</span>
         <span>Market Monday Edition</span>
       </div>
+<div class="front-lead-package">
 <div class="front-lead-photo"><figure class="story-photo">
 <img src="../assets/img-ec5aa6fd12892e1c.svg" alt="A U.S. Air Force F-16 fighter jet in flight above clouds, seen head-on." width="1600" height="1066" />
 <figcaption><span class="cutline">A U.S. Air Force F-16 in flight, published with Air &amp; Space Forces Magazine’s report on the friendly-fire incident. File photo.</span><span class="credit"><a href="https://www.airandspaceforces.com/us-fighter-jet-accidentally-shot-down-f-16-iran-pentagon/" target="_blank" rel="noopener">Air &amp; Space Forces Magazine</a></span></figcaption>
@@ -5731,9 +5820,13 @@ article.item-roundup > p.source { margin-top: 0.35em; }
 <h2>Pentagon says U.S. aircraft mistakenly targeted its own F-16 near the Strait of Hormuz <button type="button" class="ra-speak" data-ra-id="lead" aria-label="Listen to this article" title="Listen to this article"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zM14 3.2v2.1a7.8 7.8 0 0 1 0 13.4v2.1A9.8 9.8 0 0 0 14 3.2z"/></svg></button></h2>
 <p>U.S. Central Command said Sunday that a preliminary assessment found an Air Force F-16 went down near the Strait of Hormuz after “incorrect targeting” by another U.S. aircraft, AP and Stars and Stripes reported. The pilot ejected Friday, was rescued by a drone boat and is in good condition; a full investigation is under way.</p>
 <p>Central Command said the incident occurred amid Iranian Revolutionary Guard drone and missile threats. It followed Saturday’s Guard claim, which AP said was not independently verified, that five tankers were struck in the strait.</p>
+<p>In its Sunday statement, Central Command said the pilot “conducted an emergency ejection on Dec. 4 due to incorrect targeting by another U.S. aircraft,” and that the incident occurred in “a highly dynamic operating environment,” CBS News reported. The F-16 went down in the water around the strait. The pilot was rescued by an American drone boat called the Saronic Corsair, and Air Force combat search-and-rescue helicopters then picked up the airman off the coast of Oman, U.S. officials told Air &amp; Space Forces Magazine. People familiar with the incident told the magazine the other fighter is believed to be another American F-16.</p>
 <p class="source">Source: <a href="https://apnews.com/article/iran-hormuz-f16-friendly-fire-e422e4a81b3ca927623fa991d94f8b6c" target="_blank" rel="noopener">F-16 crashed in the Mideast after ‘incorrect targeting’ by another US aircraft, military says — AP and Stars and Stripes (Dec. 6, 2026)</a></p>
+<p class="source">Source: <a href="https://www.airandspaceforces.com/us-fighter-jet-accidentally-shot-down-f-16-iran-pentagon/" target="_blank" rel="noopener">US Fighter Jet Accidentally Shot Down F-16 Near Iran, Pentagon Says — Air &amp; Space Forces Magazine (Dec. 6, 2026)</a></p>
+<p class="source">Source: <a href="https://www.cbsnews.com/news/us-f-16-fighter-friendly-fire-confirmed-strait-of-hormuz/" target="_blank" rel="noopener">Downing of U.S. F-16 fighter jet near Strait of Hormuz confirmed as friendly fire, CENTCOM says — CBS News (Dec. 6, 2026)</a></p>
 
 </article>
+</div>
 <section class="gym break-out" aria-label="Gym Day"><div class="kicker">Today</div><h2>Gym Day: Monday is Push</h2><p>Flat Bench, Over Head Press, Chest Dips, Bent Over Flyes, Push-ups, Over Head Extensions. Optional cardio: HIIT · Sprinting. Built on the college PPL sheet. <a href="#print-9" data-go="iron" data-id="gym">Open Iron &amp; Ink →</a></p></section>
 <section class="quad"><div class="section-flag"><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg><span>What’s News</span><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg></div><div class="quad-body"><div class="quad-col"><div class="quad-cell"><a href="#print-2" data-go="markets" data-id="markets"><div class="sec">Markets</div><p>Futures flat ahead of the Fed; a quarter-point hike expected.</p></a></div><div class="quad-cell"><a href="#print-6" data-go="pew" data-id="saint"><div class="sec">The Pew</div><p>Memorial of St. Ambrose; Pope Leo appeals for Ukraine and Gaza.</p></a></div></div><div class="quad-col"><div class="quad-cell"><a href="#print-7" data-go="headlines" data-id="schumer"><div class="sec">Headlines</div><p>Schumer will not seek reelection; Waltz named press secretary.</p></a></div><div class="quad-cell"><a href="#print-8" data-go="sports" data-id="nfl"><div class="sec">Sports</div><p>Bears beat Jaguars 27-9; Iowa hosts No. 19 Indiana tonight.</p></a></div></div></div></section>
 <section class="quad"><div class="section-flag"><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg><span>In the sections</span><svg class="flag-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 50L20 0 50 12 80 0ZM50 50L100 20 88 50 100 80ZM50 50L80 100 50 88 20 100ZM50 50L0 80 12 50 0 20Z"/></svg></div><div class="quad-body"><div class="quad-col"><div class="quad-cell"><a href="#print-3" data-go="dealroom" data-id="harrington"><div class="sec">Deal Room</div><p>Harrington sold for $2.05 billion; Capital Power goes private.</p></a></div><div class="quad-cell"><a href="#print-4" data-go="defense" data-id="mma"><div class="sec">Defense Tech</div><p>Seven firms to design the Reaper’s successor; Palantir awards.</p></a></div></div><div class="quad-col"><div class="quad-cell"><a href="#print-5" data-go="industry" data-id="hvac"><div class="sec">Industry &amp; Energy</div><p>Trane closes Cancoil; Carrier sees $3 billion in data-center sales.</p></a></div><div class="quad-cell"><a href="#print-9" data-go="iron" data-id="gym"><div class="sec">Iron &amp; Ink</div><p>Push day; Delaware ratifies the Constitution.</p></a></div></div></div></section>
