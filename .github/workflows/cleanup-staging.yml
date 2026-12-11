@@ -1,0 +1,37 @@
+name: cleanup-staging
+# One-off / on-demand housekeeping (Dec. 11, 2026). Pages deploys of this repo were
+# timing out in "syncing_files" because every edition's upload staging files were still
+# in the published tree beside the decoded results (base64 audio ~4/3 the size of each MP3,
+# and base64 PDF parts). This job removes ONLY staging files whose decoded counterpart
+# is present and non-empty. It never touches dated edition folders, index.html, assets,
+# decoded .mp3 or decoded .pdf files.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Remove decoded staging files
+        run: |
+          set -u
+          removed=0; kept=0
+          while IFS= read -r f; do
+            case "$f" in
+              *.mp3.b64) stem="${f%.b64}" ;;
+              *.mp3.b64.part*) stem="${f%.b64.part*}" ;;
+              *.pdf.b64.part*) stem="${f%.b64.part*}" ;;
+              *.pdf.b64.ready) stem="${f%.b64.ready}" ;;
+              *.pdf.b64) stem="${f%.b64}" ;;
+              *) continue ;;
+            esac
+            if [ -s "$stem" ]; then git rm -q -f -- "$f"; removed=$((removed+1)); else echo "KEEP (no decoded file): $f"; kept=$((kept+1)); fi
+          done < <(git ls-files | grep -E '\.(mp3\.b64|mp3\.b64\.part[0-9]+|pdf\.b64|pdf\.b64\.part[0-9]+|pdf\.b64\.ready)$')
+          echo "removed=$removed kept=$kept"
+      - name: Commit
+        run: |
+          git config user.name "paperback-cleanup"
+          git config user.email "paperback-cleanup@users.noreply.github.com"
+          if git diff --cached --quiet; then echo "nothing to commit"; else git commit -m "Remove decoded staging files (base64 audio and PDF parts)" && git push; fi
