@@ -6,10 +6,10 @@
   "edition": "Frontier Friday Edition",
   "date_iso": "2026-12-11",
   "bitrate": "64k",
-  "total_seconds": 1858.94,
-  "chars": 28177,
-  "tts_seconds": 51.0,
-  "render_seconds": 79.8,
+  "total_seconds": 1863.36,
+  "chars": 28223,
+  "tts_seconds": 79.9,
+  "render_seconds": 111.0,
   "chapters": [
     {
       "id": "front",
@@ -24,22 +24,22 @@
       "title": "Preview",
       "file": "02-preview.mp3",
       "start": 176.9,
-      "duration": 184.87,
-      "bytes": 1479343
+      "duration": 185.14,
+      "bytes": 1481455
     },
     {
       "id": "backhome",
       "title": "Back Home",
       "file": "03-backhome.mp3",
-      "start": 361.78,
-      "duration": 173.95,
-      "bytes": 1391985
+      "start": 362.04,
+      "duration": 174.1,
+      "bytes": 1393137
     },
     {
       "id": "almanac",
       "title": "The Almanac",
       "file": "04-almanac.mp3",
-      "start": 535.73,
+      "start": 536.14,
       "duration": 145.75,
       "bytes": 1166387
     },
@@ -47,15 +47,15 @@
       "id": "pew",
       "title": "The Pew",
       "file": "05-pew.mp3",
-      "start": 681.48,
-      "duration": 544.9,
-      "bytes": 4359535,
+      "start": 681.89,
+      "duration": 547.63,
+      "bytes": 4381423,
       "sub": [
         {
           "id": "divine-intimacy",
           "title": "Divine Intimacy",
-          "start": 824.03,
-          "offset": 142.55
+          "start": 827.17,
+          "offset": 145.28
         }
       ]
     },
@@ -63,7 +63,7 @@
       "id": "headlines",
       "title": "Headlines",
       "file": "06-headlines.mp3",
-      "start": 1226.38,
+      "start": 1229.52,
       "duration": 194.76,
       "bytes": 1558449
     },
@@ -71,7 +71,7 @@
       "id": "business",
       "title": "Business",
       "file": "07-business.mp3",
-      "start": 1421.14,
+      "start": 1424.28,
       "duration": 163.44,
       "bytes": 1307888
     },
@@ -79,7 +79,7 @@
       "id": "sports",
       "title": "Sports",
       "file": "08-sports.mp3",
-      "start": 1584.58,
+      "start": 1587.72,
       "duration": 143.14,
       "bytes": 1145454
     },
@@ -87,15 +87,15 @@
       "id": "iron",
       "title": "Iron and Ink",
       "file": "09-iron.mp3",
-      "start": 1727.71,
-      "duration": 122.3,
-      "bytes": 978804
+      "start": 1730.86,
+      "duration": 123.58,
+      "bytes": 988980
     },
     {
       "id": "signoff",
       "title": "Sign-off",
       "file": "10-signoff.mp3",
-      "start": 1850.02,
+      "start": 1854.43,
       "duration": 8.93,
       "bytes": 71792
     }
