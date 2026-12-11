@@ -1,10 +1,14 @@
 name: decode-audio
 # The upload tools used by The Paperback Writer can only write text, so each
 # audio file is uploaded as base64 (NAME.mp3.b64). This job decodes them to NAME.mp3.
+# Files too large for one upload request are sent as NAME.mp3.b64.part01, part02, ...
+# (added Dec. 11, 2026, for the Pew chapter with Divine Intimacy); those parts are
+# concatenated in order and decoded to NAME.mp3.
 on:
   push:
     paths:
       - '**/audio/**/*.b64'
+      - '**/audio/**/*.b64.part*'
   workflow_dispatch:
 permissions:
   contents: write
@@ -18,6 +22,10 @@ jobs:
           set -e
           find . -path ./.git -prune -o -name '*.mp3.b64' -print | while read -r f; do
             base64 -d "$f" > "${f%.b64}"
+          done
+          find . -path ./.git -prune -o -name '*.mp3.b64.part01' -print | while read -r p; do
+            stem="${p%.b64.part01}"
+            cat "${stem}".b64.part* | base64 -d > "${stem}" || echo "incomplete parts for ${stem}; will decode on a later run"
           done
       - name: Commit decoded audio
         run: |
