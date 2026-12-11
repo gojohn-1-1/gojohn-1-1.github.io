@@ -6813,7 +6813,7 @@ article.item-roundup > p.source { margin-top: 0.35em; }
 </div>
 </div>
   </div>
-<script type="application/json" id="rr-data">{"voice_label":"Liam (recorded voice)","date_label":"Friday, December 11, 2026","rev":"2026-12-11","chapters":[{"id":"front","title":"Front page","file":"01-front.mp3","start":0.0,"duration":176.9},{"id":"preview","title":"Preview","file":"02-preview.mp3","start":176.9,"duration":184.87},{"id":"backhome","title":"Back Home","file":"03-backhome.mp3","start":361.78,"duration":173.95},{"id":"almanac","title":"The Almanac","file":"04-almanac.mp3","start":535.73,"duration":145.75},{"id":"pew","title":"The Pew","file":"05-pew.mp3","start":681.48,"duration":544.9,"sub":[{"id":"divine-intimacy","title":"Divine Intimacy","start":824.03,"offset":142.55}]},{"id":"headlines","title":"Headlines","file":"06-headlines.mp3","start":1226.38,"duration":194.76},{"id":"business","title":"Business","file":"07-business.mp3","start":1421.14,"duration":163.44},{"id":"sports","title":"Sports","file":"08-sports.mp3","start":1584.58,"duration":143.14},{"id":"iron","title":"Iron and Ink","file":"09-iron.mp3","start":1727.71,"duration":122.3},{"id":"signoff","title":"Sign-off","file":"10-signoff.mp3","start":1850.02,"duration":8.93}]}</script>
+<script type="application/json" id="rr-data">{"voice_label":"Liam (recorded voice)","date_label":"Friday, December 11, 2026","rev":"2026-12-11","chapters":[{"id":"front","title":"Front page","file":"01-front.mp3","start":0.0,"duration":176.9},{"id":"preview","title":"Preview","file":"02-preview.mp3","start":176.9,"duration":185.14},{"id":"backhome","title":"Back Home","file":"03-backhome.mp3","start":362.04,"duration":174.1},{"id":"almanac","title":"The Almanac","file":"04-almanac.mp3","start":536.14,"duration":145.75},{"id":"pew","title":"The Pew","file":"05-pew.mp3","start":681.89,"duration":547.63,"sub":[{"id":"divine-intimacy","title":"Divine Intimacy","start":827.17,"offset":145.28}]},{"id":"headlines","title":"Headlines","file":"06-headlines.mp3","start":1229.52,"duration":194.76},{"id":"business","title":"Business","file":"07-business.mp3","start":1424.28,"duration":163.44},{"id":"sports","title":"Sports","file":"08-sports.mp3","start":1587.72,"duration":143.14},{"id":"iron","title":"Iron and Ink","file":"09-iron.mp3","start":1730.86,"duration":123.58},{"id":"signoff","title":"Sign-off","file":"10-signoff.mp3","start":1854.43,"duration":8.93}]}</script>
 <script>
 (function () {
   "use strict";
@@ -8091,18 +8091,25 @@ function tpwCreatePeel(cfg) {
     }
     if (msg !== undefined) setStatus(msg);
   }
-  /* ===== Spoken-word highlight (Mr. Joyce, Dec. 11, 2026; t485u) =====
-     While a recorded article plays, the word being read is wrapped in span.tpw-word-box (box style in
-     styles.css) using <audio>.currentTime and articles/<id>.words.json ({v,n,t:[centiseconds per printed
-     word, -1 = not spoken],e}). The article's own box is suppressed (.wordhl-active) while a word is
-     lit; word highlight Off, no timing file, or a word-count mismatch leaves the article box.
+  /* ===== Spoken-word highlight (Mr. Joyce, Dec. 11, 2026; t485u, t491u, t492u) =====
+     RULE (t492u): Word Highlight ON and any recording playing -> the word being read is boxed; OFF -> no word is boxed,
+     in every mode. Every way audio starts is wired through whAttach / whAttachRadio:
+       * article speaker icon (.ra-speak) -> playRecordedArticle -> whAttach(article audio, <id>.words.json)
+       * radio chapter MP3s -> rrLoad -> whAttachRadio(chapter, chapters/NN-id.words.json): the Listen player, the
+         section speaker icons (.wk-play), Settings > Jump to a section rows, the Divine Intimacy sub-row, seek
+         and +/-15 s, and each following chapter as the report advances.
+     The word is wrapped in span.tpw-word-box (box style in styles.css), driven by <audio>.currentTime and
+     {v,n,t:[centiseconds per printed word, -1 = not read],e,p}. Article mode walks the article; radio mode walks the
+     chapter's whole panel (p = panel view) and switches to that tab when a chapter starts or the listener jumps.
+     In article mode the article's own box is suppressed (.wordhl-active) while a word is lit. No timing file, a
+     word-count mismatch or the toggle Off leaves the page as it was.
      Setting: Settings > Listen > WORD HIGHLIGHT (radios #wordhl-on / #wordhl-off, localStorage wordhl). */
   var WH_SKIP_P = /^(?:ra-speak|credit|source|caption|motto)$/;
   var whOn = storageGet().wordhl !== "off";
   var whRadioOn = document.getElementById("wordhl-on");
   var whRadioOff = document.getElementById("wordhl-off");
   var whCache = {};
-  var whCur = null;   // { audio, id, article, words, n, t, sp, ready, idx, raf, listeners }
+  var whCur = null;   // { kind: "article"|"radio", audio, id, article, root, view, n, t, sp, ready, idx, raf, listeners, wantView }
 
   function whSyncRadios() {
     if (whRadioOn) whRadioOn.checked = whOn;
@@ -8116,8 +8123,8 @@ function tpwCreatePeel(cfg) {
       var cur = storageGet();
       cur.wordhl = whOn ? "on" : "off";
       try { localStorage.setItem(PREF_KEY, JSON.stringify(cur)); } catch (e) {}
-      if (!whOn) whClear();                        // the article box returns at once
-      else if (whCur) { whCur.idx = -2; whPaint(); }
+      if (!whOn) whClear();                        // off at once, whichever recording is playing
+      else if (whCur) { whCur.idx = -2; whCur.wantView = true; whPaint(); }
     });
   });
 
@@ -8135,13 +8142,14 @@ function tpwCreatePeel(cfg) {
     whUnwrap();
     if (whCur) { whCur.idx = -2; whSuppress(whCur, false); }
   }
-  /* The printed words of an article in reading order, as { node, a, b }: text nodes split on whitespace;
-     buttons, scripts, styles and credit/source/caption/motto lines skipped (render_articles.py cuts the same way). */
-  function whWords(article) {
+  /* The printed words of an element in reading order, as { node, a, b }: text nodes split on whitespace;
+     buttons, scripts, styles and credit/source/caption/motto lines skipped (render_articles.py and radio_words.py
+     count the same way). */
+  function whWords(root) {
     var out = [];
-    var tw = document.createTreeWalker(article, NodeFilter.SHOW_TEXT, {
+    var tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
       acceptNode: function (n) {
-        for (var e = n.parentElement; e && e !== article; e = e.parentElement) {
+        for (var e = n.parentElement; e && e !== root; e = e.parentElement) {
           var tag = e.tagName;
           if (tag === "BUTTON" || tag === "SCRIPT" || tag === "STYLE") return NodeFilter.FILTER_REJECT;
           if (tag === "P" && WH_SKIP_P.test(e.className)) return NodeFilter.FILTER_REJECT;
@@ -8159,11 +8167,17 @@ function tpwCreatePeel(cfg) {
   }
   function whIndexAt(c, tcs) {
     var sp = c.sp, lo = 0, hi = sp.length - 1, best = -1;
-    while (lo <= hi) {                       // last spoken word whose start <= now
+    while (lo <= hi) {                       // last read word whose start <= now
       var mid = (lo + hi) >> 1;
       if (c.t[sp[mid]] <= tcs) { best = sp[mid]; lo = mid + 1; } else { hi = mid - 1; }
     }
+    if (best >= 0 && c.kind === "radio" && tcs - c.t[best] > 180) return -1;   // a passage the page does not print: no word
     return best;
+  }
+  function whEnsureView(c) {
+    if (!whOn || !c || c.kind !== "radio" || !c.view || !c.wantView) return;
+    if (currentView() === c.view) { c.wantView = false; return; }
+    if (!turnBusy()) setView(c.view, "", { scroll: false });
   }
   function whPaint() {
     var c = whCur;
@@ -8172,9 +8186,10 @@ function tpwCreatePeel(cfg) {
     if (i === c.idx) return;
     c.idx = i;
     whUnwrap();
-    whSuppress(c, true);                                    // the word box replaces the article box
+    whSuppress(c, true);                                    // article mode: the word box replaces the article box
     if (i < 0) return;
-    var ws = whWords(c.article);                            // re-read: unwrapping can drop an emptied text node
+    whEnsureView(c);
+    var ws = whWords(c.root);                               // re-read: unwrapping can drop an emptied text node
     if (ws.length !== c.n) return;
     var w = ws[i];
     if (!w) return;
@@ -8186,6 +8201,7 @@ function tpwCreatePeel(cfg) {
   function whFollow(el) {
     var r = el.getBoundingClientRect(), vh = window.innerHeight || 800;
     var chromeH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--chrome-h")) || 0;
+    if (r.height === 0 && r.width === 0) return;            // its tab is not showing yet
     if (r.top < chromeH + 24 || r.bottom > vh - 96) {
       try { el.scrollIntoView({ block: "center", behavior: reducedMotion() ? "auto" : "smooth" }); } catch (e) {}
     }
@@ -8204,38 +8220,58 @@ function tpwCreatePeel(cfg) {
     c.listeners.forEach(function (l) { c.audio.removeEventListener(l[0], l[1]); });
     whUnwrap(); whSuppress(c, false); whCur = null;
   }
-  function whAttach(audio, url, article) {
-    var m = /\/([^\/?#]+)\.mp3(?:[?#].*)?$/.exec(url || "");
+  function whBegin(audio, id, kind) {
     whDetach();
-    if (!m || !article) return;
-    var id = m[1], c = { audio: audio, id: id, article: article, ready: false, idx: -2, raf: 0, listeners: [] };
+    var c = { kind: kind, audio: audio, id: id, article: null, root: null, view: "", ready: false, idx: -2, raf: 0, listeners: [], wantView: true };
     whCur = c;
     var on = function (ev, fn) { audio.addEventListener(ev, fn); c.listeners.push([ev, fn]); };
     on("playing", whStart);
     on("pause", whPaint);
-    on("seeked", whPaint);
+    on("seeked", function () { c.idx = -2; c.wantView = true; whPaint(); });
     on("ended", function () { if (whCur === c) whDetach(); });
-    on("emptied", function () { if (whCur === c && !audio.getAttribute("src")) whDetach(); });  // a stale emptied must not detach a new article
+    on("emptied", function () { if (whCur === c && !audio.getAttribute("src")) whDetach(); });  // a stale emptied must not detach what replaced it
     on("error", function () { if (whCur === c) whDetach(); });
-    var jsonUrl = url.replace(/\.mp3/, ".words.json");
-    var got = whCache[id] ? Promise.resolve(whCache[id]) : fetch(jsonUrl).then(function (r) { if (!r.ok) throw 0; return r.json(); });
+    return c;
+  }
+  function whLoad(c, url, rootFor) {
+    var got = whCache[url] ? Promise.resolve(whCache[url]) : fetch(url).then(function (r) { if (!r.ok) throw 0; return r.json(); });
     got.then(function (data) {
       if (whCur !== c) return;
-      whCache[id] = data;
-      var words = whWords(article);
-      if (!data || data.v !== 1 || words.length !== data.n) {
+      whCache[url] = data;
+      var root = data && data.v === 1 ? rootFor(data) : null;
+      var words = root ? whWords(root) : [];
+      if (!root || words.length !== data.n) {
         if (window.console) console.warn("word highlight off: " + words.length + " words in page, " + (data && data.n) + " in timing");
         return;
       }
-      c.n = data.n; c.t = data.t; c.sp = [];
+      c.root = root; c.n = data.n; c.t = data.t; c.sp = []; c.view = data.p || "";
       for (var k = 0; k < c.t.length; k++) if (c.t[k] >= 0) c.sp.push(k);
+      c.sp.sort(function (x, y) { return c.t[x] - c.t[y] || x - y; });
       c.ready = true;
-      if (!audio.paused) whStart(); else whPaint();
-    }).catch(function () { /* no timing file for this recording: the article box stays */ });
+      if (!c.audio.paused) whStart(); else whPaint();
+    }).catch(function () { /* no timing file for this recording: the page stays as it was */ });
+  }
+  function whAttach(audio, url, article) {
+    var m = /\/([^\/?#]+)\.mp3(?:[?#].*)?$/.exec(url || "");
+    if (!m || !article) { whDetach(); return; }
+    var c = whBegin(audio, m[1], "article");
+    c.article = article;
+    whLoad(c, url.replace(/\.mp3/, ".words.json"), function () { return article; });
+  }
+  function whAttachRadio(audio, ch) {
+    if (!ch || !ch.file) { whDetach(); return; }
+    var c = whBegin(audio, "radio:" + ch.id, "radio");
+    whLoad(c, rr.base + ch.file.replace(/\.mp3$/, ".words.json") + audioRevQuery(), function (data) { return panelFor(data.p || ch.id); });
   }
   window.TPWWordHL = {
-    count: function (article) { return whWords(article).length; },
-    state: function () { return { on: whOn, id: whCur && whCur.id, ready: !!(whCur && whCur.ready), idx: whCur ? whCur.idx : null }; },
+    count: function (root) { return whWords(root).length; },
+    firstIndexIn: function (root, inner) {      // index of the first printed word of root that sits inside inner (checks, Divine Intimacy offset)
+      var ws = whWords(root);
+      for (var i = 0; i < ws.length; i++) if (inner.contains(ws[i].node)) return i;
+      return -1;
+    },
+    words: function (root) { return whWords(root).map(function (w) { return w.node.nodeValue.slice(w.a, w.b); }); },
+    state: function () { return { on: whOn, kind: whCur && whCur.kind, id: whCur && whCur.id, ready: !!(whCur && whCur.ready), idx: whCur ? whCur.idx : null }; },
     word: function () { var w = paper.querySelector("span.tpw-word-box"); return w ? w.textContent : null; }
   };
 
@@ -8386,6 +8422,7 @@ function tpwCreatePeel(cfg) {
     }
     a.addEventListener("loadedmetadata", onMeta);
     a.load();
+    whAttachRadio(a, c);
     rrMsg("Section " + (i + 1) + " of " + rr.chapters.length + ": " + c.title);
     rrPaint();
   }
