@@ -3211,6 +3211,35 @@ figure.story-toon img, figure.story-photo img {
 }
 .rr-chapters button[aria-current="true"] { color: var(--joyce-maroon); font-weight: 700; }
 .rr-ch-time { font-size: 11px; font-variant-numeric: tabular-nums; color: var(--ink-soft); }
+/* Divine Intimacy sub-row in Settings > Jump to a section (Mr. Joyce, Dec. 11, 2026; approved mockup):
+   indented italic subsection under The Pew, 44px row like the parents, everything vertically centered. */
+.rr-chapters li.rr-sub-item { border-bottom: 1px solid var(--rule); }
+.rr-chapters button.rr-sub {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  margin: 0;
+  padding: 6px 2px 6px 22px;
+  font-size: 12.5px;
+  line-height: 1.2;
+}
+.rr-chapters button.rr-sub .rr-ch-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-style: italic;
+  line-height: 1.2;
+}
+.rr-chapters button.rr-sub .rr-sub-mark {
+  display: inline-flex;
+  align-items: center;
+  font-style: normal;
+  color: var(--ink-soft);
+  font-size: 12px;
+  line-height: 1;
+  transform: translateY(-3.5px);
+}
+.rr-chapters button.rr-sub .rr-ch-time { line-height: 1.2; align-self: center; }
 .rr-or { margin: 10px 0 0; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ear); }
 @media print { .rr { display: none !important; } }
 
@@ -5150,6 +5179,37 @@ article.item-roundup > p.source { margin-top: 0.35em; }
 .press-sheet p.continued.di-jump{font-style:italic;color:var(--ink-soft);font-size:7.5pt;text-align:right;margin:2pt 0 0}
 /* ===== /Divine Intimacy ===== */
 
+/* ===== Spoken-word highlight (Mr. Joyce, Dec. 11, 2026; t485u) =====
+   While a recorded article plays, the word being read gets the playing-article box (fill + 1px inset
+   rule, theme accent) and the full-article box is suppressed (.wordhl-active, set by reader.js only
+   once the word timings are loaded). Word highlight Off, or an article without timings: the
+   article box stays. The word is wrapped in span.tpw-word-box; padding and margin cancel, so
+   nothing moves. Settings > Listen > WORD HIGHLIGHT: ON / OFF (localStorage tpw-prefs.wordhl).
+   Day:   fill 22% of --joyce-maroon (#5e1a2b) on --paper, rule 45%, text stays --ink.
+   Night: fill #26382f, rule #86c5a4, text stays cream. */
+.paper article.ra-hl.wordhl-active,
+.paper[data-theme="night"] article.ra-hl.wordhl-active,
+.paper:has(#theme-night:checked) article.ra-hl.wordhl-active {
+  background: transparent;
+  box-shadow: none;
+}
+.tpw-word-box {
+  background: color-mix(in srgb, var(--joyce-maroon) 22%, var(--paper));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--joyce-maroon) 45%, var(--paper));
+  border-radius: 2px;
+  padding: 0 1px;
+  margin: 0 -1px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.paper[data-theme="night"] .tpw-word-box,
+.paper:has(#theme-night:checked) .tpw-word-box {
+  background: #26382f;
+  box-shadow: inset 0 0 0 1px #86c5a4;
+}
+.wordhl-lead { margin-top: 6px; font-size: 12px; opacity: .8; }
+@media print { .tpw-word-box { background: none !important; box-shadow: none !important; padding: 0; margin: 0; } }
+/* ===== /Spoken-word highlight ===== */
 </style>
 <noscript><style>@supports not selector(:has(*)){.panel{display:none!important}.panel[data-view=front],.panel.is-on{display:block!important}}</style></noscript>
 <style>@media print{.press-sheet[data-section=comics] .comic .dilbert-strip img{max-height:1.6in!important}.press-sheet[data-section=comics] .comic .dilbert-strip.is-sunday img{max-height:1.45in!important}}</style>
@@ -5228,6 +5288,12 @@ article.item-roundup > p.source { margin-top: 0.35em; }
           <section class="chrome-group" id="chrome-listen">
             <h2>Listen</h2>
             <p class="listen-lead">The edition is read by Liam. Play the whole paper here, or tap the speaker on an article or a Gym Day row.</p>
+            <fieldset class="chrome-seg" id="chrome-wordhl">
+              <legend>Word highlight</legend>
+              <label><input type="radio" name="tpw-wordhl" id="wordhl-on" value="on" checked /> On</label>
+              <label><input type="radio" name="tpw-wordhl" id="wordhl-off" value="off" /> Off</label>
+            </fieldset>
+            <p class="listen-lead wordhl-lead">Lights the word being read as the recording plays.</p>
             <div class="rr" id="rr" data-articles="audio/2026-12-11/articles/" data-base="audio/2026-12-11/" hidden>
               <p class="rr-sub">Recorded radio report · <span id="rr-total"></span></p>
               <div class="rr-controls">
@@ -6747,7 +6813,7 @@ article.item-roundup > p.source { margin-top: 0.35em; }
 </div>
 </div>
   </div>
-<script type="application/json" id="rr-data">{"voice_label":"Liam (recorded voice)","date_label":"Friday, December 11, 2026","rev":"2026-12-11","chapters":[{"id":"front","title":"Front page","file":"01-front.mp3","start":0.0,"duration":176.9},{"id":"preview","title":"Preview","file":"02-preview.mp3","start":176.9,"duration":184.87},{"id":"backhome","title":"Back Home","file":"03-backhome.mp3","start":361.78,"duration":173.95},{"id":"almanac","title":"The Almanac","file":"04-almanac.mp3","start":535.73,"duration":145.75},{"id":"pew","title":"The Pew","file":"05-pew.mp3","start":681.48,"duration":544.9},{"id":"headlines","title":"Headlines","file":"06-headlines.mp3","start":1226.38,"duration":194.76},{"id":"business","title":"Business","file":"07-business.mp3","start":1421.14,"duration":163.44},{"id":"sports","title":"Sports","file":"08-sports.mp3","start":1584.58,"duration":143.14},{"id":"iron","title":"Iron and Ink","file":"09-iron.mp3","start":1727.71,"duration":122.3},{"id":"signoff","title":"Sign-off","file":"10-signoff.mp3","start":1850.02,"duration":8.93}]}</script>
+<script type="application/json" id="rr-data">{"voice_label":"Liam (recorded voice)","date_label":"Friday, December 11, 2026","rev":"2026-12-11","chapters":[{"id":"front","title":"Front page","file":"01-front.mp3","start":0.0,"duration":176.9},{"id":"preview","title":"Preview","file":"02-preview.mp3","start":176.9,"duration":184.87},{"id":"backhome","title":"Back Home","file":"03-backhome.mp3","start":361.78,"duration":173.95},{"id":"almanac","title":"The Almanac","file":"04-almanac.mp3","start":535.73,"duration":145.75},{"id":"pew","title":"The Pew","file":"05-pew.mp3","start":681.48,"duration":544.9,"sub":[{"id":"divine-intimacy","title":"Divine Intimacy","start":824.03,"offset":142.55}]},{"id":"headlines","title":"Headlines","file":"06-headlines.mp3","start":1226.38,"duration":194.76},{"id":"business","title":"Business","file":"07-business.mp3","start":1421.14,"duration":163.44},{"id":"sports","title":"Sports","file":"08-sports.mp3","start":1584.58,"duration":143.14},{"id":"iron","title":"Iron and Ink","file":"09-iron.mp3","start":1727.71,"duration":122.3},{"id":"signoff","title":"Sign-off","file":"10-signoff.mp3","start":1850.02,"duration":8.93}]}</script>
 <script>
 (function () {
   "use strict";
@@ -8025,6 +8091,154 @@ function tpwCreatePeel(cfg) {
     }
     if (msg !== undefined) setStatus(msg);
   }
+  /* ===== Spoken-word highlight (Mr. Joyce, Dec. 11, 2026; t485u) =====
+     While a recorded article plays, the word being read is wrapped in span.tpw-word-box (box style in
+     styles.css) using <audio>.currentTime and articles/<id>.words.json ({v,n,t:[centiseconds per printed
+     word, -1 = not spoken],e}). The article's own box is suppressed (.wordhl-active) while a word is
+     lit; word highlight Off, no timing file, or a word-count mismatch leaves the article box.
+     Setting: Settings > Listen > WORD HIGHLIGHT (radios #wordhl-on / #wordhl-off, localStorage wordhl). */
+  var WH_SKIP_P = /^(?:ra-speak|credit|source|caption|motto)$/;
+  var whOn = storageGet().wordhl !== "off";
+  var whRadioOn = document.getElementById("wordhl-on");
+  var whRadioOff = document.getElementById("wordhl-off");
+  var whCache = {};
+  var whCur = null;   // { audio, id, article, words, n, t, sp, ready, idx, raf, listeners }
+
+  function whSyncRadios() {
+    if (whRadioOn) whRadioOn.checked = whOn;
+    if (whRadioOff) whRadioOff.checked = !whOn;
+  }
+  whSyncRadios();
+  [whRadioOn, whRadioOff].forEach(function (el) {
+    if (!el) return;
+    el.addEventListener("change", function () {
+      whOn = !!(whRadioOn && whRadioOn.checked);
+      var cur = storageGet();
+      cur.wordhl = whOn ? "on" : "off";
+      try { localStorage.setItem(PREF_KEY, JSON.stringify(cur)); } catch (e) {}
+      if (!whOn) whClear();                        // the article box returns at once
+      else if (whCur) { whCur.idx = -2; whPaint(); }
+    });
+  });
+
+  function whUnwrap() {
+    var spans = paper.querySelectorAll("span.tpw-word-box");
+    for (var i = 0; i < spans.length; i++) {
+      var sp = spans[i], parent = sp.parentNode;
+      while (sp.firstChild) parent.insertBefore(sp.firstChild, sp);
+      parent.removeChild(sp);
+      parent.normalize();
+    }
+  }
+  function whSuppress(c, on) { if (c && c.article) c.article.classList.toggle("wordhl-active", !!on); }
+  function whClear() {
+    whUnwrap();
+    if (whCur) { whCur.idx = -2; whSuppress(whCur, false); }
+  }
+  /* The printed words of an article in reading order, as { node, a, b }: text nodes split on whitespace;
+     buttons, scripts, styles and credit/source/caption/motto lines skipped (render_articles.py cuts the same way). */
+  function whWords(article) {
+    var out = [];
+    var tw = document.createTreeWalker(article, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        for (var e = n.parentElement; e && e !== article; e = e.parentElement) {
+          var tag = e.tagName;
+          if (tag === "BUTTON" || tag === "SCRIPT" || tag === "STYLE") return NodeFilter.FILTER_REJECT;
+          if (tag === "P" && WH_SKIP_P.test(e.className)) return NodeFilter.FILTER_REJECT;
+        }
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var re = /\S+/g, n, m;
+    while ((n = tw.nextNode())) {
+      re.lastIndex = 0;
+      var s = n.nodeValue;
+      while ((m = re.exec(s))) out.push({ node: n, a: m.index, b: m.index + m[0].length });
+    }
+    return out;
+  }
+  function whIndexAt(c, tcs) {
+    var sp = c.sp, lo = 0, hi = sp.length - 1, best = -1;
+    while (lo <= hi) {                       // last spoken word whose start <= now
+      var mid = (lo + hi) >> 1;
+      if (c.t[sp[mid]] <= tcs) { best = sp[mid]; lo = mid + 1; } else { hi = mid - 1; }
+    }
+    return best;
+  }
+  function whPaint() {
+    var c = whCur;
+    if (!c || !c.ready || !whOn) return;
+    var i = whIndexAt(c, c.audio.currentTime * 100 + 6);   // small look-ahead: the word lights as it is heard
+    if (i === c.idx) return;
+    c.idx = i;
+    whUnwrap();
+    whSuppress(c, true);                                    // the word box replaces the article box
+    if (i < 0) return;
+    var ws = whWords(c.article);                            // re-read: unwrapping can drop an emptied text node
+    if (ws.length !== c.n) return;
+    var w = ws[i];
+    if (!w) return;
+    var range = document.createRange(), span = document.createElement("span");
+    span.className = "tpw-word-box";
+    try { range.setStart(w.node, w.a); range.setEnd(w.node, w.b); range.surroundContents(span); } catch (e) { return; }
+    whFollow(span);
+  }
+  function whFollow(el) {
+    var r = el.getBoundingClientRect(), vh = window.innerHeight || 800;
+    var chromeH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--chrome-h")) || 0;
+    if (r.top < chromeH + 24 || r.bottom > vh - 96) {
+      try { el.scrollIntoView({ block: "center", behavior: reducedMotion() ? "auto" : "smooth" }); } catch (e) {}
+    }
+  }
+  function whLoop() {
+    var c = whCur;
+    if (!c || !whOn || c.audio.paused) { if (c) c.raf = 0; return; }
+    whPaint();
+    c.raf = requestAnimationFrame(whLoop);
+  }
+  function whStart() { if (whCur && !whCur.raf && whCur.ready) whCur.raf = requestAnimationFrame(whLoop); }
+  function whDetach() {
+    var c = whCur;
+    if (!c) return;
+    if (c.raf) cancelAnimationFrame(c.raf);
+    c.listeners.forEach(function (l) { c.audio.removeEventListener(l[0], l[1]); });
+    whUnwrap(); whSuppress(c, false); whCur = null;
+  }
+  function whAttach(audio, url, article) {
+    var m = /\/([^\/?#]+)\.mp3(?:[?#].*)?$/.exec(url || "");
+    whDetach();
+    if (!m || !article) return;
+    var id = m[1], c = { audio: audio, id: id, article: article, ready: false, idx: -2, raf: 0, listeners: [] };
+    whCur = c;
+    var on = function (ev, fn) { audio.addEventListener(ev, fn); c.listeners.push([ev, fn]); };
+    on("playing", whStart);
+    on("pause", whPaint);
+    on("seeked", whPaint);
+    on("ended", function () { if (whCur === c) whDetach(); });
+    on("emptied", function () { if (whCur === c && !audio.getAttribute("src")) whDetach(); });  // a stale emptied must not detach a new article
+    on("error", function () { if (whCur === c) whDetach(); });
+    var jsonUrl = url.replace(/\.mp3/, ".words.json");
+    var got = whCache[id] ? Promise.resolve(whCache[id]) : fetch(jsonUrl).then(function (r) { if (!r.ok) throw 0; return r.json(); });
+    got.then(function (data) {
+      if (whCur !== c) return;
+      whCache[id] = data;
+      var words = whWords(article);
+      if (!data || data.v !== 1 || words.length !== data.n) {
+        if (window.console) console.warn("word highlight off: " + words.length + " words in page, " + (data && data.n) + " in timing");
+        return;
+      }
+      c.n = data.n; c.t = data.t; c.sp = [];
+      for (var k = 0; k < c.t.length; k++) if (c.t[k] >= 0) c.sp.push(k);
+      c.ready = true;
+      if (!audio.paused) whStart(); else whPaint();
+    }).catch(function () { /* no timing file for this recording: the article box stays */ });
+  }
+  window.TPWWordHL = {
+    count: function (article) { return whWords(article).length; },
+    state: function () { return { on: whOn, id: whCur && whCur.id, ready: !!(whCur && whCur.ready), idx: whCur ? whCur.idx : null }; },
+    word: function () { var w = paper.querySelector("span.tpw-word-box"); return w ? w.textContent : null; }
+  };
+
   function playRecordedArticle(article, id) {
     if (typeof rr !== "undefined" && rr.active) rrStop("");
     stopRecAudio();
@@ -8053,6 +8267,7 @@ function tpwCreatePeel(cfg) {
     recAudio.src = url;
     clearHL();
     article.classList.add("ra-hl");
+    whAttach(recAudio, url, article);
     scrollToEl(article);
     setReading(true);
     if (pauseBtn) {
@@ -8314,6 +8529,26 @@ function tpwCreatePeel(cfg) {
         b.addEventListener("click", function () { rrStart(c.start); });
         li.appendChild(b);
         rrList.appendChild(li);
+        /* Divine Intimacy sub-row (Mr. Joyce, Dec. 11, 2026): indented subsection rows under their parent chapter. */
+        (c.sub || []).forEach(function (sc) {
+          if (typeof sc.start !== "number") return;
+          var sli = document.createElement("li");
+          sli.className = "rr-sub-item";
+          var sb = document.createElement("button");
+          sb.type = "button";
+          sb.className = "rr-sub";
+          sb.setAttribute("data-jump", String(sc.start));
+          sb.setAttribute("data-sub", sc.id || "");
+          var st = document.createElement("span"); st.className = "rr-ch-title";
+          var mk = document.createElement("span"); mk.className = "rr-sub-mark"; mk.setAttribute("aria-hidden", "true"); mk.textContent = "└";
+          var lb = document.createElement("span"); lb.textContent = sc.title || "";
+          st.appendChild(mk); st.appendChild(lb);
+          var sd = document.createElement("span"); sd.className = "rr-ch-time"; sd.textContent = rrFmt(sc.start);
+          sb.appendChild(st); sb.appendChild(sd);
+          sb.addEventListener("click", function () { rrStart(sc.start); });
+          sli.appendChild(sb);
+          rrList.appendChild(sli);
+        });
       });
     }
     if (rrPlay) rrPlay.addEventListener("click", function () { rrToggle(); });
