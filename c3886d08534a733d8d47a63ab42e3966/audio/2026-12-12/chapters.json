@@ -16,14 +16,14 @@
       "title": "Front page",
       "file": "01-front.mp3",
       "start": 0.0,
-      "duration": 133.1,
+      "duration": 133.08,
       "bytes": 1065196
     },
     {
       "id": "saturday",
       "title": "The Vigil",
       "file": "02-saturday.mp3",
-      "start": 133.1,
+      "start": 133.08,
       "duration": 149.9,
       "bytes": 1199595
     },
@@ -31,7 +31,7 @@
       "id": "longread",
       "title": "The Long Read",
       "file": "03-longread.mp3",
-      "start": 283.01,
+      "start": 282.98,
       "duration": 146.04,
       "bytes": 1168687
     },
@@ -39,7 +39,7 @@
       "id": "field",
       "title": "Field and Fairway",
       "file": "04-field.mp3",
-      "start": 429.05,
+      "start": 429.02,
       "duration": 118.03,
       "bytes": 944627
     },
@@ -47,14 +47,14 @@
       "id": "pew",
       "title": "The Pew",
       "file": "05-pew.mp3",
-      "start": 547.08,
+      "start": 547.06,
       "duration": 538.34,
       "bytes": 4307113,
       "sub": [
         {
           "id": "divine-intimacy",
           "title": "Divine Intimacy",
-          "start": 697.02,
+          "start": 697.0,
           "offset": 149.94
         }
       ]
@@ -63,7 +63,7 @@
       "id": "headlines",
       "title": "Headlines",
       "file": "06-headlines.mp3",
-      "start": 1085.42,
+      "start": 1085.4,
       "duration": 109.13,
       "bytes": 873387
     },
@@ -71,7 +71,7 @@
       "id": "business",
       "title": "Business",
       "file": "07-business.mp3",
-      "start": 1194.55,
+      "start": 1194.53,
       "duration": 104.98,
       "bytes": 840170
     },
@@ -79,7 +79,7 @@
       "id": "sports",
       "title": "Sports",
       "file": "08-sports.mp3",
-      "start": 1299.53,
+      "start": 1299.5,
       "duration": 96.02,
       "bytes": 768552
     },
@@ -87,7 +87,7 @@
       "id": "iron",
       "title": "Iron and Ink",
       "file": "09-iron.mp3",
-      "start": 1395.55,
+      "start": 1395.53,
       "duration": 108.34,
       "bytes": 867054
     },
@@ -95,7 +95,7 @@
       "id": "signoff",
       "title": "Sign-off",
       "file": "10-signoff.mp3",
-      "start": 1503.89,
+      "start": 1503.86,
       "duration": 8.45,
       "bytes": 67946
     }
