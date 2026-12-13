@@ -1,0 +1,104 @@
+{
+  "voice": "en-CA-LiamNeural",
+  "rate": "-10%",
+  "pitch": "-6Hz",
+  "weekday": "Sunday",
+  "edition": "The Lord's Day Edition",
+  "date_iso": "2026-12-13",
+  "bitrate": "64k",
+  "total_seconds": 2319.7,
+  "chars": 29909,
+  "tts_seconds": 19.3,
+  "render_seconds": 62.5,
+  "chapters": [
+    {
+      "id": "front",
+      "title": "Front page",
+      "file": "01-front.mp3",
+      "start": 0.0,
+      "duration": 242.71,
+      "bytes": 1942065
+    },
+    {
+      "id": "sunday",
+      "title": "The Lord's Day",
+      "file": "02-sunday.mp3",
+      "start": 242.71,
+      "duration": 243.55,
+      "bytes": 1948789
+    },
+    {
+      "id": "weekahead",
+      "title": "The Week Ahead",
+      "file": "03-weekahead.mp3",
+      "start": 486.26,
+      "duration": 205.44,
+      "bytes": 1643893
+    },
+    {
+      "id": "archive",
+      "title": "The Archive",
+      "file": "04-archive.mp3",
+      "start": 691.7,
+      "duration": 179.93,
+      "bytes": 1439794
+    },
+    {
+      "id": "pew",
+      "title": "The Pew",
+      "file": "05-pew.mp3",
+      "start": 871.63,
+      "duration": 604.94,
+      "bytes": 4839918,
+      "sub": [
+        {
+          "id": "divine-intimacy",
+          "title": "Divine Intimacy",
+          "start": 1076.38,
+          "offset": 204.75
+        }
+      ]
+    },
+    {
+      "id": "headlines",
+      "title": "Headlines",
+      "file": "06-headlines.mp3",
+      "start": 1476.58,
+      "duration": 186.91,
+      "bytes": 1495664
+    },
+    {
+      "id": "business",
+      "title": "Business",
+      "file": "07-business.mp3",
+      "start": 1663.49,
+      "duration": 218.18,
+      "bytes": 1745839
+    },
+    {
+      "id": "sports",
+      "title": "Sports",
+      "file": "08-sports.mp3",
+      "start": 1881.67,
+      "duration": 214.49,
+      "bytes": 1716269
+    },
+    {
+      "id": "iron",
+      "title": "Iron and Ink",
+      "file": "09-iron.mp3",
+      "start": 2096.16,
+      "duration": 214.73,
+      "bytes": 1718195
+    },
+    {
+      "id": "signoff",
+      "title": "Sign-off",
+      "file": "10-signoff.mp3",
+      "start": 2310.89,
+      "duration": 8.81,
+      "bytes": 70831
+    }
+  ],
+  "date_label": "Sunday, December 13, 2026"
+}
