@@ -1,0 +1,104 @@
+{
+  "voice": "en-CA-LiamNeural",
+  "rate": "-10%",
+  "pitch": "-6Hz",
+  "weekday": "Monday",
+  "edition": "Market Monday Edition",
+  "date_iso": "2026-12-14",
+  "bitrate": "64k",
+  "total_seconds": 2392.39,
+  "chars": 31948,
+  "tts_seconds": 22.2,
+  "render_seconds": 65.7,
+  "chapters": [
+    {
+      "id": "front",
+      "title": "Front page",
+      "file": "01-front.mp3",
+      "start": 0.0,
+      "duration": 164.66,
+      "bytes": 1317680
+    },
+    {
+      "id": "markets",
+      "title": "Markets",
+      "file": "02-markets.mp3",
+      "start": 164.66,
+      "duration": 282.72,
+      "bytes": 2262125
+    },
+    {
+      "id": "dealroom",
+      "title": "The Deal Room",
+      "file": "03-dealroom.mp3",
+      "start": 447.38,
+      "duration": 221.35,
+      "bytes": 1771187
+    },
+    {
+      "id": "defense",
+      "title": "Defense Tech",
+      "file": "04-defense.mp3",
+      "start": 668.74,
+      "duration": 257.66,
+      "bytes": 2061682
+    },
+    {
+      "id": "industry",
+      "title": "Industry and Energy",
+      "file": "05-industry.mp3",
+      "start": 926.4,
+      "duration": 240.58,
+      "bytes": 1924985
+    },
+    {
+      "id": "pew",
+      "title": "The Pew",
+      "file": "06-pew.mp3",
+      "start": 1166.98,
+      "duration": 589.87,
+      "bytes": 4719341,
+      "sub": [
+        {
+          "id": "divine-intimacy",
+          "title": "Divine Intimacy",
+          "start": 1358.84,
+          "offset": 191.87
+        }
+      ]
+    },
+    {
+      "id": "headlines",
+      "title": "Headlines",
+      "file": "07-headlines.mp3",
+      "start": 1756.85,
+      "duration": 197.16,
+      "bytes": 1577647
+    },
+    {
+      "id": "sports",
+      "title": "Sports",
+      "file": "08-sports.mp3",
+      "start": 1954.01,
+      "duration": 241.27,
+      "bytes": 1930540
+    },
+    {
+      "id": "iron",
+      "title": "Iron and Ink",
+      "file": "09-iron.mp3",
+      "start": 2195.28,
+      "duration": 188.21,
+      "bytes": 1506034
+    },
+    {
+      "id": "signoff",
+      "title": "Sign-off",
+      "file": "10-signoff.mp3",
+      "start": 2383.49,
+      "duration": 8.9,
+      "bytes": 71598
+    }
+  ],
+  "date_label": "Monday, December 14, 2026"
+}
