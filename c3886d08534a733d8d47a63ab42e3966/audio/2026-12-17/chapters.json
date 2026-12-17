@@ -1,0 +1,104 @@
+{
+  "voice": "en-CA-LiamNeural",
+  "rate": "-10%",
+  "pitch": "-6Hz",
+  "weekday": "Thursday",
+  "edition": "Theology Thursday Edition",
+  "date_iso": "2026-12-17",
+  "bitrate": "64k",
+  "total_seconds": 2087.47,
+  "chars": 29325,
+  "tts_seconds": 54.1,
+  "render_seconds": 69.6,
+  "chapters": [
+    {
+      "id": "front",
+      "title": "Front page",
+      "file": "01-front.mp3",
+      "start": 0.0,
+      "duration": 152.83,
+      "bytes": 1223028
+    },
+    {
+      "id": "theology",
+      "title": "Theology Thursday",
+      "file": "02-theology.mp3",
+      "start": 152.83,
+      "duration": 251.83,
+      "bytes": 2015035
+    },
+    {
+      "id": "artarch",
+      "title": "Art and Architecture",
+      "file": "03-artarch.mp3",
+      "start": 404.66,
+      "duration": 235.49,
+      "bytes": 1884286
+    },
+    {
+      "id": "letters",
+      "title": "Letters and Philosophy",
+      "file": "04-letters.mp3",
+      "start": 640.15,
+      "duration": 209.21,
+      "bytes": 1674048
+    },
+    {
+      "id": "pew",
+      "title": "The Pew",
+      "file": "05-pew.mp3",
+      "start": 849.36,
+      "duration": 536.45,
+      "bytes": 4291953,
+      "sub": [
+        {
+          "id": "divine-intimacy",
+          "title": "Divine Intimacy",
+          "start": 976.67,
+          "offset": 127.31
+        }
+      ]
+    },
+    {
+      "id": "headlines",
+      "title": "Headlines",
+      "file": "06-headlines.mp3",
+      "start": 1385.81,
+      "duration": 170.35,
+      "bytes": 1363187
+    },
+    {
+      "id": "business",
+      "title": "Business",
+      "file": "07-business.mp3",
+      "start": 1556.16,
+      "duration": 231.24,
+      "bytes": 1850290
+    },
+    {
+      "id": "sports",
+      "title": "Sports",
+      "file": "08-sports.mp3",
+      "start": 1787.4,
+      "duration": 146.38,
+      "bytes": 1171376
+    },
+    {
+      "id": "iron",
+      "title": "Iron and Ink",
+      "file": "09-iron.mp3",
+      "start": 1933.78,
+      "duration": 144.29,
+      "bytes": 1154678
+    },
+    {
+      "id": "signoff",
+      "title": "Sign-off",
+      "file": "10-signoff.mp3",
+      "start": 2078.06,
+      "duration": 9.41,
+      "bytes": 75634
+    }
+  ],
+  "date_label": "Thursday, December 17, 2026"
+}
